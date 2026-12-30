@@ -3,7 +3,7 @@ extends SceneTree
 # Font/text geometry stays in production; probe only records labels.
 const P=preload("res://scripts/progression.gd")
 class Labels extends RefCounted:
-    var _result_glyphs:Dictionary={}
+    func resource_glyph(_id:String)->Texture2D:return null
     var _result_green_style:=StyleBoxTexture.new()
     var _result_slot_style:=StyleBoxTexture.new()
     var _menu_disabled_style:=StyleBoxTexture.new()

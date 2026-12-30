@@ -2,6 +2,9 @@ extends Node
 # Four reused monophonic voices. Only real dispatched events reach playback.
 const MAX_VOICES := 4
 const HIT_GAP := 0.08
+# At x2 the real primary cooldown is 9/120 = 75 ms. Preserve a small
+# physical-clock margin without opening the gate to stacked collateral.
+const FAST_HIT_GAP := 0.074
 const TNT_GAP := 0.12
 const CONTACT_GAP := 8.0/60.0
 const CONTACT_START_GAP := 0.066
@@ -27,6 +30,7 @@ var last_kind:=""
 var last_phase:=""
 var last_slot:=-1
 var hit_cursor:Dictionary={}
+var break_cursor:Dictionary={}
 var requests:Dictionary={}
 var play_count:=0
 var rate_dropped:=0
@@ -35,12 +39,12 @@ var effects_db:=0.0
 var enabled:=true
 
 func _ready()->void:
-    var clips:Array[String]=["drop","break"]
+    var clips:Array[String]=["drop","break","anvil_buff","workbench_buff"]
     for group in GROUPS:
         if group=="tnt":
             clips.append("tnt_break")
         else:
-            for phase in ["hit_1","hit_2","break"]:
+            for phase in ["hit_1","hit_2","hit_3","hit_4","break","break_2","break_3"]:
                 clips.append(group+"_"+phase)
     for key in clips:
         var path:="res://assets/sfx/%s.wav"%key
@@ -97,6 +101,7 @@ func reset()->void:
     last_impact=-1000
     last_tnt=-1000
     hit_cursor.clear()
+    break_cursor.clear()
     requests.clear()
     play_count=0
     contact_play_count=0
@@ -108,16 +113,45 @@ func request(kind:String)->bool:
     if kind not in ["drop","break"]:return false
     return _dispatch(kind,"special",kind,3 if kind=="break" else 0)
 
-func request_hit(group:String)->bool:
-    if group not in GROUPS or group=="tnt":return false
-    var i:=int(hit_cursor.get(group,0))
-    var played:=_dispatch(group,"hit",group+"_hit_%d"%(i+1),0)
-    if played:hit_cursor[group]=(i+1)%2
+# Strength is the accepted physical impact (14..99), not block HP or tool
+# wear. -1 retains the old nominal sound for direct callers / collateral.
+# Independent per-material/phase cycles never consume simulation RNG. Every
+# available variant is used once per cycle; failed requests do not advance it.
+func _request_material(group:String,phase:String,rank:int,strength:int)->bool:
+    var first:=group+("_hit_1" if phase=="hit" else "_break")
+    if not streams.has(first):return false
+    var keys:Array[String]=[first]
+    for i in range(2,5 if phase=="hit" else 4):
+        var key:=group+"_"+phase+"_%d"%i
+        if streams.has(key):keys.append(key)
+    var cursors:=hit_cursor if phase=="hit" else break_cursor
+    var cursor:=int(cursors.get(group,0))
+    var index:=cursor%keys.size()
+    # Alternate cycle ordering so repeated sets are less predictable, with
+    # no adjacent duplicate at the wrap. Two-stem fallback remains A/B.
+    if keys.size()>=3 and (cursor/keys.size())%2==1:
+        if index==0:index=1
+        elif index==1:index=0
+    var played:=_dispatch(group,phase,keys[index],rank,strength)
+    if played:cursors[group]=(cursor+1)%(keys.size()*2)
     return played
 
-func request_break(group:String)->bool:
+func request_hit(group:String,strength:int=-1)->bool:
+    if group not in GROUPS or group=="tnt":return false
+    return _request_material(group,"hit",0,strength)
+
+func request_break(group:String,strength:int=-1)->bool:
     if group not in GROUPS:return false
-    return _dispatch(group,"break",group+"_break",2 if group=="tnt" else 1)
+    if group=="tnt":return _dispatch(group,"break","tnt_break",2)
+    return _request_material(group,"break",1,strength)
+
+func request_buff(kind:String,strength:int=-1)->bool:
+    if kind not in ["anvil","workbench"]:return false
+    var key:=kind+"_buff"
+    # A missing optional asset in a legacy checkout must not silence an
+    # otherwise valid effect. Only one request reaches the actual voice pool.
+    if not streams.has(key):return request_break("hard" if kind=="anvil" else "stone",strength)
+    return _dispatch(kind,"buff",key,1)
 
 func can_request_contact(remaining_ticks:int)->bool:
     return enabled and not get_tree().paused and remaining_ticks>=CONTACT_MIN_REMAINING and last_impact>=0 and clock-last_impact>=CONTACT_START_GAP and clock-last_contact+0.000001>=CONTACT_GAP
@@ -138,17 +172,19 @@ func request_contact(group:String,remaining_ticks:int)->bool:
         return true
     return false
 
-func _dispatch(group:String,phase:String,key:String,rank:int)->bool:
+func _dispatch(group:String,phase:String,key:String,rank:int,strength:int=-1)->bool:
     if not enabled or get_tree().paused:return false
     var material:=phase!="special"
     var event_name:=group+"_"+phase if material else group
     requests[event_name]=int(requests.get(event_name,0))+1
     var explosion:=group=="tnt" and phase=="break"
-    var ordinary:=material and not explosion
+    var buff:=phase=="buff"
+    var ordinary:=material and not explosion and not buff
+    var gap:=FAST_HIT_GAP if Engine.time_scale>1.5 else HIT_GAP
     # If a genuinely nonfatal hit is immediately followed by the same
     # material's fatal break, choose the break, not two stacked effects.
-    var supersede:=phase=="break" and last_kind==group and last_phase=="hit" and clock-last_impact<HIT_GAP
-    if (ordinary and clock-last_impact<HIT_GAP and not supersede) or (explosion and clock-last_tnt<TNT_GAP):
+    var supersede:=phase=="break" and last_kind==group and last_phase=="hit" and clock-last_impact<gap
+    if (ordinary and clock-last_impact<gap and not supersede) or (explosion and clock-last_tnt<TNT_GAP):
         rate_dropped+=1
         return false
     var snd:AudioStream=streams.get(key)
@@ -172,7 +208,7 @@ func _dispatch(group:String,phase:String,key:String,rank:int)->bool:
     if slot<0 and rank>0:
         # Hit < ordinary break < TNT < tool snap.
         for i in voices.size():
-            if priority[i]<rank and (slot<0 or priority[i]<priority[slot] or (priority[i]==priority[slot] and busy_until[i]<busy_until[slot])):
+            if (priority[i]<rank or (buff and priority[i]==1)) and (slot<0 or priority[i]<priority[slot] or (priority[i]==priority[slot] and busy_until[i]<busy_until[slot])):
                 slot=i
     if slot<0:return false
     var rapid:=ordinary and Engine.time_scale>1.0 and clock-last_impact<0.20
@@ -187,7 +223,13 @@ func _dispatch(group:String,phase:String,key:String,rank:int)->bool:
     voice.stream=snd
     # Local variations keep repeated hits softer without disturbing physics RNG.
     voice.pitch_scale=[1.0,1.045,0.97,1.025,0.985][play_count%5] if ordinary else 1.0
-    voice.volume_db=(-8.0 if phase=="hit" else -6.0) if ordinary else (-4.0 if group=="drop" else -5.0)
+    voice.volume_db=(-8.0 if phase=="hit" else -6.0) if ordinary else (-8.0 if buff else (-4.0 if group=="drop" else -5.0))
+    # Small, bounded pitch shift is lighter for weak contacts and lower for
+    # heavy ones. Dynamics distinguish impacts without a new sound layer.
+    if ordinary and strength>=0:
+        var force:=clampf((float(strength)-14.0)/85.0,0.0,1.0)
+        voice.volume_db+=lerpf(-4.0,2.0,force) if phase=="hit" else lerpf(-2.0,1.0,force)
+        voice.pitch_scale=clampf(voice.pitch_scale*lerpf(1.04,0.955,force),0.90,1.10)
     voice.volume_db+=effects_db
     if rapid:voice.volume_db-=3.0 if phase=="hit" else 1.5
     voice.play()

@@ -53,6 +53,33 @@ var _result_green_style:StyleBoxTexture
 var _pause_neutral_style:StyleBoxTexture
 var _menu_disabled_style:StyleBoxTexture
 var _result_glyphs:Dictionary={}
+# Catalogue order is permanent: results use every definition even before its
+# display texture is needed. The bounded cache holds only recently painted UI.
+const RESOURCE_GLYPH_ROOT:="res://assets/collection_glyphs/small/"
+const RESOURCE_GLYPH_CACHE_LIMIT:=20
+var _resource_glyph_recent:Array[String]=[]
+var _resource_glyph_cache:Dictionary={}
+
+func resource_glyph(id:String)->Texture2D:
+    # TNT is a UI-only achievement pictogram, never a loot/resource ID.
+    if id!="tnt" and not _result_glyphs.has(id):return null
+    if not _resource_glyph_cache.has(id):
+        if _resource_glyph_recent.size()>=RESOURCE_GLYPH_CACHE_LIMIT:
+            var drop:String=_resource_glyph_recent.pop_front()
+            _resource_glyph_cache.erase(drop)
+        var tex:=load(RESOURCE_GLYPH_ROOT+id+".png") as Texture2D
+        if tex==null:return null
+        _resource_glyph_cache[id]=tex
+    else:
+        _resource_glyph_recent.erase(id)
+    _resource_glyph_recent.append(id)
+    return _resource_glyph_cache[id]
+
+func _clear_resource_glyphs()->void:
+    _resource_glyph_cache.clear()
+    _resource_glyph_recent.clear()
+
+
 # Approved G2: one line, no frame/icon. Metrics are cached once; never create
 # a texture, image, resource, formatted String or Control per notice frame.
 const PRESSURE_LABEL:="Износ кирки  "
@@ -90,7 +117,7 @@ func _ready()->void:
     _pause_neutral_style=_skin(PAUSE_NEUTRAL,26)
     _menu_disabled_style=_skin(DISABLED_SKIN,24)
     for id in game.progression.get_resource_defs():
-        _result_glyphs[id]=load("res://assets/workshop_r202_resources/"+id+".png") as Texture2D
+        _result_glyphs[id]=null
 
 func _safe() -> Rect2:
     return game.mobile.safe_area if is_instance_valid(game.mobile) else Layout.LOGICAL
@@ -233,6 +260,8 @@ func presented_pick_screen_position()->Vector2:
 
 const DEPTH_GOLD:=Color("#ffce64")
 const STATS_ATLAS:=preload("res://assets/depth_hud/stats.png")
+const DEPTH_ICON:=preload("res://assets/depth_hud/depth-icon.png")
+const RECORD_ICON:=preload("res://assets/depth_hud/record-icon.png")
 
 func depth_layout(safe:Rect2,depth:int,best:int)->Dictionary:
     var digits:=Layout.group_integer(maxi(depth,best)).length()
@@ -253,8 +282,8 @@ func _draw_depth(h:Dictionary)->void:
     var icon_x:=card.position.x+51
     var number_x:=card.position.x+card.size.x*.5+34
     var text_width:=card.size.x-96
-    draw_texture_rect_region(STATS_ATLAS,Rect2(icon_x-26,center.y-54,52,52),Rect2(54,21,59,57))
-    draw_texture_rect_region(STATS_ATLAS,Rect2(icon_x-28,center.y+7,56,46),Rect2(53,87,62,50))
+    draw_texture_rect(DEPTH_ICON,Rect2(icon_x-26,center.y-54,52,52),false)
+    draw_texture_rect(RECORD_ICON,Rect2(icon_x-28,center.y+7,56,46),false)
     draw_texture_rect_region(STATS_ATLAS,Rect2(card.position.x+19,center.y-2,card.size.x-38,5),Rect2(47,78,142,5))
     _result_text("%s м"%Layout.group_integer(h.depth),Vector2(number_x,center.y-28),29,text_width,CREAM.lerp(DEPTH_GOLD,flash))
     _result_text("%s м"%Layout.group_integer(h.best),Vector2(number_x,center.y+28),29,text_width,CREAM)
@@ -349,12 +378,18 @@ func _draw() -> void:
             menu_transform=Transform2D.IDENTITY
             draw_set_transform_matrix(menu_transform)
         else:
+            _clear_resource_glyphs()
             _draw_main_menu(_safe())
             if game.has_method("update_modal_snapshot"):
                 var update:Dictionary=game.update_modal_snapshot()
                 if not update.is_empty():update_dialog.draw(self,_safe(),update)
         return
-    if texture_filter!=CanvasItem.TEXTURE_FILTER_NEAREST:texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+    # Only the result screen uses linear UI sampling. Falling terrain/chips remain nearest.
+    if game.mode==game.ENDED:
+        if texture_filter!=CanvasItem.TEXTURE_FILTER_LINEAR:texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    else:
+        _clear_resource_glyphs()
+        if texture_filter!=CanvasItem.TEXTURE_FILTER_NEAREST:texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
     if not is_instance_valid(game.pick):
         return
     var cy: float = game.visual_camera_y()
@@ -1093,7 +1128,7 @@ func _result_footer_button(kind:String,safe:Rect2)->void:
         elif kind=="menu":_result_home_icon(content.icon.get_center(),content.icon.size.x+2.0*content.fit)
         else:
             var icon:Texture2D=WORKSHOP_ICON if kind in ["workshop","base"] else RESULT_MINE
-            if kind=="claim":icon=_result_glyphs.get(game.progression.result_guidance().trial.reward)
+            if kind=="claim":icon=resource_glyph(game.progression.result_guidance().trial.reward)
             if icon:draw_texture_rect(icon,content.icon,false)
     var text_rect:Rect2=content.text_rect
     _result_text(content.caption,text_rect.get_center(),content.font_size,content.max_width)
@@ -1188,7 +1223,7 @@ func _progress_goal(r:Dictionary,fit:float)->void:
     var y:float=r.goal_y+60
     for row in info.rows:
         var ratio:float=float(row.have)/row.need
-        draw_texture_rect(_result_glyphs[row.id],_result_rect(r,Rect2(30,y-18,36,36)),false)
+        draw_texture_rect(resource_glyph(row.id),_result_rect(r,Rect2(30,y-18,36,36)),false)
         var bar:=_result_rect(r,Rect2(79,y-12,226,24))
         metal_progress(bar,ratio)
         _result_text("%d/%d"%[row.have,row.need],Vector2(r.panel.position.x+353*r.scale.x,r.panel.position.y+y*r.scale.y),floori(20*fit),87*r.scale.x)
@@ -1213,7 +1248,7 @@ func _draw_base_goal(r:Dictionary,fit:float)->void:
         var yy:float=y+42*floori(i/2.0)
         var rect:=_result_rect(r,Rect2(x,yy,190,36))
         _paint_skin(_result_slot_style,rect)
-        var glyph:Texture2D=_result_glyphs.get(row.id)
+        var glyph:Texture2D=resource_glyph(row.id)
         if glyph:draw_texture_rect(glyph,_result_rect(r,Rect2(x+5,yy+4,28,28)),false)
         var right:float=r.panel.position.x+(x+110)*r.scale.x
         _result_text("%d/%d"%[row.have,row.need],Vector2(right,r.panel.position.y+(yy+10)*r.scale.y),maxi(1,floori(16*fit)),145*r.scale.x,RESULT_LIME if row.missing==0 else CREAM)
@@ -1283,7 +1318,7 @@ func _draw_end(safe:Rect2)->void:
         var slot:=_loot_cell(r,i)
         _paint_skin(_result_slot_style,slot)
         var icon_size:=Vector2.ONE*(59 if r.rows==1 else 44)*fit
-        var tex:Texture2D=_result_glyphs.get(id)
+        var tex:Texture2D=resource_glyph(id)
         if tex:draw_texture_rect(tex,Rect2(Vector2(slot.get_center().x,slot.position.y+(34 if r.rows==1 else 26)*v.y)-icon_size*.5,icon_size),false)
         _result_text(Layout.group_integer(int(loot[id])),Vector2(slot.get_center().x,slot.position.y+(r.row_h-15)*v.y),maxi(1,floori(18*fit)),slot.size.x-12)
     if items.is_empty():

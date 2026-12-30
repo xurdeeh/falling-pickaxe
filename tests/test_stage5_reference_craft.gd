@@ -83,7 +83,7 @@ func _main()->void:
             if child is Control and "display_texture" in child:cube=child
         var mat:String=keys[i]
         var expected:=Rect2(71+114*(i%7),1193 if i<7 else 1304,57,57)
-        check(is_instance_valid(cube) and cube.get_global_rect()==expected and cube.display_texture.resource_path=="res://assets/workshop_r202_resources/"+mat+".png","R20.2 uniform native inventory bbox and actual key "+mat)
+        check(is_instance_valid(cube) and cube.get_global_rect()==expected and cube.display_texture.resource_path=="res://assets/collection_glyphs/small/"+mat+".png","R20.2 uniform native inventory bbox and actual key "+mat)
         if is_instance_valid(cube) and cube.display_texture:
             var im:Image=cube.display_texture.get_image()
             im.convert(Image.FORMAT_RGBA8)
@@ -91,15 +91,14 @@ func _main()->void:
             var raw:=im.get_data()
             for px in range(3,raw.size(),4):alpha.append(raw[px])
             if i==0:common_alpha=alpha
-            check(im.get_size()==Vector2i(116,116) and alpha==common_alpha and cube.tex.resource_path==model.get_resource_defs()[mat].texture,"R20.2 exact common silhouette and original gameplay source "+mat)
-    var recipe_alpha:=PackedByteArray()
+            check(im.get_size()==Vector2i(232,232) and alpha==common_alpha and cube.tex.resource_path==model.get_resource_defs()[mat].texture,"R20.2 exact common silhouette and original gameplay source "+mat)
     for mat in ["stone","gold_ore","red_ore"]:
         var ingredient:Control=ui.get_control("ingredient_"+mat)
         var cube:Control
         for child in ingredient.get_children():
             if child is Control and "display_texture" in child:cube=child
         var expected:=Rect2({"stone":79,"gold_ore":249,"red_ore":413}[mat],800,90,90)
-        var glyph_path:String="res://assets/workshop_r202_resources/"+("" if mat=="red_ore" else "recipe/")+mat+".png"
+        var glyph_path:String="res://assets/collection_glyphs/small/"+mat+".png"
         check(is_instance_valid(cube) and cube.get_global_rect()==expected and cube.display_texture.resource_path==glyph_path,"R20.2 equal recipe cube bbox "+mat)
         if is_instance_valid(cube) and cube.display_texture:
             var im:Image=cube.display_texture.get_image()
@@ -107,14 +106,13 @@ func _main()->void:
             var alpha:=PackedByteArray()
             var raw:=im.get_data()
             for px in range(3,raw.size(),4):alpha.append(raw[px])
-            if mat=="stone":recipe_alpha=alpha
-            check(((im.get_size()==Vector2i(116,116) and alpha==common_alpha) if mat=="red_ore" else (im.get_size()==Vector2i(180,180) and alpha==recipe_alpha)) and cube.tex.resource_path==model.get_resource_defs()[mat].texture,"R20.2 recipe silhouette and original gameplay source "+mat)
+            check(im.get_size()==Vector2i(232,232) and alpha==common_alpha and cube.tex.resource_path==model.get_resource_defs()[mat].texture,"R20.2 recipe silhouette and original gameplay source "+mat)
 
     check(not ui.get_control("craft_action").disabled and ui.get_control("craft_action").text=="Создать","live affordability")
     check(ui.layout_inside_safe_area(),"all native touch actions inside exact safe area")
     check(not is_instance_valid(ui.get_control("r20_arrow_header_back")) and not is_instance_valid(ui.get_control("back")) and not is_instance_valid(ui.get_control("header_panel")),"approved header/arrow removed")
     var arrows:Dictionary={
-        "tool_next":Rect2(793,586,21,33),
+        "tool_next":Rect2(793,476,21,33),
         "inventory_prev":Rect2(621,1114,31,45),"inventory_next":Rect2(801,1114,31,45),
         "recipe_arrow":Rect2(576,838,54,38)}
     for id in arrows:

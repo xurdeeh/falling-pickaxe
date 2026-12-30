@@ -1,0 +1,1282 @@
+{
+  "schema": 1,
+  "geometry": "Identical orthogonal voxel, three planar UV faces; 2x2 supersampling, transparent corners, gains top 1.045 left .93 right .73. For approved special top, sample existing top interior with no added shading.",
+  "source_policy": "Current terrain SHA must match historical HD manifest before using the verified original crop. Otherwise read the exact current gameplay material. Legacy unique top source retained for grass, nyliums, TNT and portal eye. No new external art.",
+  "files": [
+    {
+      "id": "abyss_stone",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "f7ad10cebd2cddf37deb9ac234782b7ba55fcebbe0be8e14823fd52f26f5a25e",
+      "source": "assets/abyss_stone.png",
+      "source_sha256": "f7ad10cebd2cddf37deb9ac234782b7ba55fcebbe0be8e14823fd52f26f5a25e",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "aee1af61d1462af8971889b1ecff3ab7c4590e3a786cbb48ca709b4fbd0b8dd8",
+      "small_sha256": "42ff3cdf20acbf08368be3163bee1003b8efa21f76acbb2c401ff83ffef450fa",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "amethyst_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "7e709804e446aa03ebb2ef4f9bf7342c50d83cca6012062c6ea5800234f498ba",
+      "source": "assets/source/hd_056/ordinary/sources/ore-generated-atlas.png",
+      "source_sha256": "bd2fb2fc2a7d10cb671b1d3da6b662f44b230511d9a47458144a3e5263eeb034",
+      "crop": [
+        1090,
+        728,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "105a733d791137fb858cf57dc8ca8ef242f47b2d385237df1510a7c388b38c4d",
+      "small_sha256": "47a282d7ed5d20b26fc41f10ea430e10ca30afc05bae99f1018720818e9fedef",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "basalt",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "ff9556071a070264d39e47895fd279beb62acd4576b931610e225e056b287b3b",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        330,
+        8,
+        311,
+        311
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "017603db585c9b85c91f0c8ce7b43282577b3566c929df3094b640864e290e5b",
+      "small_sha256": "598a1b37d6480abb65bb4291fae1654262e8db930c30aee4e596e6ccaee07613",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "bedrock",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "e109b596a30f19fdadebc7042159b41493147cce9899aaab79a18575467a95a3",
+      "source": "assets/source/hd_056/ordinary/sources/rock-generated-atlas.png",
+      "source_sha256": "da7a300c23559d7b2f290340e50be1c48563697e8f487faf7ed0cfd00c64ea41",
+      "crop": [
+        1090,
+        728,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "8f98898345f7c4e36876b319bd67520222114033aac3c08351a1e40870b3806d",
+      "small_sha256": "571b64b725391d8502dc450ac927815d05c3b79ace0baec3302a654c71a132eb",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "blackstone",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "b2c8b8663312928a314e2e3e38008f53233f9366f1fd457a78b6cb7120711145",
+      "source": "assets/blackstone.png",
+      "source_sha256": "b2c8b8663312928a314e2e3e38008f53233f9366f1fd457a78b6cb7120711145",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "c65279ee9b44f47ddda9c9db6dff8f128a83db44b86e8a86ec067578f453c2cc",
+      "small_sha256": "6c0e910ff66b2548bfdd0736828a4c1a67ac20eb54f9aae53bfa920108b40a2d",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "bone_block",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "26dd8f1b4f245c17713e32f4d2d2f43eff36c310d49e77c3508d101a2dbe4c56",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        1297,
+        649,
+        312,
+        312
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "f9b9ef4308616c7d9988854ac790f0d33ed73afc1423545d6511929c744c3fe0",
+      "small_sha256": "85c7b9e11beae1df27190c9985607ba05d0388a0b079939e2fd2bdca06320c86",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "chorus_flower",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "098a166c5e5cd8a1334724dacb13db26f3e246b3fb0327727ba11c07077056c1",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        732,
+        369,
+        346,
+        346
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "97b60af9ee51979b9e8fc67651d8cf04287d4b5c5e812e59c3e23652e6ee4b74",
+      "small_sha256": "ef3e76a00c045836e4a58f7ff5e1e57c626869b41ec143c82848c9cfd2c4b419",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "chorus_plant",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "273e2b658684fa3226ca9ea9efac17b14ff71e70bffd4da474c94dcfa8be9d7a",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        370,
+        369,
+        347,
+        347
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "16d39c534bf85fd5e78dcb26c881d93c23ec68cba9574918fa484c1b1f4102b2",
+      "small_sha256": "960080246a318d1b0e89795eac406660978a92d528d686d7a9613f808edb647c",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "coal_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "7f3c7b7f8f1f65e757018be1ef95d541ba2b0c0518ce06abc5d27cb99b29b999",
+      "source": "assets/source/hd_056/ordinary/sources/ore-generated-atlas.png",
+      "source_sha256": "bd2fb2fc2a7d10cb671b1d3da6b662f44b230511d9a47458144a3e5263eeb034",
+      "crop": [
+        4,
+        366,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "6dcfc463a12a1b651df764ea3ee7fb544710cbd0ddf953a4b01876da1ff4e05a",
+      "small_sha256": "620623c9254217e1db18e17b85b5292d806501ef020a0eeb29b333c2d77f7f02",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "copper_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "aa990dd367099c3bd0769f6afae0ed75418047f0bc6900fd66fc9178440e8279",
+      "source": "assets/source/hd_056/ordinary/sources/ore-generated-atlas.png",
+      "source_sha256": "bd2fb2fc2a7d10cb671b1d3da6b662f44b230511d9a47458144a3e5263eeb034",
+      "crop": [
+        1090,
+        366,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "a5e39c2c5d762b115c5892cbba4a19ddb7ab2cf95558b96402eda97d839bdcdc",
+      "small_sha256": "9c77ac05350576a170c369aaa7f05f31c11c9d3178576f4dfdbbf15a1b990f07",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "crimson_nylium",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "78215ed43639a096ea3ca81a76be5da8f43d266acda939f6992fe2f5565e889b",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        330,
+        650,
+        311,
+        311
+      ],
+      "preserved_top": true,
+      "preserved_top_sha256": "851b3ebacdd0c403a548aa56d576577cf1f79d9a2065a30800b4a42830ae2024",
+      "large_sha256": "f11c14482d2cd04f3bcb2ca8590c6928ce1c97f29197ab285a2d4506fd300b5b",
+      "small_sha256": "e18f74bcc147222414510c74cc91816853f2b735f65182432fcc397884ca4aec",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "crying_obsidian",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "51bd0c21ffc921ad3260f4aa2e869ed58dc9e245f85b9b5b71f13eebddc66ea7",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        1091,
+        369,
+        346,
+        346
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "06e2ccf86533aac266652c3aaf69491e1ca0b73d21aea002ce88f9eef3681cd7",
+      "small_sha256": "d104582e3dfab60aec055a35bbf05ee35d144ede4250244a376918288def2b40",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "dark_stone",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "92dc2b7815a3d4635e80e08deec0614e9bdce1e10ed8bf14f083d36efe8388c6",
+      "source": "assets/source/hd_056/ordinary/sources/rock-generated-atlas.png",
+      "source_sha256": "da7a300c23559d7b2f290340e50be1c48563697e8f487faf7ed0cfd00c64ea41",
+      "crop": [
+        366,
+        366,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "e9e208762693d8f752a0d1c694f091076c1f175067da557fa79f04bd3acc7673",
+      "small_sha256": "febe300a8bc81556aac8697733d1e4c489a14bf96003ba0af565a994ca8c345a",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "diamond_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "28a965df775892f351c2190e6c5573c6dd4e4375352c1b80bb31853551b2a48f",
+      "source": "assets/source/hd_056/ordinary/sources/approved-B-source-atlas.png",
+      "source_sha256": "7e0c407496642b6e9a124795f2973a6617eb7736cc26a1a9e0ffd9cfc9b0c62e",
+      "crop": [
+        1024,
+        0,
+        512,
+        512
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "df8df5854f89198abd249603b671e898691cc2f9bfda6b35fc71e54279532cf7",
+      "small_sha256": "44eab47ce11d62c94fd37793b8b99e08b4aafd1db16ba715561c2679a17150d6",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "dirt",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "71274654c656c09ed2c87101e0d05ffde7126599de1b7327ca95fef11811225f",
+      "source": "assets/source/hd_056/ordinary/sources/soil-generated-atlas.png",
+      "source_sha256": "2d6a260ea0a2c19e1fc70b192d1262c6a72d221720a6029615332a3d9c82562e",
+      "crop": [
+        4,
+        4,
+        410,
+        410
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "19f8ea43754709ec30ad436a5e5d58571360505f2a790ac9cd43544cf9e179c4",
+      "small_sha256": "d5fe4678e2643d44f6590a99bed8487040722f6b42bd0fe9b262a6b95c45f1ef",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "emerald_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "9747df3c2589835149e66a38d171c0258743f1bf9f99ef0eb9ee96c50000aeec",
+      "source": "assets/source/hd_056/ordinary/sources/ore-generated-atlas.png",
+      "source_sha256": "bd2fb2fc2a7d10cb671b1d3da6b662f44b230511d9a47458144a3e5263eeb034",
+      "crop": [
+        366,
+        728,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "e6dcf94c7b5053f5e30dac7fbf984888da4ff45653168496500932896558fc6d",
+      "small_sha256": "ab0b5e54419e9836d4b5cd431abaff690868a59d4e788129bbc77c4ea1f7903b",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "end_portal_frame",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "13f82cbce39236de9897678b0f339edc7d8c256bf961289252d7ab0ebc428966",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        732,
+        730,
+        346,
+        346
+      ],
+      "preserved_top": true,
+      "preserved_top_sha256": "a150d0946b82ebd60e647f987622328c0b89853b20ec1a4e167c87b122b0fa87",
+      "large_sha256": "004de836c5e94a2d9dc0822fc94bb5e25112007de50d531a9a4dca7b299deabd",
+      "small_sha256": "d022337deaa0a5fdd9d3780b4af2a12e00b8561722d37df840b28ceef2bc33d9",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "end_stone_bricks",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "7f0d78036022c7e05979c6a7b75ec52c1f4df433b586558b3d9e38322f89ce27",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        1091,
+        10,
+        346,
+        346
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "b90ebea972d0b964c95bdb2a643aabd7e1f2d176ec8124aad2f2d16f7656b42b",
+      "small_sha256": "135ff228b178f20b80e9c38df4dc0b21552a637bd69ebf32599582cc00a1fec3",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "end_stone",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "a680bc4bbbf8fa31c926509b497665d7cb341e7f13b4166af39c2764f3c14c7c",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        10,
+        11,
+        345,
+        345
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "8e548aaa96a93b157d87d36c9b22d2e5bbfacafb884cee4d77b913e50927a3bf",
+      "small_sha256": "554d3a97507f7e49f9df7bad871f1202877272371ef2673ab64f2b4caaec1207",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "fire_ore",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "24a95cd3356a03b93144c3ed5e41de3d7246dad78b893b3f4630b9769664a470",
+      "source": "assets/fire_ore.png",
+      "source_sha256": "24a95cd3356a03b93144c3ed5e41de3d7246dad78b893b3f4630b9769664a470",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "ce9aebead0dbfbce406324357607e8d4f963afbc5afecaa19cd1f7e2b7116473",
+      "small_sha256": "908312f5f2a84679a10da042afcca2216a34e59d03e29f09f62a0d2f75fdb00b",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "fire_stone",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "d8c1b99f0e02dcfe2d3eea6c553f127f108f77b32ae2ac06339e660fa8c6cd34",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        8,
+        8,
+        310,
+        310
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "9881ab9dabdd4f72d2d52b0271653f5bdd903c5005eb61d00fa12b0d75bb05e3",
+      "small_sha256": "9cdaded949e6ba5094f19ec313d7c7bdd24ec1a3f10ba0f9da58015b721b1d2d",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "gilded_brick",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "25f207ca74c157adc0f18cf055009d4bd327f6eaa9a7679b945e1fcc681b5acb",
+      "source": "assets/gilded_brick.png",
+      "source_sha256": "25f207ca74c157adc0f18cf055009d4bd327f6eaa9a7679b945e1fcc681b5acb",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "8a6a353bf238790cd574c0c4fb51dfe8e02d47b84fa09396ebf0b6e1d3042dbd",
+      "small_sha256": "9e1eb717d6be257771b69edbb8b7162b2070e185117ae2bfd8c716eb04b4270e",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "glowstone",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "0cb6e4b70f6698ade6016262abc93cbe01a0fc43f5ffcaf73585d56dd790ca7e",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        12,
+        331,
+        303,
+        303
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "0b70c72c2b0318bb419741b61eb7a3203a06212fa1f184095a86d4cd4b1f2b74",
+      "small_sha256": "af2f3c6688539a7bceda15d52568c10bb51b915c17ac5dab6fffe3941f2a994e",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "gold_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "1dd2b20411ae8d4ee9065b63a1966cb75987694f8df9c3147dafb2f341bdb75c",
+      "source": "assets/source/hd_056/ordinary/sources/approved-B-source-atlas.png",
+      "source_sha256": "7e0c407496642b6e9a124795f2973a6617eb7736cc26a1a9e0ffd9cfc9b0c62e",
+      "crop": [
+        512,
+        0,
+        512,
+        512
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "b0731d97fbb5437aca88ae001a780dd5781ca050185748277be1090665c78a47",
+      "small_sha256": "7d15c3b4153679076e87df8407f6dcccf751b1827c43d9adae231525d20c166d",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "grass",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "380646cccec970ebf39e76a78b21e5da3183c91a3c8eb751eb2c7616be3a1a04",
+      "source": "assets/source/hd_056/ordinary/sources/soil-generated-atlas.png",
+      "source_sha256": "2d6a260ea0a2c19e1fc70b192d1262c6a72d221720a6029615332a3d9c82562e",
+      "crop": [
+        4,
+        422,
+        410,
+        410
+      ],
+      "preserved_top": true,
+      "preserved_top_sha256": "00bbfce558a6c01114fbcd9a529cf32e566359ec12ff52c2865adc4b4d762830",
+      "large_sha256": "cf83cb3e47ad4444bb477cf0fb34c46cc9c0928ef3064e54b228a4133b066a55",
+      "small_sha256": "9ba5a64c0f98c21aa5f3eafb0c9230a45ef1cddc06153268b446a58c9419595e",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "gravel",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "0c49be675a519a4c72d19eba3cfc6cb1395171e42faef8239ca6cfa628c98a39",
+      "source": "assets/source/hd_056/ordinary/sources/rock-generated-atlas.png",
+      "source_sha256": "da7a300c23559d7b2f290340e50be1c48563697e8f487faf7ed0cfd00c64ea41",
+      "crop": [
+        728,
+        728,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "9a4b845df8f62a011d64cf8a1858821727d886d6fef6c2dc4a1f783feb3bddc4",
+      "small_sha256": "560e52a5494ac93699fcbc66f228ae22b5df5e9b037759a1a3dd641f79dca61a",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "iron_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "fe668532c23fb0758be42ce5b2b55c8e2c7b0ae47ed8890c1d6635d284ee8e43",
+      "source": "assets/source/hd_056/ordinary/sources/ore-generated-atlas.png",
+      "source_sha256": "bd2fb2fc2a7d10cb671b1d3da6b662f44b230511d9a47458144a3e5263eeb034",
+      "crop": [
+        728,
+        366,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "fec25d339b3dff0ecaf07192801f463d8b841a46d964b4d3213d059d028236a5",
+      "small_sha256": "e4548c047e0df1945584b451dbcb3a56edba5c1d34b2844048dde504e9ad807e",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "lapis_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "dbae90ab0637c5b142cb8d0b3c8299e58036b1f49d7959987e2a54428531671b",
+      "source": "assets/source/hd_056/ordinary/sources/ore-generated-atlas.png",
+      "source_sha256": "bd2fb2fc2a7d10cb671b1d3da6b662f44b230511d9a47458144a3e5263eeb034",
+      "crop": [
+        4,
+        728,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "933dfec0e4c2cbe4c4f7a3b2609c87fa8968d3b909edc3d8d8b35025761f1d86",
+      "small_sha256": "31e6b32349ba5d91815cc63f2f6008c9beb4bb9bdad2a50fec8a1bbc9baba853",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "magenta_glass",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "75687934c4b1c8c1032c64f7f37d4256e00032242b1a8c37b7b9db8bf45a05b5",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        10,
+        731,
+        345,
+        345
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "4c2533800b89726564206f71cb97060dfe1ba89f9dc0e0114837cc699401ea01",
+      "small_sha256": "405c7f96573832e029e911522f720e2039289fb27ea3e4ad7b81a9336aee046d",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "magma",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "5c95b2fc92c4d6b6c448adfd2f01e3d05dfaed9cbd85cd774113c8ba9013f622",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        657,
+        331,
+        303,
+        303
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "fe11fa592a9776e82e047ec1635661e9b0eea2ca019f6b2b941f4d69e8cc13bb",
+      "small_sha256": "99e669b8545d3d2a51d6f06c2feb85eb1a549ba047e8e296899d00b690ce1610",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "moss_stone",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "57b77704f0e4bb51a0af1fd833e3314fe484eb5e0f2baa3a7375962f2c6c3900",
+      "source": "assets/moss_stone.png",
+      "source_sha256": "57b77704f0e4bb51a0af1fd833e3314fe484eb5e0f2baa3a7375962f2c6c3900",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "c6ca76d65b4356b63a66c29cf4531db6b4a69f350efe7d9281fd25085f642039",
+      "small_sha256": "1f8dedfc0d0a43211c42b542fb2664390b332dffad78d3aa458138d03976bb2a",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "nether_bricks",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "1d85f8edc1fc4e34e047120ab84b9a634a20a858edb0b02235e05cd45c5912f2",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        979,
+        331,
+        303,
+        303
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "acd5fbedde34f9c0181c2a66d0c0595d498b5b4ba9f5230500d37cf08e75345c",
+      "small_sha256": "1d14772dffa2a755ce26274a9bb90eee6d2202bd1577126514fcacc7e4b88810",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "obsidian",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "e94750ea72e3114e7a4d13b7a69245a40227f05f1316158d5c66ad67937210bc",
+      "source": "assets/source/hd_056/ordinary/sources/approved-B-source-atlas.png",
+      "source_sha256": "7e0c407496642b6e9a124795f2973a6617eb7736cc26a1a9e0ffd9cfc9b0c62e",
+      "crop": [
+        0,
+        512,
+        512,
+        512
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "6038d187acf9e4e9be02fae461bb25870ab7b4a47d8a5537ee118918f83161ca",
+      "small_sha256": "68a0a06bc5b42005e825370737c71760f9a0c5b8b9e5b3ae4bdb92728b2945e2",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "purple_shulker",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "797676ae7c8b9c408577694e863c2d104ba65836c04dd6150f786c993744387a",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        370,
+        730,
+        347,
+        347
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "b75383d4a6f9bd746df4f9efaeacd857a21ce7ca27b66ec9d5be3e9f13b16e4c",
+      "small_sha256": "669fc7fe5c4621ecd1e99160263762932401ee62ab367a5ae087c22d62de9433",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "purpur_pillar",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "b7ffc0079af436c72b031fefbcd46e6419b9df8413c84cc7f9e78b0c5caf9659",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        10,
+        370,
+        345,
+        345
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "cdcf755b05c9ff6c60b3b234facf2933efd933a01c5feeca8ed1c1b6ef2f4760",
+      "small_sha256": "d745a5d32151c3c6b8f8c0c59185ea17b238a219091286df5a604b88064477cc",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "purpur",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "e9693bd0dfbbabf0c6642340afd24e840fddc992c57820e69d410326651cd211",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        370,
+        10,
+        346,
+        346
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "f7d313313a5bc231674c1364ba230dd070f77d1f87d38b8ef7de3696b6a4e170",
+      "small_sha256": "86e34064dc3a75b965b04f645350041475c119a309534f9dae943e02af2b6856",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "quartz_ore",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "3938de47d931beb75112837c260b403e7bcf4f6c06f6bbbfdae8e3e9563e58b5",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        1297,
+        7,
+        312,
+        312
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "30b7abe9396cd2664398e300bb6cd16b25e7db5e1391eaca2621bc3d7dbc32fa",
+      "small_sha256": "24cbec04f872cffcf05ff217f159951f2e638aa1ecf542866e06476103b153f4",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "red_nether_bricks",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "5bbe05ca78200b2b3257062d2aca768d297667029b3626f318347fbac144cfa8",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        1302,
+        331,
+        303,
+        303
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "6600155dca89fd065aa91d65fc1c3d86bed0f5b4de2f47a948efe2c3e3651315",
+      "small_sha256": "3be9b7db2a6c053e51188cfc2db372d53a1b08db2a01230ee37a49a7b0e5f923",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "red_ore",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "979f1f8b6cbe4a423fa297a66c28874f754cb54bcc480cbd038a04933409c3f6",
+      "source": "assets/source/hd_056/ordinary/sources/ore-generated-atlas.png",
+      "source_sha256": "bd2fb2fc2a7d10cb671b1d3da6b662f44b230511d9a47458144a3e5263eeb034",
+      "crop": [
+        1090,
+        4,
+        354,
+        354
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "4927bebf03e2235d33d54a7a642fbe1505395d864baf4fa435584324a101dcf4",
+      "small_sha256": "663b2d805ced3987fdb49be75db81e2a4cb42ac5b6fd99124af3797f6cbfc9d5",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "rune",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "cd519fab7fd0dbc5718665a83648d4864291cc5058375c1d94706b4e16a68492",
+      "source": "assets/rune.png",
+      "source_sha256": "cd519fab7fd0dbc5718665a83648d4864291cc5058375c1d94706b4e16a68492",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "7901061da0f588aabad100ee1fe85f751846fed20153072d5118ab626324bcaa",
+      "small_sha256": "ccf1de10f6c94a265bc0b79da956a385e45fb94197a734a5edbc8df83abeddb4",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "shroomlight",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "91b6e1a5e492bcc2ed605345edfdece6fcdd5974fc9655325bf87a4d50c60ede",
+      "source": "assets/shroomlight.png",
+      "source_sha256": "91b6e1a5e492bcc2ed605345edfdece6fcdd5974fc9655325bf87a4d50c60ede",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "5bb804768eb9d1e2c6b65d20cffbb83f15cecdeb1ad473b5c99d594b402bfd7f",
+      "small_sha256": "c2ee37ec562451079b2dae51b0471f7a989f590e93bc0e8580570d5c79968e8e",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "soul_sand",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "bfe6ac1534c0ad777ebd912e8cf3ce8a788e069e14703c02aa9402edf4ed462e",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        975,
+        8,
+        310,
+        310
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "f3b91abf507a608bc8835b232fcccfdde97577b4fa8edf015113022fcde24a33",
+      "small_sha256": "a1b7d80246a0ff75544157589565ba57aa98b57beced8e75b4fd9cfdeec6a92b",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "soul_soil",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "034b1215de8480423d6f543335a64f0d6fdf094aaed5b57178f11f3420f9d261",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        8,
+        650,
+        310,
+        310
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "cd45ef9576c6d4b3a1b2098bd2c71287cccfac17f3a10dfe47e5c94e4ce7f5ba",
+      "small_sha256": "1d3b8f3de7875f957cd9616776bb43c2c60092413b3db63ae90b1842c9dc1c01",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "stone",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "ecaa1df66bb8921ce69da20b9785ac3005cdb4f8e3e93d84445b55e0481a9d78",
+      "source": "assets/source/hd_056/ordinary/sources/approved-B-source-atlas.png",
+      "source_sha256": "7e0c407496642b6e9a124795f2973a6617eb7736cc26a1a9e0ffd9cfc9b0c62e",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "f39706ae2c39e4ad4f16470f0cedcc7e5862c69a860d3619c8999915f7317b9e",
+      "small_sha256": "05680b46fc8eb59b707a7add0fd87dcf9ce3a11782c4201a33b0d702f0377630",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "sun_ore",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "f0465410740c4c215c4a1d9bf4654b68d9aacc4ce37c8dada35085ed649f6f55",
+      "source": "assets/sun_ore.png",
+      "source_sha256": "f0465410740c4c215c4a1d9bf4654b68d9aacc4ce37c8dada35085ed649f6f55",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "a33e80d6a8c1034d1ccdb88b727a4b773b0a3e28243d76437eb328e0888d6125",
+      "small_sha256": "330e3f21168081b554b0809ec3ebb92b24e5bf65e299e866795d522c441942d2",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "temple_brick",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "f80faa03b50fb0e613d18868a64e89011a1cba6ba59a24755d8ad05bc53db9b1",
+      "source": "assets/temple_brick.png",
+      "source_sha256": "f80faa03b50fb0e613d18868a64e89011a1cba6ba59a24755d8ad05bc53db9b1",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "9fe90c9a3fef02bf3835fdc6de307a1ce93b2cf998702db66525b15406564bda",
+      "small_sha256": "24cc2ad01ec05da8702b6bae3e75fb04d93610a10af4738aeb5fd64f9aeb1103",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "temple_stone",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "631e2a42e9aa6d1357253b93803576c242180d4fee0ae1b45ea9e8287099fdc0",
+      "source": "assets/temple_stone.png",
+      "source_sha256": "631e2a42e9aa6d1357253b93803576c242180d4fee0ae1b45ea9e8287099fdc0",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "7f20533ae391c9dbe5be7de1ed02eee88c972736ab1ca1baefb93850c4117d98",
+      "small_sha256": "c8f1f800d81022de9ceb758c2d4a4c9444614d09bb8b05b50424d5a4debaea51",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "tide_crystal",
+      "basis": "current gameplay terrain",
+      "terrain_sha256": "4949981bf4ba1797bcae0be6aaedc9c803cbc51768bc238c9a8a2d1fcc1de796",
+      "source": "assets/tide_crystal.png",
+      "source_sha256": "4949981bf4ba1797bcae0be6aaedc9c803cbc51768bc238c9a8a2d1fcc1de796",
+      "crop": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "7ba29bb391e54b814140b49def101e74ca8fab674c2ebaab3b35d87f1e5b5ae5",
+      "small_sha256": "6e3744ca7a6e189bd3610ebfb7a4fdc78f22dbca89769634485e84cceccb6303",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "tnt",
+      "basis": "verified ordinary HD crop",
+      "terrain_sha256": "09c9ac67abd8e677a5fa9e2bf971e6c538b806dd369f127ac7d1d3596eac7773",
+      "source": "assets/source/hd_056/ordinary/sources/soil-generated-atlas.png",
+      "source_sha256": "2d6a260ea0a2c19e1fc70b192d1262c6a72d221720a6029615332a3d9c82562e",
+      "crop": [
+        4,
+        840,
+        410,
+        410
+      ],
+      "preserved_top": true,
+      "preserved_top_sha256": "c6c1cddc5bf38e769020e2a09c3ce4a7ddf9927cf9a21040c4f75d6749dd266b",
+      "large_sha256": "6b9d2a9f8022ddf7655ef05a1f0b2656a8fc945382a491ffc435d97e6b66efba",
+      "small_sha256": "69524ca0250d3375d775f63cfd96eef6fc3c07c89e4aefde911889098dde4e9a",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "void_crystal",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "bd90f725c7e6ac480365135e264c399d89c5fab5d39aa3171816ee96f1660b16",
+      "source": "assets/source/hd_056/late/source/endHD-source.png",
+      "source_sha256": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+      "crop": [
+        732,
+        10,
+        346,
+        346
+      ],
+      "preserved_top": false,
+      "preserved_top_sha256": null,
+      "large_sha256": "cbfd6df0e2bf3e004411144c201e0f2d0bffb1cf358f7429a509fa45559c0d3b",
+      "small_sha256": "72e0075cf4aed39f5a8fc35cf4545bfa28d12ac9250041a72f5cb8ac00ce95e5",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    },
+    {
+      "id": "warped_nylium",
+      "basis": "verified late HD crop",
+      "terrain_sha256": "10aad3d4d3a59d02a935f9da2326f33cb58e6bad125ef1d537dc6802f73f2e47",
+      "source": "assets/source/hd_056/late/source/netherHD-source.png",
+      "source_sha256": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+      "crop": [
+        653,
+        650,
+        310,
+        310
+      ],
+      "preserved_top": true,
+      "preserved_top_sha256": "ac64dd5ad0099511f884cb05ef2029f6ddf67e6a34474c3a7b3442f5017a71a5",
+      "large_sha256": "670bd8782c1d5978b53f4a55df879640688a80269f3b9c2dbf55551423a11961",
+      "small_sha256": "247356fc6bfc80043d65ad897804c7e6a03fbfdf48a4d294f5341802422a0652",
+      "large_dimensions": [
+        464,
+        464
+      ],
+      "small_dimensions": [
+        232,
+        232
+      ]
+    }
+  ]
+}

@@ -64,7 +64,7 @@ func run():
     g._finish(false,"manual")
     g.progression.new_artifacts.append("moon")
     await process_frame
-    ck(m.queue==["record","artifact","award"] and not m.cave.playing,"combined rewards queued")
+    ck(m.queue==["artifact"] and not m.cave.playing,"highest reward only queued")
     g.feedback.set_active(false)
     await process_frame
     ck(m.queue.is_empty() and m.music.stream_paused,"background")

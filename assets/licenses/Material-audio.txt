@@ -242,3 +242,425 @@ Original: https://freesound.org/people/lolamadeus/sounds/179341/
 Source license: https://creativecommons.org/publicdomain/zero/1.0/
 Source repository: https://github.com/minetest-game/default/blob/master/sounds/default_gravel_dug.2.ogg
 Credit registry: https://github.com/minetest-game/default#sounds
+
+0.5.32 local audio adaptations (no new external recordings)
+The original per-file credits above still apply to unchanged WAVs and remain part of the provenance of changed files. For the new and retouched clips the listed source recording licensors and modifications are explicit below. The per-file adaptation license is independent of the game code license.
+
+assets/sfx/stone_break.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31.
+Source: default_hard_footstep.2.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/stone_break_2.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31.
+Source: default_hard_footstep.2.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/stone_break_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31.
+Source: default_hard_footstep.2.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/gravel_break.wav
+Audio adaptation license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification (0.5.32): Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations.
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dig.1.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/gravel_break_2.wav
+Audio adaptation license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification (0.5.32): Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations.
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dig.1.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/gravel_break_3.wav
+Audio adaptation license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification (0.5.32): Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations.
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dig.1.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/stone_hit_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Local stone-hit transient and a quieter independent rock contact, low-pass body, slight pitch and contact timing variation.
+Source: default_dig_cracky.1.ogg — Benboncan
+Original: https://freesound.org/people/Benboncan/sounds/71823/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_hard_footstep.3.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/dirt_hit_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Different crumbly recording cut layered with approved clay impact. Soft low-mid texture, no new noise.
+Source: default_dig_crumbly.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/gravel_hit_3.wav
+Audio adaptation license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification (0.5.32): Different gravel scrape and quiet overlapping pebble roll, softened upper band.
+Source: default_gravel_dig.1.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/ore_hit_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Distinct rock contact and independently timed licensed metal component, subdued upper ring.
+Source: default_dig_cracky.1.ogg — Benboncan
+Original: https://freesound.org/people/Benboncan/sounds/71823/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dig_metal.ogg — yadronoff
+Original: https://freesound.org/people/yadronoff/sounds/320397/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_metal.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/amethyst_hit_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Short icy crystal contact with quiet material-specific resonance; alternate timing and source.
+Source: default_ice_dig.1.ogg — dheming
+Original: https://freesound.org/people/dheming/sounds/268023/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_break_glass.1.ogg — cmusounddesign
+Original: https://freesound.org/people/cmusounddesign/sounds/71947/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_break_glass.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/hard_hit_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Different stone-placement primary and shallow second contact; dense and muted, not metallic.
+Source: default_place_node_hard.1.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_place_node_hard.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/stone_hit_4.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Local stone-hit transient and a quieter independent rock contact, low-pass body, slight pitch and contact timing variation.
+Source: default_dig_cracky.2.ogg — Benboncan
+Original: https://freesound.org/people/Benboncan/sounds/71823/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_hard_footstep.2.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/dirt_hit_4.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Different crumbly recording cut layered with approved clay impact. Soft low-mid texture, no new noise.
+Source: default_dig_crumbly.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/gravel_hit_4.wav
+Audio adaptation license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification (0.5.32): Different gravel scrape and quiet overlapping pebble roll, softened upper band.
+Source: default_gravel_dig.1.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/ore_hit_4.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Distinct rock contact and independently timed licensed metal component, subdued upper ring.
+Source: default_dig_cracky.2.ogg — Benboncan
+Original: https://freesound.org/people/Benboncan/sounds/71823/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dig_metal.ogg — yadronoff
+Original: https://freesound.org/people/yadronoff/sounds/320397/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_metal.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/amethyst_hit_4.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Short icy crystal contact with quiet material-specific resonance; alternate timing and source.
+Source: default_ice_dig.1.ogg — dheming
+Original: https://freesound.org/people/dheming/sounds/268023/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dig_metal.ogg — yadronoff
+Original: https://freesound.org/people/yadronoff/sounds/320397/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_metal.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/hard_hit_4.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Different stone-placement primary and shallow second contact; dense and muted, not metallic.
+Source: default_place_node_hard.1.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_place_node_hard.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/dirt_break_2.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Crumbly dirt knock, actual soil crumble body and faint grass layer; shortened natural tail.
+Source: default_dig_crumbly.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dirt_footstep.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dirt_footstep.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dirt_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_grass_footstep.1.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_grass_footstep.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_grass_footstep.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/ore_break_2.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): A mineral crack plus two independent actual metallic/grit fragments, shortened and bandlimited.
+Source: default_hard_footstep.2.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dug_metal.1.ogg — Iwan Gabovitch (qubodup)
+Original: https://opengameart.org/users/qubodup
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_metal.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/amethyst_break_2.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Crystal and glass fracture with independent shorter shards, no excessive sharp tail.
+Source: default_ice_dug.ogg — Angel_Perez_Grandi
+Original: https://freesound.org/people/Angel_Perez_Grandi/sounds/49190/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dug.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_break_glass.1.ogg — cmusounddesign
+Original: https://freesound.org/people/cmusounddesign/sounds/71947/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_break_glass.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/hard_break_2.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Heavy stone fracture; genuine node breakup tail and alternate placement strike, softened top.
+Source: default_hard_footstep.3.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dug_node.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_place_node_hard.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/dirt_break_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Crumbly dirt knock, actual soil crumble body and faint grass layer; shortened natural tail.
+Source: default_dig_crumbly.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dirt_footstep.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dirt_footstep.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dirt_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_grass_footstep.1.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_grass_footstep.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_grass_footstep.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/ore_break_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): A mineral crack plus two independent actual metallic/grit fragments, shortened and bandlimited.
+Source: default_hard_footstep.3.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dug_metal.1.ogg — Iwan Gabovitch (qubodup)
+Original: https://opengameart.org/users/qubodup
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_metal.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/amethyst_break_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Crystal and glass fracture with independent shorter shards, no excessive sharp tail.
+Source: default_ice_dug.ogg — Angel_Perez_Grandi
+Original: https://freesound.org/people/Angel_Perez_Grandi/sounds/49190/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dug.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_break_glass.1.ogg — cmusounddesign
+Original: https://freesound.org/people/cmusounddesign/sounds/71947/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_break_glass.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/hard_break_3.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Heavy stone fracture; genuine node breakup tail and alternate placement strike, softened top.
+Source: default_hard_footstep.2.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dug_node.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_place_node_hard.1.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/anvil_buff.wav
+Audio adaptation license: https://creativecommons.org/licenses/by/3.0/
+Modification (0.5.32): Repair cue: gentle two-piece metal response, a ringing settling tail; no synthesized tones, total 258ms.
+Source: default_dig_metal.ogg — yadronoff
+Original: https://freesound.org/people/yadronoff/sounds/320397/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_metal.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dug_metal.1.ogg — Iwan Gabovitch (qubodup)
+Original: https://opengameart.org/users/qubodup
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_metal.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/workbench_buff.wav
+Audio adaptation license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification (0.5.32): Workbench cue: three compact low-mid mechanical clacks sourced from real placement/handled-block recordings, at 0/61/115ms, no glass or metallic ring, total 238ms.
+Source: default_place_node_hard.1.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_place_node_hard.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dug_node.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+Existing original project-generated Sound cues: assets/mine_audio/charged.wav, fx_gold.wav, artifact.wav, award.wav, record.wav. 0.5.32 local trims, mild pitch changes (charged/gold only), softer highs, fades and adjusted levels. No external material was added to these five. Their original project provenance and all unchanged soundtrack assets are preserved. Exact source and output hashes and operations are documented in assets/source/sfx-materials/mine-cue-revisions-0532.json.

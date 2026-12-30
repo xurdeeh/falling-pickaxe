@@ -4,7 +4,7 @@ const Fixtures=preload("res://tests/stage54b_legacy_fixtures.gd")
 # memory. Synthetic ledger fixtures are not claims of gameplay balance.
 const TOOLS=["wood","stone","copper","iron","gold","diamond","netherite","fire","void"]
 const TABS=["craft","upgrades","worlds"]
-const ALPHA="02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94"
+const ALPHA="e3b65efa3b69e01193802399b538bda897ebbc52d0cb1b3430d568525932fb8d"
 const BASE="res://assets/workshop_r20/craft_iron_backdrop.png"
 const MASK="res://assets/workshop_r21/hero_material_mask.png"
 const PATCH=Rect2i(300,255,307,210)
@@ -116,26 +116,26 @@ func resource(ui:Control,m:RefCounted,id:String,n:Control,tag:String,recipe:bool
     if not valid(n):return
     var original:Texture2D=n.get("tex");var display:Texture2D=n.get("display_texture")
     check(original!=null and original.resource_path==m.get_resource_defs()[id].texture,"original gameplay material binding "+id+" "+tag)
-    var path:="res://assets/workshop_r202_resources/"+id+".png"
-    var right:bool=display!=null and (display.resource_path==path or recipe and display.resource_path=="res://assets/workshop_r202_resources/recipe/"+id+".png")
+    var path:="res://assets/collection_glyphs/small/"+id+".png"
+    var right:bool=display!=null and display.resource_path==path
     check(right,"exact UI-only material glyph / no fallback "+id+" "+tag)
     if not right or display.resource_path!=path:return
     var im:=img(display)
-    check(im!=null and im.get_size()==Vector2i(116,116) and alpha(im)==ALPHA,"same HD 116px alpha silhouette "+id+" "+tag)
+    check(im!=null and im.get_size()==Vector2i(232,232) and alpha(im)==ALPHA,"same HD 232px alpha silhouette "+id+" "+tag)
     if im:
         var h:=digest(im.get_data())
         if resources.has(id):check(resources[id]==h,"same material pixels wherever displayed "+id+" "+tag)
         else:resources[id]=h
         if id=="grass":
-            var inv:=Transform2D(Vector2(57.5,28.5),Vector2(-57.5,28.5),Vector2(58,.5)).affine_inverse()
+            var inv:=Transform2D(Vector2(115,57.5),Vector2(-115,57.5),Vector2(116,1)).affine_inverse()
             var tested:=0;var bad:=0
-            for y in range(58):
-                for x in range(116):
+            for y in range(116):
+                for x in range(232):
                     var uv:=inv*Vector2(x+.5,y+.5);var p:=im.get_pixel(x,y)
                     if uv.x>.04 and uv.x<.96 and uv.y>.04 and uv.y<.96 and p.a>.95:
                         tested+=1
                         if p.g<p.r or p.g<p.b:bad+=1
-            check(tested>2000 and bad==0,"grass inner top fully green "+tag)
+            check(tested>8000 and bad==0,"grass inner top fully green "+tag)
 func hero(ui:Control,m:RefCounted,id:String,tag:String,pixels:bool=false)->void:
     var h:=c(ui,"hero");var scene:=c(ui,"hero_scene") as TextureRect
     check(valid(h) and valid(scene),"equipped actual hero "+tag)

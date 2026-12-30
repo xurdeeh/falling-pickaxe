@@ -1368,7 +1368,8 @@ func _advance_buff_feedback(dt:float)->void:
     _bench_feedback_left=maxf(0.0,_bench_feedback_left-elapsed)
     if is_instance_valid(pick_face):pick_face.set_buff_glow(bench_feedback_strength())
 
-func _activate_buff(kind:int)->void:
+func _activate_buff(kind:int)->bool:
+    var benefited:=false
     var show_feedback:bool=mode==FALLING and progression.active() and run_token==progression.active_token() and not manual_paused and not get_tree().paused
     if kind==ANVIL and anvil_count<3:
         anvil_count+=1
@@ -1381,7 +1382,8 @@ func _activate_buff(kind:int)->void:
         _set_health_units(before+restored)
         # A full-HP anvil is still consumed according to the original rules;
         # it must not pretend to have repaired health.
-        if show_feedback and _health_units()>before:
+        benefited=_health_units()>before
+        if show_feedback and benefited:
             _anvil_feedback_left=BUFF_FEEDBACK_SECONDS
     elif kind==WORKBENCH and bench_count<3:
         bench_count+=1
@@ -1398,9 +1400,11 @@ func _activate_buff(kind:int)->void:
             var power:=maxi(run_power,stats.power)
             _change_effective_tool(next,hp,resistance,power)
             boosted=true
+        benefited=boosted
         if show_feedback and boosted:
             _bench_feedback_left=BUFF_FEEDBACK_SECONDS
             if is_instance_valid(pick_face):pick_face.set_buff_glow(1.0)
+    return benefited
 
 # The active slot is run-local and never follows a temporary workbench upgrade.
 const ABILITY_OFFSETS:=[Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP]
@@ -1561,7 +1565,7 @@ func _on_primary_collected(id:String)->void:
             front.show_ability_use("gold",false)
     else:ability.earn_block()
 
-func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,allow_chain:bool=true) -> int:
+func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,allow_chain:bool=true,strength:int=-1) -> int:
     if not tiles.has(cell):return 0
     var kind:int=tiles[cell]
     if is_run_buff(kind):
@@ -1571,6 +1575,7 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
     var initial := destroyed_count
     var primary: int = tiles[cell]
     var exploded:=false
+    var buff_applied:=false
     var burst_types:={}
     var removed_faces:Array[Dictionary]=[]
     # A tiny bounded radius per arcade TNT block; visited cells are erased once.
@@ -1594,7 +1599,7 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
         if is_run_buff(k) or k==TNT:
             special_removed+=1
             if k==TNT:tnt_count+=1
-            elif p==cell:_activate_buff(k)
+            elif p==cell:buff_applied=_activate_buff(k)
         else:
             if exploded:burst_types[k]=true
             var credited:bool=progression.record_block(TERRAIN_ART[k],run_token,p.y-RunLayout.SURFACE_ROW)
@@ -1622,7 +1627,9 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
         _spawn_chips(erased.cell,erased.tex,1)
     # One sound for this uniquely erased cluster, even if TNT destroys
     # several neighbouring cells. No sound for a previously erased cell.
-    sfx.request_break("tnt" if exploded else _impact_kind(primary))
+    if exploded:sfx.request_break("tnt")
+    elif buff_applied:sfx.request_buff("anvil" if primary==ANVIL else "workbench",strength)
+    else:sfx.request_break(_impact_kind(primary),14 if is_run_buff(primary) else strength)
     # The same uniquely erased cluster emits only one candidate pulse.
     # FeedbackDirector merges all clusters in this actual physics step.
     feedback.queue_game("tnt" if exploded else ("hard" if _impact_kind(primary)=="hard" else "soft"))
@@ -1713,13 +1720,13 @@ func _net_wear(raw:int,guarded:bool=false)->int:
     wear_percent_remainder=scaled%100
     return floori(float(scaled)/100.0)
 
-func _apply_block_strike(cell:Vector2i,power:int,budget:float)->bool:
+func _apply_block_strike(cell:Vector2i,power:int,budget:float,strength:int=-1)->bool:
     if mode!=FALLING or manual_paused or get_tree().paused or not progression.active() or progression.pending_save() or not tiles.has(cell) or run_token!=progression.active_token():return false
     if is_instance_valid(mobile) and (mobile.inactive() or mobile.resume_required):return false
     if power not in [_strike_power(false),_strike_power(true)] or not BlockDurability.valid_budget(budget):return false
     var material:int=tiles[cell]
     # Bonus blocks are instantaneous interactions, never charge old wear.
-    if is_run_buff(material):return break_cluster(cell,true)>0
+    if is_run_buff(material):return break_cluster(cell,true,false,true,strength)>0
     var ordinary:bool=material!=TNT and Progression.Defs.is_collectible(TERRAIN_ART[material])
     var armed:=ordinary and ability.phase==ToolAbility.ARMED
     var actual:=ability.strike_power(power,BLOCK_HP[material]) if armed else power
@@ -1733,12 +1740,12 @@ func _apply_block_strike(cell:Vector2i,power:int,budget:float)->bool:
     if broken:
         # Even if this last strike exhausts the tool, credit the actual
         # destroyed cell/old TNT cluster once before terminal save.
-        break_cluster(cell,false,ordinary)
+        break_cluster(cell,false,ordinary,true,strength)
     else:
         journal.save_damage(cell,block_damage.damaged[cell])
         _spawn_chips(cell,terrain_texture(cell),1)
         var group:=_impact_kind(material)
-        sfx.request_hit(group)
+        sfx.request_hit(group,strength)
         feedback.queue_game("hard" if group=="hard" else "soft")
         queue_redraw()
     if armed:
@@ -1788,20 +1795,36 @@ func _resolve_contacts() -> void:
     contact_count+=1
     var old_destroyed:=destroyed_count
     var before_cell_hp:=block_hp_remaining(c)
-    var broke:=_apply_block_strike(c,power,budget)
+    var rebound_contact:=_live_rebound_contact(c)
+    var broke:=_apply_block_strike(c,power,budget,impact)
     if mode!=FALLING:return
     if not broke:
         # A rejected transaction must not rebound a previously cracked cell.
-        if block_damage.damaged.has(c) and block_hp_remaining(c)<before_cell_hp:_partial_rebound(c)
+        if block_damage.damaged.has(c) and block_hp_remaining(c)<before_cell_hp:_partial_rebound(c,rebound_contact)
         return
     var n:=destroyed_count-old_destroyed
     # Existing off-centre recoil follows actual removal only.
     var side:=signf(pick.position.x-(c.x+0.5)*CELL)
     if side==0:side=1 if contact_count%2 else -1
     var kick:=38.0 if material!=TNT else 105.0
-    pick.linear_velocity.x=clampf(vel_x*0.75+side*kick,-193,193)
-    pick.linear_velocity.y=minf(pick.linear_velocity.y,-40.0 if n<4 else -137.0)
-    pick.angular_velocity=clampf(pick.angular_velocity*0.53+side*2.7+rng.randf_range(-1,1),-8.5,8.5)
+    var recoil_x:=side*kick
+    var carry:=0.75
+    var recoil_velocity:=Vector2(vel_x,pick.linear_velocity.y)
+    var recoil_spin:=pick.angular_velocity
+    # The body still supplied a live matching normal and contact point before
+    # destruction. TNT and missing-contact fallbacks retain original recoil.
+    if material!=TNT and not rebound_contact.is_empty():
+        var normal:Vector2=rebound_contact.normal
+        var tangent_kick:Vector2=_contact_tangent_kick(rebound_contact,c,true)
+        var physical_x:=normal.x*BREAK_NORMAL_X+tangent_kick.x
+        if absf(physical_x)>12.0:
+            recoil_x=physical_x
+            carry=BREAK_CARRY
+            side=signf(recoil_x)
+            recoil_velocity=rebound_contact.velocity
+            recoil_spin=rebound_contact.spin
+    pick.linear_velocity=Vector2(clampf(recoil_velocity.x*carry+recoil_x,-193.0,193.0),minf(recoil_velocity.y,-40.0 if n<4 else -137.0))
+    pick.angular_velocity=clampf(recoil_spin*0.53+side*2.7+rng.randf_range(-1,1),-8.5,8.5)
 
 func _cue_cooldown_contact(entered:Array,motion:Dictionary)->void:
     # Approved E: one quiet short stone chip for a meaningful NEW physical
@@ -1833,26 +1856,98 @@ func _cue_cooldown_contact(entered:Array,motion:Dictionary)->void:
     if not group.is_empty():last_contact_candidate_tick=mining_tick
     if group in ["stone","hard"]:sfx.request_contact(group,remaining)
 
-func _partial_rebound(c:Vector2i)->void:
-    # Existing real contact normal and point, no timer/free-air impulse.
+# Stable total ordering of actual matching contact candidates. Compare the
+# impact first, then the physical lever, then geometry. No engine contact
+# enumeration order or frame/render state is used to break equal scores.
+func _rebound_contact_key(velocity:Vector2,normal:Vector2,arm:Vector2)->Array[float]:
+    return [-velocity.dot(normal),absf(arm.cross(normal)),normal.x,normal.y,arm.x,arm.y]
+
+func _prefer_rebound_key(candidate:Array[float],current:Array[float])->bool:
+    if current.is_empty():return true
+    for i in candidate.size():
+        if candidate[i]!=current[i]:return candidate[i]>current[i]
+    return false
+
+func _live_rebound_contact(c:Vector2i)->Dictionary:
+    # Capture once, immediately before the accepted block transaction. A
+    # fatal strike removes the body; a partial strike must use this same
+    # immutable physical snapshot, never re-read an altered manifold.
     var ds=PhysicsServer2D.body_get_direct_state(pick.get_rid())
-    var best_n:=Vector2.ZERO
-    var best_p:=Vector2.ZERO
-    var best_score:float=-INF
-    if ds!=null:
-        for i in ds.get_contact_count():
-            if ds.get_contact_collider_object(i)!=colliders.get(c):continue
-            var normal:Vector2=ds.get_contact_local_normal(i)
-            var point:Vector2=ds.get_contact_local_position(i)
-            if normal.length_squared()<.9 or not normal.is_finite() or not point.is_finite():continue
-            normal=normal.normalized()
-            var score:float=-pick.linear_velocity.dot(normal)
-            if score>best_score:best_score=score;best_n=normal;best_p=point
-    if best_n==Vector2.ZERO:partial_missing_normals+=1;return
-    var target:float=clampf(previous_speed*.18+65.0,65.0,105.0)
-    var needed:float=clampf(target-pick.linear_velocity.dot(best_n),0.0,125.0)
+    if ds==null:return {}
+    var v:Vector2=ds.linear_velocity
+    var origin:Vector2=ds.transform.origin
+    var spin:float=ds.angular_velocity
+    if not v.is_finite() or not origin.is_finite() or not is_finite(spin):return {}
+    var chosen:Dictionary={}
+    var best_key:Array[float]=[]
+    for i in ds.get_contact_count():
+        if ds.get_contact_collider_object(i)!=colliders.get(c):continue
+        var normal:Vector2=ds.get_contact_local_normal(i)
+        var point:Vector2=ds.get_contact_local_position(i)
+        if normal.length_squared()<.9 or not normal.is_finite() or not point.is_finite():continue
+        normal=normal.normalized()
+        var arm:=point-origin
+        var key:=_rebound_contact_key(v,normal,arm)
+        if _prefer_rebound_key(key,best_key):
+            best_key=key
+            chosen={"normal":normal,"point":point,"arm":arm,"velocity":v,"spin":spin,"origin":origin,"speed":previous_speed,"cell":c,"contact":contact_count,"tick":mining_tick}
+    return chosen
+
+# Variant B: a real-contact lateral recoil. Fixed tick, physical normal/lever,
+# bounded velocity and a reproducible variation derived without extra RNG.
+const BREAK_NORMAL_X:=91.0
+const BREAK_CARRY:=0.88
+const REBOUND_CAP:=145.0
+const REBOUND_MAX_X:=193.0
+
+func _contact_tangent_kick(contact:Dictionary,c:Vector2i,broken:bool)->Vector2:
+    var normal:Vector2=contact.normal
+    var tangent:=Vector2(-normal.y,normal.x)
+    var r:Vector2=contact.arm
+    var lever:=r.dot(tangent)
+    # Near-vertical normals create horizontal tangential deflection; for a
+    # wall normal the normal impulse already performs the sideways bounce.
+    var floor_factor:=clampf((absf(normal.y)-0.45)/0.55,0.0,1.0)
+    if floor_factor<=0:return Vector2.ZERO
+    var direction:float=-signf(lever)
+    var cap:=132.0 if broken else 104.0
+    var strength:float=clampf((96.0 if broken else 51.0)+absf(lever)*2.1+float(contact.speed)*.025,0.0,cap)
+    # Pure function of the selected real contact/layout. It neither consumes
+    # simulation RNG nor introduces impulses away from contacts.
+    var digest:=("%s|%d|%d|%d"%[layout_seed,c.x,c.y,int(contact.contact)]).sha256_text()
+    var phase:=float(digest.substr(0,4).hex_to_int())/65535.0
+    strength=minf(cap,strength*lerpf(.88,1.12,phase))
+    var spin:float=contact.spin
+    if absf(lever)<4.0:
+        direction=signf(spin) if absf(spin)>.25 else (-1.0 if phase<.5 else 1.0)
+    return tangent*(direction*strength*floor_factor)
+
+func _partial_rebound(c:Vector2i,contact:Dictionary={})->void:
+    # Only an accepted partial mining transaction can consume its matching
+    # current snapshot. Never apply a stale, fabricated or free-air impulse.
+    if contact.is_empty() or contact.get("cell")!=c or contact.get("tick")!=mining_tick or contact.get("contact")!=contact_count:
+        partial_missing_normals+=1
+        return
+    var best_n:Vector2=contact.normal
+    var arm:Vector2=contact.arm
+    var v:Vector2=contact.velocity
+    var target:float=clampf(float(contact.speed)*.18+65.0,65.0,105.0)
+    var needed:float=clampf(target-v.dot(best_n),0.0,125.0)
     if needed>0:
-        pick.apply_impulse(best_n*(pick.mass*needed),(best_p-pick.global_position)*.35)
+        var lateral:=_contact_tangent_kick(contact,c,false)
+        # Preserve the approved normal component and limit the total impulse.
+        lateral=lateral.limit_length(sqrt(maxf(0.0,REBOUND_CAP*REBOUND_CAP-needed*needed)))
+        var dv:=best_n*needed+lateral
+        # Native collision resolution may briefly exceed the requested
+        # lateral limit; never add further speed in that direction.
+        var cap:=maxf(REBOUND_MAX_X,absf(v.x))
+        dv.x=clampf(v.x+dv.x,-cap,cap)-v.x
+        pick.apply_impulse(dv*pick.mass,arm*.35)
+        # Read only the resulting angular state to enforce the existing spin
+        # limit. Do not query or choose another contact after the transaction.
+        var after=PhysicsServer2D.body_get_direct_state(pick.get_rid())
+        var spin:float=after.angular_velocity if after!=null else pick.angular_velocity
+        if absf(spin)>8.5:pick.angular_velocity=clampf(spin,-8.5,8.5)
         partial_rebounds+=1
 
 func _finish(_floor_reached:bool=false,reason:String="natural") -> void:

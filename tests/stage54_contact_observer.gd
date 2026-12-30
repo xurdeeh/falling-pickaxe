@@ -17,10 +17,10 @@ func _physics_process(dt:float)->void:
     super._physics_process(dt)
     if mode==FALLING or mode==ENDED:
         frames.append([mining_tick,pick.position.x,absolute_pick_y(),pick.rotation,pick.linear_velocity.x,pick.linear_velocity.y,pick.angular_velocity,durability,wear_remainder,contact_count,destroyed_count,partial_rebounds,depth_m(),progression.get_run_loot(),rng.state,fx_rng.state,render_camera_abs,render_camera_v,render_camera_a])
-func _apply_block_strike(cell:Vector2i,power:int,budget:float)->bool:
-    if not tiles.has(cell):return super._apply_block_strike(cell,power,budget)
+func _apply_block_strike(cell:Vector2i,power:int,budget:float,strength:int=-1)->bool:
+    if not tiles.has(cell):return super._apply_block_strike(cell,power,budget,strength)
     var k:int=tiles[cell];var old:=block_hp_remaining(cell);var plays:int=sfx.play_count
-    var broke:bool=super._apply_block_strike(cell,power,budget)
+    var broke:bool=super._apply_block_strike(cell,power,budget,strength)
     if broke or block_hp_remaining(cell)<old:
         accepted.append([mining_tick,cell.x,cell.y,k,old,block_hp_remaining(cell),broke,sfx.play_count-plays,sfx.last_kind,sfx.last_phase,sfx.voices[sfx.last_slot].stream.resource_path if sfx.last_slot>=0 else ""])
     return broke

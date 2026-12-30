@@ -139,7 +139,7 @@ func _run()->void:
     check(inv.get_global_rect().position.y==1297.0 and inv.size.x==109 and is_instance_valid(cube) and cube.size==Vector2(57,57) and cube.position.is_equal_approx(Vector2(26,12)),"R19.1 exact contained reference cube box")
     if is_instance_valid(cube):
         var shown:Texture2D=cube.get("display_texture") if "display_texture" in cube else null
-        check(shown!=null and shown.resource_path=="res://assets/workshop_r202_resources/stone.png" and cube.tex.resource_path=="res://assets/stone.png","R19 actual stone glyph lookup and source identity")
+        check(shown!=null and shown.resource_path=="res://assets/collection_glyphs/small/stone.png" and cube.tex.resource_path=="res://assets/stone.png","R19 actual stone glyph lookup and source identity")
         var fs:=qty.get_theme_font_size("font_size")
         var digit_top:=qty.position.y+qty.get_theme_font("font").get_ascent(fs)-ceilf(fs*.76)
         check(cube.position.x>=10 and cube.position.y>=5 and cube.position.y+cube.size.y<=digit_top and inv.get_global_rect().encloses(qty.get_global_rect()),"inventory icon separated from amount")
@@ -186,7 +186,7 @@ func _run()->void:
         var amount:Control=ui.get_control("ingredient_count_stone")
         check(is_instance_valid(icon) and icon.size.x==90 and icon.size.y==90 and icon.get_global_rect().end.y==890.0 and amount.get_global_rect().end.y<=ingredient.get_global_rect().end.y,"R16 contained recipe cube / quantity")
         var shown:Texture2D=icon.get("display_texture") if is_instance_valid(icon) and "display_texture" in icon else null
-        check(shown!=null and shown.resource_path=="res://assets/workshop_r202_resources/recipe/stone.png" and icon.tex.resource_path=="res://assets/stone.png","R19 exact large recipe glyph, original actual source retained")
+        check(shown!=null and shown.resource_path=="res://assets/collection_glyphs/small/stone.png" and icon.tex.resource_path=="res://assets/stone.png","R19 exact large recipe glyph, original actual source retained")
 
     else:
         check(false,"native ingredient/output geometry exposed")

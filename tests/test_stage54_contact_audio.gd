@@ -10,7 +10,7 @@ func run()->void:
     ck(s.has_method("request_contact"),"approved E has distinct optional contact playback API")
     if not s.has_method("request_contact"):
         s.queue_free();await process_frame;print("E contact audio: %d/%d"%[passed,checks]);quit(1);return
-    ck(s.streams.size()==21 and s.contact_streams.size()==2 and s.voices.size()==4,"unchanged 21 original stream map, 2 optional and same 4 reused voices")
+    ck(s.streams.size()==47 and s.contact_streams.size()==2 and s.voices.size()==4,"47 material/buff streams, 2 optional contacts and same 4 reused voices")
     for key in ["stone","hard"]:
         var voice_stream:AudioStream=s.contact_streams[key]
         ck(is_equal_approx(voice_stream.get_length(),1676.0/44100.0),"actual E source duration near 38ms "+key)

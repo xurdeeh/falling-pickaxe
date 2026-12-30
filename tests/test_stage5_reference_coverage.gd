@@ -84,7 +84,7 @@ func _main()->void:
             var cube:Control
             for child in ui.get_control("inventory_slot_"+str(i)).get_children():
                 if "display_texture" in child:cube=child
-            check(cube!=null and cube.size==Vector2(57,57) and cube.display_texture.resource_path=="res://assets/workshop_r202_resources/"+id+".png" and cube.tex.resource_path==model.get_resource_defs()[id].texture,"all actual stock UI key "+id)
+            check(cube!=null and cube.size==Vector2(57,57) and cube.display_texture.resource_path=="res://assets/collection_glyphs/small/"+id+".png" and cube.tex.resource_path==model.get_resource_defs()[id].texture,"all actual stock UI key "+id)
             var raw:PackedByteArray=cube.display_texture.get_image().get_data()
             var mask:=PackedByteArray()
             for k in range(3,raw.size(),4):mask.append(raw[k])

@@ -26,7 +26,6 @@ const PAGE_SIZE:=12
 const Badges:=preload("res://scripts/achievements.gd")
 const ICONS:=preload("res://assets/badges.png")
 const EXTRA_ICONS:=preload("res://assets/badges_extra.png")
-const TNT_ICON:=preload("res://assets/workshop_resource_glyphs/tnt.png")
 const UPGRADE_ICON:=preload("res://assets/workshop_ui_glyphs/craft.png")
 # Atlas order is independent of the order in which achievements are listed.
 const ICON_IDS:=[
@@ -97,6 +96,7 @@ func fit(safe:Rect2)->Transform2D:
     return Transform2D(0,Vector2.ONE*ratio,0,safe.get_center()-Vector2(240,520)*ratio)
 
 func _open(game)->void:
+    _clear_collection_glyphs()
     opened=true
     item=-1
     badge_page=0
@@ -202,10 +202,15 @@ func action(game,id:String)->bool:
     trial_error=""
     focus_trial=""
     if id=="back":
-        if tab==0 and world>=0:world=-1
+        if tab==0 and world>=0:
+            world=-1
+            _clear_collection_glyphs()
         elif tab==4 and item>=0:item=-1
-        else:opened=false
+        else:
+            opened=false
+            _clear_collection_glyphs()
     elif id.begins_with("tab"):
+        _clear_collection_glyphs()
         _select_tab(id.to_int())
         item=-1
         if tab==0:world=-1
@@ -261,10 +266,28 @@ func _progress(f,found:int,count:int,y:int)->void:
     _text(f,"%d%%"%floori(100.0*found/count),419,y,21,65)
     f.metal_progress(Rect2(129,y-15,249,30),float(found)/count)
 
+# A single large resource is retained only for the open detail card.
+# All thumbnails, including unknown silhouettes and rewards, share Front's
+# bounded UI texture cache instead of a duplicate set of loaded resources.
+var _collection_large_id:=""
+var _collection_large:Texture2D
+
+func _clear_collection_glyphs()->void:
+    _collection_large_id=""
+    _collection_large=null
+
+func _collection_block_glyph(f,id:String,side:float)->Texture2D:
+    if side>=120:
+        if _collection_large_id!=id or _collection_large==null:
+            _collection_large_id=id
+            _collection_large=load("res://assets/collection_glyphs/large/"+id+".png") as Texture2D
+        return _collection_large
+    return f.resource_glyph(id)
+
 func _block(f,id:String,center:Vector2,side:float)->void:
     var known:bool=profile.collection.seen.has(id)
     var size:=Vector2.ONE*side
-    var glyph:Texture2D=f._result_glyphs[id if known else "stone"]
+    var glyph:Texture2D=_collection_block_glyph(f,id if known else "stone",side)
     f.draw_texture_rect(glyph,Rect2(center-size/2,size),false,Color.WHITE if known else Color(.36,.37,.42))
     if not known:_text(f,"?",center.x,center.y+side*.06,int(side*.48),side,DIM)
 
@@ -327,7 +350,7 @@ func badge_icon_id(id:String)->String:return String(BADGE_ICON_ALIASES.get(id,id
 
 func _icon(f,id:String,center:Vector2,side:float)->void:
     if id=="tnt":
-        f.draw_texture_rect(TNT_ICON,Rect2(center-Vector2.ONE*side*.5,Vector2.ONE*side),false)
+        f.draw_texture_rect(f.resource_glyph("tnt"),Rect2(center-Vector2.ONE*side*.5,Vector2.ONE*side),false)
         return
     # The upgrade action belongs to the workbench, not the repair anvil.
     if id=="upgrade":
@@ -509,7 +532,7 @@ func _challenges(f,hits:Dictionary)->void:
         f.metal_progress(Rect2(39,y+106,226 if best==a.goal else 287,29),float(best)/a.goal)
         if best<a.goal:_text(f,"%d/%d"%[best,a.goal],387,y+120,23,110,f.CREAM)
         _caption(f,"Награда",40,y+167,110,21,DIM)
-        f.draw_texture_rect(f._result_glyphs[a.reward],Rect2(151,y+144,46,46),false)
+        f.draw_texture_rect(f.resource_glyph(a.reward),Rect2(151,y+144,46,46),false)
         _caption(f,"×"+str(a.amount),201,y+167,68,22,GOLD)
         if hits.has("claim_"+id):
             f._paint_skin(f._result_green_style,_claim_rect(i).grow_individual(-2,-4,-4,-9))
@@ -576,6 +599,7 @@ func fit_tabs(safe:Rect2,min_hit:float)->void:
     narrow_width=clampi(ceili(min_hit/maxf(scale_factor,0.001)),84,96)
 
 func draw(f)->void:
+    if tab!=0 or world<0:_clear_collection_glyphs()
     fit_tabs(f.game.mobile.safe_area,f.game.mobile.min_hit)
     var hits:=_hits()
     var notices:Dictionary=f.game.progression.collection_notifications()
@@ -599,7 +623,7 @@ func draw(f)->void:
         f._paint_skin(f._result_green_style if i==tab else f._gear_style,r)
         var x:=r.get_center().x
         var y:=971-roundi(18*_tab_weight(i))
-        if i==0:f.draw_texture_rect(f._result_glyphs.grass,Rect2(x-27,y-27,54,54),false)
+        if i==0:f.draw_texture_rect(_collection_block_glyph(f,"grass",54),Rect2(x-27,y-27,54,54),false)
         elif i==1:_icon(f,"trophy",Vector2(x,y),57)
         elif i==3:_icon(f,"route",Vector2(x,y),59)
         elif i==4:artifact_icon(f,0,Vector2(x,y),52)

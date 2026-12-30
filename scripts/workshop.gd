@@ -506,33 +506,23 @@ func _image(path: String, rect: Rect2, parent: Control = null, filtered: bool = 
     _put(t,rect,parent)
     return t
 
-# R19 approved-reference display glyphs are keyed only by actual model
-# IDs. The original texture always remains attached as tex/source_texture;
-# other materials/tiers continue using the existing approved renderer.
+# One material identity and HD raster for recipe, upgrades and inventory,
+# including compact/legacy layouts. Original terrain metadata stays attached.
 func _material_icon(path:String,rect:Rect2,parent:Control=null,role:String="inventory")->MaterialCube:
     var icon:=MaterialCube.new()
     icon.tex=_texture(path)
     var id:=path.get_file().get_basename()
-    # R20.2 uses a separately approved equal-shape resource illustration
-    # only in literal source Craft; all prior renderer assets remain intact.
-    var uniform_role:=role in ["r20_inventory","r20_recipe"]
-    var is_recipe:=role in ["recipe","r20_recipe"]
-    var root_:="res://assets/workshop_r202_resources/" if uniform_role else "res://assets/workshop_resource_glyphs/"
-    var ref_path:=root_+("recipe/" if is_recipe else "")+id+".png"
-    icon.display_texture=_texture(ref_path)
-    if is_recipe and not icon.display_texture:
-        icon.display_texture=_texture(root_+id+".png")
+    var display_path:="res://assets/collection_glyphs/small/"+id+".png"
+    # Direct ResourceLoader references are kept only by the currently built
+    # page's controls, not accumulated in the Workshop art cache forever.
+    icon.display_texture=load(display_path) as Texture2D
     icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
     icon.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR if icon.display_texture else CanvasItem.TEXTURE_FILTER_NEAREST
-    # For ordinary/unreferenced gameplay materials preserve square
-    # native projection. Only the exact decorative reference fits a
-    # slightly wider contain box, with the same separate count line.
     var fitted:=rect
     if role=="inventory" and not icon.display_texture and rect.size==Vector2(34,32):
         fitted=Rect2(rect.position+Vector2(1,0),Vector2(32,32))
     _put(icon,fitted,parent)
     return icon
-
 func _unknown_tool_icon(rect:Rect2,parent:Control)->TextureRect:
     # Do not resolve the approved resource or expose source texture metadata
     # while the slot is concealed.
@@ -1634,7 +1624,7 @@ func _nav_icon(id:String,rect:Rect2,parent:Control=null)->TextureRect:
         icon.texture=_collection_book
     return icon
 
-class CollectionNavDot extends Control:
+class NavNotificationDot extends Control:
     func _draw()->void:
         var radius:=size.x*.5-2.0
         var p:=size*.5
@@ -1642,14 +1632,28 @@ class CollectionNavDot extends Control:
         draw_circle(p,radius,Color("#ffce65"),true,-1,true)
         draw_circle(p+Vector2(-1.5,-1.7),radius*.35,Color("#fff0b5"),true,-1,true)
 
-func _collection_dot(center:Vector2,radius:float)->void:
+# Called only while rebuilding the nav, never polled every frame. Keep the
+# upgrade action and its indicator on the same authoritative cost/ownership rules.
+func _has_available_upgrade()->bool:
+    if model.pending_save() or _profile_blocked():return false
+    for id:String in _tool_defs:
+        if _owned(id) and not _secret_locked(id):
+            if model.can_upgrade(id,"durability") or model.can_upgrade(id,"efficiency"):return true
+    return false
+
+func _nav_dot(id:String,center:Vector2,radius:float)->void:
     if not is_instance_valid(model):return
-    var notices:Dictionary=model.collection_notifications()
-    if notices.achievements.is_empty() and notices.trials.is_empty():return
-    var dot:=CollectionNavDot.new()
+    match id:
+        "collection":
+            var notices:Dictionary=model.collection_notifications()
+            if notices.achievements.is_empty() and notices.trials.is_empty():return
+        "upgrades":
+            if not _has_available_upgrade():return
+        _:return
+    var dot:=NavNotificationDot.new()
     dot.mouse_filter=Control.MOUSE_FILTER_IGNORE
     var half:=Vector2.ONE*(radius+2.0)
-    _controls["collection_notification_dot"]=_put(dot,Rect2(center-half,half*2.0))
+    _controls[id+"_notification_dot"]=_put(dot,Rect2(center-half,half*2.0))
 
 func _build_r20_nav()->void:
     var labels:=["Крафт","Улучшения","Миры","Коллекция"]
@@ -1663,7 +1667,7 @@ func _build_r20_nav()->void:
         var d:Vector2=dimensions[i]
         var glyph_rect:=Rect2(Vector2(r.get_center().x-d.x*.5,1451.0+(58.0-d.y)*.5),d)
         _controls["nav_icon_"+id]=_nav_icon(id,glyph_rect)
-        if id=="collection":_collection_dot(r.end-Vector2(22,r.size.y-18),11.0)
+        _nav_dot(id,Vector2(r.end.x-22,r.position.y+18),11.0)
     var blocked:bool=_profile_blocked() or not model.can_equip(String(_state.selected_tool))
     var play:=_r20_button("play","",Rect2(79,1586,720,161),Rect2(79,1586,720,161),"mine",func():play_requested.emit(),blocked)
     play.tooltip_text="В шахту"
@@ -2033,7 +2037,7 @@ func _build_nav()->void:
         var shadow:=_nav_icon(id,Rect2(glyph_rect.position+Vector2(0,1),glyph_rect.size),b)
         shadow.modulate=Color(0,0,0,.35)
         _controls["nav_icon_"+id]=_nav_icon(id,glyph_rect,b)
-        if id=="collection":_collection_dot(r.end-Vector2(11,r.size.y-10),6.0)
+        _nav_dot(id,Vector2(r.end.x-11,r.position.y+10),6.0)
     var blocked:bool=_profile_blocked() or not model.can_equip(String(_state.get("selected_tool","")))
     var play:=_button("play","",Rect2(43,924,394,94),func():play_requested.emit(),true,blocked,false,null,30)
     play.tooltip_text="В шахту"

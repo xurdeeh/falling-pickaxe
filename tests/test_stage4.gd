@@ -27,10 +27,10 @@ func run()->void:
         quit(1)
         return
     check(sfx.voices.size()==4 and sfx.get_child_count()==4,"exact four reusable audio players")
-    var keys:Array[String]=["drop","break","tnt_break"]
+    var keys:Array[String]=["drop","break","tnt_break","anvil_buff","workbench_buff"]
     for group in ["stone","dirt","gravel","ore","amethyst","hard"]:
-        for phase in ["hit_1","hit_2","break"]:keys.append(group+"_"+phase)
-    check(sfx.streams.size()==21 and keys.size()==21,"all 21 approved runtime SFX streams load once")
+        for phase in ["hit_1","hit_2","hit_3","hit_4","break","break_2","break_3"]:keys.append(group+"_"+phase)
+    check(sfx.streams.size()==47 and keys.size()==47,"all 47 approved runtime SFX streams load once")
     for key in keys:
         var snd = sfx.streams.get(key)
         check(snd is AudioStreamWAV and snd.get_length()>0.03 and snd.get_length()<=0.55 and snd.mix_rate==44100 and not snd.stereo and snd.format==AudioStreamWAV.FORMAT_16_BITS and snd.loop_mode==AudioStreamWAV.LOOP_DISABLED,"short mono PCM resource "+key)
@@ -138,9 +138,9 @@ func run()->void:
     check(scene.mode==scene.FALLING and scene.depth_m()==44 and int(sfx.requests.get("break",0))==0,"old floor depth is still falling without pickaxe snap")
     scene.reset_run()
     check(scene.chips.is_empty(),"final reset leaves clean staged feedback")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.30","version 0.5.30")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.33","version 0.5.33")
     var cfg:=ConfigFile.new()
-    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==38 and cfg.get_value("preset.0.options","version/name")=="0.5.30","Android upgrade code 38")
+    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==41 and cfg.get_value("preset.0.options","version/name")=="0.5.33","Android upgrade code 41")
     scene.sfx.stop_all()
     scene.queue_free()
     await process_frame

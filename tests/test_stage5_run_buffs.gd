@@ -177,7 +177,7 @@ func run()->void:
         check(paused and not g._apply_block_strike(focus_anvil,2,5) and g.anvil_count==0,"background cannot activate a buff")
         g.mobile.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
         check(paused and g.anvil_count==0,"focus return alone does not activate")
-        var down:=InputEventScreenTouch.new();down.index=0;down.position=Vector2(240,480);down.pressed=true;g.mobile.handle_event(down,1000)
+        var down:=InputEventScreenTouch.new();down.index=0;down.position=g.front.pause_action_rect("continue",g.mobile.safe_area).get_center();down.pressed=true;g.mobile.handle_event(down,1000)
         var up:=InputEventScreenTouch.new();up.index=0;up.position=down.position;up.pressed=false;g.mobile.handle_event(up,1050)
         check(not paused and g.anvil_count==0,"fresh explicit resume preserves unconsumed buff")
         # Same actual scene, ordinary physical capsules and fitted J anvil

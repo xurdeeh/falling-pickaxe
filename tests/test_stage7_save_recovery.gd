@@ -130,7 +130,7 @@ func oversized(path:String,where:String)->void:
 func feedback(path:String)->void:
     var p=Prefs.new(path)
     check(p.set_enabled("sound",false) and Prefs.new(path).snapshot()=={"sound":false,"vibration":true},path+" ordinary toggle persists")
-    var newer:={"version":2,"sound":true,"vibration":true,"mix":"custom"}
+    var newer:={"version":Prefs.VERSION+1,"sound":true,"vibration":true,"mix":"custom"}
     var blob:=JSON.stringify(newer).to_utf8_buffer();put(path,blob)
     check(not p.set_enabled("vibration",false) and p.snapshot()=={"sound":false,"vibration":true} and bytes(path)==blob,path+" live instance refuses overwriting newer preference schema")
     put(path,blob)
@@ -206,7 +206,7 @@ func future_receipt_protected(path:String)->void:
     check(not recovered.profile_blocked() and recovered.snapshot()==f.expected,path+" bounded corruption still recovers from proven backup")
 
 func feedback_ui(path:String)->void:
-    var next:={"version":2,"sound":false,"vibration":false,"mix":"future"}
+    var next:={"version":Prefs.VERSION+1,"sound":false,"vibration":false,"mix":"future"}
     var blob:=JSON.stringify(next).to_utf8_buffer();put(path,blob)
     var g=load("res://game.tscn").instantiate()
     g.progress_path="";g.feedback_path=path

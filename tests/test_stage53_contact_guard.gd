@@ -12,16 +12,16 @@ class RejectedGame:
     var saved_hp:=0
     var saved_wear:=0
     var saved_destroyed:=0
-    func _apply_block_strike(c:Vector2i,power:int,budget:float)->bool:
+    func _apply_block_strike(c:Vector2i,power:int,budget:float,strength:int=-1)->bool:
         if not rejected and block_damage.damaged.has(c):
             observed_contact=pick.get_colliding_bodies().has(colliders.get(c))
             if observed_contact:
                 saved_cell=c;saved_hp=block_hp_remaining(c);saved_wear=_health_units();saved_destroyed=destroyed_count
                 rejected=true;in_rejected_resolution=true;return false
-        return super._apply_block_strike(c,power,budget)
-    func _partial_rebound(c:Vector2i)->void:
+        return super._apply_block_strike(c,power,budget,strength)
+    func _partial_rebound(c:Vector2i,contact:Dictionary={})->void:
         if in_rejected_resolution:rejected_rebound=true
-        super._partial_rebound(c)
+        super._partial_rebound(c,contact)
     func _resolve_contacts()->void:
         super._resolve_contacts()
         if in_rejected_resolution:

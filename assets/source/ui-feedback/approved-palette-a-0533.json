@@ -1,0 +1,209 @@
+{
+  "revision": "0.5.33",
+  "description": "Soft UI clicks",
+  "source_revision": "v0.5.31",
+  "format": "mono PCM signed 16-bit WAV, 44100 Hz",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source_files": {
+    "tap": {
+      "path": "assets/ui_sfx/tap.wav",
+      "original_sha256": "8fe29ab1bd051cc6056b53295ef907cc70cc4beaf9cf8c9e885dc58340f5b5b2",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "FOSSarts",
+      "title": "soft button click 4",
+      "origin": "https://freesound.org/people/FOSSarts/sounds/750589/",
+      "original_excerpt_sec": [
+        0.545,
+        0.65
+      ]
+    },
+    "tab": {
+      "path": "assets/ui_sfx/tab.wav",
+      "original_sha256": "9e1d84469cfc13589c69b0cc965597b3ed17fc0dce5e23d06e02ac6cd984eafc",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "FOSSarts",
+      "title": "soft button click 4",
+      "origin": "https://freesound.org/people/FOSSarts/sounds/750589/",
+      "original_excerpt_sec": [
+        0.755,
+        0.85
+      ]
+    },
+    "craft": {
+      "path": "assets/ui_sfx/craft.wav",
+      "original_sha256": "54273c08bb3ed6b108682609f548ae0f59407c5ecb72f8b384eae6326b3de35d",
+      "original_excerpt_sec": [
+        0,
+        0.12
+      ],
+      "author": "Jummit",
+      "title": "Soft UI Button Click",
+      "origin": "https://freesound.org/people/Jummit/sounds/528561/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "files": [
+    {
+      "path": "assets/ui_sfx/tap.wav",
+      "sha256": "61183db533c0e4642fc668a68ff273498a34dd588a6ee56e6a1803cf376ff103",
+      "bytes": 4102,
+      "duration_ms": 46.00907029478458,
+      "integrated_energy_db": -48.50000000000002,
+      "peak_dbfs": -17.023154906315618,
+      "operations": {
+        "trim_and_layer": [
+          {
+            "source": "tap",
+            "delay_ms": 0,
+            "trim_start_ms": 20,
+            "trim_duration_ms": 42,
+            "pitch_ratio": 1.08,
+            "highpass_hz": 155,
+            "lowpass_hz": 3000,
+            "peak_dbfs": -16,
+            "fade_in_ms": 1,
+            "fade_out_ms": 7,
+            "extra_shelf_hz": 1300,
+            "extra_shelf_db": 1.6
+          },
+          {
+            "source": "craft",
+            "delay_ms": 1,
+            "trim_start_ms": 0.1,
+            "trim_duration_ms": 14,
+            "pitch_ratio": 1.04,
+            "highpass_hz": 450,
+            "lowpass_hz": 1800,
+            "peak_dbfs": -32,
+            "fade_in_ms": 0.5,
+            "fade_out_ms": 5,
+            "extra_shelf_hz": 0,
+            "extra_shelf_db": 0
+          }
+        ],
+        "filter": "causal first-order high pass + cascaded two-pole low pass; linear interpolation for mild rate changes; optional extra high shelf; all fades linear",
+        "final_fade_in_ms": 0.5,
+        "final_fade_out_ms": 6,
+        "target_integrated_db": -48.50000000000002
+      }
+    },
+    {
+      "path": "assets/ui_sfx/tab.wav",
+      "sha256": "af71c268005e388c6a3d5073d5c8b0cd569d716fb8e4e2f9c890bff31878009e",
+      "bytes": 5336,
+      "duration_ms": 60,
+      "integrated_energy_db": -47.5,
+      "peak_dbfs": -17.08880337220058,
+      "operations": {
+        "trim_and_layer": [
+          {
+            "source": "tab",
+            "delay_ms": 0,
+            "trim_start_ms": 14,
+            "trim_duration_ms": 29,
+            "pitch_ratio": 1.12,
+            "highpass_hz": 160,
+            "lowpass_hz": 3000,
+            "peak_dbfs": -16,
+            "fade_in_ms": 0.6,
+            "fade_out_ms": 6,
+            "extra_shelf_hz": 0,
+            "extra_shelf_db": 0
+          },
+          {
+            "source": "craft",
+            "delay_ms": 5,
+            "trim_start_ms": 0.1,
+            "trim_duration_ms": 14,
+            "pitch_ratio": 1,
+            "highpass_hz": 440,
+            "lowpass_hz": 1850,
+            "peak_dbfs": -27,
+            "fade_in_ms": 0.5,
+            "fade_out_ms": 5,
+            "extra_shelf_hz": 0,
+            "extra_shelf_db": 0
+          },
+          {
+            "source": "tap",
+            "delay_ms": 27,
+            "trim_start_ms": 26,
+            "trim_duration_ms": 23,
+            "pitch_ratio": 0.95,
+            "highpass_hz": 160,
+            "lowpass_hz": 2300,
+            "peak_dbfs": -25,
+            "fade_in_ms": 2,
+            "fade_out_ms": 6,
+            "extra_shelf_hz": 0,
+            "extra_shelf_db": 0
+          }
+        ],
+        "filter": "causal first-order high pass + cascaded two-pole low pass; linear interpolation for mild rate changes; optional extra high shelf; all fades linear",
+        "final_fade_in_ms": 0.5,
+        "final_fade_out_ms": 6,
+        "target_integrated_db": -47.5
+      }
+    },
+    {
+      "path": "assets/ui_sfx/craft.wav",
+      "sha256": "7669c93372c89ed4d7b616075d0c70a035d14a2ace5b8e65eb89d6b6f8c6c8dd",
+      "bytes": 6660,
+      "duration_ms": 75.01133786848072,
+      "integrated_energy_db": -46,
+      "peak_dbfs": -20.084879562477894,
+      "operations": {
+        "trim_and_layer": [
+          {
+            "source": "craft",
+            "delay_ms": 0,
+            "trim_start_ms": 0,
+            "trim_duration_ms": 45,
+            "pitch_ratio": 0.94,
+            "highpass_hz": 130,
+            "lowpass_hz": 1650,
+            "peak_dbfs": -17,
+            "fade_in_ms": 0.5,
+            "fade_out_ms": 10,
+            "extra_shelf_hz": 0,
+            "extra_shelf_db": 0
+          },
+          {
+            "source": "tap",
+            "delay_ms": 5,
+            "trim_start_ms": 18,
+            "trim_duration_ms": 46,
+            "pitch_ratio": 0.97,
+            "highpass_hz": 125,
+            "lowpass_hz": 2400,
+            "peak_dbfs": -21,
+            "fade_in_ms": 1,
+            "fade_out_ms": 9,
+            "extra_shelf_hz": 0,
+            "extra_shelf_db": 0
+          },
+          {
+            "source": "tab",
+            "delay_ms": 35,
+            "trim_start_ms": 17,
+            "trim_duration_ms": 26,
+            "pitch_ratio": 0.93,
+            "highpass_hz": 140,
+            "lowpass_hz": 2000,
+            "peak_dbfs": -28,
+            "fade_in_ms": 3,
+            "fade_out_ms": 7,
+            "extra_shelf_hz": 0,
+            "extra_shelf_db": 0
+          }
+        ],
+        "filter": "causal first-order high pass + cascaded two-pole low pass; linear interpolation for mild rate changes; optional extra high shelf; all fades linear",
+        "final_fade_in_ms": 0.5,
+        "final_fade_out_ms": 6,
+        "target_integrated_db": -46
+      }
+    }
+  ],
+  "notice_path": "assets/licenses/ui-feedback-cc0.txt",
+  "notice_sha256": "11c6a3254e10e0641ad5b52ed6e4fa40fb0b24d449c6ce9701be0a9ed7eea440"
+}

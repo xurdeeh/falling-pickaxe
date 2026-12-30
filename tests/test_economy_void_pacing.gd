@@ -1,13 +1,13 @@
 extends SceneTree
-# Redistribution contract: shorten the initial Void craft gate without
-# reducing the total expenditure of even one resource through max Void.
+# Keep the approved shorter Void craft gate. The later economy rebalance
+# intentionally changes total rank expenditure across all ten tools.
 const P:=preload("res://scripts/progression.gd")
 const D:=preload("res://scripts/progression_defs.gd")
 const Base:=preload("res://scripts/base_defs.gd")
 const OLD_CRAFT:={"end_stone":1550,"purpur":700,"void_crystal":340}
 const NEW_CRAFT:={"end_stone":700,"purpur":300,"void_crystal":160}
-const OLD_RANKS:={"durability":[{"end_stone":200,"end_stone_bricks":70},{"end_stone":230,"purpur_pillar":60},{"purpur":140,"purple_shulker":45},{"end_stone":300,"crying_obsidian":30},{"end_stone":340,"bedrock":40},{"end_stone":400,"end_portal_frame":60}],"efficiency":[{"end_stone":180,"chorus_plant":65},{"purpur":110,"chorus_flower":70},{"purpur":140,"magenta_glass":80},{"end_stone":250,"amethyst_ore":80},{"purpur":180,"void_crystal":65},{"end_stone":360,"void_crystal":90}]}
-const NEW_RANKS:={"durability":[{"end_stone":275,"end_stone_bricks":70},{"end_stone":320,"purpur_pillar":60},{"purpur":240,"purple_shulker":45},{"end_stone":420,"crying_obsidian":30},{"end_stone":465,"bedrock":40},{"end_stone":530,"end_portal_frame":60}],"efficiency":[{"end_stone":260,"chorus_plant":65},{"purpur":190,"chorus_flower":70},{"purpur":240,"magenta_glass":80},{"end_stone":350,"amethyst_ore":80},{"purpur":300,"void_crystal":150},{"end_stone":490,"void_crystal":185}]}
+const NEW_RANKS:={"durability":[{"end_stone":260,"end_stone_bricks":235},{"end_stone":305,"purpur_pillar":220},{"purpur":320,"purple_shulker":110},{"end_stone":400,"crying_obsidian":75},{"end_stone":440,"bedrock":70},{"end_stone":505,"end_portal_frame":95}],"efficiency":[{"end_stone":245,"chorus_plant":180},{"purpur":255,"chorus_flower":195},{"purpur":320,"magenta_glass":145},{"end_stone":335,"amethyst_ore":240},{"purpur":350,"void_crystal":175},{"end_stone":465,"void_crystal":215}]}
+const EXPECTED_TOTAL:={"end_stone":3655,"purpur":1545,"void_crystal":550,"end_stone_bricks":235,"purpur_pillar":220,"purple_shulker":110,"crying_obsidian":75,"bedrock":70,"end_portal_frame":95,"chorus_plant":180,"chorus_flower":195,"magenta_glass":145,"amethyst_ore":240}
 var n:=0
 var bad:=0
 func check(ok:bool,label:String)->void:
@@ -25,12 +25,9 @@ func _run()->void:
         for row:Dictionary in rows:
             check(row.size()==2 and row.values().all(func(v):return typeof(v)==TYPE_INT and v>0) and row.keys().all(func(id):return D.is_collectible(id)),"two positive real material chips per rank")
             for id in row:total[id]=int(total.get(id,0))+int(row[id])
-    var original_total:Dictionary=OLD_CRAFT.duplicate(true)
-    for branch:String in ["durability","efficiency"]:
-        for row:Dictionary in OLD_RANKS[branch]:
-            for id in row:original_total[id]=int(original_total.get(id,0))+int(row[id])
-    check(total==original_total,"exact spend by resource ID conserved through 6+6")
-    check(total.values().reduce(func(a,b):return a+b,0)==6175,"1160 craft + 5015 rank total equals prior 6175")
+    check(total==EXPECTED_TOTAL,"exact rebalanced spend by resource ID through max Void")
+    check(total.values().reduce(func(a,b):return a+b,0)==7315,"approved new rank budget")
+    check(price.values().reduce(func(a,b):return a+b,0)<OLD_CRAFT.values().reduce(func(a,b):return a+b,0),"old heavy craft gate remains removed")
     check(D.TOOLS.void.requires=="fire" and D.TOOLS.void.world=="void" and D.TOOLS.legendary.requires=="void","no bypass or gate change")
     # Prove actual progression uses those prices; lower craft never bypasses
     # max Fire or max Void and every rank atomically consumes its own bill.

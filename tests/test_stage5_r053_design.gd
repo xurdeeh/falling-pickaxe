@@ -22,10 +22,19 @@ func _main()->void:
         check(game.tap_target(f.settings_rect(safe).get_center())=="settings" and game.tap_target(f.workshop_rect(safe).get_center())=="workshop","actual native Ready control destinations")
         check(game.open_settings(),"actual settings entry")
         var modal=game.settings
-        check(modal.get_control("panel").get_global_rect()==Rect2(45,400,390,240),"exact approved B modal panel")
-        check(modal.get_control("sound").get_global_rect()==Rect2(64,445,168,98) and modal.get_control("vibration").get_global_rect()==Rect2(248,445,168,98),"entire B tiles are actual separate touch controls")
-        check(modal.get_control("close").get_global_rect()==Rect2(100,577,280,72) and modal.get_control("close_visual").get_global_rect()==Rect2(100,581,280,48),"Done visual exact and minimum 72px logical hit")
-        check(modal.get_control("sound_status").get_global_rect()==Rect2(80,489,136,42) and modal.get_control("vibration_status").get_global_rect()==Rect2(264,489,136,42),"actual independent state skins and positions")
+        check(modal.get_control("panel").get_global_rect()==Rect2(45,277,390,486),"exact current volume modal panel")
+        check(modal.get_control("sound").get_global_rect()==Rect2(64,322,168,98) and modal.get_control("vibration").get_global_rect()==Rect2(248,322,168,98),"entire sound and vibration tiles are actual separate touch controls")
+        check(modal.get_control("close").get_global_rect()==Rect2(100,682,280,72) and modal.get_control("close_visual").get_global_rect()==Rect2(100,689,280,58),"Done visual exact and minimum 72px logical hit")
+        check(modal.get_control("sound_status").get_global_rect()==Rect2(80,366,136,42) and modal.get_control("vibration_status").get_global_rect()==Rect2(264,366,136,42),"actual independent state skins and positions")
+        # The approved volume rows postdate R053. Pin their actual global
+        # geometry too; each plus/minus pair must remain independently hit.
+        for i in 3:
+            var channel:String=["music","ambience","effects"][i]
+            var y:=430.0+77.0*i
+            var down:Rect2=modal.get_control(channel+"_down").get_global_rect()
+            var up:Rect2=modal.get_control(channel+"_up").get_global_rect()
+            check(down==Rect2(207,y,68,72) and up==Rect2(352,y,68,72),"exact independent volume targets "+channel)
+            check(not down.intersects(up) and modal.get_control("panel").get_global_rect().encloses(down) and modal.get_control("panel").get_global_rect().encloses(up),"volume pair fits modal "+channel)
         game.close_settings()
         game.mode=game.ENDED
         var result_hit:Rect2=f.workshop_rect(safe);var visual:Rect2=f.workshop_visual_rect(safe)
@@ -43,7 +52,7 @@ func _main()->void:
             var px:Vector2=r.size*Vector2(root.size)/game.settings.get_viewport_rect().size
             check(px.x>=47.99 and px.y>=47.99 and game.mobile.safe_area.encloses(r),"320dp actual safe modal target "+key)
         game.close_settings()
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.30","release version 0.5.30")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.33","release version 0.5.33")
     print("R053 approved designs %d/%d"%[total-failed,total])
     game.sfx.stop_all();game.feedback.set_active(false)
     game.queue_free();await process_frame;OS.delay_msec(100);await process_frame

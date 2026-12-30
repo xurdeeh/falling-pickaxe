@@ -14,8 +14,31 @@ craft.wav:
   Excerpt 0–0.120 s, mono 44.1 kHz.
   Bandpass 100–3100 Hz, short fades, adjusted level.
 
-The distributed WAV files are exact, unaltered excerpts of the approved
+The original 0.5.2 WAV files were exact excerpts of the approved
 three-sound preview G (SHA-256:
 dc02ace345b12380f4dd76e800d9706e7ddd5013f3f1a7ef3e36d8ecb942d739).
 No music or Minecraft assets are included.
 CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+
+Approved palette A (0.5.33): the three original, credited CC0 clips
+above are now local adaptations, not unchanged original files. No third-party
+material has been added; the original credits and source URLs are retained.
+
+assets/ui_sfx/tap.wav
+  FOSSarts — soft button click 4, with a quiet Jummit contact layer.
+  Cropped initial slack; shortened to 46 ms; soft band-limited contact.
+  Output SHA-256: 61183db533c0e4642fc668a68ff273498a34dd588a6ee56e6a1803cf376ff103
+
+assets/ui_sfx/tab.wav
+  FOSSarts — soft button click 4, with a quiet Jummit contact layer.
+  Cropped initial slack; subtle paired contact, shortened to 60 ms.
+  Output SHA-256: af71c268005e388c6a3d5073d5c8b0cd569d716fb8e4e2f9c890bff31878009e
+
+assets/ui_sfx/craft.wav
+  Jummit — Soft UI Button Click, with FOSSarts soft contact layers.
+  Softened upper frequencies and shortened to 75 ms. No added fanfare.
+  Output SHA-256: 7669c93372c89ed4d7b616075d0c70a035d14a2ace5b8e65eb89d6b6f8c6c8dd
+
+All three are mono signed 16-bit PCM, 44.1 kHz, with CC0 1.0 terms.
+Exact source hashes, adaptation parameters and output hashes are recorded in
+assets/source/ui-feedback/approved-palette-a-0533.json.

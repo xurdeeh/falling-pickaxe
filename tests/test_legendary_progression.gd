@@ -4,7 +4,7 @@ const D=preload("res://scripts/progression_defs.gd")
 const B=preload("res://scripts/achievements.gd")
 const F=preload("res://tests/stage54b_legacy_fixtures.gd")
 const RECIPE={"diamond_ore":24,"fire_ore":16,"void_crystal":20,"rune":24}
-const RANKS={"durability":[{"temple_stone":100,"moss_stone":50},{"temple_brick":120,"abyss_stone":70},{"temple_stone":150,"gilded_brick":48},{"temple_brick":165,"moss_stone":85},{"temple_stone":210,"abyss_stone":115},{"temple_brick":230,"rune":24}],"efficiency":[{"moss_stone":80,"sun_ore":45},{"abyss_stone":85,"tide_crystal":25},{"gilded_brick":48,"sun_ore":65},{"abyss_stone":100,"tide_crystal":40},{"moss_stone":110,"sun_ore":95},{"gilded_brick":70,"tide_crystal":55}]}
+const RANKS={"durability":[{"temple_stone":120,"moss_stone":50},{"temple_brick":140,"abyss_stone":90},{"temple_stone":180,"gilded_brick":50},{"temple_brick":190,"moss_stone":85},{"temple_stone":250,"abyss_stone":145},{"temple_brick":265,"rune":24}],"efficiency":[{"moss_stone":80,"sun_ore":45},{"abyss_stone":115,"tide_crystal":27},{"gilded_brick":50,"sun_ore":60},{"abyss_stone":130,"tide_crystal":45},{"moss_stone":110,"sun_ore":90},{"gilded_brick":70,"tide_crystal":55}]}
 const RECEIPT_PATH="user://legendary-red-v10.json"
 class Cut extends "res://scripts/progression.gd":
     var cut:=false

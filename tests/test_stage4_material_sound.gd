@@ -29,8 +29,8 @@ func run()->void:
     var mapping:Array[String]=["stone","hard","ore","ore","dirt","tnt","ore","ore","ore","ore","ore","ore","amethyst","dirt","gravel","hard"]
     for k in mapping.size():
         check(scene._impact_kind(k)==mapping[k],"actual material id %d routed to %s"%[k,mapping[k]])
-    check(sfx.streams.size()==21,"new 21 approved runtime stems")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.30","new version 0.5.30")
+    check(sfx.streams.size()==47,"all 47 approved runtime stems")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.33","new version 0.5.33")
     check(sfx.has_method("request_hit") and sfx.has_method("request_break"),"distinct material hit and break API")
     if not sfx.has_method("request_hit"):
         scene.sfx.stop_all()
@@ -45,9 +45,15 @@ func run()->void:
         sfx.advance(0.5)
         check(sfx.request_hit(group) and active_file(sfx,group+"_hit_2.wav",-8.0),"hit 2 actual alternate "+group)
         sfx.advance(0.5)
-        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_1.wav",-8.0),"hit alternates bounded "+group)
+        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_3.wav",-8.0),"hit 3 actual alternate "+group)
+        sfx.advance(0.5)
+        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_4.wav",-8.0),"hit 4 actual alternate "+group)
         sfx.advance(0.5)
         check(sfx.request_break(group) and active_file(sfx,group+"_break.wav",-6.0),"actual distinct destruction stem "+group)
+        sfx.advance(0.5)
+        check(sfx.request_break(group) and active_file(sfx,group+"_break_2.wav",-6.0),"break 2 actual alternate "+group)
+        sfx.advance(0.5)
+        check(sfx.request_break(group) and active_file(sfx,group+"_break_3.wav",-6.0),"break 3 actual alternate "+group)
         sfx.reset()
         check(sfx.request_hit(group) and sfx.request_break(group) and sfx.active_voices()==1 and active_file(sfx,group+"_break.wav",-6.0),"immediate fatal break replaces held hit "+group)
     sfx.reset()

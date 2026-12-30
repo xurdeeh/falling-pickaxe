@@ -12,7 +12,7 @@
       "operations": {
         "source": "default_dig_cracky.1.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.05766439909297052
         ],
         "peak_dbfs": -14,
@@ -41,7 +41,7 @@
       "operations": {
         "source": "default_dig_cracky.2.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.08807256235827664
         ],
         "peak_dbfs": -13.5,
@@ -63,14 +63,36 @@
     },
     {
       "file": "stems/01-Stone/break.wav",
-      "duration_sec": 0.22689342403628118,
-      "peak_dbfs": -8.59,
-      "sha256": "8800b1b4e36af3a9721f82d3d1f8d7f857afe98a7e77bdc1d5e2a42f77291b57",
-      "bytes": 20090,
+      "duration_sec": 0.10800453514739229,
+      "peak_dbfs": -11.4,
+      "sha256": "dd622fdd657ce1c5899d477e819962a9898194d0efbafa244f607ee92b1c3ea0",
+      "bytes": 9570,
       "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/stone_break.wav",
+          "sha256": "8800b1b4e36af3a9721f82d3d1f8d7f857afe98a7e77bdc1d5e2a42f77291b57"
+        },
+        "description": "Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31.",
+        "peak_dbfs": -11.4
+      },
+      "role": "break",
+      "cue_sec": 1.3,
+      "source_files": [
+        "default_hard_footstep.2.ogg",
+        "default_gravel_dug.3.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "01-Stone",
+      "path": "assets/sfx/stone_break.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "base_sha256": "8800b1b4e36af3a9721f82d3d1f8d7f857afe98a7e77bdc1d5e2a42f77291b57",
+      "postprocessing": "Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31.",
+      "provenance_version": "0.5.32",
+      "previous_operations": {
         "source": "default_hard_footstep.2.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.22689342403628118
         ],
         "peak_dbfs": -8.5,
@@ -78,17 +100,7 @@
         "fade_out_sec": 0.016,
         "license": "https://creativecommons.org/licenses/by/3.0/"
       },
-      "role": "break",
-      "cue_sec": 1.3,
-      "source_files": [
-        "default_hard_footstep.2.ogg"
-      ],
-      "license": "https://creativecommons.org/licenses/by/3.0/",
-      "approved_group": "01-Stone",
-      "path": "assets/sfx/stone_break.wav",
-      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
-      "base_sha256": "e09150162fe4d65e666912a9fd0d93827002e205ebcd7e3b5a6be7a4c2d3bc74",
-      "postprocessing": "High shelf -3 dB at 2800 Hz"
+      "previous_postprocessing": "High shelf -3 dB at 2800 Hz"
     },
     {
       "file": "stems/02-Dirt-Grass/hit_1.wav",
@@ -99,7 +111,7 @@
       "operations": {
         "source": "default_dig_crumbly.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.18
         ],
         "peak_dbfs": -15,
@@ -128,7 +140,7 @@
       "operations": {
         "source": "default_dig_crumbly.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.15
         ],
         "peak_dbfs": -14,
@@ -160,7 +172,7 @@
             "input": {
               "source": "default_dirt_footstep.2.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.32
               ],
               "peak_dbfs": -10,
@@ -175,7 +187,7 @@
             "input": {
               "source": "default_grass_footstep.1.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.33
               ],
               "peak_dbfs": -12,
@@ -205,7 +217,7 @@
     {
       "file": "stems/03-Gravel/hit_1.wav",
       "duration_sec": 0.2,
-      "peak_dbfs": -15.0,
+      "peak_dbfs": -15,
       "sha256": "ae42819df453c45a59362b5bf053be94cd7f4614e29fec1b1a23e9fa797afca4",
       "bytes": 17684,
       "operations": {
@@ -232,7 +244,7 @@
     {
       "file": "stems/03-Gravel/hit_2.wav",
       "duration_sec": 0.22,
-      "peak_dbfs": -14.0,
+      "peak_dbfs": -14,
       "sha256": "ef8f96de39305bd0f64f1f7e320b3a7dbf12e3d5c10b3c4f525830c5324c24ae",
       "bytes": 19448,
       "operations": {
@@ -258,14 +270,36 @@
     },
     {
       "file": "stems/03-Gravel/break.wav",
-      "duration_sec": 0.2800907029478458,
-      "peak_dbfs": -8.5,
-      "sha256": "4caa26b9c031c270662afaaccac5dc6f1d3c3ed134924ffcaf589b68084de676",
-      "bytes": 24748,
+      "duration_sec": 0.20800453514739228,
+      "peak_dbfs": -11.2,
+      "sha256": "0e40e44e54a1abc529ef65f68439c4f898a8552d0932e38a3a881c2a4d77cefe",
+      "bytes": 18390,
       "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/gravel_break.wav",
+          "sha256": "4caa26b9c031c270662afaaccac5dc6f1d3c3ed134924ffcaf589b68084de676"
+        },
+        "description": "Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations.",
+        "peak_dbfs": -11.2
+      },
+      "role": "break",
+      "cue_sec": 1.3,
+      "source_files": [
+        "default_gravel_dug.3.ogg",
+        "default_gravel_dig.1.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "approved_group": "03-Gravel",
+      "path": "assets/sfx/gravel_break.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations.",
+      "base_sha256": "4caa26b9c031c270662afaaccac5dc6f1d3c3ed134924ffcaf589b68084de676",
+      "previous_operations": {
         "source": "default_gravel_dug.3.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.2800907029478458
         ],
         "peak_dbfs": -8.5,
@@ -273,20 +307,12 @@
         "fade_out_sec": 0.016,
         "license": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "role": "break",
-      "cue_sec": 1.3,
-      "source_files": [
-        "default_gravel_dug.3.ogg"
-      ],
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "approved_group": "03-Gravel",
-      "path": "assets/sfx/gravel_break.wav",
-      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+      "previous_postprocessing": ""
     },
     {
       "file": "stems/04-Ore/hit_1.wav",
       "duration_sec": 0.10600907029478458,
-      "peak_dbfs": -14.0,
+      "peak_dbfs": -14,
       "sha256": "115c17d38d208963fe5fd74e26ecd0fa98c1de0aaf2432f18c4bcce7ad4e8ff0",
       "bytes": 9394,
       "operations": {
@@ -295,7 +321,7 @@
             "input": {
               "source": "default_dig_cracky.2.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.08807256235827664
               ],
               "peak_dbfs": -13,
@@ -338,7 +364,7 @@
     {
       "file": "stems/04-Ore/hit_2.wav",
       "duration_sec": 0.12399092970521541,
-      "peak_dbfs": -13.0,
+      "peak_dbfs": -13,
       "sha256": "b238f299a7240acc74354d17a25aa11ab05bba441b7fc6646efd12b87fcc847f",
       "bytes": 10980,
       "operations": {
@@ -347,7 +373,7 @@
             "input": {
               "source": "default_dig_cracky.1.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.05766439909297052
               ],
               "peak_dbfs": -13,
@@ -399,7 +425,7 @@
             "input": {
               "source": "default_hard_footstep.2.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.22689342403628118
               ],
               "peak_dbfs": -8.5,
@@ -414,7 +440,7 @@
             "input": {
               "source": "default_dug_metal.1.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.24
               ],
               "peak_dbfs": -11,
@@ -442,13 +468,13 @@
     {
       "file": "stems/05-Amethyst/hit_1.wav",
       "duration_sec": 0.18,
-      "peak_dbfs": -14.0,
+      "peak_dbfs": -14,
       "sha256": "100b9cce4dcabb6527a9cd83b8dd46c21d5787756832777a21becd00779d8f94",
       "bytes": 15920,
       "operations": {
         "source": "default_ice_dig.1.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.18
         ],
         "peak_dbfs": -14,
@@ -478,7 +504,7 @@
             "input": {
               "source": "default_ice_dig.1.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.18
               ],
               "peak_dbfs": -13,
@@ -530,7 +556,7 @@
             "input": {
               "source": "default_ice_dug.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.28
               ],
               "peak_dbfs": -10,
@@ -579,7 +605,7 @@
       "operations": {
         "source": "default_place_node_hard.1.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.09197278911564626
         ],
         "peak_dbfs": -13.5,
@@ -606,7 +632,7 @@
       "operations": {
         "source": "default_place_node_hard.2.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.07585034013605442
         ],
         "peak_dbfs": -12.5,
@@ -636,7 +662,7 @@
             "input": {
               "source": "default_hard_footstep.3.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.20811791383219955
               ],
               "peak_dbfs": -9,
@@ -651,7 +677,7 @@
             "input": {
               "source": "default_dug_node.2.ogg",
               "trim_sec": [
-                0.0,
+                0,
                 0.26709750566893425
               ],
               "peak_dbfs": -9,
@@ -685,7 +711,7 @@
       "operations": {
         "source": "Qubodup-synth001.ogg",
         "trim_sec": [
-          0.0,
+          0,
           0.4049886621315193
         ],
         "peak_dbfs": -8.5,
@@ -707,9 +733,9 @@
       "sha256": "bcc3065b64fe903d108cf68e455e2f059ba810e0beb8ebf8a38ebc36a02cfcd3",
       "bytes": 10188,
       "duration_sec": 0.11501133786848072,
-      "peak_dbfs": -18.0,
+      "peak_dbfs": -18,
       "rms_dbfs": -35.61,
-      "dc_mean": -1.75e-06,
+      "dc_mean": -0.00000175,
       "sources": [
         "default_dirt_footstep.1.ogg"
       ],
@@ -721,7 +747,7 @@
             "filter_input": {
               "source": "default_dirt_footstep.1.ogg",
               "trim_seconds": [
-                0.0,
+                0,
                 0.4
               ],
               "highpass_hz": 55,
@@ -752,7 +778,7 @@
       "duration_sec": 0.31,
       "peak_dbfs": -8.5,
       "rms_dbfs": -31.44,
-      "dc_mean": -1.92e-06,
+      "dc_mean": -0.00000192,
       "sources": [
         "default_tool_breaks.2.ogg",
         "pickaxe.mp3",
@@ -786,7 +812,7 @@
             "layer": {
               "source": "default_gravel_dug.2.ogg",
               "trim_seconds": [
-                0.0,
+                0,
                 0.13
               ],
               "highpass_hz": 220,
@@ -809,6 +835,707 @@
         "default_gravel_dug.2.ogg"
       ],
       "approved_group": "retained 0.4.1 release/snap"
+    },
+    {
+      "file": "stems/0.5.32/stone_break_2.wav",
+      "role": "break_2",
+      "approved_group": "01-Stone",
+      "path": "assets/sfx/stone_break_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.11600907029478458,
+      "peak_dbfs": -11.1,
+      "sha256": "3f60907a7ff5a481c22195e7d1ea79b7a1aa44402fdd202014ce960d6a88b4f5",
+      "bytes": 10276,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/stone_break.wav",
+          "sha256": "8800b1b4e36af3a9721f82d3d1f8d7f857afe98a7e77bdc1d5e2a42f77291b57"
+        },
+        "description": "Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31.",
+        "peak_dbfs": -11.1
+      },
+      "source_files": [
+        "default_hard_footstep.2.ogg",
+        "default_gravel_dug.3.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31."
+    },
+    {
+      "file": "stems/0.5.32/stone_break_3.wav",
+      "role": "break_3",
+      "approved_group": "01-Stone",
+      "path": "assets/sfx/stone_break_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.11199546485260771,
+      "peak_dbfs": -10.8,
+      "sha256": "e374a4f7212009179e5499ed6221ac627d435fdf0826b2f50934941a5321e5c6",
+      "bytes": 9922,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/stone_break.wav",
+          "sha256": "8800b1b4e36af3a9721f82d3d1f8d7f857afe98a7e77bdc1d5e2a42f77291b57"
+        },
+        "description": "Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31.",
+        "peak_dbfs": -10.8
+      },
+      "source_files": [
+        "default_hard_footstep.2.ogg",
+        "default_gravel_dug.3.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Dry rock crack and four overlapping real gravel grains; staggered cuts of 12–38ms, 108–116ms envelope, band-limit grit at 2100–3300Hz, ±6% speed choices, no reverb. Runtime stone attack is reused from 0.5.31."
+    },
+    {
+      "file": "stems/0.5.32/gravel_break_2.wav",
+      "role": "break_2",
+      "approved_group": "03-Gravel",
+      "path": "assets/sfx/gravel_break_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.2180045351473923,
+      "peak_dbfs": -10.95,
+      "sha256": "01042b0d55605c01edac12679906ba2dbfad4dcc4436d7333a38eb6effeacc19",
+      "bytes": 19272,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/gravel_break.wav",
+          "sha256": "4caa26b9c031c270662afaaccac5dc6f1d3c3ed134924ffcaf589b68084de676"
+        },
+        "description": "Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations.",
+        "peak_dbfs": -10.95
+      },
+      "source_files": [
+        "default_gravel_dug.3.ogg",
+        "default_gravel_dig.1.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations."
+    },
+    {
+      "file": "stems/0.5.32/gravel_break_3.wav",
+      "role": "break_3",
+      "approved_group": "03-Gravel",
+      "path": "assets/sfx/gravel_break_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.1960090702947846,
+      "peak_dbfs": -10.7,
+      "sha256": "155cc2d80275c3c3978cf795d9b8fac4dd41fd8bda07330cf5f353a0a92fde44",
+      "bytes": 17332,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/gravel_break.wav",
+          "sha256": "4caa26b9c031c270662afaaccac5dc6f1d3c3ed134924ffcaf589b68084de676"
+        },
+        "description": "Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations.",
+        "peak_dbfs": -10.7
+      },
+      "source_files": [
+        "default_gravel_dug.3.ogg",
+        "default_gravel_dig.1.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Real gravel scrape/pebble-roll excerpts, 196–218ms; two-pole low-pass at 2250–3600Hz with a final 3450Hz two-pole bus, overlapping gravel body, separate cuts, small pitch variations."
+    },
+    {
+      "file": "stems/0.5.32/stone_hit_3.wav",
+      "role": "hit_3",
+      "approved_group": "01-Stone",
+      "path": "assets/sfx/stone_hit_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.07399092970521542,
+      "peak_dbfs": -14.8,
+      "sha256": "143dc5baa153610ade099650e565946d52ae4569fece705876b880ae18b3135a",
+      "bytes": 6570,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/stone_hit_1.wav",
+          "sha256": "a64582f96d94f5bb029e096b237994937fd77f3ea63dd9ad00485a8b021b0cc8"
+        },
+        "description": "Local stone-hit transient and a quieter independent rock contact, low-pass body, slight pitch and contact timing variation.",
+        "peak_dbfs": -14.8
+      },
+      "source_files": [
+        "default_dig_cracky.1.ogg",
+        "default_hard_footstep.3.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Local stone-hit transient and a quieter independent rock contact, low-pass body, slight pitch and contact timing variation."
+    },
+    {
+      "file": "stems/0.5.32/dirt_hit_3.wav",
+      "role": "hit_3",
+      "approved_group": "02-Dirt-Grass",
+      "path": "assets/sfx/dirt_hit_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.14600907029478458,
+      "peak_dbfs": -15.7,
+      "sha256": "f7b79dd86960dfe2fa052730a3021e34bc6e7a7f7164cd258f9fc0bcd8e38a39",
+      "bytes": 12922,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/dirt_hit_1.wav",
+          "sha256": "84f248bf0b5fd1679dedcb23051f8685dc4b7a18c4c12d976db97cdafdbb7abf"
+        },
+        "description": "Different crumbly recording cut layered with approved clay impact. Soft low-mid texture, no new noise.",
+        "peak_dbfs": -15.7
+      },
+      "source_files": [
+        "default_dig_crumbly.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Different crumbly recording cut layered with approved clay impact. Soft low-mid texture, no new noise."
+    },
+    {
+      "file": "stems/0.5.32/gravel_hit_3.wav",
+      "role": "hit_3",
+      "approved_group": "03-Gravel",
+      "path": "assets/sfx/gravel_hit_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.1660090702947846,
+      "peak_dbfs": -15.5,
+      "sha256": "964d71fd9afca8197901effb53a72f1ef09c4bc3713c0b257c7ddf99c870e154",
+      "bytes": 14686,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/gravel_hit_1.wav",
+          "sha256": "ae42819df453c45a59362b5bf053be94cd7f4614e29fec1b1a23e9fa797afca4"
+        },
+        "description": "Different gravel scrape and quiet overlapping pebble roll, softened upper band.",
+        "peak_dbfs": -15.5
+      },
+      "source_files": [
+        "default_gravel_dig.1.ogg",
+        "default_gravel_dug.3.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Different gravel scrape and quiet overlapping pebble roll, softened upper band."
+    },
+    {
+      "file": "stems/0.5.32/ore_hit_3.wav",
+      "role": "hit_3",
+      "approved_group": "04-Ore",
+      "path": "assets/sfx/ore_hit_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.09900226757369615,
+      "peak_dbfs": -14.3,
+      "sha256": "8f73d594f797f113873fa5c5301d5dc440298586a918e326eb5bd49936ed64fc",
+      "bytes": 8776,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/ore_hit_1.wav",
+          "sha256": "115c17d38d208963fe5fd74e26ecd0fa98c1de0aaf2432f18c4bcce7ad4e8ff0"
+        },
+        "description": "Distinct rock contact and independently timed licensed metal component, subdued upper ring.",
+        "peak_dbfs": -14.3
+      },
+      "source_files": [
+        "default_dig_cracky.1.ogg",
+        "default_dig_metal.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Distinct rock contact and independently timed licensed metal component, subdued upper ring."
+    },
+    {
+      "file": "stems/0.5.32/amethyst_hit_3.wav",
+      "role": "hit_3",
+      "approved_group": "05-Amethyst",
+      "path": "assets/sfx/amethyst_hit_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.15099773242630385,
+      "peak_dbfs": -14.7,
+      "sha256": "aefe61447bbfb9ba3b3754d4f5648f44e7fd613e84ac920021ff3e0b73b3ddc4",
+      "bytes": 13362,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/amethyst_hit_1.wav",
+          "sha256": "100b9cce4dcabb6527a9cd83b8dd46c21d5787756832777a21becd00779d8f94"
+        },
+        "description": "Short icy crystal contact with quiet material-specific resonance; alternate timing and source.",
+        "peak_dbfs": -14.7
+      },
+      "source_files": [
+        "default_ice_dig.1.ogg",
+        "default_break_glass.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Short icy crystal contact with quiet material-specific resonance; alternate timing and source."
+    },
+    {
+      "file": "stems/0.5.32/hard_hit_3.wav",
+      "role": "hit_3",
+      "approved_group": "06-Obsidian-Slate",
+      "path": "assets/sfx/hard_hit_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.0980045351473923,
+      "peak_dbfs": -14,
+      "sha256": "f88d769ab739ae394028416f5ffe62c8ad0c6623b968d3367a9f57c3a477b9e1",
+      "bytes": 8688,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/hard_hit_1.wav",
+          "sha256": "597c822e84dd0732746efafb31be76c37aa7f4e42fa44d67234a52c45d99525a"
+        },
+        "description": "Different stone-placement primary and shallow second contact; dense and muted, not metallic.",
+        "peak_dbfs": -14
+      },
+      "source_files": [
+        "default_place_node_hard.1.ogg",
+        "default_place_node_hard.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Different stone-placement primary and shallow second contact; dense and muted, not metallic."
+    },
+    {
+      "file": "stems/0.5.32/stone_hit_4.wav",
+      "role": "hit_4",
+      "approved_group": "01-Stone",
+      "path": "assets/sfx/stone_hit_4.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.07700680272108844,
+      "peak_dbfs": -14.3,
+      "sha256": "0ce44f78d85edecbe11c71bc4bebc02307a0c92d7ca2ef1742e90a64b956b57e",
+      "bytes": 6836,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/stone_hit_2.wav",
+          "sha256": "56cbed649f0059030fc9ef212df15f15bd77d9ec3b48ba5dc4800f406605bd46"
+        },
+        "description": "Local stone-hit transient and a quieter independent rock contact, low-pass body, slight pitch and contact timing variation.",
+        "peak_dbfs": -14.3
+      },
+      "source_files": [
+        "default_dig_cracky.2.ogg",
+        "default_hard_footstep.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Local stone-hit transient and a quieter independent rock contact, low-pass body, slight pitch and contact timing variation."
+    },
+    {
+      "file": "stems/0.5.32/dirt_hit_4.wav",
+      "role": "hit_4",
+      "approved_group": "02-Dirt-Grass",
+      "path": "assets/sfx/dirt_hit_4.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.15501133786848073,
+      "peak_dbfs": -15.2,
+      "sha256": "4de84b5ecf6b19d0aa238be76e6b68270f4a9a766b26aaabc22b82fa5a9c8943",
+      "bytes": 13716,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/dirt_hit_2.wav",
+          "sha256": "251c67009b608b100858edaf0231573f99df0599b931e25cb9c1a561c75c9f90"
+        },
+        "description": "Different crumbly recording cut layered with approved clay impact. Soft low-mid texture, no new noise.",
+        "peak_dbfs": -15.2
+      },
+      "source_files": [
+        "default_dig_crumbly.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Different crumbly recording cut layered with approved clay impact. Soft low-mid texture, no new noise."
+    },
+    {
+      "file": "stems/0.5.32/gravel_hit_4.wav",
+      "role": "hit_4",
+      "approved_group": "03-Gravel",
+      "path": "assets/sfx/gravel_hit_4.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.15501133786848073,
+      "peak_dbfs": -15,
+      "sha256": "26792541ad1c13e095205ff497910153b9a3e11748c79db9ffaf6f791d7cfb1b",
+      "bytes": 13716,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/gravel_hit_2.wav",
+          "sha256": "ef8f96de39305bd0f64f1f7e320b3a7dbf12e3d5c10b3c4f525830c5324c24ae"
+        },
+        "description": "Different gravel scrape and quiet overlapping pebble roll, softened upper band.",
+        "peak_dbfs": -15
+      },
+      "source_files": [
+        "default_gravel_dig.1.ogg",
+        "default_gravel_dug.3.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Different gravel scrape and quiet overlapping pebble roll, softened upper band."
+    },
+    {
+      "file": "stems/0.5.32/ore_hit_4.wav",
+      "role": "hit_4",
+      "approved_group": "04-Ore",
+      "path": "assets/sfx/ore_hit_4.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.10600907029478458,
+      "peak_dbfs": -13.9,
+      "sha256": "b620e4f0cbc257b59c7469b414009726cab8459cae8c4d0ead789c002c65f085",
+      "bytes": 9394,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/ore_hit_2.wav",
+          "sha256": "b238f299a7240acc74354d17a25aa11ab05bba441b7fc6646efd12b87fcc847f"
+        },
+        "description": "Distinct rock contact and independently timed licensed metal component, subdued upper ring.",
+        "peak_dbfs": -13.9
+      },
+      "source_files": [
+        "default_dig_cracky.2.ogg",
+        "default_dig_metal.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Distinct rock contact and independently timed licensed metal component, subdued upper ring."
+    },
+    {
+      "file": "stems/0.5.32/amethyst_hit_4.wav",
+      "role": "hit_4",
+      "approved_group": "05-Amethyst",
+      "path": "assets/sfx/amethyst_hit_4.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.15099773242630385,
+      "peak_dbfs": -14.4,
+      "sha256": "ae6f37dc259e6884cfda570b73902ff565337dac0c1ef3eeed4d2b4cacbe8d4c",
+      "bytes": 13362,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/amethyst_hit_2.wav",
+          "sha256": "36571683aa3a83510a09884c9c3cb4fc70b3d647eb5c1b2c3bd1205cf0a7f778"
+        },
+        "description": "Short icy crystal contact with quiet material-specific resonance; alternate timing and source.",
+        "peak_dbfs": -14.4
+      },
+      "source_files": [
+        "default_ice_dig.1.ogg",
+        "default_dig_metal.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Short icy crystal contact with quiet material-specific resonance; alternate timing and source."
+    },
+    {
+      "file": "stems/0.5.32/hard_hit_4.wav",
+      "role": "hit_4",
+      "approved_group": "06-Obsidian-Slate",
+      "path": "assets/sfx/hard_hit_4.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.08501133786848072,
+      "peak_dbfs": -13.6,
+      "sha256": "3fcd6876ad74301bd059060be594c276ca205112309ece423b57a07c5aafc752",
+      "bytes": 7542,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/hard_hit_2.wav",
+          "sha256": "d34b620cdaebd9f08281343b35393bbcdf1b1f10b73417bee0ebf6f44b0c25df"
+        },
+        "description": "Different stone-placement primary and shallow second contact; dense and muted, not metallic.",
+        "peak_dbfs": -13.6
+      },
+      "source_files": [
+        "default_place_node_hard.1.ogg",
+        "default_place_node_hard.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Different stone-placement primary and shallow second contact; dense and muted, not metallic."
+    },
+    {
+      "file": "stems/0.5.32/dirt_break_2.wav",
+      "role": "break_2",
+      "approved_group": "02-Dirt-Grass",
+      "path": "assets/sfx/dirt_break_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.21600907029478458,
+      "peak_dbfs": -11.6,
+      "sha256": "ad9dab1272a5faa82af4df2f35e5bc7a58963d8d6fe79b3dc309a99c80d7bf2c",
+      "bytes": 19096,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/dirt_break.wav",
+          "sha256": "ab20e97a5839129b4b8169df2664eb8fcb474f463b56fa74d66f1fa935aeff41"
+        },
+        "description": "Crumbly dirt knock, actual soil crumble body and faint grass layer; shortened natural tail.",
+        "peak_dbfs": -11.6
+      },
+      "source_files": [
+        "default_dig_crumbly.ogg",
+        "default_dirt_footstep.2.ogg",
+        "default_grass_footstep.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Crumbly dirt knock, actual soil crumble body and faint grass layer; shortened natural tail."
+    },
+    {
+      "file": "stems/0.5.32/ore_break_2.wav",
+      "role": "break_2",
+      "approved_group": "04-Ore",
+      "path": "assets/sfx/ore_break_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.17299319727891158,
+      "peak_dbfs": -11.4,
+      "sha256": "39791606380a8a8aab46f5ac969c30006551d1c7ca6802f62f46b28e4b683145",
+      "bytes": 15302,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/ore_break.wav",
+          "sha256": "859accf626eeb3c120a998ae26746addb927d56112fa977f53aeb80c1b9f13c5"
+        },
+        "description": "A mineral crack plus two independent actual metallic/grit fragments, shortened and bandlimited.",
+        "peak_dbfs": -11.4
+      },
+      "source_files": [
+        "default_hard_footstep.2.ogg",
+        "default_dug_metal.1.ogg",
+        "default_gravel_dug.3.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "A mineral crack plus two independent actual metallic/grit fragments, shortened and bandlimited."
+    },
+    {
+      "file": "stems/0.5.32/amethyst_break_2.wav",
+      "role": "break_2",
+      "approved_group": "05-Amethyst",
+      "path": "assets/sfx/amethyst_break_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.19700680272108845,
+      "peak_dbfs": -11.1,
+      "sha256": "a3cce5709be425fa51b482dadbef59322e5bfe70ca266063846d39e271e19727",
+      "bytes": 17420,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/amethyst_break.wav",
+          "sha256": "985bdd59475e0e820407d56d7c3d5a6062a8745b4bb81dac969640dc6bd037f2"
+        },
+        "description": "Crystal and glass fracture with independent shorter shards, no excessive sharp tail.",
+        "peak_dbfs": -11.1
+      },
+      "source_files": [
+        "default_ice_dug.ogg",
+        "default_break_glass.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Crystal and glass fracture with independent shorter shards, no excessive sharp tail."
+    },
+    {
+      "file": "stems/0.5.32/hard_break_2.wav",
+      "role": "break_2",
+      "approved_group": "06-Obsidian-Slate",
+      "path": "assets/sfx/hard_break_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.18600907029478458,
+      "peak_dbfs": -11.2,
+      "sha256": "8a601584a221436bd51fa1a88418722e4698a16dd4b810fae95ecb7d8d437174",
+      "bytes": 16450,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/hard_break.wav",
+          "sha256": "91ebc5612ba7364154f7e20c5d224dcbb3ef2f8f6b1c2757b67079b66ad3dae4"
+        },
+        "description": "Heavy stone fracture; genuine node breakup tail and alternate placement strike, softened top.",
+        "peak_dbfs": -11.2
+      },
+      "source_files": [
+        "default_hard_footstep.3.ogg",
+        "default_dug_node.2.ogg",
+        "default_place_node_hard.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Heavy stone fracture; genuine node breakup tail and alternate placement strike, softened top."
+    },
+    {
+      "file": "stems/0.5.32/dirt_break_3.wav",
+      "role": "break_3",
+      "approved_group": "02-Dirt-Grass",
+      "path": "assets/sfx/dirt_break_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.21099773242630385,
+      "peak_dbfs": -11.3,
+      "sha256": "6e24de715ca5685c673cae40bdb7b9c062209f050b472407dd93c3fd2d3cdb41",
+      "bytes": 18654,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/dirt_break.wav",
+          "sha256": "ab20e97a5839129b4b8169df2664eb8fcb474f463b56fa74d66f1fa935aeff41"
+        },
+        "description": "Crumbly dirt knock, actual soil crumble body and faint grass layer; shortened natural tail.",
+        "peak_dbfs": -11.3
+      },
+      "source_files": [
+        "default_dig_crumbly.ogg",
+        "default_dirt_footstep.2.ogg",
+        "default_grass_footstep.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Crumbly dirt knock, actual soil crumble body and faint grass layer; shortened natural tail."
+    },
+    {
+      "file": "stems/0.5.32/ore_break_3.wav",
+      "role": "break_3",
+      "approved_group": "04-Ore",
+      "path": "assets/sfx/ore_break_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.1650113378684807,
+      "peak_dbfs": -11.1,
+      "sha256": "0363e708376d9edfaa0d9119709e548f6ca28d70ea247e9e3c66bfe1050cab80",
+      "bytes": 14598,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/ore_break.wav",
+          "sha256": "859accf626eeb3c120a998ae26746addb927d56112fa977f53aeb80c1b9f13c5"
+        },
+        "description": "A mineral crack plus two independent actual metallic/grit fragments, shortened and bandlimited.",
+        "peak_dbfs": -11.1
+      },
+      "source_files": [
+        "default_hard_footstep.3.ogg",
+        "default_dug_metal.1.ogg",
+        "default_gravel_dug.3.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "A mineral crack plus two independent actual metallic/grit fragments, shortened and bandlimited."
+    },
+    {
+      "file": "stems/0.5.32/amethyst_break_3.wav",
+      "role": "break_3",
+      "approved_group": "05-Amethyst",
+      "path": "assets/sfx/amethyst_break_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.20600907029478457,
+      "peak_dbfs": -10.7,
+      "sha256": "04934116a4e3dbfbb18750df48f4cfaa40c4bf777ac18819e322c587e0e5eaae",
+      "bytes": 18214,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/amethyst_break.wav",
+          "sha256": "985bdd59475e0e820407d56d7c3d5a6062a8745b4bb81dac969640dc6bd037f2"
+        },
+        "description": "Crystal and glass fracture with independent shorter shards, no excessive sharp tail.",
+        "peak_dbfs": -10.7
+      },
+      "source_files": [
+        "default_ice_dug.ogg",
+        "default_break_glass.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Crystal and glass fracture with independent shorter shards, no excessive sharp tail."
+    },
+    {
+      "file": "stems/0.5.32/hard_break_3.wav",
+      "role": "break_3",
+      "approved_group": "06-Obsidian-Slate",
+      "path": "assets/sfx/hard_break_3.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.19399092970521542,
+      "peak_dbfs": -10.9,
+      "sha256": "09ce2928fecc6fc6732171e2a268a963009d86db296c23901599062ad2417a05",
+      "bytes": 17154,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": {
+          "path": "assets/sfx/hard_break.wav",
+          "sha256": "91ebc5612ba7364154f7e20c5d224dcbb3ef2f8f6b1c2757b67079b66ad3dae4"
+        },
+        "description": "Heavy stone fracture; genuine node breakup tail and alternate placement strike, softened top.",
+        "peak_dbfs": -10.9
+      },
+      "source_files": [
+        "default_hard_footstep.2.ogg",
+        "default_dug_node.2.ogg",
+        "default_place_node_hard.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Heavy stone fracture; genuine node breakup tail and alternate placement strike, softened top."
+    },
+    {
+      "file": "stems/0.5.32/anvil_buff.wav",
+      "role": "buff",
+      "approved_group": "Buff-Anvil",
+      "path": "assets/sfx/anvil_buff.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.2580045351473923,
+      "peak_dbfs": -10,
+      "sha256": "71e280a6d129514d092513494df17f9124ee054439f0c9e82a05cd5132a0b0aa",
+      "bytes": 22800,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": null,
+        "description": "Repair cue: gentle two-piece metal response, a ringing settling tail; no synthesized tones, total 258ms.",
+        "peak_dbfs": -10
+      },
+      "source_files": [
+        "default_dig_metal.ogg",
+        "default_dug_metal.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Repair cue: gentle two-piece metal response, a ringing settling tail; no synthesized tones, total 258ms."
+    },
+    {
+      "file": "stems/0.5.32/workbench_buff.wav",
+      "role": "buff",
+      "approved_group": "Buff-Workbench",
+      "path": "assets/sfx/workbench_buff.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "duration_sec": 0.23800453514739228,
+      "peak_dbfs": -10.8,
+      "sha256": "df6cf07a588a6a5448c2d02df08b2b1df5d1f0c7e8cec98e575b293157d60464",
+      "bytes": 21036,
+      "operations": {
+        "type": "0.5.32 local licensed-source adaptation",
+        "source_runtime": null,
+        "description": "Workbench cue: three compact low-mid mechanical clacks sourced from real placement/handled-block recordings, at 0/61/115ms, no glass or metallic ring, total 238ms.",
+        "peak_dbfs": -10.8
+      },
+      "source_files": [
+        "default_place_node_hard.1.ogg",
+        "default_place_node_hard.2.ogg",
+        "default_dug_node.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "provenance_version": "0.5.32",
+      "postprocessing": "Workbench cue: three compact low-mid mechanical clacks sourced from real placement/handled-block recordings, at 0/61/115ms, no glass or metallic ring, total 238ms."
     }
   ],
   "sources": {
@@ -970,13 +1697,13 @@
           -11.5,
           -12.9,
           -13.2,
-          -15.0,
+          -15,
           -14.7,
           -15.6,
           -13.7,
           -16.9,
           -17.5,
-          -17.0,
+          -17,
           -19.3,
           -17.8,
           -19.2,

@@ -71,18 +71,23 @@ func run()->void:
 
     var h:=RecordingHaptics.new();var d=make_feedback(Director,h)
     check(d.player is AudioStreamPlayer and d.player.max_polyphony==1,"one reused UI audio player only")
-    check(d.streams.size()==3 and d.streams.has("tap") and d.streams.has("tab") and d.streams.has("craft"),"exact three approved G UI streams loaded")
+    check(d.streams.size()==3 and d.streams.has("tap") and d.streams.has("tab") and d.streams.has("craft"),"exact three approved A UI streams loaded")
     const APPROVED_SHA:Dictionary={
-        "tap":"8fe29ab1bd051cc6056b53295ef907cc70cc4beaf9cf8c9e885dc58340f5b5b2",
-        "tab":"9e1d84469cfc13589c69b0cc965597b3ed17fc0dce5e23d06e02ac6cd984eafc",
-        "craft":"54273c08bb3ed6b108682609f548ae0f59407c5ecb72f8b384eae6326b3de35d"
+        "tap":"61183db533c0e4642fc668a68ff273498a34dd588a6ee56e6a1803cf376ff103",
+        "tab":"af71c268005e388c6a3d5073d5c8b0cd569d716fb8e4e2f9c890bff31878009e",
+        "craft":"7669c93372c89ed4d7b616075d0c70a035d14a2ace5b8e65eb89d6b6f8c6c8dd"
     }
     for key in APPROVED_SHA:
         var path:="res://assets/ui_sfx/%s.wav"%key
-        check(FileAccess.get_sha256(path)==APPROVED_SHA[key],"exact approved G source SHA "+key)
+        check(FileAccess.get_sha256(path)==APPROVED_SHA[key],"exact approved A source SHA "+key)
         var sample:AudioStreamWAV=d.streams.get(key)
-        check(sample!=null and sample.format==AudioStreamWAV.FORMAT_16_BITS and not sample.stereo and sample.mix_rate==44100 and sample.data==wav_pcm(path),"actual imported G PCM exact, no lossy runtime compression "+key)
-    check(FileAccess.get_sha256("res://assets/licenses/ui-feedback-cc0.txt")=="36fa6c525343a7f48b9064637522acb558caac4969fbded36b33f311f50f2c32","exact approved G CC0 attribution present")
+        check(sample!=null and sample.format==AudioStreamWAV.FORMAT_16_BITS and not sample.stereo and sample.mix_rate==44100 and sample.data==wav_pcm(path),"actual imported A PCM exact, no lossy runtime compression "+key)
+    check(FileAccess.get_sha256("res://assets/licenses/ui-feedback-cc0.txt")=="11c6a3254e10e0641ad5b52ed6e4fa40fb0b24d449c6ce9701be0a9ed7eea440","exact approved A CC0 attribution present")
+    var provenance:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/source/ui-feedback/approved-palette-a-0533.json"))
+    check(provenance.files.size()==3 and provenance.license=="https://creativecommons.org/publicdomain/zero/1.0/" and provenance.notice_sha256==FileAccess.get_sha256("res://assets/licenses/ui-feedback-cc0.txt"),"three selected A files and exact CC0 notice provenance")
+    for row:Dictionary in provenance.files:
+        var selected_key:String=row.path.get_file().get_basename()
+        check(APPROVED_SHA.has(selected_key) and row.sha256==APPROVED_SHA[selected_key] and FileAccess.get_sha256("res://"+str(row.path))==row.sha256 and FileAccess.get_file_as_bytes("res://"+str(row.path)).size()==int(row.bytes) and absf(d.streams[selected_key].get_length()*1000.0-float(row.duration_ms))<0.03,"selected A source provenance matches actual playback "+selected_key)
     var preset:=ConfigFile.new()
     check(preset.load("res://export_presets.cfg")==OK,"actual Android export preset loads")
     var permissions:Array[String]=[]
@@ -141,7 +146,7 @@ func run()->void:
 
     var Sfx=load("res://scripts/sound_director.gd")
     var s=Sfx.new();root.add_child(s)
-    check(s.streams.size()==21 and s.voices.size()==4,"gameplay existing four-voice and 21-sample contract retained")
+    check(s.streams.size()==47 and s.voices.size()==4,"gameplay four-voice and expanded 47-sample contract")
     check(s.request_break("stone"),"existing gameplay sound dispatches initially")
     check(s.has_method("set_enabled"),"gameplay independent sound toggle implemented")
     if s.has_method("set_enabled"):

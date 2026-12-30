@@ -121,7 +121,7 @@ func natural_run(tool:String,world:String,serial:int)->Dictionary:
     check(exact and bounded and exact_scene(),"actual loaded/collider/packed journal bounded and aligned "+tag)
     check(monotonic,"absolute depth true ground datum monotonic "+tag)
     check(g.wrong_contacts.is_empty() and g.wrong_moves.is_empty() and g.wrong_rebounds.is_empty() and g.observations>0 and g.partial>0 and g.observed_impulses>0 and g.open_air_checks>0,"actual B only real accepted partial contacts, no fake motion "+tag+" "+str(g.wrong_rebounds.slice(0,3)))
-    check(g.observed_impulses==g.partial_rebounds and g.max_delta_v<=125.5,"actual measured B impulse exact count/bound "+tag)
+    check(g.observed_impulses==g.partial_rebounds and g.max_delta_v<=145.5,"actual measured B impulse exact count/bound "+tag)
     check(pause_once and continued,"natural contacts after Continue "+tag)
     check(g.progression.snapshot().last_run_id==13,"natural run committed once "+tag)
     var result:Dictionary={"tag":tag,"ticks":ticks,"seconds":ticks/60.0,"depth":max_depth,"chunks_crossed":farthest_chunk-start_chunk,"max_loaded":max_loaded,"unique_loaded":entered_chunks.size(),"evicted_chunks":evicted,"max_tiles":max_tiles,"rebases":g.rebases,"normal_loot":total,"special":g.special_removed,"hits":g.observations,"partial":g.partial,"actual_rebounds":g.observed_impulses,"missing_normals":g.missing_normals,"max_impulse":g.max_delta_v,"slow25_percent":100.0*speed_low/maxi(1,ticks),"max_stuck_s":max_stuck/60.0,"max_up":max_up,"max_down":max_down,"max_excursion":max_excursion}

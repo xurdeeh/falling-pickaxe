@@ -389,7 +389,7 @@ func _button(c,rect:Rect2,msg:String,kind:String="plain",fs:int=23)->void:
     _text(c,msg,rect.get_center(),fs,rect.size.x-18,MUTED if kind=="disabled" else CREAM)
 
 func _glyph(c,id:String,rect:Rect2)->void:
-    var tex:Texture2D=c._result_glyphs.get(id)
+    var tex:Texture2D=c.resource_glyph(id)
     if tex!=null:c.draw_texture_rect(tex,rect,false)
 
 func _percent(tenths:int)->String:
@@ -539,7 +539,7 @@ func _exchange_grid_slot(c,cell:Dictionary,have:int)->void:
     _exchange_slot_skin(c,r,cell.selected,5)
     var center:=r.get_center()
     var side:=r.size.x*.65
-    var tex:Texture2D=c._result_glyphs.get(cell.id)
+    var tex:Texture2D=c.resource_glyph(cell.id)
     if tex:
         c.draw_texture_rect(tex,Rect2(center-Vector2(side*.5,side*.5+10),Vector2.ONE*side),false,Color.WHITE if cell.enabled else Color(.42,.42,.42,.8))
     var label:=_exchange_amount(have)
