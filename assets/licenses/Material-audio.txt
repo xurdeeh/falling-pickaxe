@@ -1,7 +1,11 @@
 Глубже 0.4.2: approved per-material SFX, audio licenses only. No music. CC BY-SA applies to the relevant derivative audio only, not game code.
 Original material palette source archive SHA 28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672
 Approved C boom source archive SHA d5beab03996ae73445a506c66c5507952ea4e0b192c031ceafc2dfc441d38663
-TNT is existing CC0 designed arcade effect by Iwan Gabovitch (qubodup), not a newly generated or real-world effect. No rejected TNT hit/break alternatives are runtime assets.
+Additional edits to the credited source mixes below for Falling Pickaxe
+Stone hits and break use a -3 dB high shelf at 2800 Hz.
+Dirt hits and break mix the filtered originals with a soft clay impact generated with Sound.
+TNT combines the filtered CC0 arcade effect by Iwan Gabovitch (qubodup) with a soft boom generated with Sound.
+The original credits, sources and licenses below are retained.
 
 assets/sfx/stone_hit_1.wav
 Audio license: https://creativecommons.org/licenses/by/3.0/

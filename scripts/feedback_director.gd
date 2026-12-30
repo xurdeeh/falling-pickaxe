@@ -26,6 +26,7 @@ const GAME_EFFECTS:Dictionary={
 var backend
 var player:AudioStreamPlayer
 var streams:Dictionary={}
+var effects_db:=0.0
 var sound_enabled:=true
 var vibration_enabled:=true
 var active:=true
@@ -98,12 +99,12 @@ func ui(kind:String,play_sound:bool=true)->bool:
     var rank:=1 if kind in ["craft","upgrade","equip","world"] else 0
     if _ui_clock-last_ui_time<UI_GAP and rank<=last_ui_priority:return false
     var sent:=false
-    if play_sound and sound_enabled and is_instance_valid(player):
+    if play_sound and sound_enabled and effects_db> -100.0 and is_instance_valid(player):
         var clip:AudioStream=streams.get(UI_CLIPS[kind])
         if clip!=null:
             player.stop()
             player.stream=clip
-            player.volume_db=0.0 # approved G waveform/gain; no normalization
+            player.volume_db=effects_db - (2.0 if UI_CLIPS[kind]=="craft" else 0.0)
             player.play()
             _ui_until=_ui_clock+clip.get_length()
             ui_play_count+=1

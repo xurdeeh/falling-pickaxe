@@ -3,13 +3,14 @@ extends Control
 ## Ownership of persistence and feedback remains in Game. Input dispatch
 ## emits a requested value but displays only the state configure() confirms.
 signal preference_changed(kind:String, enabled:bool)
+signal level_changed(kind:String,level:int)
 signal close_requested
 
 const Gesture:=preload("res://scripts/tap_gesture.gd")
 const FONT:=preload("res://assets/DejaVuSans-Bold.ttf")
 const CREAM:=Color("#fbe8c1")
 const MUTED:=Color("#b7b4af")
-const PANEL_SIZE:=Vector2(390,240)
+const PANEL_SIZE:=Vector2(390,486)
 const PANEL_SKIN:=preload("res://assets/workshop_r20/skins/panel.png")
 const TILE_SKIN:=preload("res://assets/workshop_r20/skins/nav_inactive.png")
 const ON_SKIN:=preload("res://assets/workshop_r21/upgrade_enabled.png")
@@ -19,6 +20,9 @@ var _gesture:=Gesture.new()
 var _safe_area:=Rect2(0,0,480,1040)
 var _controls:Dictionary={}
 var _panel:Panel
+const CHANNELS:={"music":"Музыка","ambience":"Атмосфера","effects":"Эффекты"}
+var _levels:=preload("res://scripts/feedback_preferences.gd").LEVELS.duplicate()
+var _actions:Array[String]=["sound","vibration","close"]
 var _sound_enabled:=true
 var _vibration_enabled:=true
 var _notice:=""
@@ -43,7 +47,8 @@ func _on_window_size_changed()->void:
     # A physical resize can preserve Control.size and the logical safe area.
     _gesture.invalidate_active()
 
-func configure(sound_enabled:bool,vibration_enabled:bool)->void:
+func configure(sound_enabled:bool,vibration_enabled:bool,levels:Dictionary={})->void:
+    if not levels.is_empty():_levels=levels.duplicate()
     if sound_enabled!=_sound_enabled or vibration_enabled!=_vibration_enabled:_gesture.invalidate_active()
     _sound_enabled=sound_enabled
     _vibration_enabled=vibration_enabled
@@ -158,11 +163,24 @@ func _build()->void:
         _plate(key+"_status_panel",ON_SKIN,24,Rect2(x+16,89,136,42))
         _label(key+"_status","",Rect2(x+16,89,136,42),19,true)
         _button(key,Rect2(x,45,168,98))
-    var notice:=_label("notice","",Rect2(19,145,352,32),15,true,Color("#e8a08f"))
+    var y:=153
+    for channel:String in CHANNELS:
+        _label(channel+"_label",CHANNELS[channel],Rect2(27,y,148,72),20)
+        _label(channel+"_value","",Rect2(231,y,76,72),21,true,Color("#ffcf58"))
+        for direction in [-1,1]:
+            var x:=162 if direction<0 else 307
+            var action:=channel+("_down" if direction<0 else "_up")
+            _actions.append(action)
+            var tile:=Rect2(x+6,y+6,56,60)
+            _plate(action+"_tile",TILE_SKIN,24,tile)
+            _label(action+"_symbol","−" if direction<0 else "+",tile,31,true)
+            _button(action,Rect2(x,y,68,72))
+        y+=77
+    var notice:=_label("notice","",Rect2(19,382,352,23),15,true,Color("#e8a08f"))
     notice.visible=false
-    _plate("close_visual",TILE_SKIN,26,Rect2(55,181,280,48))
-    _label("close_label","Готово",Rect2(55,181,280,48),23,true)
-    var close:=_button("close",Rect2(55,177,280,72))
+    _plate("close_visual",TILE_SKIN,26,Rect2(55,412,280,58))
+    _label("close_label","Готово",Rect2(55,412,280,58),23,true)
+    var close:=_button("close",Rect2(55,405,280,72))
     close.text="Готово"
     close.tooltip_text="Готово"
     _sync();_layout()
@@ -179,6 +197,14 @@ func _sync()->void:
         status.add_theme_color_override("font_color",CREAM if on else MUTED)
         var plate:Panel=_controls.get(key+"_status_panel")
         plate.add_theme_stylebox_override("panel",_style(ON_SKIN if on else OFF_SKIN,24))
+    for channel:String in CHANNELS:
+        var level:int=_levels[channel]
+        _controls[channel+"_value"].text="%d%%"%level
+        for direction in [-1,1]:
+            var action:=channel+("_down" if direction<0 else "_up")
+            var limited:bool=level==0 if direction<0 else level==100
+            _controls[action].disabled=limited
+            _controls[action+"_symbol"].modulate=Color(.42,.42,.42) if limited else Color.WHITE
     set_notice(_notice)
 
 func _layout()->void:
@@ -195,9 +221,14 @@ func _activate(key:String)->void:
         "sound":preference_changed.emit("sound",not _sound_enabled)
         "vibration":preference_changed.emit("vibration",not _vibration_enabled)
         "close":close_requested.emit()
+        _:
+            var channel:=key.get_slice("_",0)
+            if CHANNELS.has(channel):
+                var delta:=10 if key.ends_with("_up") else -10
+                level_changed.emit(channel,clampi(int(_levels[channel])+delta,0,100))
 
 func _key_at(point:Vector2)->String:
-    for key in ["sound","vibration","close"]:
+    for key in _actions:
         var button:Button=_controls.get(key)
         if is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled:
             var local:=button.get_global_transform_with_canvas().affine_inverse()*point

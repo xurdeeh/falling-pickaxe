@@ -1,10 +1,10 @@
 {
-  "stone_hit_1.wav": "2e3205d61af80486cb54f7134daca49dc2b2ebc24071a3ebac967044c33d8783",
-  "stone_hit_2.wav": "fa1d4a4e1609fe55f1474aac3f8624096ea7c120dc6eafa4d18c8e919422c11e",
-  "stone_break.wav": "e09150162fe4d65e666912a9fd0d93827002e205ebcd7e3b5a6be7a4c2d3bc74",
-  "dirt_hit_1.wav": "4f2f59b3891ba7b631b08e5cb2fb9b69ff0d3b7b9212a5d7e8553a25ee88ad99",
-  "dirt_hit_2.wav": "0132f455895b96ecad6016f1fd8a4e77e5975574d195d3f0bcd9b474304927f0",
-  "dirt_break.wav": "96197dab551ed14c168fbbadce22a811b96abbdb47bde2d68ec41177f87da177",
+  "stone_hit_1.wav": "a64582f96d94f5bb029e096b237994937fd77f3ea63dd9ad00485a8b021b0cc8",
+  "stone_hit_2.wav": "56cbed649f0059030fc9ef212df15f15bd77d9ec3b48ba5dc4800f406605bd46",
+  "stone_break.wav": "8800b1b4e36af3a9721f82d3d1f8d7f857afe98a7e77bdc1d5e2a42f77291b57",
+  "dirt_hit_1.wav": "84f248bf0b5fd1679dedcb23051f8685dc4b7a18c4c12d976db97cdafdbb7abf",
+  "dirt_hit_2.wav": "251c67009b608b100858edaf0231573f99df0599b931e25cb9c1a561c75c9f90",
+  "dirt_break.wav": "ab20e97a5839129b4b8169df2664eb8fcb474f463b56fa74d66f1fa935aeff41",
   "gravel_hit_1.wav": "ae42819df453c45a59362b5bf053be94cd7f4614e29fec1b1a23e9fa797afca4",
   "gravel_hit_2.wav": "ef8f96de39305bd0f64f1f7e320b3a7dbf12e3d5c10b3c4f525830c5324c24ae",
   "gravel_break.wav": "4caa26b9c031c270662afaaccac5dc6f1d3c3ed134924ffcaf589b68084de676",
@@ -17,7 +17,7 @@
   "hard_hit_1.wav": "597c822e84dd0732746efafb31be76c37aa7f4e42fa44d67234a52c45d99525a",
   "hard_hit_2.wav": "d34b620cdaebd9f08281343b35393bbcdf1b1f10b73417bee0ebf6f44b0c25df",
   "hard_break.wav": "91ebc5612ba7364154f7e20c5d224dcbb3ef2f8f6b1c2757b67079b66ad3dae4",
-  "tnt_break.wav": "71f59241da327bc35cf8d23d390fcdf340dc9e0d085c51938ada69569b540ed4",
+  "tnt_break.wav": "d3ede1d86df1685786bb91cf1454de079cd2db09308ca81232f5325cb253f211",
   "drop.wav": "bcc3065b64fe903d108cf68e455e2f059ba810e0beb8ebf8a38ebc36a02cfcd3",
   "break.wav": "3c971b0bf47bc77bcdeacf69d9d357fb07f3f91ceaa7d57111c2ea78ebdc59ee"
 }

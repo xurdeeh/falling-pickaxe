@@ -31,6 +31,7 @@ var requests:Dictionary={}
 var play_count:=0
 var rate_dropped:=0
 var max_active:=0
+var effects_db:=0.0
 var enabled:=true
 
 func _ready()->void:
@@ -130,7 +131,7 @@ func request_contact(group:String,remaining_ticks:int)->bool:
     for i in voices.size():
         if busy_until[i]>clock:continue
         var voice:=voices[i]
-        voice.stop();voice.stream=snd;voice.pitch_scale=1.0;voice.volume_db=CONTACT_GAIN_DB;voice.play()
+        voice.stop();voice.stream=snd;voice.pitch_scale=1.0;voice.volume_db=CONTACT_GAIN_DB+effects_db;voice.play()
         busy_until[i]=clock+snd.get_length();priority[i]=-1
         last_contact=clock;last_contact_slot=i;last_contact_group=group;contact_play_count+=1
         max_active=maxi(max_active,active_voices())
@@ -174,6 +175,7 @@ func _dispatch(group:String,phase:String,key:String,rank:int)->bool:
             if priority[i]<rank and (slot<0 or priority[i]<priority[slot] or (priority[i]==priority[slot] and busy_until[i]<busy_until[slot])):
                 slot=i
     if slot<0:return false
+    var rapid:=ordinary and Engine.time_scale>1.0 and clock-last_impact<0.20
     if material:
         last_impact=clock
         last_kind=group
@@ -186,6 +188,8 @@ func _dispatch(group:String,phase:String,key:String,rank:int)->bool:
     # Local variations keep repeated hits softer without disturbing physics RNG.
     voice.pitch_scale=[1.0,1.045,0.97,1.025,0.985][play_count%5] if ordinary else 1.0
     voice.volume_db=(-8.0 if phase=="hit" else -6.0) if ordinary else (-4.0 if group=="drop" else -5.0)
+    voice.volume_db+=effects_db
+    if rapid:voice.volume_db-=3.0 if phase=="hit" else 1.5
     voice.play()
     busy_until[slot]=clock+snd.get_length()/voice.pitch_scale
     priority[slot]=rank

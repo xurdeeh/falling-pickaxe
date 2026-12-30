@@ -37,7 +37,7 @@ func run()->void:
             check(request_and_check(sfx,group,"hit",group+"_hit_%d.wav"%i,-8.0),"material hit imported actual gain "+group+str(i))
         check(request_and_check(sfx,group,"break",group+"_break.wav",-6.0),"material break actual gain "+group)
     check(not sfx.request_hit("tnt"),"no rejected 07 TNT tap")
-    check(request_and_check(sfx,"tnt","break","tnt_break.wav",-5.0),"TNT C exact runtime file and gain")
+    check(request_and_check(sfx,"tnt","break","tnt_break.wav",-5.0),"softened TNT exact runtime file and gain")
     check(request_and_check(sfx,"break","special","break.wav",-5.0),"retained tool snap actual file and gain")
     sfx.reset()
     check(sfx.request_hit("stone"),"first ordinary hit plays")
@@ -66,7 +66,7 @@ func run()->void:
     for f in hashes:
         ok=ok and FileAccess.get_sha256("res://assets/sfx/"+f)==hashes[f]
     check(ok,"21 exact approved material WAV hashes, including two retained sounds")
-    check(hashes.get("tnt_break.wav")=="71f59241da327bc35cf8d23d390fcdf340dc9e0d085c51938ada69569b540ed4" and not hashes.has("tnt_hit_1.wav") and not hashes.has("tnt_hit_2.wav"),"only approved TNT C exact hash, no rejected 07 taps")
+    check(hashes.get("tnt_break.wav")=="d3ede1d86df1685786bb91cf1454de079cd2db09308ca81232f5325cb253f211" and not hashes.has("tnt_hit_1.wav") and not hashes.has("tnt_hit_2.wav"),"softened TNT exact hash, no rejected 07 taps")
     var manifest:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/source/sfx-materials/selected-runtime-manifest.json"))
     var notice:=FileAccess.get_file_as_string("res://assets/licenses/Material-audio.txt")
     check(manifest.effects.size()==21,"per-file provenance for all runtime audio only")
@@ -79,7 +79,7 @@ func run()->void:
             var source:Dictionary=manifest.sources[src]
             correct=correct and notice.contains(source.author) and notice.contains(source.license) and notice.contains(source.origin)
         check(correct,"actual per-file and source license credit "+stem)
-    check(FileAccess.get_sha256("res://assets/licenses/Material-audio.txt")=="b06fd5f998118c8fff2c5ece0c9a23b3a162bcdb807c92e74d13c106db658270" and notice.contains("https://creativecommons.org/licenses/by-sa/3.0/") and cfg.get_value("preset.0","include_filter")=="assets/licenses/*.txt","full exact material audio credits retained in Android export")
+    check(FileAccess.get_sha256("res://assets/licenses/Material-audio.txt")=="ccaa50b6c981589431c9b71de45ac9da5f7c5b710817a421971aea28d7aeb9dc" and notice.contains("https://creativecommons.org/licenses/by-sa/3.0/") and cfg.get_value("preset.0","include_filter")=="assets/licenses/*.txt","full exact material audio credits retained in Android export")
     var g_hashes:Dictionary={"tap.wav":"8fe29ab1bd051cc6056b53295ef907cc70cc4beaf9cf8c9e885dc58340f5b5b2","tab.wav":"9e1d84469cfc13589c69b0cc965597b3ed17fc0dce5e23d06e02ac6cd984eafc","craft.wav":"54273c08bb3ed6b108682609f548ae0f59407c5ecb72f8b384eae6326b3de35d"}
     var wav_count:=0
     for f in DirAccess.get_files_at("res://assets/sfx"):

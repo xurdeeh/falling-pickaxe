@@ -6,9 +6,9 @@
     {
       "file": "stems/01-Stone/hit_1.wav",
       "duration_sec": 0.05766439909297052,
-      "peak_dbfs": -14.0,
-      "sha256": "2e3205d61af80486cb54f7134daca49dc2b2ebc24071a3ebac967044c33d8783",
-      "bytes": 5130,
+      "peak_dbfs": -14.68,
+      "sha256": "a64582f96d94f5bb029e096b237994937fd77f3ea63dd9ad00485a8b021b0cc8",
+      "bytes": 5164,
       "operations": {
         "source": "default_dig_cracky.1.ogg",
         "trim_sec": [
@@ -28,14 +28,16 @@
       "license": "https://creativecommons.org/licenses/by/3.0/",
       "approved_group": "01-Stone",
       "path": "assets/sfx/stone_hit_1.wav",
-      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "base_sha256": "2e3205d61af80486cb54f7134daca49dc2b2ebc24071a3ebac967044c33d8783",
+      "postprocessing": "High shelf -3 dB at 2800 Hz"
     },
     {
       "file": "stems/01-Stone/hit_2.wav",
       "duration_sec": 0.08807256235827664,
-      "peak_dbfs": -13.5,
-      "sha256": "fa1d4a4e1609fe55f1474aac3f8624096ea7c120dc6eafa4d18c8e919422c11e",
-      "bytes": 7812,
+      "peak_dbfs": -14.25,
+      "sha256": "56cbed649f0059030fc9ef212df15f15bd77d9ec3b48ba5dc4800f406605bd46",
+      "bytes": 7846,
       "operations": {
         "source": "default_dig_cracky.2.ogg",
         "trim_sec": [
@@ -55,14 +57,16 @@
       "license": "https://creativecommons.org/licenses/by/3.0/",
       "approved_group": "01-Stone",
       "path": "assets/sfx/stone_hit_2.wav",
-      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "base_sha256": "fa1d4a4e1609fe55f1474aac3f8624096ea7c120dc6eafa4d18c8e919422c11e",
+      "postprocessing": "High shelf -3 dB at 2800 Hz"
     },
     {
       "file": "stems/01-Stone/break.wav",
       "duration_sec": 0.22689342403628118,
-      "peak_dbfs": -8.5,
-      "sha256": "e09150162fe4d65e666912a9fd0d93827002e205ebcd7e3b5a6be7a4c2d3bc74",
-      "bytes": 20056,
+      "peak_dbfs": -8.59,
+      "sha256": "8800b1b4e36af3a9721f82d3d1f8d7f857afe98a7e77bdc1d5e2a42f77291b57",
+      "bytes": 20090,
       "operations": {
         "source": "default_hard_footstep.2.ogg",
         "trim_sec": [
@@ -82,14 +86,16 @@
       "license": "https://creativecommons.org/licenses/by/3.0/",
       "approved_group": "01-Stone",
       "path": "assets/sfx/stone_break.wav",
-      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "base_sha256": "e09150162fe4d65e666912a9fd0d93827002e205ebcd7e3b5a6be7a4c2d3bc74",
+      "postprocessing": "High shelf -3 dB at 2800 Hz"
     },
     {
       "file": "stems/02-Dirt-Grass/hit_1.wav",
       "duration_sec": 0.18,
-      "peak_dbfs": -15.0,
-      "sha256": "4f2f59b3891ba7b631b08e5cb2fb9b69ff0d3b7b9212a5d7e8553a25ee88ad99",
-      "bytes": 15920,
+      "peak_dbfs": -15.41,
+      "sha256": "84f248bf0b5fd1679dedcb23051f8685dc4b7a18c4c12d976db97cdafdbb7abf",
+      "bytes": 15954,
       "operations": {
         "source": "default_dig_crumbly.ogg",
         "trim_sec": [
@@ -109,14 +115,16 @@
       "license": "https://creativecommons.org/licenses/by-sa/3.0/",
       "approved_group": "02-Dirt-Grass",
       "path": "assets/sfx/dirt_hit_1.wav",
-      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "base_sha256": "4f2f59b3891ba7b631b08e5cb2fb9b69ff0d3b7b9212a5d7e8553a25ee88ad99",
+      "postprocessing": "Low-pass 1850 Hz, -6 dB, layered with a filtered clay impact generated for this project with Sound"
     },
     {
       "file": "stems/02-Dirt-Grass/hit_2.wav",
-      "duration_sec": 0.15,
-      "peak_dbfs": -14.0,
-      "sha256": "0132f455895b96ecad6016f1fd8a4e77e5975574d195d3f0bcd9b474304927f0",
-      "bytes": 13274,
+      "duration_sec": 0.17426303854875283,
+      "peak_dbfs": -14.97,
+      "sha256": "251c67009b608b100858edaf0231573f99df0599b931e25cb9c1a561c75c9f90",
+      "bytes": 15448,
       "operations": {
         "source": "default_dig_crumbly.ogg",
         "trim_sec": [
@@ -136,14 +144,16 @@
       "license": "https://creativecommons.org/licenses/by-sa/3.0/",
       "approved_group": "02-Dirt-Grass",
       "path": "assets/sfx/dirt_hit_2.wav",
-      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "base_sha256": "0132f455895b96ecad6016f1fd8a4e77e5975574d195d3f0bcd9b474304927f0",
+      "postprocessing": "Low-pass 1850 Hz, -6 dB, layered with a filtered clay impact generated for this project with Sound"
     },
     {
       "file": "stems/02-Dirt-Grass/break.wav",
-      "duration_sec": 0.34800453514739227,
-      "peak_dbfs": -9.5,
-      "sha256": "96197dab551ed14c168fbbadce22a811b96abbdb47bde2d68ec41177f87da177",
-      "bytes": 30738,
+      "duration_sec": 0.3480498866213152,
+      "peak_dbfs": -10.82,
+      "sha256": "ab20e97a5839129b4b8169df2664eb8fcb474f463b56fa74d66f1fa935aeff41",
+      "bytes": 30776,
       "operations": {
         "layers": [
           {
@@ -188,7 +198,9 @@
       "license": "https://creativecommons.org/licenses/by-sa/3.0/",
       "approved_group": "02-Dirt-Grass",
       "path": "assets/sfx/dirt_break.wav",
-      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+      "base_sha256": "96197dab551ed14c168fbbadce22a811b96abbdb47bde2d68ec41177f87da177",
+      "postprocessing": "Low-pass 1850 Hz, -6 dB, layered with a filtered clay impact generated for this project with Sound"
     },
     {
       "file": "stems/03-Gravel/hit_1.wav",
@@ -666,10 +678,10 @@
     },
     {
       "file": "stems/C-break.wav",
-      "sha256": "71f59241da327bc35cf8d23d390fcdf340dc9e0d085c51938ada69569b540ed4",
-      "bytes": 35764,
+      "sha256": "d3ede1d86df1685786bb91cf1454de079cd2db09308ca81232f5325cb253f211",
+      "bytes": 35798,
       "duration_sec": 0.4049886621315193,
-      "peak_dbfs": -8.5,
+      "peak_dbfs": -10.65,
       "operations": {
         "source": "Qubodup-synth001.ogg",
         "trim_sec": [
@@ -686,7 +698,9 @@
       ],
       "approved_group": "TNT C",
       "path": "assets/sfx/tnt_break.wav",
-      "source_archive_sha256": "d5beab03996ae73445a506c66c5507952ea4e0b192c031ceafc2dfc441d38663"
+      "source_archive_sha256": "d5beab03996ae73445a506c66c5507952ea4e0b192c031ceafc2dfc441d38663",
+      "base_sha256": "71f59241da327bc35cf8d23d390fcdf340dc9e0d085c51938ada69569b540ed4",
+      "postprocessing": "Low-pass 1800 Hz, 12 ms fade-in, -4 dB, layered with a soft boom generated for this project with Sound, mix -1 dB"
     },
     {
       "path": "assets/sfx/drop.wav",

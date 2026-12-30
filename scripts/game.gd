@@ -431,6 +431,7 @@ func _ready() -> void:
     settings.name="FeedbackSettings"
     settings_layer.add_child(settings)
     settings.hide()
+    settings.level_changed.connect(_change_volume)
     settings.preference_changed.connect(_change_feedback_preference)
     settings.close_requested.connect(close_settings)
     var checkpoint:=Progression.Checkpoint.read(progression)
@@ -963,14 +964,18 @@ func settings_open()->bool:
 
 func _apply_feedback_preferences()->void:
     var prefs:Dictionary=feedback_preferences.snapshot()
-    sfx.set_enabled(bool(prefs.sound))
+    var effects:float=feedback_preferences.gain_db("effects")
+    sfx.effects_db=effects
+    feedback.effects_db=effects
+    mine_audio.set_mix(feedback_preferences.gain_db("music"),feedback_preferences.gain_db("ambience"),effects)
+    sfx.set_enabled(bool(prefs.sound) and effects> -100.0)
     feedback.set_preferences(bool(prefs.sound),bool(prefs.vibration))
 
 func open_settings()->bool:
     if update_modal_visible():return false
     if base_open() or end_confirm_open or (mode!=READY and not (mode==FALLING and manual_paused)) or workshop_open() or settings_open() or not is_instance_valid(settings) or mobile.inactive() or mobile.resume_required:return false
     var prefs:Dictionary=feedback_preferences.snapshot()
-    settings.configure(bool(prefs.sound),bool(prefs.vibration))
+    settings.configure(bool(prefs.sound),bool(prefs.vibration),feedback_preferences.levels())
     settings.set_notice("")
     settings.set_safe_area(mobile.safe_area)
     settings.show()
@@ -988,13 +993,22 @@ func close_settings()->void:
     feedback.ui("close")
     front.queue_redraw()
 
+func _change_volume(kind:String,level:int)->void:
+    if not settings_open() or mobile.inactive() or mobile.resume_required:return
+    var ok:bool=feedback_preferences.set_level(kind,level)
+    if ok:_apply_feedback_preferences()
+    var prefs:Dictionary=feedback_preferences.snapshot()
+    settings.configure(bool(prefs.sound),bool(prefs.vibration),feedback_preferences.levels())
+    settings.set_notice("" if ok else "Не удалось сохранить настройку")
+    if ok:feedback.ui("tap")
+
 func _change_feedback_preference(kind:String,enabled:bool)->void:
     if not settings_open() or mobile.inactive() or mobile.resume_required:return
     var old:Dictionary=feedback_preferences.snapshot()
     var ok:bool=feedback_preferences.set_enabled(kind,enabled)
     if ok:_apply_feedback_preferences()
     var prefs:Dictionary=feedback_preferences.snapshot()
-    settings.configure(bool(prefs.sound),bool(prefs.vibration))
+    settings.configure(bool(prefs.sound),bool(prefs.vibration),feedback_preferences.levels())
     settings.set_notice("" if ok else "Не удалось сохранить настройку")
     if ok and old!=prefs:feedback.ui("tap")
 
