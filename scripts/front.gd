@@ -2,6 +2,7 @@ extends Node2D
 var game
 var collection:=preload("res://scripts/collection.gd").new()
 var base_view:=preload("res://scripts/base_view.gd").new()
+var update_dialog:=preload("res://scripts/update_dialog.gd").new()
 var menu_transform:=Transform2D.IDENTITY
 var loot_page:int=0
 const LOOT_PAGE_SIZE:=8
@@ -11,6 +12,20 @@ var font: Font = ThemeDB.fallback_font
 const HEALTH_FONT := preload("res://assets/DejaVuSans-Bold.ttf")
 const INK := Color("#17242b")
 const Layout := preload("res://scripts/mobile_layout.gd")
+const AbilityGlyphs:=preload("res://scripts/ability_glyphs.gd")
+const ABILITY_HEART:=preload("res://assets/heart.png")
+const ABILITY_READY_SKIN:=preload("res://assets/workshop_r20/skins/create.png")
+const ABILITY_WAIT:={"wood":"Прочность полная","void":"Нет редкой руды","fire":"Нет слабых блоков"}
+const ABILITY_SPARKS:=[Vector2(-1,0),Vector2(.6,-.75),Vector2(.84,.5)]
+var _ability_ready_style:StyleBoxTexture
+var _ability_icons:Dictionary={}
+var _ability_last_charge:=-1
+var _ability_last_total:=-1
+var _ability_count_text:=""
+var _ability_charge_text:=""
+var _ability_fx_tool:=""
+var _ability_fx_token:=-1
+var _ability_fx_at:=-1.0
 const GEAR_SKIN:=preload("res://assets/workshop_r20/skins/tool_0.png")
 const WORKSHOP_SKIN:=preload("res://assets/workshop_r20/skins/inventory_header.png")
 const GEAR_ICON:=preload("res://assets/workshop_ui_glyphs/settings_metal.png")
@@ -66,6 +81,7 @@ func _ready()->void:
     _pressure_amount_baseline=(HEALTH_FONT.get_ascent(PRESSURE_AMOUNT_FS)-HEALTH_FONT.get_descent(PRESSURE_AMOUNT_FS))*.5
     _pressure_full_height=HEALTH_FONT.get_height(PRESSURE_AMOUNT_FS)+16.0
     _gear_style=_skin(GEAR_SKIN,23)
+    _ability_ready_style=_skin(ABILITY_READY_SKIN,27)
     _workshop_style=_skin(WORKSHOP_SKIN,21)
     _result_panel_style=_skin(RESULT_PANEL,28)
     _result_slot_style=_skin(RESULT_SLOT,16)
@@ -331,7 +347,11 @@ func _draw() -> void:
             collection.draw(self)
             menu_transform=Transform2D.IDENTITY
             draw_set_transform_matrix(menu_transform)
-        else:_draw_main_menu(_safe())
+        else:
+            _draw_main_menu(_safe())
+            if game.has_method("update_modal_snapshot"):
+                var update:Dictionary=game.update_modal_snapshot()
+                if not update.is_empty():update_dialog.draw(self,_safe(),update)
         return
     if texture_filter!=CanvasItem.TEXTURE_FILTER_NEAREST:texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
     if not is_instance_valid(game.pick):
@@ -357,6 +377,7 @@ func _draw() -> void:
         if game.speed_limit>0:controls=controls.merge(speed_visual_rect(safe))
         if ink.intersects(hud.card.grow(6)) or ink.intersects(controls):
             start.y=maxf(hud.card.end.y,controls.end.y)+36+start.y-ink.position.y
+        _draw_ability_cue(safe,pos,_health_ink_bounds(start,w,hs),hud.card.merge(controls))
         _draw_depth(hud)
         _draw_pressure_notice(safe,hud.card,controls,_health_ink_bounds(start,w,hs),pos)
         _draw_trial_notice(safe,hud.card,controls,_health_ink_bounds(start,w,hs),pos)
@@ -368,9 +389,7 @@ func _draw() -> void:
         draw_texture_rect_region(game.heart_tex,Rect2(start+Vector2(0,-23),Vector2(25,25)),Rect2(2,1,28,29))
     draw_string_outline(HEALTH_FONT,start+Vector2(30,0),health,HORIZONTAL_ALIGNMENT_LEFT,-1,hs,6,Color("#120f10"))
     draw_string(HEALTH_FONT,start+Vector2(30,0),health,HORIZONTAL_ALIGNMENT_LEFT,-1,hs,CREAM.lerp(Color("#b9ec91"),heal*.75))
-    if is_instance_valid(game.mobile) and game.mobile.resume_required:
-        _prompt("Коснись, чтобы продолжить",safe)
-    elif game.mode==game.READY:
+    if game.mode==game.READY:
         if not ready_start_error().is_empty():_draw_ready_start_error(safe)
         elif game.progression.profile_blocked():_prompt("Сохранение несовместимо",safe)
         elif game.get("tutorial_visible")==true:_draw_tutorial(safe)
@@ -384,6 +403,7 @@ func _draw() -> void:
             draw_rect(banner,Color(0.055,0.10,0.12,0.95))
             _card_text(banner,31,note,16,Color("#f1bf9c"),51)
     elif game.mode==game.FALLING:
+        _draw_ability_entry(safe)
         _pause_entry(safe)
         if game.speed_limit>0 and not game.manual_paused:_speed_entry(safe)
         if game.manual_paused and not game.settings_open():
@@ -428,7 +448,7 @@ func results_layout(safe:Rect2)->Dictionary:
     var base_goal:Dictionary=guide.get("base",{})
     var goal_lines:=result_goal_lines()
     var has_goal:=not pending and (not goal_lines.is_empty() or not base_goal.is_empty())
-    var goal_y:=header+grid_h+8+(74 if pager else 0)
+    var goal_y:float=header+grid_h+8+(74 if pager else 0)
     var progress:Dictionary=game.progression.goal_progress() if has_goal and base_goal.is_empty() and String(run.get("world",""))!="endless" else {}
     var goal_h:=80 if has_goal else 0
     if not progress.is_empty():goal_h=result_goal_height(progress.rows)
@@ -439,11 +459,40 @@ func results_layout(safe:Rect2)->Dictionary:
     var notice_h:=0 if notice_lines.is_empty() else 24+notice_lines.size()*22
     var footer_y:=notice_y+notice_h
     var retryable:bool=pending and not game.progression.profile_blocked()
-    var height:=footer_y+((72 if retryable else 0) if pending else 150)+18
-    var panel:=Layout.fit_panel(Rect2(28,(1040.0-height)*.5,424,height),safe)
+    # Never edit the model's cached guidance. Only the result view adds its
+    # own direct Collection route. Keep the existing primary and every goal.
+    var secondary:Array=[]
+    if not pending:
+        var original:Array=guide.get("secondary",["menu"] if String(run.get("world",""))=="endless" else ["workshop","menu"])
+        for kind:String in original:
+            if kind not in ["menu","collection"] and kind!=guide.get("primary","restart") and not secondary.has(kind):secondary.append(kind)
+        secondary.append("collection")
+        secondary.append("menu")
+    var secondary_rows:=ceili(float(maxi(0,secondary.size()-1))/2.0)+(1 if not pending else 0)
+    var footer_h:float=(72 if retryable else 0) if pending else 72+78*secondary_rows
+    var legacy_h:=footer_y+((72 if retryable else 0) if pending else 150)+18
+    var height:=footer_y+footer_h+18
+    # B: retain the position of the approved original header and body, adding
+    # the Menu row below rather than moving the entire card upward.
+    var panel:=Layout.fit_panel(Rect2(28,(1040.0-legacy_h)*.5,424,height),safe)
     var scale_v:=panel.size/Vector2(424,height)
+    var footer_scale:=scale_v.y
+    var pager_height:=72.0
+    if not pending and scale_v.y<1.0:
+        # Reserve full-height actions and pagers before compacting the body.
+        var pager_reserved:=74.0 if pager else 0.0
+        var fixed_h:=footer_h+18.0+pager_reserved
+        var body_scale:float=(panel.size.y-fixed_h)/maxf(1.0,footer_y-pager_reserved)
+        if body_scale>=.35:
+            scale_v.y=minf(body_scale,1.0)
+            footer_scale=1.0
+            if pager:
+                pager_height=72.0/scale_v.y
+                var extension:=pager_reserved/scale_v.y-pager_reserved
+                goal_y+=extension;notice_y+=extension;footer_y+=extension
+            height=footer_y+footer_h+18.0
     var save_notice:=_result_rect({"panel":panel,"scale":scale_v},Rect2(18,notice_y,388,notice_h)) if notice_h>0 else Rect2()
-    return {"count":count,"panel":panel,"rule_y":rule_y,"badge_h":badge_h,"progress":progress,"rows":rows,"row_h":row_h,"gap":7,"header":header,"grid_h":grid_h,"grid_y":panel.position.y+header*scale_v.y,"pager_y":pager_y,"goal_y":goal_y,"goal_h":goal_h,"has_goal":has_goal,"footer_hit_y":panel.position.y+footer_y*scale_v.y,"footer_y":footer_y,"height":height,"scale":scale_v,"pager":pager,"pending":pending,"overflow":overflow,"guidance":guide,"base_goal":base_goal,"save_notice":save_notice,"save_notice_lines":notice_lines,"retryable":retryable}
+    return {"count":count,"panel":panel,"rule_y":rule_y,"badge_h":badge_h,"progress":progress,"rows":rows,"row_h":row_h,"gap":7,"header":header,"grid_h":grid_h,"grid_y":panel.position.y+header*scale_v.y,"pager_y":pager_y,"goal_y":goal_y,"goal_h":goal_h,"has_goal":has_goal,"footer_hit_y":panel.position.y+footer_y*scale_v.y,"footer_y":footer_y,"height":height,"scale":scale_v,"pager":pager,"pending":pending,"overflow":overflow,"guidance":guide,"base_goal":base_goal,"save_notice":save_notice,"save_notice_lines":notice_lines,"retryable":retryable,"secondary":secondary,"footer_scale":footer_scale,"pager_height":pager_height}
 
 func end_panel(safe:Rect2)->Rect2:return results_layout(safe).panel
 
@@ -459,17 +508,25 @@ func _loot_cell(r:Dictionary,i:int)->Rect2:
     var x:=16+(4-used)*49.5+(i%4)*99
     return _result_rect(r,Rect2(x,r.header+floori(float(i)/4.0)*77,94,r.row_h))
 
+func _result_footer_rect(r:Dictionary,local:Rect2)->Rect2:
+    var scale_v:=Vector2(r.scale.x,r.footer_scale)
+    return Rect2(Vector2(r.panel.position.x,r.footer_hit_y)+local.position*scale_v,local.size*scale_v)
+
 func result_action_rect(kind:String,safe:Rect2)->Rect2:
     var r:=results_layout(safe)
-    if kind=="retry" and r.retryable:return _result_rect(r,Rect2(18,r.footer_y,388,72))
+    if kind=="retry" and r.retryable:return _result_footer_rect(r,Rect2(18,0,388,72))
     if r.pending:return Rect2()
-    var primary:String=String(r.guidance.get("primary","restart"))
-    var secondary:Array=r.guidance.get("secondary",["menu"] if String(game.progression.latest_run.get("world",""))=="endless" else ["workshop","menu"])
-    if kind==primary:return _result_rect(r,Rect2(18,r.footer_y,388,72))
+    if kind==String(r.guidance.get("primary","restart")):return _result_footer_rect(r,Rect2(18,0,388,72))
+    var secondary:Array=r.secondary
     var index:=secondary.find(kind)
     if index<0:return Rect2()
-    var width:float=(388.0-8.0*(secondary.size()-1))/secondary.size()
-    return _result_rect(r,Rect2(18+index*(width+8),r.footer_y+78,width,72))
+    var paired_count:=secondary.size()-1
+    # Menu always occupies a distinct full-width final row. When a claim is
+    # primary, keep every previous action; the odd Collection button gets its
+    # own full-width row rather than squeezing three text/icon pairs.
+    if kind=="menu":return _result_footer_rect(r,Rect2(18,78*(1+ceili(float(paired_count)/2.0)),388,72))
+    var last_single:=paired_count%2==1 and index==paired_count-1
+    return _result_footer_rect(r,Rect2(18 if last_single else 18+index%2*198,78*(1+floori(float(index)/2.0)),388 if last_single else 190,72))
 
 # Stage 5.5 pause/confirmation use distinct view states and the existing
 # native gesture dispatcher. Their hit areas never overlap one another.
@@ -499,6 +556,116 @@ func speed_visual_rect(safe:Rect2)->Rect2:
     var rect:=pause_visual_rect(safe)
     rect.position.y+=rect.size.y+10
     return rect
+
+
+# The approved lower-center shape is visual only: the enlarged touch envelope
+# can reach 48 dp on short phones without changing the displayed frame or text.
+func ability_visual_rect(safe:Rect2)->Rect2:
+    var factor:=minf(1.0,(safe.size.x-16.0)/230.0)
+    if factor<0.58:return Rect2()
+    var size:=Vector2(230,64)*factor
+    var y:=safe.end.y-size.y-minf(34.0,safe.size.y*.07)
+    if y<safe.position.y+190.0:return Rect2()
+    return Rect2(Vector2(safe.get_center().x-size.x*.5,y),size)
+
+func ability_rect(safe:Rect2)->Rect2:
+    var visual:=ability_visual_rect(safe)
+    if not visual.has_area():return Rect2()
+    # Reserve the original top controls even on unusually large-density devices.
+    var first_y:=maxf(safe.position.y+160.0,speed_rect(safe).end.y+8.0)
+    if first_y>visual.position.y:return Rect2()
+    var min_hit:=_mobile_min_hit(safe)
+    var width:=minf(safe.size.x,maxf(visual.size.x,min_hit))
+    var height:=minf(safe.end.y-first_y,maxf(visual.size.y,min_hit))
+    var at_y:=clampf(visual.get_center().y-height*.5,first_y,safe.end.y-height)
+    return Rect2(safe.get_center().x-width*.5,at_y,width,height)
+
+func _ability_visible()->bool:
+    return game.mode==game.FALLING and not game.manual_paused and not game.end_confirm_open and not game.menu_open and not collection.opened and not base_view.opened and not game.settings_open() and not game.workshop_open() and is_instance_valid(game.mobile) and not game.mobile.resume_required and not game.mobile.inactive() and not get_tree().paused and game.progression.active()
+
+func ability_target(point:Vector2)->String:
+    if not _ability_visible() or not ability_rect(_safe()).has_point(point):return ""
+    var state:Dictionary=game.ability_status()
+    return "ability" if state.get("ready",false) and state.get("usable",false) and not state.get("active",false) else "blocked"
+
+func ability_icon(tool:String)->Texture2D:
+    if tool=="wood":return ABILITY_HEART
+    if not _ability_icons.has(tool):_ability_icons[tool]=AbilityGlyphs.make(tool)
+    return _ability_icons[tool]
+
+func _ability_text(rect:Rect2,label:String,size:int,color:Color=CREAM)->void:
+    var p:=Vector2(rect.position.x,rect.get_center().y+(HEALTH_FONT.get_ascent(size)-HEALTH_FONT.get_descent(size))*.5)
+    draw_string_outline(HEALTH_FONT,p,label,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,size,3,Color("#151311"))
+    draw_string(HEALTH_FONT,p,label,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,size,color)
+
+func _draw_ability_entry(safe:Rect2)->void:
+    if not _ability_visible():return
+    var visual:=ability_visual_rect(safe)
+    if not visual.has_area() or not ability_rect(safe).has_area():return
+    var state:Dictionary=game.ability_status()
+    if state.is_empty():return
+    var tool:=String(state.tool)
+    var icon:=ability_icon(tool)
+    if not icon:return
+    var n:=int(state.charge)
+    var total:=int(state.required)
+    if total<=0:return
+    var active:=bool(state.active)
+    var ready:=bool(state.ready) and not active
+    var can_use:=ready and bool(state.usable)
+    if n!=_ability_last_charge or total!=_ability_last_total:
+        _ability_last_charge=n;_ability_last_total=total
+        _ability_count_text="%d/%d"%[n,total]
+        _ability_charge_text="Заряд "+_ability_count_text
+    # Match the approved native mock even on high DPI: half-source nine-slice,
+    # 40×40 heart and full-size nonsqueezed glyphs in the same 230×64 box.
+    var scale_v:=Vector2.ONE*(visual.size.x/230.0)
+    draw_set_transform_matrix(Transform2D(0,scale_v*.5,0,visual.position))
+    draw_style_box(_ability_ready_style if can_use else _gear_style,Rect2(0,0,460,128))
+    draw_set_transform_matrix(Transform2D(0,scale_v,0,visual.position))
+    draw_texture_rect(icon,Rect2(14,12,40,40),false)
+    if can_use:
+        _ability_text(Rect2(59,10,158,24),"Активировать",19)
+        _ability_text(Rect2(59,36,158,16),_ability_count_text,14,Color("#c6e7a5"))
+    elif active:
+        _ability_text(Rect2(59,10,158,24),"Действует",19)
+        _ability_text(Rect2(59,36,158,16),"Заряд после эффекта",12,Color("#c6d9ce"))
+    elif ready:
+        # Do not advertise action on full HP or when there is no proper target.
+        var why: String=ABILITY_WAIT.get(tool,"Нет цели")
+        _ability_text(Rect2(59,10,158,23),_ability_charge_text,19)
+        _ability_text(Rect2(59,36,158,16),why,13,Color("#efcf95"))
+    else:
+        _ability_text(Rect2(59,10,158,23),_ability_charge_text,19)
+        metal_progress(Rect2(64,39,148,12),float(n)/float(total))
+    draw_set_transform_matrix(Transform2D.IDENTITY)
+
+# This cue is issued only after simulation accepted a real tap. A tiny copy
+# of the matching icon (not large text or a new dialog) appears beside the
+# tool. No engine RNG, simulation counters, body transform or HP are touched.
+func show_ability_use(tool:String)->void:
+    _ability_fx_tool=tool
+    _ability_fx_token=game.run_token
+    _ability_fx_at=game.active_run_seconds
+    queue_redraw()
+
+func _draw_ability_cue(safe:Rect2,pos:Vector2,hp:Rect2,top:Rect2)->void:
+    if _ability_fx_token!=game.run_token or _ability_fx_at<0.0:return
+    var age:float=game.active_run_seconds-_ability_fx_at
+    if age<0.0 or age>=.46 or not _ability_visible():return
+    var fade:float=1.0-smoothstep(.22,.46,age)
+    var progress:=age/.46
+    var dir:=1 if pos.x<safe.get_center().x else -1
+    var center:=pos+Vector2(dir*(66.0+9.0*progress),12.0-8.0*progress)
+    var bounds:=Rect2(center-Vector2(20,20),Vector2(40,40))
+    if not safe.encloses(bounds) or bounds.intersects(hp) or bounds.intersects(top) or bounds.intersects(ability_visual_rect(safe)):return
+    var tint:Color=AbilityGlyphs.GLOW.get(_ability_fx_tool,CREAM)
+    var sprite:=ability_icon(_ability_fx_tool)
+    if not sprite:return
+    draw_texture_rect(sprite,Rect2((center-Vector2(10,10)).round(),Vector2(20,20)),false,Color(1,1,1,.93*fade))
+    for direction:Vector2 in ABILITY_SPARKS:
+        var p:=(center+direction*(12.0+6.0*progress)).round()
+        draw_rect(Rect2(p,Vector2(2,2)),Color(tint,fade*.9))
 
 func _speed_entry(safe:Rect2)->void:
     var rect:=speed_visual_rect(safe)
@@ -806,7 +973,7 @@ func loot_page_button(direction:int,safe:Rect2)->Rect2:
     var r:=results_layout(safe)
     if not r.pager:return Rect2()
     # Width 80 remains at least 48dp in the 320dp safe-inset fixture.
-    return _result_rect(r,Rect2(100 if direction<0 else 244,r.pager_y,80,72))
+    return _result_rect(r,Rect2(100 if direction<0 else 244,r.pager_y,80,r.pager_height))
 
 func change_loot_page(direction:int)->void:
     if game.mode==game.ENDED:
@@ -832,16 +999,16 @@ func result_footer_content(kind:String,safe:Rect2)->Dictionary:
     var broad:bool=hit.size.x>=r.panel.size.x*.85
     var small:bool=not broad and hit.size.x<r.panel.size.x*.35
     var fit:=minf(hit.size.x/(388.0 if broad else (124.0 if small else 190.0)),hit.size.y/72.0)
-    var visual_size:=Vector2(386 if broad else (122 if small else 188),64 if broad else 58)*fit
+    var visual_size:=Vector2(386 if broad else (122 if small else 188),64 if broad and primary else 58)*fit
     var visual:=Rect2(hit.get_center()-visual_size*.5,visual_size)
-    var caption:="В меню" if endless_menu else String({"restart":"Ещё раз","workshop":"Верстак","menu":"Меню","retry":"Повторить сохранение","base":"На базу","claim":"Награда"}.get(kind,""))
+    var caption:="В меню" if endless_menu else String({"restart":"Ещё раз","workshop":"Верстак","menu":"Меню","retry":"Повторить сохранение","base":"На базу","claim":"Награда","collection":"Коллекция"}.get(kind,""))
     if kind=="workshop" and primary:caption="Создать кирку" if r.guidance.workshop.branch=="craft" else "Улучшить кирку"
     if kind=="claim":caption="К награде · "+String(r.guidance.trial.title)
     var icon_size:=Vector2.ZERO
     if not small and kind=="restart":icon_size=Vector2(46,35)*fit
-    elif not small and kind in ["workshop","base"]:icon_size=Vector2(30,30)*fit
+    elif not small and kind in ["workshop","base","collection","menu"]:icon_size=Vector2(30,30)*fit
     elif kind=="claim":icon_size=Vector2.ONE*38*fit
-    var gap:=maxf(6.0,8.0*fit) if icon_size.x>0 else 0.0
+    var gap:=maxf(6.0,(9.0 if not primary else 8.0)*fit) if icon_size.x>0 else 0.0
     var pad:=maxf(8.0,8.0*fit)
     var max_width:=maxf(1.0,visual.size.x-2.0*pad-icon_size.x-gap)
     var base_fs:=29 if primary and kind in ["restart","workshop","base"] else (20 if kind=="retry" or small else 22)
@@ -856,17 +1023,45 @@ func result_footer_content(kind:String,safe:Rect2)->Dictionary:
     var text_rect:=Rect2(Vector2(icon_rect.end.x+gap,visual.get_center().y-text_height*.5),Vector2(width,text_height))
     return {"visual":visual,"fit":fit,"icon":icon_rect,"text_rect":text_rect,"caption":caption,"font_size":fs,"max_width":max_width,"primary":primary}
 
+func _result_home_pixel(origin:Vector2,px:float,x:int,y:int,w:int,h:int,ink:Color)->void:
+    draw_rect(Rect2(origin+Vector2(x,y)*px,Vector2(w,h)*px),ink)
+func _result_home_icon(center:Vector2,side:float)->void:
+    # Approved 24px silhouette at the same pixel scale as native item art.
+    var px:=side/24.0;var o:=center-Vector2.ONE*side*.5
+    var edge:=Color("#211b19")
+    _result_home_pixel(o,px,4,10,16,13,edge)
+    _result_home_pixel(o,px,5,11,14,10,Color("#9b8871"))
+    for yy in [12,16,19]:
+        for xx in range(5,19):
+            if (xx+yy)%5==0:_result_home_pixel(o,px,xx,yy,2,1,Color("#695c51"))
+    _result_home_pixel(o,px,15,12,4,9,Color("#75614e"))
+    _result_home_pixel(o,px,5,21,14,1,Color("#5d6160"))
+    _result_home_pixel(o,px,6,13,5,5,edge);_result_home_pixel(o,px,7,14,3,3,Color("#e9b65a"));_result_home_pixel(o,px,8,14,1,3,Color("#a3692b"))
+    _result_home_pixel(o,px,12,15,5,8,edge);_result_home_pixel(o,px,13,16,3,6,Color("#aa7037"));_result_home_pixel(o,px,13,16,1,6,Color("#dca95e"));_result_home_pixel(o,px,15,19,1,1,Color("#f4d284"))
+    for y in range(2,12):
+        var span:=y-1;var a:=12-span;var b:=12+span
+        _result_home_pixel(o,px,a,y,b-a+1,1,edge)
+        if span>1:
+            _result_home_pixel(o,px,a+1,y,span-1,1,Color("#c58a43"));_result_home_pixel(o,px,12,y,span,1,Color("#7d4725"))
+            if y%3==0:_result_home_pixel(o,px,a+1,y,span-1,1,Color("#d8a35e"))
+    _result_home_pixel(o,px,1,11,22,2,edge);_result_home_pixel(o,px,2,11,20,1,Color("#98602e"))
+
 func _result_footer_button(kind:String,safe:Rect2)->void:
     var content:=result_footer_content(kind,safe)
     if content.is_empty():return
     var visual:Rect2=content.visual
     _paint_skin(_result_green_style if content.primary else _workshop_style,visual)
     if (content.icon as Rect2).has_area():
-        var icon:Texture2D=WORKSHOP_ICON if kind in ["workshop","base"] else RESULT_MINE
-        if kind=="claim":icon=_result_glyphs.get(game.progression.result_guidance().trial.reward)
-        if icon:draw_texture_rect(icon,content.icon,false)
+        if kind=="collection":collection._icon(self,"collector",content.icon.get_center(),content.icon.size.x)
+        elif kind=="menu":_result_home_icon(content.icon.get_center(),content.icon.size.x+2.0*content.fit)
+        else:
+            var icon:Texture2D=WORKSHOP_ICON if kind in ["workshop","base"] else RESULT_MINE
+            if kind=="claim":icon=_result_glyphs.get(game.progression.result_guidance().trial.reward)
+            if icon:draw_texture_rect(icon,content.icon,false)
     var text_rect:Rect2=content.text_rect
     _result_text(content.caption,text_rect.get_center(),content.font_size,content.max_width)
+    if kind=="collection" and collection.has_notifications(game.progression):
+        collection.draw_notification_dot(self,Vector2(visual.end.x-12*content.fit,visual.position.y+10*content.fit),4.8*content.fit)
 
 func _result_pager(direction:int,safe:Rect2)->void:
     var hit:=loot_page_button(direction,safe)
@@ -1059,7 +1254,7 @@ func _draw_end(safe:Rect2)->void:
     if r.pager:
         _result_pager(-1,safe)
         _result_pager(1,safe)
-        _result_text("%d / %d"%[loot_page+1,loot_page_count()],Vector2(center,panel.position.y+(r.pager_y+36)*v.y),maxi(1,floori(18*fit)),80*fit)
+        _result_text("%d / %d"%[loot_page+1,loot_page_count()],Vector2(center,panel.position.y+(r.pager_y+r.pager_height*.5)*v.y),maxi(1,floori(18*fit)),80*fit)
     if not r.base_goal.is_empty():
         _draw_base_goal(r,fit)
     elif not r.progress.is_empty():
@@ -1079,5 +1274,5 @@ func _draw_end(safe:Rect2)->void:
         if r.retryable:_result_footer_button("retry",safe)
     else:
         _result_footer_button(String(r.guidance.get("primary","restart")),safe)
-        for kind:String in r.guidance.get("secondary",["menu"] if String(game.progression.latest_run.get("world",""))=="endless" else ["workshop","menu"]):
+        for kind:String in r.secondary:
             _result_footer_button(kind,safe)

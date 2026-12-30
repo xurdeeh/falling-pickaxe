@@ -15,7 +15,7 @@ func depth(g,m:int)->void:g.deepest_y=(g.RunLayout.SURFACE_ROW+m)*g.CELL
 func alpha(g)->float:return float(g.call("pressure_notice_alpha")) if g.has_method("pressure_notice_alpha") else 0.0
 func pulse(g)->float:return float(g.call("pressure_notice_scale")) if g.has_method("pressure_notice_scale") else 1.0
 func _resume_tap(g)->void:
-    var down:=InputEventScreenTouch.new();down.index=0;down.position=Vector2(240,650);down.pressed=true
+    var down:=InputEventScreenTouch.new();down.index=0;down.position=g.front.pause_action_rect("continue",g.mobile.safe_area).get_center();down.pressed=true
     g.mobile.handle_event(down,1000)
     var up:=InputEventScreenTouch.new();up.index=0;up.position=down.position;up.pressed=false
     g.mobile.handle_event(up,1080)
@@ -59,8 +59,8 @@ func _run()->void:
     g.mobile.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
     advance(g,100.0);ck(percent(g)==0 and is_equal_approx(left(g),rem),"focus lost hides/freezes")
     g.mobile.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
-    ck(percent(g)==0 and g.mobile.resume_required,"focus alone cannot redisplay")
-    _resume_tap(g);ck(not g.mobile.resume_required and percent(g)==6 and is_equal_approx(left(g),rem),"explicit resume restores remaining")
+    ck(percent(g)==0 and g.manual_paused and paused and not g.mobile.resume_required,"focus alone cannot redisplay")
+    _resume_tap(g);ck(not g.manual_paused and not paused and not g.mobile.resume_required and percent(g)==6 and is_equal_approx(left(g),rem),"explicit resume restores remaining")
     advance(g,2.0);ck(percent(g)==0,"fade completes normally")
     depth(g,256);advance(g,0.0);ck(percent(g)==24 and band(g)==4 and left(g)>1.99,"skipped multiple thresholds coalesce to current cumulative value")
     advance(g,2.0);advance(g,0.0);ck(percent(g)==0,"skipped thresholds not queued/repeated")

@@ -26,12 +26,21 @@ static func canonical_budget(half_units:int)->Variant:
 
 func strike(cell:Vector2i,material:int,power:int,budget:float)->Dictionary:
     if material<0 or material>=HP.size() or power<2 or power>9 or not valid_budget(budget):return {}
+    return _apply_damage(cell,material,power,budget,true)
+
+# Secondary effects share the same damage and paid-wear ledger. There is no
+# direct-contact minimum of two, or first-contact chip floor, for an effect.
+func collateral_strike(cell:Vector2i,material:int,power:int,budget:float)->Dictionary:
+    if material<0 or material>=HP.size() or power<1 or power>9 or not valid_budget(budget):return {}
+    return _apply_damage(cell,material,power,budget,false)
+
+func _apply_damage(cell:Vector2i,material:int,power:int,budget:float,direct:bool)->Dictionary:
     var full:int=HP[material]
     var state:Dictionary=damaged.get(cell,{"hp":full,"budget":canonical_budget(int(budget*2.0)),"paid":0})
     var before:int=state.hp
     if before<=0:return {}
     var damage:=power
-    if before==full and full>=6:damage=mini(damage,full-1)
+    if direct and before==full and full>=6:damage=mini(damage,full-1)
     var remain:=maxi(0,before-damage)
     var half_units:=int(float(state.budget)*2.0)
     var target:=floori(float(half_units*500*(full-remain))/full)

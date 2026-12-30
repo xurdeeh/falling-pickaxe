@@ -48,10 +48,10 @@ func run()->void:
     check(paused and sfx.active_voices()==0 and not sfx.request_break("ore"),"audio stopped and no replay/request on focus loss")
     scene.mobile.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
     check(not paused and sfx.active_voices()==0,"READY recovery leaves silence")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.28","0.5.28 project version")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.29","0.5.29 project version")
     var cfg:=ConfigFile.new()
-    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==36 and cfg.get_value("preset.0.options","version/name")=="0.5.28","Android upgrade code 36")
-    check(not cfg.get_value("preset.0.options","permissions/internet") and not cfg.get_value("preset.0.options","permissions/access_network_state"),"no added network permissions")
+    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==37 and cfg.get_value("preset.0.options","version/name")=="0.5.29","Android upgrade code 37")
+    check(cfg.get_value("preset.0.options","permissions/internet") and not cfg.get_value("preset.0.options","permissions/access_network_state") and cfg.get_value("preset.0.options","permissions/custom_permissions")==PackedStringArray(["android.permission.REQUEST_INSTALL_PACKAGES"]),"network permission confined to release updater, no network state")
     check(ProjectSettings.get_setting("application/run/max_fps")==60 and ProjectSettings.get_setting("physics/common/physics_ticks_per_second")==60,"60 FPS cap and physics unchanged")
     check(FileAccess.file_exists("res://assets/licenses/Material-audio.txt"),"audio-specific distributed CC provenance credit")
     # Private 0.5.5 test build: no visible About or inline credits;

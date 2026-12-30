@@ -30,7 +30,7 @@ func run()->void:
     for k in mapping.size():
         check(scene._impact_kind(k)==mapping[k],"actual material id %d routed to %s"%[k,mapping[k]])
     check(sfx.streams.size()==21,"new 21 approved runtime stems")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.28","new version 0.5.28")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.29","new version 0.5.29")
     check(sfx.has_method("request_hit") and sfx.has_method("request_break"),"distinct material hit and break API")
     if not sfx.has_method("request_hit"):
         scene.sfx.stop_all()

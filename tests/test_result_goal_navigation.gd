@@ -44,6 +44,7 @@ func settled(g,endless:=false)->bool:
     return g.mode==g.ENDED and g.result_summary().saved and not g.progression.active()
 func hit(g,kind:String)->Rect2:return g.front.result_action_rect(kind,g.mobile.safe_area)
 func layout_guard(g,expected:Array,primary:String,label:String)->void:
+    expected=expected.duplicate();expected.append("collection")
     for safe in [Rect2(0,0,480,1040),Rect2(24,60,432,920),Rect2(9,110,462,820)]:
         var r:Dictionary=g.front.results_layout(safe);var hits:Array[Rect2]=[]
         for k in expected:
@@ -51,14 +52,17 @@ func layout_guard(g,expected:Array,primary:String,label:String)->void:
             ck(h.has_area() and safe.grow(.5).encloses(h) and r.panel.grow(.5).encloses(h),label+" safe hit "+k)
             # Primary remains broad; all secondary controls have independent targets.
             if k==primary:ck(h.size.x>=r.panel.size.x*.85,label+" wide primary "+k)
-            else:ck(h.size.x<g.front.result_action_rect(primary,safe).size.x,label+" secondary "+k)
+            elif k=="menu":ck(h.size.x>=r.panel.size.x*.85,label+" distinct full width Menu")
             for previous in hits:ck(not h.intersects(previous),label+" disjoint "+k)
             hits.append(h)
             if safe==Rect2(24,60,432,920):
                 var px:=h.size*Vector2(320,694)/Vector2(480,1040)
                 ck(px.x>=47.99 and px.y>=47.99,label+" 320dp inset target "+k)
             if not c.is_empty():ck(c.visual.grow(.5).encloses(c.text_rect) and (not c.icon.has_area() or not c.icon.intersects(c.text_rect)),label+" visual content "+k)
-        for k in ["workshop","claim","restart","base","menu","retry"]:
+        var menu:Rect2=g.front.result_action_rect("menu",safe)
+        for k in expected:
+            if k!="menu":ck(g.front.result_action_rect(k,safe).end.y<menu.position.y,label+" menu after "+k)
+        for k in ["workshop","claim","restart","base","collection","menu","retry"]:
             if k not in expected:ck(not g.front.result_action_rect(k,safe).has_area(),label+" absent "+k)
 func fund(p,cost:Dictionary)->void:
     for id in cost:p._state.resources[id]=cost[id]

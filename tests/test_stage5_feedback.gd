@@ -88,7 +88,7 @@ func run()->void:
     var permissions:Array[String]=[]
     for key in preset.get_section_keys("preset.0.options"):
         if key.begins_with("permissions/") and typeof(preset.get_value("preset.0.options",key))==TYPE_BOOL and bool(preset.get_value("preset.0.options",key)):permissions.append(key)
-    check(permissions==["permissions/vibrate"] and preset.get_value("preset.0.options","permissions/custom_permissions").is_empty(),"VIBRATE sole true permission, no custom/network perms")
+    check(permissions.has("permissions/vibrate") and permissions.has("permissions/internet") and permissions.size()==2 and preset.get_value("preset.0.options","permissions/custom_permissions")==PackedStringArray(["android.permission.REQUEST_INSTALL_PACKAGES"]),"only VIBRATE, INTERNET and REQUEST_INSTALL_PACKAGES enabled")
     check(not ProjectSettings.get_setting("application/config/quit_on_go_back"),"system Back delegated instead of automatic quit inside dialog")
     check(d.ui("tap") and d.player.stream.resource_path=="res://assets/ui_sfx/tap.wav" and d.player.volume_db==0.0,"accepted tap plays approved waveform unchanged")
     check(d.ui_play_count==1 and h.ui_events==["tap"],"one audio and one tactile tap request")

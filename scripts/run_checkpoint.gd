@@ -2,7 +2,8 @@ extends RefCounted
 # Optional sidecar. A terminal receipt always wins. The bank is never loaded
 # from this file. Only a matching durable reservation can reopen its pause.
 const MAX_BYTES:=524288
-const VERSION:=1
+const VERSION:=2
+const ToolAbility=preload("res://scripts/tool_ability.gd")
 const Layout=preload("res://scripts/run_layout.gd")
 
 static func save(g)->bool:
@@ -25,7 +26,9 @@ static func save(g)->bool:
     var body:=g.pick as RigidBody2D
     var pose:=[body.position.x,body.position.y,body.rotation,body.linear_velocity.x,body.linear_velocity.y,body.angular_velocity,g.deepest_y,g.camera_y,g.previous_speed]
     var counters:=[g.row_offset,g._health_units(),g.wear_percent_remainder,g.bench_count,g.anvil_count,g.special_removed,g.mining_tick,g.next_strike_tick]
-    var data:=JSON.stringify({"version":VERSION,"receipt":receipt,"seed":g.layout_seed,"pose":pose,"counts":counters,"cells":changes,"rng":str(g.rng.state)},"",true,true)
+    var ability:Dictionary=ToolAbility.canonical_snapshot(g.ability.snapshot(),g.active_tool)
+    if ability.is_empty() or not _ability_coherent(ability,receipt,p._total,pose,counters):return false
+    var data:=JSON.stringify({"version":VERSION,"receipt":receipt,"seed":g.layout_seed,"pose":pose,"counts":counters,"cells":changes,"rng":str(g.rng.state),"ability":ability},"",true,true)
     if data.to_utf8_buffer().size()+65>MAX_BYTES or not p._enter_write():return false
     var ok:=_store(p,data)
     p._leave_write()
@@ -58,7 +61,10 @@ static func read(p)->Dictionary:
     var json:=JSON.new()
     if json.parse(raw.substr(65))!=OK:return {}
     var d:Variant=json.data
-    if not d is Dictionary or d.get("version")!=VERSION or not d.get("seed") is String or not d.get("rng") is String or not d.rng.is_valid_int():return {}
+    if not d is Dictionary or not p._int(d.get("version"),1,VERSION) or not d.get("seed") is String or not d.get("rng") is String or not d.rng.is_valid_int():return {}
+    var fields:=["version","receipt","seed","pose","counts","cells","rng"]
+    if d.version==VERSION:fields.append("ability")
+    if not p._keys(d,fields):return {}
     var r:Dictionary=p._canonical_receipt(d.get("receipt"))
     if r.is_empty() or r.before!=p._state or r.pending.finish_reason!="manual":return {}
     var history:Array=p._state.recent_layouts[r.run.world]
@@ -88,9 +94,36 @@ static func read(p)->Dictionary:
     for value in r.tally.values():credit+=int(value)
     if removed!=r.pending.blocks or credit+int(c[5])!=removed:return {}
     if int(c[5])<int(r.pending.tnt) or int(c[3])+int(c[4])>int(c[5])-int(r.pending.tnt):return {}
+    if d.version==1:
+        # An old snapshot cannot contain a bonus receipt or pre-earned charge.
+        if r.version!=1:return {}
+        var empty=ToolAbility.new()
+        empty.reset(r.run.tool)
+        d.ability=empty.snapshot()
+    else:
+        var ability:Dictionary=ToolAbility.canonical_snapshot(d.ability,r.run.tool)
+        if ability.is_empty() or not _ability_coherent(ability,r,credit,d.pose,c):return {}
+        d.ability=ability
     d.chunks=chunks
     d.receipt=r
     return d
+
+# Cross-check the primitive ability state against the remaining physical
+# ledger, reserved tool and actual position. A distant timed target cannot
+# resurrect an unloaded mine cell or trigger a delayed effect in a new run.
+static func _ability_coherent(a:Dictionary,r:Dictionary,credit:int,pose:Array,counts:Array)->bool:
+    if int(a.spent)*int(ToolAbility.COSTS[a.tool])+int(a.charge)>credit:return false
+    var bonus_count:=0
+    for qty in r.get("bonus",{}).values():bonus_count+=int(qty)
+    if a.tool=="gold":
+        if bonus_count>int(a.spent)*6-(int(a.hits) if int(a.phase)==1 else 0):return false
+    elif bonus_count!=0:return false
+    if int(a.phase)==2:
+        var pick_y:=float(pose[1])/60.0+float(counts[0])
+        var pick_x:=float(pose[0])/60.0
+        var max_rows:=24.0 if a.tool=="void" else 8.0
+        if absf(float(a.row)+0.5-pick_y)>max_rows or absf(float(a.x)+0.5-pick_x)>8.0:return false
+    return true
 
 static func restore(g,d:Dictionary)->void:
     var p=g.progression
@@ -103,6 +136,7 @@ static func restore(g,d:Dictionary)->void:
     p._run.seed=d.seed
     p._tally=r.tally
     p._artifact_changes=r.pending.artifacts
+    p._reset_ability_bonus(r.get("bonus",{}))
     p._total=0
     for amount in r.tally.values():p._total+=amount
     g._run_world_override="endless" if r.run.world=="endless" else ""
@@ -138,6 +172,7 @@ static func restore(g,d:Dictionary)->void:
     g.trial_burst=r.pending.burst
     g.trial_healthy=r.pending.healthy
     g._start_trial_notices(p.snapshot())
+    g.ability.restore(d.ability,r.run.tool)
     g.rng.state=int(d.rng)
     g._pressure_notice_band=g._endless_pressure_band()
     g.speed_limit=2 if p._state.tools.diamond.owned else (1 if p._state.tools.iron.owned else 0)
@@ -145,5 +180,5 @@ static func restore(g,d:Dictionary)->void:
     g.mode=g.FALLING
     g.mobile.refresh_safe_area()
     g.restored_pause=true
-    g.pause_run()
+    g._enter_run_pause(false)
     g.front.queue_redraw()

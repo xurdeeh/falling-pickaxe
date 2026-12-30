@@ -5,6 +5,8 @@ var game
 var gesture:=Gesture.new()
 var app_paused:=false
 var focus_lost:=false
+## Pending OS foreground transition from an interrupted live run; never a
+## tap-anywhere resume. Once foreground is complete the ordinary pause remains.
 var resume_required:=false
 var safe_area:Rect2=Layout.LOGICAL
 var presentation_bounds:Rect2=Layout.LOGICAL
@@ -36,6 +38,7 @@ func quarantine_dialog_contacts(held:Dictionary)->void:
 
 func handle_back_request(quit_if_unhandled:bool=true)->bool:
     if not is_instance_valid(game) or inactive():return false
+    if game.has_method("update_modal_back") and game.update_modal_back():return true
     if game.settings_open():
         game.close_settings()
         return true
@@ -92,10 +95,12 @@ func _notification(what:int) -> void:
         gesture.invalidate_active()
     if inactive() and not was_inactive and game.mode==game.FALLING and game.has_method("save_checkpoint"):
         game.save_checkpoint()
-    if inactive() and is_instance_valid(game.sfx):
-        game.sfx.stop_all()
     if inactive() and game.mode==game.FALLING and not game.manual_paused:
         resume_required=true
+        game._enter_run_pause(false)
+    elif inactive() and is_instance_valid(game.sfx):
+        game.sfx.stop_all()
+    if not inactive():resume_required=false
     get_tree().paused=inactive() or resume_required or game.manual_paused
     game.sync_run_speed()
     if is_instance_valid(game.feedback):game.feedback.set_active(not inactive() and not resume_required)
@@ -106,6 +111,9 @@ func inactive() -> bool:
     return app_paused or focus_lost
 
 func _process(delta:float) -> void:
+    # Enter the real menu only after all synchronous navigation has completed
+    # (e.g. result -> Base). Leaving is synchronous in refresh_safe_area.
+    if is_instance_valid(game) and game.has_method("_sync_update_menu"):game._sync_update_menu()
     if is_instance_valid(game) and game.manual_paused and not inactive() and not resume_required and get_tree().paused:
         game.feedback.advance_paused_ui(delta)
     # Android transient navigation bars/cutouts may change without size_changed.
@@ -136,6 +144,7 @@ func _expand_static_ui()->bool:
 
 func refresh_safe_area() -> void:
     if not is_inside_tree():return
+    if is_instance_valid(game) and game.has_method("_sync_update_menu"):game._sync_update_menu(false)
     var metrics:=_physical_metrics()
     var chosen:=Layout.presentation(metrics.window,metrics.safe,float(metrics.density),_expand_static_ui()) if not metrics.is_empty() else {"bounds":Layout.LOGICAL,"safe":Layout.LOGICAL,"min_hit":72.0,"expanded":false}
     var changed:bool=chosen.safe!=safe_area or chosen.bounds!=presentation_bounds or not is_equal_approx(float(chosen.min_hit),min_hit) or bool(chosen.expanded)!=ui_expanded
@@ -179,15 +188,13 @@ func handle_event(event:InputEvent,now:int) -> void:
         return
     if down_mode!=game.mode or down_resuming!=resume_required or down_manual_paused!=game.manual_paused or down_menu_open!=game.menu_open or down_base_open!=game.base_open() or down_end_confirm_open!=game.end_confirm_open:
         return
-    if resume_required:
-        # Resume is deliberately distinct from drop/restart.
-        resume_required=false
-        get_tree().paused=false
-        game.sync_run_speed()
-        game.feedback.set_active(true)
-        game.feedback.ui("resume")
-        game.front.queue_redraw()
-    elif game.manual_paused:
+    if down_target.begins_with("update_") or (game.has_method("update_modal_visible") and game.update_modal_visible()):
+        if down_target==game.tap_target(event.position):game.update_modal_action(down_target)
+        return
+    # Pending foreground state never grants an action, even if a stale native
+    # pointer survived the lifecycle interruption.
+    if resume_required:return
+    if game.manual_paused:
         if down_target!=game.tap_target(event.position):return
         match down_target:
             "pause_continue":game.resume_run()
@@ -207,6 +214,12 @@ func handle_event(event:InputEvent,now:int) -> void:
         match down_target:
             "pause":game.pause_run()
             "speed":game.cycle_speed()
+            "ability":
+                # Both down and up resolved to the same usable target. The
+                # simulation rechecks world/HP/state before spending anything.
+                if game.activate_ability():
+                    game.front.show_ability_use(game.ability_status().tool)
+                    game.feedback.ui("tap")
             "workshop":game.open_workshop()
             "settings","main_settings":game.open_settings()
             "main_play":game.menu_play()
@@ -216,6 +229,7 @@ func handle_event(event:InputEvent,now:int) -> void:
             "ready_menu","result_menu":game.open_main_menu()
             "result_restart":game.press_action()
             "result_claim":game.open_result_trial()
+            "result_collection":game.open_result_collection()
             "result_base":game.open_result_base()
             "result_retry":game.retry_run_save()
             "loot_prev","loot_next":
@@ -244,6 +258,7 @@ func _exit_tree() -> void:
 func _collection_action(action:String)->void:
     gesture.invalidate_active()
     if game.front.collection.action(game,action):
+        if not game.front.collection.opened:game.restore_workshop_from_collection()
         refresh_safe_area()
         game.front.queue_redraw()
         game.feedback.ui("tab")

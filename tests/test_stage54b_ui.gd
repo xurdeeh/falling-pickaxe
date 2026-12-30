@@ -139,7 +139,7 @@ func _main()->void:
         var lock:=ui.get_control("craft_lock")
         check(is_instance_valid(lock) and ui.get_control("craft_action").get_global_rect().encloses(lock.get_global_rect()) and safe.encloses(ui.get_control("craft_action").get_global_rect()),"Lock + CTA inside safe area: "+str(size_))
         ui._select_tab("upgrades")
-        check(safe.encloses(ui.get_control("upgrade_durability").get_global_rect()) and safe.encloses(ui.get_control("upgrade_efficiency").get_global_rect()),"Both upgrade actions inside safe area: "+str(size_))
+        check(is_instance_valid(ui.get_control("locked_upgrade_craft")) and safe.encloses(ui.get_control("locked_upgrade_craft").get_global_rect()) and not is_instance_valid(ui.get_control("upgrade_durability")) and not is_instance_valid(ui.get_control("upgrade_efficiency")),"Unowned recipe shortcut inside safe area: "+str(size_))
     # If reference art is unavailable, the fallback must communicate the
     # same lock and stats; this does not alter any source assets or profile.
     ui._textures[Workshop.R20_SCENE]=null
@@ -149,7 +149,7 @@ func _main()->void:
     check(ui.get_node("SafeCanvas").size==Vector2(480,1040) and is_instance_valid(ui.get_control("craft_lock")) and "Нужна огненно-обсидиановая кирка" in words(ui.get_control("craft_action")),"Fallback: named predecessor lock")
     ui._select_tool("wood")
     ui._select_tab("upgrades")
-    check(words(ui.get_control("upgrade_durability"))=="Максимум" and words(ui.get_control("upgrade_efficiency"))=="Максимум","Fallback: both finished branches at six")
+    check(not is_instance_valid(ui.get_control("upgrade_durability")) and not is_instance_valid(ui.get_control("upgrade_efficiency")) and words(ui.get_control("upgrade_rank_durability"))=="6/6" and words(ui.get_control("upgrade_rank_efficiency"))=="6/6" and words(ui.get_control("max_upgrade_status"))=="Следующая кирка уже создана","Fallback: completed gauges and owned successor status")
     model._state.tools.wood.efficiency_rank=3
     ui.refresh()
     check(words(ui.get_control("upgrade_stat_efficiency"))=="Экономия: 3%","Fallback: same localized percentage")

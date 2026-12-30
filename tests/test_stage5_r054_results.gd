@@ -6,8 +6,9 @@ func check(ok:bool,what:String)->void:
     if not ok:failed+=1;push_error(what)
 func _initialize()->void:call_deferred("_main")
 func footer_spacing(f:Node,safe:Rect2,tag:String)->void:
-    for kind in ["workshop","restart","menu"]:
+    for kind in ["workshop","restart","collection","menu"]:
         var hit:Rect2=f.result_action_rect(kind,safe)
+        if not hit.has_area():check(false,"approved footer action present "+kind+tag);continue
         var content:Dictionary={}
         if f.has_method("result_footer_content"):
             content=f.result_footer_content(kind,safe)
@@ -25,7 +26,7 @@ func footer_spacing(f:Node,safe:Rect2,tag:String)->void:
         if icon.has_area():
             check(visual.encloses(icon) and text.position.x-icon.end.x>=4 and not text.intersects(icon),"actual footer icon/text gap≥4 "+kind+tag)
             check(absf(icon.merge(text).get_center().x-visual.get_center().x)<=1,"actual footer icon and text group centered "+kind+tag)
-        else:check(kind=="menu" and absf(text.get_center().x-visual.get_center().x)<=1,"text-only Menu label centered "+tag)
+        else:check(false,"all approved buttons have native icons "+kind+tag)
 func bank(g:Node,count:int,overflow:bool=false,pending:bool=false)->void:
     var m=g.progression
     m.abort_run()
@@ -63,7 +64,9 @@ func _main()->void:
             for j in range(i):check(not rect.intersects(f.result_slot_rect(j,safe)),"compact slots do not overlap")
         var work:Rect2=f.workshop_rect(safe);var new_run:Rect2=f.result_action_rect("restart",safe)
         var menu:Rect2=f.result_action_rect("menu",safe)
-        for rect in [work,new_run,menu]:check(rect.size.y>=72 and r.panel.encloses(rect),"distinct action target fully inside panel")
+        var collection_hit:Rect2=f.result_action_rect("collection",safe)
+        check(collection_hit.has_area() and collection_hit.size.x==work.size.x and collection_hit.position.y==work.position.y and menu.size.x==new_run.size.x and menu.position.y>collection_hit.end.y,"approved B: Workshop/Collection row, Menu on separate full row")
+        for rect in [work,new_run,collection_hit,menu]:check(rect.size.y>=72 and r.panel.encloses(rect),"distinct action target fully inside panel")
         check(not work.intersects(new_run) and not work.intersects(menu) and not new_run.intersects(menu),"all three result action targets distinct")
         footer_spacing(f,safe," normal")
         footer_spacing(f,Rect2(24,60,432,920)," 320dp inset logical")
@@ -117,7 +120,7 @@ func _main()->void:
         r=f.results_layout(safe)
         check(r.pending and r.pager and not r.overflow and f._loot().size()==17,"actual failed save shows unsaved tally and pending state")
         var retry:Rect2=f.result_action_rect("retry",safe)
-        check(retry.size.y>=72 and not f.result_action_rect("restart",safe).has_area() and not f.result_action_rect("menu",safe).has_area() and game.tap_target(retry.get_center()) in ["result_retry","retry"],"pending exclusive retry, no restart target")
+        check(retry.size.y>=72 and not f.result_action_rect("restart",safe).has_area() and not f.result_action_rect("menu",safe).has_area() and not f.result_action_rect("collection",safe).has_area() and game.tap_target(retry.get_center()) in ["result_retry","retry"],"pending exclusive retry, no restart target")
         check(game.tap_target(f.workshop_rect(safe).get_center())!="workshop","pending denies Workshop")
         var held_profile:Dictionary=game.progression.snapshot();var held_loot:Dictionary=game.progression.get_run_loot()
         var pending_next:Rect2=f.loot_page_button(1,safe)
@@ -135,5 +138,5 @@ func _main()->void:
         for rect in [f.loot_page_button(-1,safe),f.loot_page_button(1,safe),f.result_action_rect("retry",safe)]:
             var px:Vector2=rect.size*Vector2(root.size)/f.get_viewport_rect().size
             check(px.x>=47.99 and px.y>=47.99 and safe.encloses(rect),"320dp inset actual safe results control")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.28","new patch version")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.29","new patch version")
     print("R054 results: %d/%d"%[total-failed,total]);game.sfx.stop_all();game.feedback.set_active(false);game.queue_free();await process_frame;OS.delay_msec(100);await process_frame;quit(1 if failed>0 else 0)

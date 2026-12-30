@@ -9,13 +9,20 @@ func check(ok:bool,what:String)->void:
         failed+=1
         push_error(what)
 func nav_contract(ui:Control,tag:String)->void:
-    var rects:Dictionary={"craft":Rect2(144,1450,58,58),"upgrades":Rect2(416,1456,53,42),"worlds":Rect2(682,1451,53,55)}
+    # User-approved four-column row: preserve exact original icon art,
+    # including Worlds grass; only distribute the hit plates/centers.
+    var rects:Dictionary={"craft":Rect2(108.875,1451,58,58),"upgrades":Rect2(313.125,1459,53,42),"worlds":Rect2(514.875,1452.5,53,55)}
     var sizes:Dictionary={"craft":Vector2(232,232),"upgrades":Vector2(212,168),"worlds":Vector2(212,220)}
     for id in rects:
         var icon:=ui.get_control("nav_icon_"+id) as TextureRect
         var btn:=ui.get_control("tab_"+id) as Button
         check(is_instance_valid(icon) and icon.texture!=null and icon.texture.get_size()==sizes[id] and icon.texture.resource_path=="res://assets/workshop_ui_glyphs/"+id+".png","actual approved HD menu glyph "+id+" "+tag)
         check(is_instance_valid(icon) and is_instance_valid(btn) and Rect2(icon.position,icon.size)==rects[id] and icon.mouse_filter==Control.MOUSE_FILTER_IGNORE and btn.get_global_rect().encloses(icon.get_global_rect()),"exact menu display/touch geometry "+id+" "+tag)
+    var book:=ui.get_control("nav_icon_collection") as TextureRect
+    var book_button:=ui.get_control("tab_collection") as Button
+    var atlas:=book.texture as AtlasTexture if is_instance_valid(book) else null
+    check(atlas!=null and atlas.atlas.resource_path=="res://assets/badges_extra.png" and atlas.region==Rect2(4,330,322,275) and atlas.filter_clip,"same collector book glyph "+tag)
+    check(is_instance_valid(book) and is_instance_valid(book_button) and Rect2(book.position,book.size)==Rect2(710.625,1452.5,65,55) and book_button.get_global_rect().encloses(book.get_global_rect()),"exact fourth-column geometry "+tag)
     var grass:=ui.get_control("nav_icon_worlds") as TextureRect
     if not is_instance_valid(grass) or not grass.texture:
         check(false,"actual Worlds grass icon")

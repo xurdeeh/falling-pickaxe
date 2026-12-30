@@ -137,18 +137,18 @@ func run()->void:
                         check(not g._apply_block_strike(at,2,5),"paused actual transaction rejects damage")
                         check(g.resume_run(),"manual resume exact ongoing run")
                         g.mobile.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
-                        check(paused and g.mobile.resume_required,"actual cracked block foreground loss pauses")
+                        check(paused and g.manual_paused and g.mobile.resume_required,"actual cracked block foreground loss pauses")
                         for n in range(6):await process_frame
                         check(g.block_damage.damaged==snap.damage and g.mining_tick==snap.tick and g.durability==snap.hp and g.wear_remainder==snap.wear,"background freezes damage and fractional wear")
                         g.mobile.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
-                        check(paused and g.mobile.resume_required,"foreground still awaits explicit resume")
+                        check(paused and g.manual_paused and not g.mobile.resume_required,"foreground still awaits explicit pause Continue")
                         var down:=InputEventScreenTouch.new()
-                        down.index=0;down.position=Vector2(240,480);down.pressed=true
+                        down.index=0;down.position=g.front.pause_action_rect("continue",g.mobile.safe_area).get_center();down.pressed=true
                         g.mobile.handle_event(down,1000)
                         var up:=InputEventScreenTouch.new()
                         up.index=0;up.position=down.position;up.pressed=false
                         g.mobile.handle_event(up,1050)
-                        check(not paused and not g.mobile.resume_required and g.block_damage.damaged==snap.damage and g.mining_tick==snap.tick,"explicit foreground resume preserves same crack state")
+                        check(not paused and not g.manual_paused and not g.mobile.resume_required and g.block_damage.damaged==snap.damage and g.mining_tick==snap.tick,"explicit foreground resume preserves same crack state")
                         checked_pause=true
             if g.mode==g.ENDED:break
         var earned:Dictionary=g.progression.get_run_loot() if g.mode==g.FALLING else g.progression.latest_loot

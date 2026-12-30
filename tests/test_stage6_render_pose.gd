@@ -78,12 +78,12 @@ func run()->void:
     var lost_pose:Transform2D=g.pick_face.global_transform;var lost_tick:int=g.mining_tick
     for i in 5:await process_frame
     g.mobile._notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
-    check(g.mobile.resume_required and paused and g.mining_tick==lost_tick and g.pick_face.global_transform==lost_pose,"focus interruption holds both visual and physics pending tap")
+    check(g.manual_paused and not g.mobile.resume_required and paused and g.mining_tick==lost_tick and g.pick_face.global_transform==lost_pose,"focus interruption holds both visual and physics pending tap")
     # Use the actual lifecycle resume handler's valid tap. No direct physics restart.
-    var press:=InputEventScreenTouch.new();press.index=0;press.position=Vector2(220,700);press.pressed=true
+    var press:=InputEventScreenTouch.new();press.index=0;press.position=g.front.pause_action_rect("continue",g.mobile.safe_area).get_center();press.pressed=true
     var release:=InputEventScreenTouch.new();release.index=0;release.position=press.position;release.pressed=false
     g.mobile.handle_event(press,1000);g.mobile.handle_event(release,1100)
-    check(not g.mobile.resume_required and not paused,"real tap resumes after background")
+    check(not g.manual_paused and not g.mobile.resume_required and not paused,"real Continue resumes after background")
     for i in 8:await probe.sampled
     check(g.mining_tick>lost_tick and g.pick_face.global_position.distance_to(g.pick.global_position)<32,"foreground recovery discards stale interpolation history")
     Engine.max_fps=60

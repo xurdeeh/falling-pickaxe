@@ -82,7 +82,7 @@ func _revealed(ui:Control,model,tag:String)->void:
     else:
         check("2980" in ui.get_control("upgrade_stat_durability").text,"base HP revealed "+tag)
         check("9%" in ui.get_control("upgrade_stat_efficiency").text,"base efficiency revealed "+tag)
-        check(ui.get_control("upgrade_durability").disabled and ui.get_control("upgrade_efficiency").disabled,"cannot upgrade unowned "+tag)
+        check(not is_instance_valid(ui.get_control("upgrade_durability")) and not is_instance_valid(ui.get_control("upgrade_efficiency")) and is_instance_valid(ui.get_control("locked_upgrade_craft")) and not ui.get_control("locked_upgrade_craft").disabled,"unowned has only the recipe shortcut "+tag)
 func _main()->void:
     root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
     root.content_scale_size=Vector2i(480,1040)

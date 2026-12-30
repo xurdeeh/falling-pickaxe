@@ -10,7 +10,8 @@ const ENDLESS_TITLE:="Бездонная шахта"
 const BASE_TITLE:="Шахтёрская база"
 const WORKBENCH:=preload("res://assets/workshop_ui_glyphs/craft.png")
 const GEAR:=preload("res://assets/workshop_ui_glyphs/settings_metal.png")
-const BLOCK:=preload("res://assets/workshop_r202_resources/grass.png")
+const COLLECTION_BOOK:=preload("res://assets/badges_extra.png")
+const COLLECTION_SOURCE:=Rect2(4,330,322,275)
 const REFERENCE:=Vector2(880,1787)
 const MIN_HIT:=72.0 # 48dp at the supported 320-wide logical contain layout.
 const CAPTIONS:Dictionary={"play":"Играть","workshop":"Верстак","settings":"Настройки","collection":"Коллекция"}
@@ -131,17 +132,19 @@ static func button_content(canvas,id:String,safe:Rect2,endless_record:int=-1,bas
     var visual:Rect2=l.visuals[id]
     var fit:float=l.fit
     var face:Font=canvas.HEALTH_FONT
-    var tex:Texture2D=PLAY_ICON if id=="play" else (WORKBENCH if id=="workshop" else (BLOCK if id=="collection" else GEAR))
+    var tex:Texture2D=PLAY_ICON if id=="play" else (WORKBENCH if id=="workshop" else (COLLECTION_BOOK if id=="collection" else GEAR))
     var icon_side:float=(60.0 if id=="play" else 48.0)*fit
+    var source:=COLLECTION_SOURCE if id=="collection" else Rect2(Vector2.ZERO,tex.get_size())
+    var icon_height:=icon_side*source.size.y/source.size.x if id=="collection" else icon_side
     var gap:=14.0*fit
     var caption_text:=caption(id)
     var fs:int=canvas._fitting_size(face,caption_text,maxi(1,floori((49.0 if id=="play" else 35.0)*fit)),visual.size.x-50.0*fit-icon_side-gap)
     var tw:=face.get_string_size(caption_text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x
     var left:=visual.get_center().x-(tw+icon_side+gap)*.5
-    var icon:=Rect2(left,visual.get_center().y-icon_side*.5,icon_side,icon_side)
+    var icon:=Rect2(left,visual.get_center().y-icon_height*.5,icon_side,icon_height)
     var th:=face.get_height(fs)
     var text_rect:=Rect2(icon.end.x+gap,visual.get_center().y-th*.5,tw,th)
-    return {"hit":l.hits[id],"visual":visual,"icon":icon,"text_rect":text_rect,"font_size":fs,"caption":caption_text,"texture":tex,"source":Rect2(Vector2.ZERO,tex.get_size()),"max_width":visual.size.x-20.0*fit}
+    return {"hit":l.hits[id],"visual":visual,"icon":icon,"text_rect":text_rect,"font_size":fs,"caption":caption_text,"texture":tex,"source":source,"max_width":visual.size.x-20.0*fit}
 
 static func draw(canvas,safe:Rect2,play_allowed:bool,endless_record:int=-1,base_total:int=-1,min_hit:float=MIN_HIT,bounds:Rect2=Layout.LOGICAL)->void:
     # Preserve the new HD art's aspect ratio. Cover the fixed gameplay
@@ -159,7 +162,9 @@ static func draw(canvas,safe:Rect2,play_allowed:bool,endless_record:int=-1,base_
         var blocked:=id=="play" and not play_allowed
         var style:StyleBoxTexture=canvas._menu_disabled_style if blocked else (canvas._result_green_style if id=="play" else canvas._workshop_style)
         canvas._paint_skin(style,content.visual)
-        canvas.draw_texture_rect(content.texture,content.icon,false,Color(0.65,0.65,0.65,0.8) if blocked else Color.WHITE)
+        var tint:=Color(0.65,0.65,0.65,0.8) if blocked else Color.WHITE
+        if id=="collection":canvas.draw_texture_rect_region(content.texture,content.icon,content.source,tint,false,true)
+        else:canvas.draw_texture_rect(content.texture,content.icon,false,tint)
         canvas._result_text(content.caption,content.text_rect.get_center(),content.font_size,content.max_width,Color("#d0c2ae") if blocked else canvas.CREAM)
         if id in ["endless","base"]:
             canvas._result_text(content.record,content.record_rect.get_center(),content.record_size,content.max_width,Color("#b7cec9"))

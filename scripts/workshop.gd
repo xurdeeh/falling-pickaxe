@@ -20,6 +20,7 @@ const Artifacts:=preload("res://scripts/artifacts.gd")
 const TOOL_IDS := ["wood","stone","copper","iron","gold","diamond","netherite","fire","void","legendary"]
 const WORLD_IDS := ["ordinary","fire","void","temple"]
 const TAB_IDS := ["craft","upgrades","worlds"]
+const NAV_IDS := ["craft","upgrades","worlds","collection"]
 const CREAM := Color("#fbe8c1")
 const MUTED := Color("#b0b4a7")
 const GREEN := Color("#b4db8b")
@@ -45,6 +46,7 @@ var _resource_defs: Dictionary = {}
 var _world_defs: Dictionary = {}
 var _controls: Dictionary = {}
 var _textures: Dictionary = {}
+var _collection_book:AtlasTexture
 var _tabletop_materials:=WorkshopMaterial.new(WorkshopMaterial.PATCH_RECT,"res://assets/workshop_prebaked/legacy","res://assets/workshop_scenes/iron.png")
 var _reference_materials:=WorkshopMaterial.new(R21_HERO_RECT,"res://assets/workshop_prebaked/reference",R20_SCENE)
 var _reference_patch:Texture2D
@@ -64,6 +66,8 @@ var _reference_compact:=false
 var _presentation_expanded:=false
 var _presentation_min_hit:=72.0
 var _notice := ""
+var _max_upgrade_guard_until:=0
+var _max_upgrade_guard_tool:=""
 var _down_id := -1
 var _held: Dictionary = {}
 var _down_pos := Vector2.ZERO
@@ -221,6 +225,7 @@ func _ready() -> void:
     _build()
 
 func configure(next_model: RefCounted, loot: Dictionary = {}, destination:Dictionary={}) -> void:
+    _max_upgrade_guard_until=0;_max_upgrade_guard_tool=""
     model = next_model
     latest_loot = loot.duplicate(true)
     page = 0
@@ -643,7 +648,7 @@ func _button(key: String, caption: String, rect: Rect2, callable: Callable, acce
             var prior_tool:=highlighted_tool
             var prior_page:=page
             callable.call()
-            if key.begins_with("tab_") and active_tab!=prior_tab:
+            if (key.begins_with("tab_") or key in ["max_upgrade_next","locked_upgrade_craft"]) and active_tab!=prior_tab:
                 ui_feedback.emit("tab")
             elif key=="tool_page" and highlighted_tool!=prior_tool:
                 ui_feedback.emit("tab")
@@ -765,6 +770,9 @@ func _emit_intent(action: String, payload: Dictionary) -> void:
     # button somehow remains enabled between model transaction and redraw.
     if not is_instance_valid(model): return
     var id := String(payload.get("tool_id",""))
+    # The craft button overlaps both upgrade-card navigation targets. Ignore
+    # only a quick repeat tap on this newly shown recipe, never normal craft.
+    if action=="craft" and id==_max_upgrade_guard_tool and Time.get_ticks_msec()<_max_upgrade_guard_until:return
     if id=="legendary" and not _legendary_access(model.snapshot()):
         refresh()
         return
@@ -1268,6 +1276,112 @@ func _build_r20_recipe(single_row:bool)->void:
 func _efficiency_caption(resistance:float)->String:
     return "Экономия: %d%%"%int(resistance)
 
+# The completed appearance is view-only. A successor follows the actual
+# recipe predecessor and world gates, not visual toolbar order or funds.
+func _max_upgrade_route(id:String,profile:Dictionary)->Dictionary:
+    var ranks:Dictionary=profile.get("tools",{}).get(id,{})
+    if not bool(ranks.get("owned",false)) or int(ranks.get("durability_rank",0))!=Progression.MAX_RANK or int(ranks.get("efficiency_rank",0))!=Progression.MAX_RANK:
+        return {}
+    for next in _ordered_tool_ids():
+        if String(_tool_defs[next].get("requires",""))!=id:continue
+        if next=="legendary" and not _legendary_access(profile):break
+        if bool(profile.get("tools",{}).get(next,{}).get("owned",false)):
+            return {"status":"Следующая кирка уже создана"}
+        var gate:Dictionary=model.get_craft_requirements(next)
+        if bool(gate.get("world_open",false)):
+            return {"next":next}
+        return {"status":"Откройте следующий мир"}
+    return {"status":"Все улучшения завершены"}
+
+func _max_upgrade_caption(next:String)->String:
+    if next=="legendary":return "К крафту: "+_tool_name(next)
+    var adjective:=String(_tool_defs[next].get("name","")).to_lower()
+    if adjective.ends_with("ая"):return "К крафту "+adjective.trim_suffix("ая")+"ой кирки"
+    return "К крафту следующей кирки"
+
+func _navigate_max_upgrade(current:String,next:String)->void:
+    if active_tab!="upgrades" or highlighted_tool!=current:return
+    var latest:=_max_upgrade_route(current,model.snapshot())
+    if String(latest.get("next",""))!=next:
+        refresh()
+        return
+    # Change preview and tab atomically; the toolbar derives its page from
+    # highlighted_tool. No craft, equip, purchase, or progression intent.
+    highlighted_tool=next
+    _select_tab("craft")
+    _max_upgrade_guard_tool=next
+    _max_upgrade_guard_until=Time.get_ticks_msec()+300
+
+func _max_upgrade_card(panel:Control,id:String,stats:Dictionary,route:Dictionary)->void:
+    for row in range(2):
+        var kind:="durability" if row==0 else "efficiency"
+        var y:=103+row*120
+        var caption:="Прочность" if row==0 else "Эффективность"
+        var value:="Запас: %d"%int(stats.hp) if row==0 else "Экономия %d%%"%int(stats.resistance)
+        _controls["upgrade_title_"+kind]=_label(caption,Rect2(52,y,430,48),38,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+        _controls["upgrade_stat_"+kind]=_label(value,Rect2(473,y,317,48),35,Color("#b7b4af"),HORIZONTAL_ALIGNMENT_RIGHT,panel)
+        var gauge:=ForgeGauge.new()
+        gauge.rank=Progression.MAX_RANK
+        gauge.mouse_filter=Control.MOUSE_FILTER_IGNORE
+        _put(gauge,Rect2(52,y+53,600,52),panel)
+        _controls["upgrade_gauge_"+kind]=gauge
+        _controls["upgrade_rank_"+kind]=_label("%d/%d"%[gauge.rank,Progression.MAX_RANK],Rect2(668,y+53,122,50),38,Color("#b0e65f"),HORIZONTAL_ALIGNMENT_RIGHT,panel)
+    var next:=String(route.get("next",""))
+    if next.is_empty():
+        _controls["max_upgrade_status"]=_label(String(route.get("status","")),Rect2(52,381,738,91),36,MUTED,HORIZONTAL_ALIGNMENT_CENTER,panel)
+        return
+    var cta:=_button("max_upgrade_next","",Rect2(52,381,738,91),func():_navigate_max_upgrade(id,next),false,false,false,panel)
+    for state in ["normal","hover","pressed","disabled"]:
+        cta.add_theme_stylebox_override(state,_r20_style("nav_inactive"))
+    var caption:=_max_upgrade_caption(next)
+    cta.tooltip_text=caption
+    _controls["max_upgrade_next_icon"]=_r20_tool_texture(next,Rect2(27,15,61,61),cta)
+    _controls["max_upgrade_next_caption"]=_label(caption,Rect2(106,0,550,91),36,CREAM,HORIZONTAL_ALIGNMENT_CENTER,cta)
+    _image("res://assets/workshop_r20/glyphs/tool_next.png",Rect2(670,24,36,43),cta,true,true)
+
+
+# An unowned, visible tool has base stats, not purchaseable upgrade rows.
+# The same toolbar preview opens its real recipe without issuing model intent.
+func _navigate_locked_upgrade(id:String)->void:
+    if active_tab!="upgrades" or highlighted_tool!=id or not is_instance_valid(model):return
+    var latest:Dictionary=model.snapshot()
+    if not latest.get("tools",{}).has(id) or bool(latest.tools[id].get("owned",false)) or (id=="legendary" and not _legendary_access(latest)):
+        refresh()
+        return
+    _select_tab("craft")
+    _max_upgrade_guard_tool=id
+    _max_upgrade_guard_until=Time.get_ticks_msec()+300
+
+func _locked_upgrade_card(panel:Control,id:String,stats:Dictionary,reference:bool)->void:
+    var muted:=Color("#b7b4af")
+    var durability:="Запас: %d"%int(stats.get("hp",0))
+    var efficiency:=_efficiency_caption(float(stats.get("resistance",0.0)))
+    if reference:
+        _controls["upgrade_title_durability"]=_label("Прочность",Rect2(41,104,400,58),39,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+        _controls["upgrade_stat_durability"]=_label(durability,Rect2(460,104,340,58),36,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
+        _controls["upgrade_title_efficiency"]=_label("Эффективность",Rect2(41,178,430,58),39,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+        _controls["upgrade_stat_efficiency"]=_label(efficiency,Rect2(460,178,340,58),36,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
+        _stat_rect(panel,Rect2(38,255,766,3),Color("#58595b"))
+    else:
+        _controls["upgrade_title_durability"]=_label("Прочность",Rect2(20,46,224,28),21,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+        _controls["upgrade_stat_durability"]=_label(durability,Rect2(246,46,186,28),19,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
+        _controls["upgrade_title_efficiency"]=_label("Эффективность",Rect2(20,77,224,28),21,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+        _controls["upgrade_stat_efficiency"]=_label(efficiency,Rect2(246,77,186,28),19,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
+        _stat_rect(panel,Rect2(18,111,416,2),Color("#58595b"))
+    var lock:=RecipeLock.new()
+    lock.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    _put(lock,Rect2(192,285,32,36) if reference else Rect2(95,119,32,36),panel)
+    lock.scale=Vector2.ONE*(1.05 if reference else .63)
+    _controls["locked_upgrade_lock"]=lock
+    _controls["locked_upgrade_status"]=_label("Кирка не создана",Rect2(239,271,430,64) if reference else Rect2(123,113,300,33),35 if reference else 19,muted,HORIZONTAL_ALIGNMENT_LEFT,panel)
+    var cta:=_button("locked_upgrade_craft","",Rect2(52,368,738,98) if reference else Rect2(18,146,416,69),func():_navigate_locked_upgrade(id),false,false,false,panel)
+    for state in ["normal","hover","pressed","disabled"]:
+        cta.add_theme_stylebox_override(state,_r20_style("upgrade_enabled"))
+    cta.tooltip_text="Перейти к крафту"
+    _controls["locked_upgrade_caption"]=_label(cta.tooltip_text,Rect2(92,0,554,98) if reference else Rect2(48,0,320,69),42 if reference else 22,CREAM,HORIZONTAL_ALIGNMENT_CENTER,cta)
+    _controls["locked_upgrade_arrow"]=_image("res://assets/workshop_r20/glyphs/tool_next.png",Rect2(662,27,36,43) if reference else Rect2(373,22,22,26),cta,true,true)
+
+
 func _build_r21_upgrades()->void:
     var id:=highlighted_tool
     var top:=699-UPGRADE_LIFT
@@ -1278,9 +1392,15 @@ func _build_r21_upgrades()->void:
         return
     _label(_tool_name(id),Rect2(34,17,774,58),46,CREAM,HORIZONTAL_ALIGNMENT_CENTER,panel)
     _stat_rect(panel,Rect2(38,88,766,3),Color("#58595b"))
-    _controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(38,287,766,3),Color("#58595b"))
     var stats:Dictionary=model.get_tool_stats(id)
-    var owned:=_owned(id)
+    if not _owned(id):
+        _locked_upgrade_card(panel,id,stats,true)
+        return
+    var route:=_max_upgrade_route(id,_state)
+    if not route.is_empty():
+        _max_upgrade_card(panel,id,stats,route)
+        return
+    _controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(38,287,766,3),Color("#58595b"))
     for row in range(2):
         var kind:="durability" if row==0 else "efficiency"
         var y:=top+104+row*195
@@ -1291,7 +1411,7 @@ func _build_r21_upgrades()->void:
         _controls["upgrade_rank_"+kind]=_label("%d/%d"%[rank,Progression.MAX_RANK],Rect2(74+width,y,86,48),38,CREAM)
         var value:="Запас: %d"%int(stats.get("hp",0)) if row==0 else _efficiency_caption(float(stats.get("resistance",0.0)))
         _controls["upgrade_stat_"+kind]=_label(value,Rect2(60,y+49,450,43),33,Color("#b7b4af"),HORIZONTAL_ALIGNMENT_LEFT)
-        var cost:Dictionary=model.get_upgrade_cost(id,kind) if owned else {}
+        var cost:Dictionary=model.get_upgrade_cost(id,kind)
         var ix:=0
         for key in cost:
             var mat:=String(key)
@@ -1305,7 +1425,6 @@ func _build_r21_upgrades()->void:
             var tint:=Color("#b0e65f") if amount>=needed else RECIPE_SHORTAGE
             _controls["upgrade_cost_"+kind+"_"+mat]=_label(MobileLayout.group_integer(amount)+"/"+MobileLayout.group_integer(needed),Rect2(76,2,150,64),42,tint,HORIZONTAL_ALIGNMENT_LEFT,group)
             ix+=1
-        if not owned:_label("Сначала создайте",Rect2(60,y+101,450,64),32,MUTED,HORIZONTAL_ALIGNMENT_LEFT)
         var enabled:bool=model.can_upgrade(id,kind)
         var visual:=Rect2(530,y+34,304,100)
         var hit:=Rect2(530,y+9,304,150)
@@ -1476,20 +1595,58 @@ func _build_r20_inventory(keys:Array[String],single_row:bool)->void:
         _controls["inventory_quantity_"+str(i)]=number
     if keys.is_empty():_r20_text("Пока пусто",440,1338 if single_row else 1281,700,34,MUTED)
 
+# Collection leaves the workshop without changing the three local page IDs.
+# The same native book crop is used on the main menu and collection view.
+func _collection_allowed()->bool:
+    return is_instance_valid(model) and not _profile_blocked() and not model.pending_save() and not model.active()
+
+func _select_nav(id:String)->void:
+    if id=="collection":
+        if _collection_allowed():action_requested.emit("open_collection",{})
+    elif id in TAB_IDS:_select_tab(id)
+
+func _nav_icon(id:String,rect:Rect2,parent:Control=null)->TextureRect:
+    var icon:=_image("res://assets/badges_extra.png" if id=="collection" else "res://assets/workshop_ui_glyphs/"+id+".png",rect,parent,true)
+    if id=="collection":
+        if _collection_book==null:
+            var atlas:=AtlasTexture.new()
+            atlas.atlas=icon.texture
+            atlas.region=Rect2(4,330,322,275)
+            atlas.filter_clip=true
+            _collection_book=atlas
+        icon.texture=_collection_book
+    return icon
+
+class CollectionNavDot extends Control:
+    func _draw()->void:
+        var radius:=size.x*.5-2.0
+        var p:=size*.5
+        draw_circle(p,radius+2.0,Color("#120e09"),true,-1,true)
+        draw_circle(p,radius,Color("#ffce65"),true,-1,true)
+        draw_circle(p+Vector2(-1.5,-1.7),radius*.35,Color("#fff0b5"),true,-1,true)
+
+func _collection_dot(center:Vector2,radius:float)->void:
+    if not is_instance_valid(model):return
+    var notices:Dictionary=model.collection_notifications()
+    if notices.achievements.is_empty() and notices.trials.is_empty():return
+    var dot:=CollectionNavDot.new()
+    dot.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    var half:=Vector2.ONE*(radius+2.0)
+    _controls["collection_notification_dot"]=_put(dot,Rect2(center-half,half*2.0))
+
 func _build_r20_nav()->void:
-    var labels:=["Крафт","Улучшения","Миры"]
-    var rects:=[Rect2(39,1434,265,140),Rect2(307,1434,266,140),Rect2(577,1434,265,140)]
-    var skins:=["nav_active","nav_inactive","nav_worlds"]
-    if active_tab=="upgrades":skins=["nav_inactive","nav_active","nav_worlds"]
-    elif active_tab=="worlds":skins=["nav_inactive","nav_inactive","nav_active"]
-    var glyphs:=[Rect2(144,1450,58,58),Rect2(416,1456,53,42),Rect2(682,1451,53,55)]
-    var fonts:=[35,32,37]
-    var center_x:=[172.0,440.0,711.5]
-    for i in range(3):
-        var id:String=TAB_IDS[i]
-        var r:Rect2=rects[i]
-        _r20_button("tab_"+id,labels[i],r,r,skins[i],func():_select_tab(id),false,fonts[i],Vector2(center_x[i],1526.0))
-        _controls["nav_icon_"+id]=_image("res://assets/workshop_ui_glyphs/"+id+".png",glyphs[i],null,true)
+    var labels:=["Крафт","Улучшения","Миры","Коллекция"]
+    var dimensions:=[Vector2(58,58),Vector2(53,42),Vector2(53,55),Vector2(65,55)]
+    var fonts:=[32,26,34,26]
+    for i in NAV_IDS.size():
+        var id:String=NAV_IDS[i]
+        var r:=Rect2(39.0+i*201.75,1434,197.75,140)
+        var skin:="nav_active" if id==active_tab else ("nav_worlds" if id=="worlds" else "nav_inactive")
+        _r20_button("tab_"+id,labels[i],r,r,skin,func():_select_nav(id),id=="collection" and not _collection_allowed(),fonts[i],Vector2(r.get_center().x,1526))
+        var d:Vector2=dimensions[i]
+        var glyph_rect:=Rect2(Vector2(r.get_center().x-d.x*.5,1451.0+(58.0-d.y)*.5),d)
+        _controls["nav_icon_"+id]=_nav_icon(id,glyph_rect)
+        if id=="collection":_collection_dot(r.end-Vector2(22,r.size.y-18),11.0)
     var blocked:bool=_profile_blocked() or not model.can_equip(String(_state.selected_tool))
     var play:=_r20_button("play","",Rect2(79,1586,720,161),Rect2(79,1586,720,161),"mine",func():play_requested.emit(),blocked)
     play.tooltip_text="В шахту"
@@ -1678,8 +1835,26 @@ func _build_upgrades()->void:
         _controls["upgrade_panel"]=panel
         _secret_card(panel,true,false)
         return
-    _label(_tool_name(tool_id),Rect2(28,6,396,36),29,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel).add_theme_font_override("font",_title_font())
     var stats:Dictionary=model.get_tool_stats(tool_id)
+    if not _owned(tool_id):
+        _controls["upgrade_panel"]=panel
+        _label(_tool_name(tool_id),Rect2(28,6,396,36),29,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel).add_theme_font_override("font",_title_font())
+        _locked_upgrade_card(panel,tool_id,stats,false)
+        return
+    var route:=_max_upgrade_route(tool_id,_state)
+    if not route.is_empty():
+        _controls["upgrade_panel"]=panel
+        var card:=Control.new()
+        card.mouse_filter=Control.MOUSE_FILTER_IGNORE
+        card.size=Vector2(842,502)
+        var fit:=minf(panel.size.x/card.size.x,panel.size.y/card.size.y)
+        _put(card,Rect2((panel.size-card.size*fit)*.5,card.size),panel)
+        card.scale=Vector2.ONE*fit
+        _label(_tool_name(tool_id),Rect2(34,17,774,58),46,CREAM,HORIZONTAL_ALIGNMENT_CENTER,card)
+        _stat_rect(card,Rect2(38,88,766,3),Color("#58595b"))
+        _max_upgrade_card(card,tool_id,stats,route)
+        return
+    _label(_tool_name(tool_id),Rect2(28,6,396,36),29,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel).add_theme_font_override("font",_title_font())
     var yy:=45
     for kind in ["durability","efficiency"]:
         var rank:=int(stats.get(kind+"_rank",0))
@@ -1687,7 +1862,7 @@ func _build_upgrades()->void:
         _label("%s  %d/%d"%[title,rank,Progression.MAX_RANK],Rect2(22,yy,242,23),21,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
         var value:="Запас: %d"%int(stats.get("hp",0)) if kind=="durability" else _efficiency_caption(float(stats.get("resistance",0.0)))
         _controls["upgrade_stat_"+kind]=_label(value,Rect2(22,yy+22,242,19),17,MUTED,HORIZONTAL_ALIGNMENT_LEFT,panel)
-        var cost:Dictionary=model.get_upgrade_cost(tool_id,kind) if _owned(tool_id) else {}
+        var cost:Dictionary=model.get_upgrade_cost(tool_id,kind)
         var ix:=0
         var cost_w:=floorf(242.0/maxi(1,cost.size()))
         for id in cost:
@@ -1696,8 +1871,6 @@ func _build_upgrades()->void:
             var cost_label:=_label("%d/%d"%[_have(String(id)),int(cost[id])],Rect2(x+29,yy+42,cost_w-32,26),18,RECIPE_ENOUGH if _have(String(id))>=int(cost[id]) else RECIPE_SHORTAGE,HORIZONTAL_ALIGNMENT_LEFT,panel)
             _controls["upgrade_cost_"+kind+"_"+String(id)]=cost_label
             ix+=1
-        if not _owned(tool_id):
-            _label("Сначала создайте",Rect2(17,yy+43,242,22),15,MUTED,HORIZONTAL_ALIGNMENT_LEFT,panel)
         var allowed:bool=model.can_upgrade(tool_id,kind)
         _button("upgrade_"+kind,"Максимум" if rank>=Progression.MAX_RANK else "Улучшить",Rect2(270,yy,165,72),func():
             _emit_intent("upgrade",{"tool_id":tool_id,"kind":kind})
@@ -1831,19 +2004,19 @@ func _build_inventory()->void:
         _label("Пока пусто",Rect2(9,base_y+cell/2,434,51),21,MUTED,HORIZONTAL_ALIGNMENT_CENTER,group)
 
 func _build_nav()->void:
-    var labels:=["Крафт","Улучшения","Миры"]
-    for i in range(3):
-        var id:String=TAB_IDS[i]
+    var labels:=["Крафт","Улучшения","Миры","Коллекция"]
+    var fonts:=[19,15,20,15]
+    for i in NAV_IDS.size():
+        var id:String=NAV_IDS[i]
         var active:=id==active_tab
-        var b:=_button("tab_"+id,labels[i],Rect2(22+i*148,835,140,80),func():_select_tab(id),active,false,active,null,22)
-        # Contain boxes follow measured alpha footprint of each exact
-        # approved glyph, never changing source art or button hit targets.
-        var glyph_size:float={"craft":33.0,"upgrades":31.0,"worlds":32.0}[id]
-        var glyph_rect:=Rect2((b.size.x-glyph_size)*.5,9,glyph_size,glyph_size)
-        var glyph_path:="res://assets/workshop_ui_glyphs/"+id+".png"
-        var shadow:=_image(glyph_path,Rect2(glyph_rect.position+Vector2(0,1),glyph_rect.size),b,true)
+        var r:=Rect2(22+i*110,835,106,80)
+        var b:=_button("tab_"+id,labels[i],r,func():_select_nav(id),active,id=="collection" and not _collection_allowed(),active,null,fonts[i])
+        var d:Vector2={"craft":Vector2(33,33),"upgrades":Vector2(31,31),"worlds":Vector2(32,32),"collection":Vector2(37,32)}[id]
+        var glyph_rect:=Rect2(Vector2((b.size.x-d.x)*.5,9),d)
+        var shadow:=_nav_icon(id,Rect2(glyph_rect.position+Vector2(0,1),glyph_rect.size),b)
         shadow.modulate=Color(0,0,0,.35)
-        _controls["nav_icon_"+id]=_image(glyph_path,glyph_rect,b,true)
+        _controls["nav_icon_"+id]=_nav_icon(id,glyph_rect,b)
+        if id=="collection":_collection_dot(r.end-Vector2(11,r.size.y-10),6.0)
     var blocked:bool=_profile_blocked() or not model.can_equip(String(_state.get("selected_tool","")))
     var play:=_button("play","",Rect2(43,924,394,94),func():play_requested.emit(),true,blocked,false,null,30)
     play.tooltip_text="В шахту"

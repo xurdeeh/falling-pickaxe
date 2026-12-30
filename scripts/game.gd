@@ -67,6 +67,8 @@ const DECORATIONS := [
     {"x":2,"y":2,"name":"grass_tuft_1","width":49,"height":39,"crop":Rect2(2,14,60,50)},
     {"x":7,"y":5,"name":"flower_tuft","width":57,"height":42,"crop":Rect2(2,29,60,35)}
 ]
+const ToolAbility:=preload("res://scripts/tool_ability.gd")
+var ability:=ToolAbility.new()
 const BlockDurability := preload("res://scripts/block_durability.gd")
 const BLOCK_HP := BlockDurability.HP
 const STRIKE_TICKS := 9
@@ -87,6 +89,7 @@ const STREAM_MARGIN:=2
 const REBASE_ROWS:=256
 const Workshop := preload("res://scripts/workshop.gd")
 var workshop:Control
+var _collection_from_workshop:=false
 var settings:Control
 var feedback:Node
 var feedback_preferences
@@ -263,6 +266,70 @@ func _exit_tree()->void:
 # Scene-level construction seam: one authoritative progression instance,
 # created once before any preview/recovery UI. Specialized test scenes can
 # override the factory without a second profile read or receipt settlement.
+# The service is scene-owned and the Android worker is process-owned. Never
+# start a network check until checkpoint/receipt handling and UI setup finish.
+var updater:Node
+var _updater_menu_visible:=false
+var _updater_action_key:=""
+
+func _create_updater()->Node:
+    return preload("res://scripts/game_updater.gd").new()
+
+func _update_menu_context()->bool:
+    return menu_open and mode==READY and not manual_paused and not end_confirm_open and is_instance_valid(mobile) and is_instance_valid(front) and not mobile.inactive() and not mobile.resume_required and not get_tree().paused and not progression.active() and not progression.pending_save() and not progression.profile_blocked() and not workshop_open() and not settings_open() and not base_open() and not front.collection.opened
+
+func _sync_update_menu(allow_enter:bool=true)->void:
+    if not is_instance_valid(updater):return
+    var safe:=_update_menu_context()
+    if safe==_updater_menu_visible or (safe and not allow_enter):return
+    _updater_menu_visible=safe
+    mobile.gesture.invalidate_active()
+    updater.set_menu_visible(safe)
+    front.queue_redraw()
+
+func _on_updater_changed()->void:
+    if not is_instance_valid(updater):return
+    var data:Dictionary=updater.snapshot()
+    # Progress bytes may change several times during a valid held Cancel tap.
+    # Only a new action context invalidates the physical cohort, never clears it.
+    var state:=String(data.get("state",""))
+    var key:=state+":"+String(data.get("version","")) if is_instance_valid(front) and front.update_dialog.visible(state) else ""
+    if key!=_updater_action_key:
+        _updater_action_key=key
+        if _updater_menu_visible and is_instance_valid(mobile):mobile.gesture.invalidate_active()
+    if is_instance_valid(front):front.queue_redraw()
+
+func update_modal_snapshot()->Dictionary:
+    if not is_instance_valid(updater) or not _updater_menu_visible or not _update_menu_context():return {}
+    var data:Dictionary=updater.snapshot()
+    return data if front.update_dialog.visible(String(data.get("state",""))) else {}
+
+func update_modal_visible()->bool:
+    return not update_modal_snapshot().is_empty()
+
+# Input is already gesture-validated. Revalidate the action against the live
+# dialog rather than ever falling through to Play, including Android Back.
+func update_modal_action(action:String)->bool:
+    var data:=update_modal_snapshot()
+    if data.is_empty():return false
+    if action=="update_blocked":return true
+    var valid:bool=action==front.update_dialog.back_action(data)
+    for button in front.update_dialog.layout(mobile.safe_area,data).buttons:
+        if button.action==action:valid=true
+    if not valid:return true
+    mobile.gesture.invalidate_active()
+    match action:
+        "update_download":updater.request_download()
+        "update_cancel":updater.cancel_download()
+        "update_dismiss":updater.dismiss()
+        "update_install","update_permission":updater.request_install()
+    return true
+
+func update_modal_back()->bool:
+    var data:=update_modal_snapshot()
+    if data.is_empty():return false
+    return update_modal_action(front.update_dialog.back_action(data))
+
 func _create_progression()->RefCounted:
     return Progression.new(progress_path)
 
@@ -367,6 +434,11 @@ func _ready() -> void:
         _checkpoint_at=active_run_seconds
     elif "--demo" in OS.get_cmdline_user_args():
         menu_open=false;mobile.refresh_safe_area();demo_delay = 0.65
+    updater=_create_updater()
+    updater.name="GameUpdater"
+    updater.changed.connect(_on_updater_changed)
+    add_child(updater)
+    _on_updater_changed()
 
 func _load_texture(path:String)->Texture2D:
     if ResourceLoader.exists(path):return load(path)
@@ -482,6 +554,7 @@ func _build_ready_preview(recovered_seed:String="")->void:
     var profile:Dictionary=progression.snapshot()
     active_world=String(profile.selected_world) if _run_world_override.is_empty() else _run_world_override
     active_tool=profile.selected_tool
+    ability.reset(active_tool)
     section=progression.current_section() if _run_world_override.is_empty() else int(profile.completed_runs[active_world])%4
     var stats:Dictionary=progression.get_tool_stats(active_tool)
     _capture_base_run_levels()
@@ -809,6 +882,7 @@ func base_open()->bool:
     return is_instance_valid(front) and front.get("base_view")!=null and front.base_view.opened
 
 func open_base()->bool:
+    if update_modal_visible():return false
     if not menu_open or mode!=READY or progression.active() or progression.pending_save() or progression.profile_blocked() or not progression.base_unlocked():return false
     if base_open() or workshop_open() or settings_open() or front.collection.opened or mobile.inactive() or mobile.resume_required:return false
     if get_tree().paused:return false
@@ -863,6 +937,17 @@ func open_result_trial()->bool:
     front.queue_redraw()
     return true
 
+# General Collection shortcut is an overlay of the current settled result.
+# No reset, re-open Workshop, settlement or reward operation.
+func open_result_collection()->bool:
+    if not _result_overlay_allowed() or update_modal_visible() or not front.result_action_rect("collection",mobile.safe_area).has_area():return false
+    if not front.collection.action(self,"main_collection"):return false
+    mobile.gesture.invalidate_active()
+    mobile.refresh_safe_area()
+    feedback.ui("open")
+    front.queue_redraw()
+    return true
+
 func _result_overlay_allowed()->bool:
     return mode==ENDED and not menu_open and not progression.pending_save() and not progression.active() and not progression.profile_blocked() and not workshop_open() and not settings_open() and not base_open() and not front.collection.opened and not mobile.inactive() and not mobile.resume_required and not get_tree().paused
 
@@ -875,12 +960,14 @@ func _apply_feedback_preferences()->void:
     feedback.set_preferences(bool(prefs.sound),bool(prefs.vibration))
 
 func open_settings()->bool:
+    if update_modal_visible():return false
     if base_open() or end_confirm_open or (mode!=READY and not (mode==FALLING and manual_paused)) or workshop_open() or settings_open() or not is_instance_valid(settings) or mobile.inactive() or mobile.resume_required:return false
     var prefs:Dictionary=feedback_preferences.snapshot()
     settings.configure(bool(prefs.sound),bool(prefs.vibration))
     settings.set_notice("")
     settings.set_safe_area(mobile.safe_area)
     settings.show()
+    _sync_update_menu(false)
     run_start_error=""
     mobile.gesture.invalidate_active()
     feedback.ui("settings")
@@ -908,13 +995,19 @@ func _change_feedback_preference(kind:String,enabled:bool)->void:
 # pickaxe state individually. Tree pause stops physics, FX and game clocks.
 func pause_run()->bool:
     if mode!=FALLING or menu_open or manual_paused or end_confirm_open or settings_open() or workshop_open() or mobile.inactive() or mobile.resume_required:return false
+    return _enter_run_pause(true)
+
+# OS interruptions and checkpoint restore share the same pause UI and frozen
+# state, without playing a user-interface open sound/haptic in the background.
+func _enter_run_pause(with_feedback:bool=false)->bool:
+    if mode!=FALLING or manual_paused:return false
     manual_paused=true
     mobile.gesture.invalidate_active()
     sfx.stop_all()
     feedback.set_manual_paused(true)
     get_tree().paused=true
     _restore_clock()
-    feedback.ui("open")
+    if with_feedback:feedback.ui("open")
     front.queue_redraw()
     return true
 
@@ -940,6 +1033,7 @@ func menu_endless()->bool:
     return _enter_mine("endless")
 
 func _enter_mine(world_override:String)->bool:
+    if update_modal_visible():return false
     if not menu_open or mode!=READY or progression.profile_blocked() or progression.active() or settings_open() or workshop_open() or mobile.inactive() or mobile.resume_required:return false
     if front.collection.opened or base_open():return false
     if _run_world_override!=world_override:
@@ -1016,6 +1110,8 @@ func result_summary()->Dictionary:
 func tap_target(point:Vector2)->String:
     if settings_open() or workshop_open() or not is_instance_valid(front):return "blocked"
     var safe:Rect2=mobile.safe_area if is_instance_valid(mobile) else Rect2(0,0,480,1040)
+    var update:=update_modal_snapshot()
+    if not update.is_empty():return front.update_dialog.target(safe,point,update)
     if base_open():
         var action:String=front.base_view.target(point,safe)
         return action if action.begins_with("base_") else "blocked"
@@ -1040,6 +1136,9 @@ func tap_target(point:Vector2)->String:
             return "blocked"
         if is_instance_valid(mobile) and not mobile.resume_required and front.pause_rect(safe).has_point(point):return "pause"
         if speed_limit>0 and not mobile.resume_required and front.speed_rect(safe).has_point(point):return "speed"
+        if front.has_method("ability_target"):
+            var action:String=front.ability_target(point)
+            if not action.is_empty():return action
         return "play"
     if mode==ENDED:
         # Read-only pages can inspect all held loot while a terminal write is
@@ -1052,6 +1151,7 @@ func tap_target(point:Vector2)->String:
             return "blocked"
         if front.result_action_rect("workshop",safe).has_point(point):return "workshop"
         if front.result_action_rect("claim",safe).has_point(point):return "result_claim"
+        if front.result_action_rect("collection",safe).has_point(point):return "result_collection"
         if front.result_action_rect("base",safe).has_point(point):return "result_base"
         if front.result_action_rect("restart",safe).has_point(point):return "result_restart"
         if front.result_action_rect("menu",safe).has_point(point):return "result_menu"
@@ -1063,6 +1163,7 @@ func tap_target(point:Vector2)->String:
     return "play"
 
 func open_workshop()->bool:
+    if update_modal_visible():return false
     if base_open() or front.collection.opened or mode==FALLING or progression.active() or workshop_open() or settings_open() or not is_instance_valid(workshop) or (is_instance_valid(mobile) and (mobile.inactive() or mobile.resume_required)):return false
     var credited:Dictionary=progression.latest_loot.duplicate(true)
     for id in progression.latest_run.get("overflow",{}):
@@ -1079,6 +1180,31 @@ func open_workshop()->bool:
         if is_instance_valid(button):button.grab_focus()
     mobile.gesture.invalidate_active()
     feedback.ui("open")
+    return true
+
+# Hide, rather than close/reconfigure, the workshop: preserve selected page,
+# tool, inventory and the original underlying menu/result/ready screen.
+func open_workshop_collection()->bool:
+    if not workshop_open() or _collection_from_workshop or update_modal_visible() or mode==FALLING or manual_paused or end_confirm_open or get_tree().paused or mobile.inactive() or mobile.resume_required or progression.pending_save() or progression.profile_blocked() or progression.active() or settings_open() or base_open() or front.collection.opened:return false
+    if not front.collection.action(self,"main_collection"):return false
+    _collection_from_workshop=true
+    mobile.quarantine_dialog_contacts(workshop.held_contacts())
+    workshop.hide()
+    mobile.refresh_safe_area()
+    front.queue_redraw()
+    feedback.ui("open")
+    return true
+
+func restore_workshop_from_collection()->bool:
+    if not _collection_from_workshop or front.collection.opened:return false
+    _collection_from_workshop=false
+    mobile.gesture.invalidate_active()
+    # Claiming a reward may change visible quantities/dots; refresh only
+    # the projection, never call configure() which resets view selection.
+    workshop.refresh()
+    workshop.show()
+    mobile.refresh_safe_area()
+    front.queue_redraw()
     return true
 
 func close_workshop(with_feedback:bool=true)->void:
@@ -1103,6 +1229,9 @@ func _workshop_view_feedback(kind:String)->void:
 
 func _workshop_action(action:String,payload:Dictionary)->void:
     if not workshop_open() or mode==FALLING or mobile.inactive() or mobile.resume_required:return
+    if action=="open_collection":
+        open_workshop_collection()
+        return
     var id:String=String(payload.get("tool_id",""))
     var before:Dictionary=progression.snapshot()
     var ok:=false
@@ -1154,6 +1283,7 @@ func drop() -> void:
     original_max_hp=max_durability;original_resistance=run_resistance;original_power=run_power
     original_durability_rank=int(run.durability_rank);original_efficiency_rank=int(run.efficiency_rank)
     run_token=int(run.token)
+    ability.reset(active_tool)
     var profile:Dictionary=progression.snapshot()
     run_best_m=int(profile.best_depth[run.world])
     _start_trial_notices(profile)
@@ -1251,7 +1381,140 @@ func _activate_buff(kind:int)->void:
             _bench_feedback_left=BUFF_FEEDBACK_SECONDS
             if is_instance_valid(pick_face):pick_face.set_buff_glow(1.0)
 
-func break_cluster(cell: Vector2i,activate_buff:bool=false) -> int:
+# The active slot is run-local and never follows a temporary workbench upgrade.
+const ABILITY_OFFSETS:=[Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP]
+const ABILITY_RARE:=[GOLD,LAPIS,EMERALD,DIAMOND,AMETHYST,FIRE_ORE,VOID_CRYSTAL,47,49]
+
+func _ability_context()->bool:
+    return mode==FALLING and not menu_open and not manual_paused and not restored_pause and not end_confirm_open and not get_tree().paused and not workshop_open() and not settings_open() and not base_open() and not front.collection.opened and is_instance_valid(mobile) and not mobile.inactive() and not mobile.resume_required and progression.active() and run_token==progression.active_token() and not progression.pending_save() and ability.tool==active_tool and _health_units()>0
+
+func _ability_pick_cell()->Vector2i:
+    return Vector2i(floori(pick.position.x/CELL),floori(pick.position.y/CELL)+row_offset)
+
+func _ability_ordinary(cell:Vector2i)->bool:
+    if not tiles.has(cell) or journal.destroyed(cell):return false
+    var k:int=tiles[cell]
+    # The collectible temple rune has its own area effect; it is never an
+    # area target itself. Ordinary direct contact with it still works.
+    if k==RunLayout.RUNE or k==TNT or is_run_buff(k):return false
+    var body:StaticBody2D=colliders.get(cell) as StaticBody2D
+    return is_instance_valid(body) and not body.is_queued_for_deletion() and body.get_parent()==collider_root and body.get_meta(&"cell",ToolAbility.NO_CELL)==cell and Progression.Defs.is_collectible(TERRAIN_ART[k])
+
+func _weak_ability_cell(c:Vector2i)->bool:
+    return _ability_ordinary(c) and block_hp_remaining(c)<=6
+
+func _ability_fire_available()->bool:
+    var origin:=_ability_pick_cell()
+    for off:Vector2i in ABILITY_OFFSETS:
+        if _weak_ability_cell(origin+off):return true
+    return false
+
+func _ability_ore()->Vector2i:
+    var base:=_ability_pick_cell()
+    var best:=ToolAbility.NO_CELL
+    var best_distance:=float(9*CELL*CELL)+0.01
+    var safe:Rect2=mobile.safe_area
+    # At most 7 columns by 4 rows; no global sort, no walk over loaded chunks.
+    for row in range(base.y,base.y+4):
+        for x in range(maxi(0,base.x-3),mini(COLS,base.x+4)):
+            var c:=Vector2i(x,row)
+            if int(tiles.get(c,-1)) not in ABILITY_RARE or not _ability_ordinary(c):continue
+            var center:=cell_to_local(c)+Vector2.ONE*(CELL*0.5)
+            var relative:Vector2=center-pick.position
+            if relative.y<=0.0 or not safe.has_point(Vector2(center.x,center.y-visual_camera_y())):continue
+            var d:=relative.length_squared()
+            if d<=9*CELL*CELL and d<best_distance:
+                best_distance=d;best=c
+    return best
+
+func _ability_condition()->bool:
+    match ability.tool:
+        "wood":return _health_units()<max_durability*BlockDurability.WEAR_SCALE
+        "fire":return _ability_fire_available()
+        "void":return _ability_ore()!=ToolAbility.NO_CELL
+    return true
+
+func ability_status()->Dictionary:
+    var ready:=ability.ready()
+    return {"tool":ability.tool,"charge":ability.charge,"required":ability.required(),"ready":ready,
+        "active":ability.active(),"usable":ready and _ability_context() and _ability_condition()}
+
+func activate_ability()->bool:
+    if not ability.ready() or not _ability_context():return false
+    var target:=ToolAbility.NO_CELL
+    if ability.tool=="void":
+        target=_ability_ore()
+        if target==ToolAbility.NO_CELL:return false
+    elif not _ability_condition():return false
+    if not ability.begin(target):return false
+    match ability.tool:
+        "wood":_set_health_units(_health_units()+max_durability*BlockDurability.WEAR_SCALE*8/100)
+        "fire":
+            var center:=_ability_pick_cell()
+            var left:=3
+            for off:Vector2i in ABILITY_OFFSETS:
+                var c:=center+off
+                if _weak_ability_cell(c) and _ability_damage(c,block_hp_remaining(c)):
+                    left-=1
+                    if left==0:break
+    front.queue_redraw()
+    return true
+
+func _ability_damage(cell:Vector2i,amount:int)->bool:
+    if not _ability_ordinary(cell) or amount<1:return false
+    var material:int=tiles[cell]
+    # Share actual HP, first-hit budget and paid history. Effect attribution
+    # pays no additional tool wear; later physical hits pay their own damage.
+    var result:Dictionary=block_damage.collateral_strike(cell,material,amount,_strike_budget(material,14))
+    if result.is_empty():return false
+    if result.broken:
+        break_cluster(cell,false,false,false)
+    else:
+        journal.save_damage(cell,block_damage.damaged[cell])
+        _spawn_chips(cell,terrain_texture(cell),1)
+        queue_redraw()
+    return true
+
+func _ability_wave(cell:Vector2i,limit:int)->void:
+    for off:Vector2i in ABILITY_OFFSETS:
+        if _ability_damage(cell+off,2):
+            limit-=1
+            if limit==0:break
+
+func _step_ability()->void:
+    if ability.phase!=ToolAbility.TIMED or not _ability_context():return
+    if ability.tool=="void":
+        var target:=ability.anchor
+        if not _ability_ordinary(target) or int(tiles[target]) not in ABILITY_RARE:
+            ability.clear_effect();return
+        var center:=cell_to_local(target)+Vector2.ONE*(CELL*0.5)
+        if center.y<=pick.position.y:ability.clear_effect();return
+        var dx:=center.x-pick.position.x
+        var before:=pick.linear_velocity.x
+        # Never change y, rotation or contact impulses. If the solver already
+        # exceeds the cap, don't hard-clamp it (that would exceed this budget).
+        var allowed:=maxf(0.0,193.0-signf(dx)*before)
+        var next:=before+signf(dx)*minf(minf(absf(dx),ToolAbility.PULL_STEP),allowed)
+        if absf(next)<=193.0 and next!=before:pick.linear_velocity.x=next
+    ability.ticks-=1
+    if ability.ticks>0:return
+    var cell:=ability.anchor
+    var p:=ability.power
+    var echo:=ability.tool=="legendary"
+    ability.clear_effect()
+    if echo:
+        # Original cell may have broken/moved out of the window. Never recreate
+        # it. Neighbours are resolved independently against the live journal.
+        _ability_damage(cell,maxi(1,p/2))
+        _ability_wave(cell,4)
+
+func _on_primary_collected(id:String)->void:
+    if ability.phase==ToolAbility.ARMED and ability.tool=="gold":
+        progression.record_ability_bonus(id,run_token)
+        ability.use_hit()
+    else:ability.earn_block()
+
+func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,allow_chain:bool=true) -> int:
     if not tiles.has(cell):return 0
     var kind:int=tiles[cell]
     if is_run_buff(kind):
@@ -1287,10 +1550,11 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false) -> int:
             elif p==cell:_activate_buff(k)
         else:
             if exploded:burst_types[k]=true
-            progression.record_block(TERRAIN_ART[k],run_token,p.y-RunLayout.SURFACE_ROW)
+            var credited:bool=progression.record_block(TERRAIN_ART[k],run_token,p.y-RunLayout.SURFACE_ROW)
+            if direct and p==cell and credited:_on_primary_collected(TERRAIN_ART[k])
         _advance_legacy_rng_for_cell(k)
         scores += REWARD[k]
-        if k==RunLayout.RUNE and p==cell:
+        if allow_chain and k==RunLayout.RUNE and p==cell:
             for offset in [Vector2i.UP,Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
                 var adjacent:Vector2i=p+offset
                 if tiles.has(adjacent) and tiles[adjacent]!=TNT:stack.append(adjacent)
@@ -1381,7 +1645,7 @@ func _strike_budget(material:int,impact:int)->float:
 
 # Keep the raw block journal tool-independent. Carry hundredths of a wear
 # unit across strikes so many small hits cost the same as a single hit.
-func _net_wear(raw:int)->int:
+func _net_wear(raw:int,guarded:bool=false)->int:
     if active_world=="endless":
         # Multiply raw wear by resistance and pressure together, then round
         # only once. The residue survives threshold crossings and tool buffs.
@@ -1391,13 +1655,14 @@ func _net_wear(raw:int)->int:
             # Combine the preexisting two percentage factors and a permille
             # reduction before any rounding. Carry the exact residual for
             # this rank-captured run, even across depth/resistance transitions.
-            var numerator:=raw*(100-clampi(int(run_resistance),0,100))*pressure*(1000-6*forge_rank)+wear_percent_remainder
+            var basis:=raw*(100-clampi(int(run_resistance),0,100))*pressure*(1000-6*forge_rank)
+            var numerator:=ability.scale_guarded_numerator(basis,guarded)+wear_percent_remainder
             wear_percent_remainder=numerator%10000000
             return numerator/10000000
-        var basis_points:=raw*(100-clampi(int(run_resistance),0,100))*pressure+wear_percent_remainder
+        var basis_points:=ability.scale_guarded_numerator(raw*(100-clampi(int(run_resistance),0,100))*pressure,guarded)+wear_percent_remainder
         wear_percent_remainder=basis_points%10000
         return basis_points/10000
-    var scaled:=raw*(100-clampi(int(run_resistance),0,100))+wear_percent_remainder
+    var scaled:=ability.scale_guarded_numerator(raw*(100-clampi(int(run_resistance),0,100)),guarded)+wear_percent_remainder
     wear_percent_remainder=scaled%100
     return floori(float(scaled)/100.0)
 
@@ -1408,16 +1673,20 @@ func _apply_block_strike(cell:Vector2i,power:int,budget:float)->bool:
     var material:int=tiles[cell]
     # Bonus blocks are instantaneous interactions, never charge old wear.
     if is_run_buff(material):return break_cluster(cell,true)>0
-    var result:Dictionary=block_damage.strike(cell,material,power,budget)
+    var ordinary:bool=material!=TNT and Progression.Defs.is_collectible(TERRAIN_ART[material])
+    var armed:=ordinary and ability.phase==ToolAbility.ARMED
+    var actual:=ability.strike_power(power,BLOCK_HP[material]) if armed else power
+    var result:Dictionary=block_damage.strike(cell,material,actual,budget)
     if result.is_empty():return false
-    var accumulated:int=wear_remainder+_net_wear(int(result.wear))
+    if last_hit_cell==cell and last_hit_tick==mining_tick:last_hit_power=actual
+    var accumulated:int=wear_remainder+_net_wear(int(result.wear),armed and ability.tool=="iron")
     durability=maxi(0,durability-floori(float(accumulated)/BlockDurability.WEAR_SCALE))
     wear_remainder=accumulated%BlockDurability.WEAR_SCALE if durability>0 else 0
     var broken:bool=result.broken
     if broken:
         # Even if this last strike exhausts the tool, credit the actual
         # destroyed cell/old TNT cluster once before terminal save.
-        break_cluster(cell)
+        break_cluster(cell,false,ordinary)
     else:
         journal.save_damage(cell,block_damage.damaged[cell])
         _spawn_chips(cell,terrain_texture(cell),1)
@@ -1425,6 +1694,9 @@ func _apply_block_strike(cell:Vector2i,power:int,budget:float)->bool:
         sfx.request_hit(group)
         feedback.queue_game("hard" if group=="hard" else "soft")
         queue_redraw()
+    if armed:
+        if ability.tool=="copper":_ability_wave(cell,2)
+        ability.accept_damage(BLOCK_HP[material],cell,actual)
     if durability<=0:_finish(false)
     return broken
 
@@ -1545,6 +1817,7 @@ func _finish(_floor_reached:bool=false,reason:String="natural") -> void:
         feedback.queue_game("snap")
     ended_at_floor=false
     mode = ENDED
+    ability.reset(active_tool)
     _clear_buff_feedback()
     _clear_pressure_notice()
     _clear_trial_notices()
@@ -1595,6 +1868,7 @@ func _physics_process(dt: float) -> void:
         if 4*_health_units()>=max_durability*BlockDurability.WEAR_SCALE:
             trial_healthy=maxi(trial_healthy,depth_m())
         _sync_window()
+        if ability.phase==ToolAbility.TIMED:_step_ability()
         _resolve_contacts()
         previous_speed=pick.linear_velocity.length()
         if pick.linear_velocity.y>1050:pick.linear_velocity.y=1050
