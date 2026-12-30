@@ -1,0 +1,750 @@
+{
+  "scope": "Original new 10-stage Minecraft-inspired crack design only on exact 0.5.6 B textures; NOT vanilla texture copies, not product edits/APK. No official PNGs loaded into this script. Reference: https://minecraft.wiki/w/Breaking and previously verified reference-only sheet separately. General principle ten accumulating stepped cracks, authored new graph and colors.",
+  "canonical_zip_sha256": "a0fb355f842e7ffbbc99751f1a7b7cc48434e8e443d2160ee72bc6e9b7624840",
+  "base_texture_sha256": {
+    "stone": "ecaa1df66bb8921ce69da20b9785ac3005cdb4f8e3e93d84445b55e0481a9d78",
+    "gold_ore": "1dd2b20411ae8d4ee9065b63a1966cb75987694f8df9c3147dafb2f341bdb75c",
+    "obsidian": "e94750ea72e3114e7a4d13b7a69245a40227f05f1316158d5c66ad67937210bc"
+  },
+  "pattern_native_grid": [
+    16,
+    16
+  ],
+  "rgba_dims": [
+    128,
+    128
+  ],
+  "logical_game_cell": 60,
+  "sample_physical_cell": 135,
+  "dark_core_rgba": [
+    20,
+    20,
+    24,
+    185
+  ],
+  "grey_fracture_lip_rgba": [
+    105,
+    102,
+    112,
+    135
+  ],
+  "original_independent_paths_by_stage": [
+    [
+      [
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      [
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      [
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ]
+      ],
+      [
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          9
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          13,
+          7
+        ]
+      ],
+      [
+        [
+          6,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          3,
+          11
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          10,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          12
+        ]
+      ],
+      [
+        [
+          13,
+          7
+        ],
+        [
+          15,
+          6
+        ]
+      ],
+      [
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          9,
+          3
+        ]
+      ],
+      [
+        [
+          3,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      [
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          9,
+          3
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          15,
+          13
+        ]
+      ],
+      [
+        [
+          7,
+          13
+        ],
+        [
+          6,
+          15
+        ]
+      ],
+      [
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      [
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          13,
+          4
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      [
+        [
+          7,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          11,
+          15
+        ]
+      ],
+      [
+        [
+          13,
+          4
+        ],
+        [
+          15,
+          3
+        ]
+      ],
+      [
+        [
+          12,
+          10
+        ],
+        [
+          15,
+          10
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          7,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      [
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          8,
+          7
+        ]
+      ],
+      [
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      [
+        [
+          2,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          15
+        ]
+      ],
+      [
+        [
+          12,
+          12
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          11,
+          15
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          13,
+          7
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          15,
+          10
+        ]
+      ],
+      [
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          9,
+          15
+        ]
+      ],
+      [
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          4,
+          13
+        ]
+      ],
+      [
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          10
+        ]
+      ],
+      [
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          15,
+          0
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          6,
+          2
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      [
+        [
+          11,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ]
+      ],
+      [
+        [
+          4,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      [
+        [
+          12,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      [
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          12
+        ]
+      ]
+    ]
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "design_hp_lost_fraction": "0.0 < fraction <= 0.1",
+      "core_cells": 2,
+      "dark_cells": 2,
+      "shade_cells": 2,
+      "total_mask_coverage": 0.0156,
+      "sha256": "4fe82a4fdfc17ea350a2192481a997f28bb99f37cf94dd4c06e06b21a27aac9d",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 2,
+      "design_hp_lost_fraction": "0.1 < fraction <= 0.2",
+      "core_cells": 6,
+      "dark_cells": 6,
+      "shade_cells": 3,
+      "total_mask_coverage": 0.0352,
+      "sha256": "d67f2a8403402cd10e7b45ea1a5d23487a009ceec8bd3fd8756a64e18b4fec83",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 3,
+      "design_hp_lost_fraction": "0.2 < fraction <= 0.3",
+      "core_cells": 11,
+      "dark_cells": 10,
+      "shade_cells": 6,
+      "total_mask_coverage": 0.0625,
+      "sha256": "b49853be417dd4ac325faa3ee5387427962109a69a9919792536571cbcc45732",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 4,
+      "design_hp_lost_fraction": "0.3 < fraction <= 0.4",
+      "core_cells": 22,
+      "dark_cells": 18,
+      "shade_cells": 13,
+      "total_mask_coverage": 0.1211,
+      "sha256": "3ac098b5249919a5729345a4f8252ca842030a6eebcddd4ac294215249cf3a49",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 5,
+      "design_hp_lost_fraction": "0.4 < fraction <= 0.5",
+      "core_cells": 38,
+      "dark_cells": 29,
+      "shade_cells": 26,
+      "total_mask_coverage": 0.2148,
+      "sha256": "e151f2c5f33d0ddb64464604616d0c81cd4fe807f80d275a1e181446e559a39d",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 6,
+      "design_hp_lost_fraction": "0.5 < fraction <= 0.6",
+      "core_cells": 55,
+      "dark_cells": 42,
+      "shade_cells": 38,
+      "total_mask_coverage": 0.3125,
+      "sha256": "e0b584d516f58b6e7dded28e5877d528d77f78ef2263d8aaa767bbb857d07499",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 7,
+      "design_hp_lost_fraction": "0.6 < fraction <= 0.7",
+      "core_cells": 73,
+      "dark_cells": 57,
+      "shade_cells": 49,
+      "total_mask_coverage": 0.4141,
+      "sha256": "6e9dc718bce3982ae71584a31e0ea50553d3c188a51485cf1ea1341e43484497",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 8,
+      "design_hp_lost_fraction": "0.7 < fraction <= 0.8",
+      "core_cells": 88,
+      "dark_cells": 67,
+      "shade_cells": 62,
+      "total_mask_coverage": 0.5039,
+      "sha256": "7313411b6ec1b7650fc824389215db397a5d5068ae0aa52f3c3f5e150e492ecd",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 9,
+      "design_hp_lost_fraction": "0.8 < fraction <= 0.9",
+      "core_cells": 100,
+      "dark_cells": 77,
+      "shade_cells": 64,
+      "total_mask_coverage": 0.5508,
+      "sha256": "864521e69ea15b04915187589ed9bc994d2dd1bc8be96e72556f5c34aaf7fdc3",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "stage": 10,
+      "design_hp_lost_fraction": "0.9 < fraction <= 1.0",
+      "core_cells": 115,
+      "dark_cells": 88,
+      "shade_cells": 70,
+      "total_mask_coverage": 0.6172,
+      "sha256": "fe4c5ef636d16959b6fc291eab58f2feb361ec8df43fc8acf22bdcde84b0c07d",
+      "dimensions": [
+        128,
+        128
+      ]
+    }
+  ],
+  "invariants": {
+    "ten_unique": true,
+    "cumulative_coverage_monotonic": true,
+    "base_texture_mutation": false,
+    "stage_mapping": "0=no damage; 1..10 = clamp(ceil(10*damage_fraction),1,10) if still alive, destroyed immediately removed. Each block uses its own HP independently; this is proposed visual mapping only, no game code.",
+    "no_numeric_game_overlay": true
+  },
+  "preview_sha256": {
+    "Original-crack-10-stages-game-size.png": "b5f189d444250dd70ffb068ae1d821e8be3ce71885e56e941421b2032df6c91c",
+    "Original-crack-10-stages-zoom.png": "28b1510c4c329ec4c231e33d23d8f2d87459b692ee9dbcdea5218fe932f499e5"
+  }
+}

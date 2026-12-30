@@ -1,0 +1,431 @@
+{
+  "title": "Stage 5 expanded late-world original art V2",
+  "revision_note": "User approved ordinary world; NO ordinary textures shipped/modified. 25 late-world tiles, 10 refinements of former candidate and 15 extra types. Both v1 backgrounds copied exactly. Canonical existing approved PNG untouched.",
+  "prototype_reference": [
+    "https://minecraft.wiki/w/Netherrack",
+    "https://minecraft.wiki/w/Crimson_Nylium",
+    "https://minecraft.wiki/w/Warped_Nylium",
+    "https://minecraft.wiki/w/End_Stone",
+    "https://minecraft.wiki/w/Chorus_Flower",
+    "https://minecraft.wiki/w/Chorus_Plant_(feature)"
+  ],
+  "reference_basis": "Named block families, familiar material attributes, and approved existing game style; no protected game sprite/texture downloaded or copied. Original generated bitmaps, exact extraction retained.",
+  "license_note": "Generated artwork created for this game using ImageGen. Existing project asset licenses are unchanged. No externally sourced proprietary textures or third-party assets copied. Project owner manages distribution under applicable service terms.",
+  "files": {
+    "assets/fire_stone.png": {
+      "sha256": "ba2e02021d8b8f8de943c9a0a0568ce6e40af964e89a97d02ca8c422da79e295",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedA.png",
+      "crop": [
+        10,
+        634,
+        307,
+        933
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/basalt.png": {
+      "sha256": "40facfd51a31d3813c8816e890fd234969b4e643146c70cab2abc449a961dc6a",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedA.png",
+      "crop": [
+        321,
+        634,
+        620,
+        933
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/blackstone.png": {
+      "sha256": "378793d4e21093223d72e51acac18eb60940f23e30f65a0bf2d22d944641192a",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedA.png",
+      "crop": [
+        634,
+        634,
+        933,
+        933
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/soul_sand.png": {
+      "sha256": "eab94d7a46d8f115e467c2994e53b2333d44abec9235a03f93bad6739470824b",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedA.png",
+      "crop": [
+        947,
+        634,
+        1244,
+        933
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/quartz_ore.png": {
+      "sha256": "23633a7102437ff22103dc1d766f4f4d05895a1c1bc7de22717c3827cf310328",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedA.png",
+      "crop": [
+        10,
+        947,
+        307,
+        1244
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/glowstone.png": {
+      "sha256": "3e71f486d3623ae7ad94ae2328874ae99f6e470c4bd66278c81d9e70d7fde96a",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedA.png",
+      "crop": [
+        321,
+        947,
+        620,
+        1244
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/fire_ore.png": {
+      "sha256": "f634b9b46e8219646aa21888e23f31fdf11612ac0d946a02ff5054baa573069c",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedA.png",
+      "crop": [
+        634,
+        947,
+        933,
+        1244
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/magma.png": {
+      "sha256": "235b27657b9f1679999a2b3211143f78ae08e41ee041ca45afbc14bf5eea4345",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedA.png",
+      "crop": [
+        947,
+        947,
+        1244,
+        1244
+      ],
+      "sample": "NEAREST"
+    },
+    "source/expandedA.png": {
+      "sha256": "4845305756d2658cd90d756d758e0ace55a59530420768f55e8a1577af856f70",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "origin": "ImageGen original atlas; generated from existing approved project block style and familiar named material prototypes; no third-party textures extracted. Unused ordinary/filler cells are NOT shipped as runtime assets."
+    },
+    "assets/nether_bricks.png": {
+      "sha256": "63bb59a84fbd67d3ab17549ab4e0cc1d5f0fc428e2f5167916d15dc3c8c015ce",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        11,
+        11,
+        310,
+        310
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/red_nether_bricks.png": {
+      "sha256": "0e5bb48bcca2035cb318672a84e17223ccd329c8ef59d82f13daf7395672c51d",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        323,
+        11,
+        622,
+        310
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/soul_soil.png": {
+      "sha256": "b54e5af7da76b6bc6305fc7361a0a9240ea36e48c70f74adfb558d1a1b47184f",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        634,
+        11,
+        933,
+        310
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/crimson_nylium.png": {
+      "sha256": "5373e46fdc6316e684f238069e9d87eee340eb332825313b3dbc3c7b72d2d038",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        945,
+        11,
+        1244,
+        310
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/warped_nylium.png": {
+      "sha256": "87b74de339566d16e80e9a7df3dadbae5bd9aa80881f47a6b641831db992807c",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        11,
+        322,
+        310,
+        621
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/shroomlight.png": {
+      "sha256": "f1f1bd5f3eaeba589e88d51811e0f9333a29dab6d9fce2169ffb807c75fd8974",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        323,
+        322,
+        622,
+        621
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/end_stone.png": {
+      "sha256": "785b6d21c9ed0ec5ed1fc980d5de0cb939e4679e0d18c9d60a07e03b6683fc22",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        634,
+        322,
+        933,
+        621
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/purpur.png": {
+      "sha256": "9103f41201709991cd2f64c5385b61bc7b71ffaa7063fc5e388197915f5bcef9",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        945,
+        322,
+        1244,
+        621
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/void_crystal.png": {
+      "sha256": "2ce3b6d27501525228ac1026099b00ff250b607f7e67a191d6af5b00ce54ffba",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        11,
+        633,
+        310,
+        932
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/end_stone_bricks.png": {
+      "sha256": "2bc1fb67b8b474b11c25b5233558e9a71109685eed8d69e2b6d118e8bb3cab83",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        323,
+        633,
+        622,
+        932
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/purpur_pillar.png": {
+      "sha256": "77d32d064a580f5fba5ad13bc80ea7269e3b50f7f4101be935f9ca94a2406a48",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        634,
+        633,
+        933,
+        932
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/chorus_plant.png": {
+      "sha256": "092acbfeafd0d25f10baa6573f667f2639c166a6bb1da629170e2952123692a4",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        945,
+        633,
+        1244,
+        932
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/chorus_flower.png": {
+      "sha256": "346cb145e6856f95af7b966229d0a05a5993bf982caa4ac7a7ccc0a4fe1e19d6",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        11,
+        944,
+        310,
+        1242
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/crying_obsidian.png": {
+      "sha256": "cbd790f8af0c3ac155762a4d29b0b432c83ed633d65dde01eb4c3cef2c2a8ce1",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedB.png",
+      "crop": [
+        323,
+        944,
+        622,
+        1242
+      ],
+      "sample": "NEAREST"
+    },
+    "source/expandedB.png": {
+      "sha256": "84985ea45ffba91aedcaf2837cbeb73415f944506ab8bba5ad97a15ba23e7ac9",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "origin": "ImageGen original atlas; generated from existing approved project block style and familiar named material prototypes; no third-party textures extracted. Unused ordinary/filler cells are NOT shipped as runtime assets."
+    },
+    "assets/bone_block.png": {
+      "sha256": "9eed5441422bae06e25c94d79c39a71306533bd234bb916071c946b7644ae2c5",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedC.png",
+      "crop": [
+        11,
+        11,
+        619,
+        619
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/magenta_glass.png": {
+      "sha256": "fbf3993e3c13cf9b5fc8e5ef0a72697567974eef2fcc78a82311acac76481d2e",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedC.png",
+      "crop": [
+        634,
+        11,
+        1243,
+        619
+      ],
+      "sample": "NEAREST"
+    },
+    "assets/purple_shulker.png": {
+      "sha256": "fd80ee424f3929bbfd3d23d4dc6685b757fa62469442bc14e4eb83b6a8e5f677",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/expandedC.png",
+      "crop": [
+        11,
+        634,
+        619,
+        1243
+      ],
+      "sample": "NEAREST"
+    },
+    "source/expandedC.png": {
+      "sha256": "f869671b8c493d9963277756d98a772d47860f3f48aa44732e1958dd86dbad73",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "origin": "ImageGen original atlas; generated from existing approved project block style and familiar named material prototypes; no third-party textures extracted. Unused ordinary/filler cells are NOT shipped as runtime assets."
+    },
+    "assets/background_fire.png": {
+      "sha256": "faa2735594a6c1ba9eac194c9dfd56f8e3aa88eb9fe9f3a782d81cb6d4f617ba",
+      "dimensions": [
+        480,
+        1040
+      ],
+      "origin": "Exact byte-for-byte unchanged Stage5 world-art v1 original generated runtime background. Prior World-art-manifest provenance and original sources retained in original v1 archive."
+    },
+    "assets/background_void.png": {
+      "sha256": "567a74241283636a3817a43d8967082b7ca645bcba6e9dcc89a9986e3b11c939",
+      "dimensions": [
+        480,
+        1040
+      ],
+      "origin": "Exact byte-for-byte unchanged Stage5 world-art v1 original generated runtime background. Prior World-art-manifest provenance and original sources retained in original v1 archive."
+    }
+  }
+}

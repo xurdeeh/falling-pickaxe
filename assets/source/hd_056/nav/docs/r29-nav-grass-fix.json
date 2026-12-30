@@ -1,0 +1,55 @@
+{
+  "path": "assets/workshop_ui_glyphs/worlds.png",
+  "sha256": "04cfd6068904986676ed9cd265ed92f45f4f969b36be7506f91d93f784a8ad1c",
+  "previous_sha256": "053472ead456f2d422ea09da819f50b2eba3364d4575c5183041e3d3aa313817",
+  "size": [
+    106,
+    110
+  ],
+  "previous_size": [
+    53,
+    55
+  ],
+  "approved_top_source_sha256": "ca3717b775d4e4c6d29023437bbeea063658b2d110a1939f6b32258b4d217c49",
+  "target_top_quad": [
+    [
+      53.0,
+      4.8
+    ],
+    [
+      99.6,
+      28.8
+    ],
+    [
+      53.0,
+      50.2
+    ],
+    [
+      6.6,
+      28.8
+    ]
+  ],
+  "source_top_quad": [
+    [
+      630.0,
+      48.0
+    ],
+    [
+      1153.0,
+      329.0
+    ],
+    [
+      628.0,
+      606.0
+    ],
+    [
+      92.0,
+      329.0
+    ]
+  ],
+  "changed_top_pixels": 2239,
+  "outer_alpha_unchanged_vs_exact_Lanczos_2x": true,
+  "sides_byte_identical_vs_original_Lanczos_2x": true,
+  "all_top_pixels_green_channel_dominant": true,
+  "notes": "Only the original Worlds navigation icon top plane corrected. Runtime same explicit contain rectangle and aspect, no layout change, no game texture changes."
+}

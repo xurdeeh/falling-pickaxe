@@ -1,0 +1,21 @@
+UI feedback sound credits — 0.5.2
+
+tap.wav and tab.wav:
+  FOSSarts — soft button click 4 (Freesound 750589)
+  https://freesound.org/people/FOSSarts/sounds/750589/
+  Source: publicly available high-quality preview, CC0 1.0.
+  Excerpts 0.545–0.650 s and 0.755–0.850 s, mono 44.1 kHz.
+  Bandpass 100–3000 Hz, short fades, adjusted levels.
+
+craft.wav:
+  Jummit — Soft UI Button Click (Freesound 528561)
+  https://freesound.org/people/Jummit/sounds/528561/
+  Source: publicly available high-quality preview, CC0 1.0.
+  Excerpt 0–0.120 s, mono 44.1 kHz.
+  Bandpass 100–3100 Hz, short fades, adjusted level.
+
+The distributed WAV files are exact, unaltered excerpts of the approved
+three-sound preview G (SHA-256:
+dc02ace345b12380f4dd76e800d9706e7ddd5013f3f1a7ef3e36d8ecb942d739).
+No music or Minecraft assets are included.
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/

@@ -1,0 +1,21 @@
+Falling Pickaxe Stage 5.5 menu item icons — attribution supplement
+
+Original REFI Textures by MysticTempest
+https://github.com/MysticTempest/REFI_Textures
+Commit: ab86c832875212f3aff151687a8ccf5d63e67166
+Original pickaxe: alternate_textures/texture_alts/diamonds/default_tool_diamondpick_alt.png
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The gold pickaxe button reuses the already attributed exact visible gameplay
+gold sprite (assets/workshop_tool_glyphs/gold.png), without modification.
+The new wooden-sign.png and acacia-door.png in assets/menu_button_icons use
+original authored voxel item silhouettes and palettes and luminance detail
+transferred from the approved project's HD wood pickaxe material. These
+derivative artwork files are distributed under CC BY-SA 4.0. No vanilla
+Minecraft artwork or game files are included. Unrelated game art and
+code are not licensed by this artwork attribution.
+
+The full CC BY-SA 4.0 text is bundled in assets/licenses/REFI-HD-art.txt.
+Source/generator and exact SHA-256 provenance are retained in
+assets/source/stage55-menu-icons/.

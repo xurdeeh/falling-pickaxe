@@ -1,0 +1,1014 @@
+{
+  "format": "44100Hz mono PCM signed 16-bit WAV",
+  "approved_palette_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672",
+  "approved_boom_sha256": "d5beab03996ae73445a506c66c5507952ea4e0b192c031ceafc2dfc441d38663",
+  "effects": [
+    {
+      "file": "stems/01-Stone/hit_1.wav",
+      "duration_sec": 0.05766439909297052,
+      "peak_dbfs": -14.0,
+      "sha256": "2e3205d61af80486cb54f7134daca49dc2b2ebc24071a3ebac967044c33d8783",
+      "bytes": 5130,
+      "operations": {
+        "source": "default_dig_cracky.1.ogg",
+        "trim_sec": [
+          0.0,
+          0.05766439909297052
+        ],
+        "peak_dbfs": -14,
+        "lowpass_hz": null,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "role": "hit_1",
+      "cue_sec": 0.22,
+      "source_files": [
+        "default_dig_cracky.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "01-Stone",
+      "path": "assets/sfx/stone_hit_1.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/01-Stone/hit_2.wav",
+      "duration_sec": 0.08807256235827664,
+      "peak_dbfs": -13.5,
+      "sha256": "fa1d4a4e1609fe55f1474aac3f8624096ea7c120dc6eafa4d18c8e919422c11e",
+      "bytes": 7812,
+      "operations": {
+        "source": "default_dig_cracky.2.ogg",
+        "trim_sec": [
+          0.0,
+          0.08807256235827664
+        ],
+        "peak_dbfs": -13.5,
+        "lowpass_hz": null,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "role": "hit_2",
+      "cue_sec": 0.76,
+      "source_files": [
+        "default_dig_cracky.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "01-Stone",
+      "path": "assets/sfx/stone_hit_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/01-Stone/break.wav",
+      "duration_sec": 0.22689342403628118,
+      "peak_dbfs": -8.5,
+      "sha256": "e09150162fe4d65e666912a9fd0d93827002e205ebcd7e3b5a6be7a4c2d3bc74",
+      "bytes": 20056,
+      "operations": {
+        "source": "default_hard_footstep.2.ogg",
+        "trim_sec": [
+          0.0,
+          0.22689342403628118
+        ],
+        "peak_dbfs": -8.5,
+        "lowpass_hz": null,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "role": "break",
+      "cue_sec": 1.3,
+      "source_files": [
+        "default_hard_footstep.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "01-Stone",
+      "path": "assets/sfx/stone_break.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/02-Dirt-Grass/hit_1.wav",
+      "duration_sec": 0.18,
+      "peak_dbfs": -15.0,
+      "sha256": "4f2f59b3891ba7b631b08e5cb2fb9b69ff0d3b7b9212a5d7e8553a25ee88ad99",
+      "bytes": 15920,
+      "operations": {
+        "source": "default_dig_crumbly.ogg",
+        "trim_sec": [
+          0.0,
+          0.18
+        ],
+        "peak_dbfs": -15,
+        "lowpass_hz": null,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "role": "hit_1",
+      "cue_sec": 0.22,
+      "source_files": [
+        "default_dig_crumbly.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "approved_group": "02-Dirt-Grass",
+      "path": "assets/sfx/dirt_hit_1.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/02-Dirt-Grass/hit_2.wav",
+      "duration_sec": 0.15,
+      "peak_dbfs": -14.0,
+      "sha256": "0132f455895b96ecad6016f1fd8a4e77e5975574d195d3f0bcd9b474304927f0",
+      "bytes": 13274,
+      "operations": {
+        "source": "default_dig_crumbly.ogg",
+        "trim_sec": [
+          0.0,
+          0.15
+        ],
+        "peak_dbfs": -14,
+        "lowpass_hz": null,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "role": "hit_2",
+      "cue_sec": 0.76,
+      "source_files": [
+        "default_dig_crumbly.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "approved_group": "02-Dirt-Grass",
+      "path": "assets/sfx/dirt_hit_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/02-Dirt-Grass/break.wav",
+      "duration_sec": 0.34800453514739227,
+      "peak_dbfs": -9.5,
+      "sha256": "96197dab551ed14c168fbbadce22a811b96abbdb47bde2d68ec41177f87da177",
+      "bytes": 30738,
+      "operations": {
+        "layers": [
+          {
+            "input": {
+              "source": "default_dirt_footstep.2.ogg",
+              "trim_sec": [
+                0.0,
+                0.32
+              ],
+              "peak_dbfs": -10,
+              "lowpass_hz": null,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+            },
+            "delay_sec": 0,
+            "gain_db": 0
+          },
+          {
+            "input": {
+              "source": "default_grass_footstep.1.ogg",
+              "trim_sec": [
+                0.0,
+                0.33
+              ],
+              "peak_dbfs": -12,
+              "lowpass_hz": null,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+            },
+            "delay_sec": 0.018,
+            "gain_db": -11
+          }
+        ],
+        "peak_dbfs": -9.5
+      },
+      "role": "break",
+      "cue_sec": 1.3,
+      "source_files": [
+        "default_dirt_footstep.2.ogg",
+        "default_grass_footstep.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "approved_group": "02-Dirt-Grass",
+      "path": "assets/sfx/dirt_break.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/03-Gravel/hit_1.wav",
+      "duration_sec": 0.2,
+      "peak_dbfs": -15.0,
+      "sha256": "ae42819df453c45a59362b5bf053be94cd7f4614e29fec1b1a23e9fa797afca4",
+      "bytes": 17684,
+      "operations": {
+        "source": "default_gravel_dig.1.ogg",
+        "trim_sec": [
+          0.029546485260770975,
+          0.22954648526077098
+        ],
+        "peak_dbfs": -15,
+        "lowpass_hz": null,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "role": "hit_1",
+      "cue_sec": 0.22,
+      "source_files": [
+        "default_gravel_dig.1.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "approved_group": "03-Gravel",
+      "path": "assets/sfx/gravel_hit_1.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/03-Gravel/hit_2.wav",
+      "duration_sec": 0.22,
+      "peak_dbfs": -14.0,
+      "sha256": "ef8f96de39305bd0f64f1f7e320b3a7dbf12e3d5c10b3c4f525830c5324c24ae",
+      "bytes": 19448,
+      "operations": {
+        "source": "default_gravel_dig.1.ogg",
+        "trim_sec": [
+          0.029546485260770975,
+          0.24954648526077097
+        ],
+        "peak_dbfs": -14,
+        "lowpass_hz": null,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "role": "hit_2",
+      "cue_sec": 0.76,
+      "source_files": [
+        "default_gravel_dig.1.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "approved_group": "03-Gravel",
+      "path": "assets/sfx/gravel_hit_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/03-Gravel/break.wav",
+      "duration_sec": 0.2800907029478458,
+      "peak_dbfs": -8.5,
+      "sha256": "4caa26b9c031c270662afaaccac5dc6f1d3c3ed134924ffcaf589b68084de676",
+      "bytes": 24748,
+      "operations": {
+        "source": "default_gravel_dug.3.ogg",
+        "trim_sec": [
+          0.0,
+          0.2800907029478458
+        ],
+        "peak_dbfs": -8.5,
+        "lowpass_hz": null,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "role": "break",
+      "cue_sec": 1.3,
+      "source_files": [
+        "default_gravel_dug.3.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "approved_group": "03-Gravel",
+      "path": "assets/sfx/gravel_break.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/04-Ore/hit_1.wav",
+      "duration_sec": 0.10600907029478458,
+      "peak_dbfs": -14.0,
+      "sha256": "115c17d38d208963fe5fd74e26ecd0fa98c1de0aaf2432f18c4bcce7ad4e8ff0",
+      "bytes": 9394,
+      "operations": {
+        "layers": [
+          {
+            "input": {
+              "source": "default_dig_cracky.2.ogg",
+              "trim_sec": [
+                0.0,
+                0.08807256235827664
+              ],
+              "peak_dbfs": -13,
+              "lowpass_hz": null,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0,
+            "gain_db": 0
+          },
+          {
+            "input": {
+              "source": "default_dig_metal.ogg",
+              "trim_sec": [
+                0.032517006802721085,
+                0.13251700680272108
+              ],
+              "peak_dbfs": -13,
+              "lowpass_hz": 4800,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0.006,
+            "gain_db": -10
+          }
+        ],
+        "peak_dbfs": -14
+      },
+      "role": "hit_1",
+      "cue_sec": 0.22,
+      "source_files": [
+        "default_dig_cracky.2.ogg",
+        "default_dig_metal.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "04-Ore",
+      "path": "assets/sfx/ore_hit_1.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/04-Ore/hit_2.wav",
+      "duration_sec": 0.12399092970521541,
+      "peak_dbfs": -13.0,
+      "sha256": "b238f299a7240acc74354d17a25aa11ab05bba441b7fc6646efd12b87fcc847f",
+      "bytes": 10980,
+      "operations": {
+        "layers": [
+          {
+            "input": {
+              "source": "default_dig_cracky.1.ogg",
+              "trim_sec": [
+                0.0,
+                0.05766439909297052
+              ],
+              "peak_dbfs": -13,
+              "lowpass_hz": null,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0,
+            "gain_db": 0
+          },
+          {
+            "input": {
+              "source": "default_dig_metal.ogg",
+              "trim_sec": [
+                0.032517006802721085,
+                0.1525170068027211
+              ],
+              "peak_dbfs": -12,
+              "lowpass_hz": 4800,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0.004,
+            "gain_db": -9
+          }
+        ],
+        "peak_dbfs": -13
+      },
+      "role": "hit_2",
+      "cue_sec": 0.76,
+      "source_files": [
+        "default_dig_cracky.1.ogg",
+        "default_dig_metal.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "04-Ore",
+      "path": "assets/sfx/ore_hit_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/04-Ore/break.wav",
+      "duration_sec": 0.26,
+      "peak_dbfs": -8.5,
+      "sha256": "859accf626eeb3c120a998ae26746addb927d56112fa977f53aeb80c1b9f13c5",
+      "bytes": 22976,
+      "operations": {
+        "layers": [
+          {
+            "input": {
+              "source": "default_hard_footstep.2.ogg",
+              "trim_sec": [
+                0.0,
+                0.22689342403628118
+              ],
+              "peak_dbfs": -8.5,
+              "lowpass_hz": null,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0,
+            "gain_db": 0
+          },
+          {
+            "input": {
+              "source": "default_dug_metal.1.ogg",
+              "trim_sec": [
+                0.0,
+                0.24
+              ],
+              "peak_dbfs": -11,
+              "lowpass_hz": 5300,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+            },
+            "delay_sec": 0.02,
+            "gain_db": -11
+          }
+        ],
+        "peak_dbfs": -8.5
+      },
+      "role": "break",
+      "cue_sec": 1.3,
+      "source_files": [
+        "default_hard_footstep.2.ogg",
+        "default_dug_metal.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "04-Ore",
+      "path": "assets/sfx/ore_break.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/05-Amethyst/hit_1.wav",
+      "duration_sec": 0.18,
+      "peak_dbfs": -14.0,
+      "sha256": "100b9cce4dcabb6527a9cd83b8dd46c21d5787756832777a21becd00779d8f94",
+      "bytes": 15920,
+      "operations": {
+        "source": "default_ice_dig.1.ogg",
+        "trim_sec": [
+          0.0,
+          0.18
+        ],
+        "peak_dbfs": -14,
+        "lowpass_hz": 7800,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "role": "hit_1",
+      "cue_sec": 0.22,
+      "source_files": [
+        "default_ice_dig.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "05-Amethyst",
+      "path": "assets/sfx/amethyst_hit_1.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/05-Amethyst/hit_2.wav",
+      "duration_sec": 0.18,
+      "peak_dbfs": -13.5,
+      "sha256": "36571683aa3a83510a09884c9c3cb4fc70b3d647eb5c1b2c3bd1205cf0a7f778",
+      "bytes": 15920,
+      "operations": {
+        "layers": [
+          {
+            "input": {
+              "source": "default_ice_dig.1.ogg",
+              "trim_sec": [
+                0.0,
+                0.18
+              ],
+              "peak_dbfs": -13,
+              "lowpass_hz": null,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0,
+            "gain_db": 0
+          },
+          {
+            "input": {
+              "source": "default_dig_metal.ogg",
+              "trim_sec": [
+                0.032517006802721085,
+                0.09251700680272108
+              ],
+              "peak_dbfs": -14,
+              "lowpass_hz": null,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0.008,
+            "gain_db": -16
+          }
+        ],
+        "peak_dbfs": -13.5
+      },
+      "role": "hit_2",
+      "cue_sec": 0.76,
+      "source_files": [
+        "default_ice_dig.1.ogg",
+        "default_dig_metal.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "05-Amethyst",
+      "path": "assets/sfx/amethyst_hit_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/05-Amethyst/break.wav",
+      "duration_sec": 0.3080045351473923,
+      "peak_dbfs": -8.5,
+      "sha256": "985bdd59475e0e820407d56d7c3d5a6062a8745b4bb81dac969640dc6bd037f2",
+      "bytes": 27210,
+      "operations": {
+        "layers": [
+          {
+            "input": {
+              "source": "default_ice_dug.ogg",
+              "trim_sec": [
+                0.0,
+                0.28
+              ],
+              "peak_dbfs": -10,
+              "lowpass_hz": 7800,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0,
+            "gain_db": 0
+          },
+          {
+            "input": {
+              "source": "default_break_glass.1.ogg",
+              "trim_sec": [
+                0.011609977324263039,
+                0.30160997732426303
+              ],
+              "peak_dbfs": -10,
+              "lowpass_hz": 9200,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0.018,
+            "gain_db": -6
+          }
+        ],
+        "peak_dbfs": -8.5
+      },
+      "role": "break",
+      "cue_sec": 1.3,
+      "source_files": [
+        "default_ice_dug.ogg",
+        "default_break_glass.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "approved_group": "05-Amethyst",
+      "path": "assets/sfx/amethyst_break.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/06-Obsidian-Slate/hit_1.wav",
+      "duration_sec": 0.09197278911564626,
+      "peak_dbfs": -13.5,
+      "sha256": "597c822e84dd0732746efafb31be76c37aa7f4e42fa44d67234a52c45d99525a",
+      "bytes": 8156,
+      "operations": {
+        "source": "default_place_node_hard.1.ogg",
+        "trim_sec": [
+          0.0,
+          0.09197278911564626
+        ],
+        "peak_dbfs": -13.5,
+        "lowpass_hz": 4800,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "role": "hit_1",
+      "cue_sec": 0.22,
+      "source_files": [
+        "default_place_node_hard.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "approved_group": "06-Obsidian-Slate",
+      "path": "assets/sfx/hard_hit_1.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/06-Obsidian-Slate/hit_2.wav",
+      "duration_sec": 0.07585034013605442,
+      "peak_dbfs": -12.5,
+      "sha256": "d34b620cdaebd9f08281343b35393bbcdf1b1f10b73417bee0ebf6f44b0c25df",
+      "bytes": 6734,
+      "operations": {
+        "source": "default_place_node_hard.2.ogg",
+        "trim_sec": [
+          0.0,
+          0.07585034013605442
+        ],
+        "peak_dbfs": -12.5,
+        "lowpass_hz": 4800,
+        "fade_out_sec": 0.016,
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+      },
+      "role": "hit_2",
+      "cue_sec": 0.76,
+      "source_files": [
+        "default_place_node_hard.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "approved_group": "06-Obsidian-Slate",
+      "path": "assets/sfx/hard_hit_2.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/06-Obsidian-Slate/break.wav",
+      "duration_sec": 0.29108843537414963,
+      "peak_dbfs": -8.5,
+      "sha256": "91ebc5612ba7364154f7e20c5d224dcbb3ef2f8f6b1c2757b67079b66ad3dae4",
+      "bytes": 25718,
+      "operations": {
+        "layers": [
+          {
+            "input": {
+              "source": "default_hard_footstep.3.ogg",
+              "trim_sec": [
+                0.0,
+                0.20811791383219955
+              ],
+              "peak_dbfs": -9,
+              "lowpass_hz": 5500,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by/3.0/"
+            },
+            "delay_sec": 0,
+            "gain_db": 0
+          },
+          {
+            "input": {
+              "source": "default_dug_node.2.ogg",
+              "trim_sec": [
+                0.0,
+                0.26709750566893425
+              ],
+              "peak_dbfs": -9,
+              "lowpass_hz": 4200,
+              "fade_out_sec": 0.016,
+              "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+            },
+            "delay_sec": 0.024,
+            "gain_db": -7
+          }
+        ],
+        "peak_dbfs": -8.5
+      },
+      "role": "break",
+      "cue_sec": 1.3,
+      "source_files": [
+        "default_hard_footstep.3.ogg",
+        "default_dug_node.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "approved_group": "06-Obsidian-Slate",
+      "path": "assets/sfx/hard_break.wav",
+      "source_archive_sha256": "28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672"
+    },
+    {
+      "file": "stems/C-break.wav",
+      "sha256": "71f59241da327bc35cf8d23d390fcdf340dc9e0d085c51938ada69569b540ed4",
+      "bytes": 35764,
+      "duration_sec": 0.4049886621315193,
+      "peak_dbfs": -8.5,
+      "operations": {
+        "source": "Qubodup-synth001.ogg",
+        "trim_sec": [
+          0.0,
+          0.4049886621315193
+        ],
+        "peak_dbfs": -8.5,
+        "fade_out_sec": 0.06,
+        "additional_pitch_or_EQ": false
+      },
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_files": [
+        "Qubodup-synth001.ogg"
+      ],
+      "approved_group": "TNT C",
+      "path": "assets/sfx/tnt_break.wav",
+      "source_archive_sha256": "d5beab03996ae73445a506c66c5507952ea4e0b192c031ceafc2dfc441d38663"
+    },
+    {
+      "path": "assets/sfx/drop.wav",
+      "sha256": "bcc3065b64fe903d108cf68e455e2f059ba810e0beb8ebf8a38ebc36a02cfcd3",
+      "bytes": 10188,
+      "duration_sec": 0.11501133786848072,
+      "peak_dbfs": -18.0,
+      "rms_dbfs": -35.61,
+      "dc_mean": -1.75e-06,
+      "sources": [
+        "default_dirt_footstep.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "operations": {
+        "type": "truncate to 115ms, band-limit, 12ms fade-in and 31ms fade-out, peak -18dBFS",
+        "approved_stem_operations": [
+          {
+            "filter_input": {
+              "source": "default_dirt_footstep.1.ogg",
+              "trim_seconds": [
+                0.0,
+                0.4
+              ],
+              "highpass_hz": 55,
+              "lowpass_hz": 4200,
+              "fade_out_seconds": 0.025,
+              "peak_dbfs": -9
+            },
+            "highpass_hz": 200,
+            "lowpass_hz": 5300,
+            "cut_duration": 0.14,
+            "fade_out_seconds": 0.021,
+            "peak_dbfs": -11
+          }
+        ]
+      },
+      "approved_stem_references": [
+        "stems/D/dirt_2.wav"
+      ],
+      "source_files": [
+        "default_dirt_footstep.1.ogg"
+      ],
+      "approved_group": "retained 0.4.1 release/snap"
+    },
+    {
+      "path": "assets/sfx/break.wav",
+      "sha256": "3c971b0bf47bc77bcdeacf69d9d357fb07f3f91ceaa7d57111c2ea78ebdc59ee",
+      "bytes": 27386,
+      "duration_sec": 0.31,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -31.44,
+      "dc_mean": -1.92e-06,
+      "sources": [
+        "default_tool_breaks.2.ogg",
+        "pickaxe.mp3",
+        "default_gravel_dug.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "operations": {
+        "type": "actual dry wood crack + quiet D tool/stone grit",
+        "wood_trim_seconds": [
+          0.00925170068027211,
+          0.3192517006802721
+        ],
+        "wood_highpass_hz": 100,
+        "wood_lowpass_hz": 6500,
+        "layer_delay_seconds": 0.048,
+        "layer_gain_db": -10,
+        "peak_dbfs": -8.5,
+        "approved_stem_operations": [
+          {
+            "main": {
+              "source": "pickaxe.mp3",
+              "trim_seconds": [
+                8.289002267573697,
+                8.371995464852608
+              ],
+              "highpass_hz": 200,
+              "lowpass_hz": 8200,
+              "fade_out_seconds": 0.03,
+              "peak_dbfs": -9
+            },
+            "layer": {
+              "source": "default_gravel_dug.2.ogg",
+              "trim_seconds": [
+                0.0,
+                0.13
+              ],
+              "highpass_hz": 220,
+              "lowpass_hz": 7700,
+              "fade_out_seconds": 0.02,
+              "peak_dbfs": -9
+            },
+            "delay_seconds": 0.012,
+            "layer_gain_db": -12,
+            "peak_dbfs": -8.5
+          }
+        ]
+      },
+      "approved_stem_references": [
+        "stems/D/hard.wav"
+      ],
+      "source_files": [
+        "default_tool_breaks.2.ogg",
+        "pickaxe.mp3",
+        "default_gravel_dug.2.ogg"
+      ],
+      "approved_group": "retained 0.4.1 release/snap"
+    }
+  ],
+  "sources": {
+    "default_dig_cracky.1.ogg": {
+      "author": "Benboncan",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "origin": "https://freesound.org/people/Benboncan/sounds/71823/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.1.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "0f25d27cfd5a5a3ad30420bb6e3057ed77a4a310e78ff56c916a94091431b375"
+    },
+    "default_dig_cracky.2.ogg": {
+      "author": "Benboncan",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "origin": "https://freesound.org/people/Benboncan/sounds/71823/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.2.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "35565ad3555ebc76e82d64d01f795a9866273ad9abe3d395dff8498933977e8b"
+    },
+    "default_hard_footstep.2.ogg": {
+      "author": "Erdie",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "origin": "https://freesound.org/people/Erdie/sounds/41579/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "7fbd9044ca9d7275cbbf1750be19c380956c0e9690fc207d61383a805c2cb8b3"
+    },
+    "default_dig_crumbly.ogg": {
+      "author": "Mito551",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "origin": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "76297cdeb2fddf7b35507a1041ba52febfd8f2d789c044cb0df7f8399740214b"
+    },
+    "default_dirt_footstep.2.ogg": {
+      "author": "Mito551",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "origin": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dirt_footstep.2.ogg",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dirt_footstep.2.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "0e652ee95f35b89274c9001e06f26973bae392c8ba5d1e1d402be6cf345f26e2"
+    },
+    "default_grass_footstep.1.ogg": {
+      "author": "Mito551",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "origin": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_grass_footstep.1.ogg",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_grass_footstep.1.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "692bb75d6bceef7fbe044f82b9f039ec0b292e5a8f35c1e701a1233a9fba43dd"
+    },
+    "default_gravel_dig.1.ogg": {
+      "author": "lolamadeus",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "https://freesound.org/people/lolamadeus/sounds/179341/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dig.1.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "ef54dc139516e498524c219b946184a343a32bc3aef63b105cf78dc705f4f9fd"
+    },
+    "default_gravel_dug.3.ogg": {
+      "author": "lolamadeus",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "https://freesound.org/people/lolamadeus/sounds/179341/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "b21fa707dfebf1efe09975993e69c1131c5e44e2791e70e024ca5a546d6b3368"
+    },
+    "default_dig_metal.ogg": {
+      "author": "yadronoff",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "origin": "https://freesound.org/people/yadronoff/sounds/320397/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_metal.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "765e08ced9b467cb192621a8f853054328826f0db98f957b3bd548e64e354066"
+    },
+    "default_dug_metal.1.ogg": {
+      "author": "Iwan Gabovitch (qubodup)",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "origin": "https://opengameart.org/users/qubodup",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_metal.1.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "9aad3353607fb874bb8c187d03717786f011d34bf9dac80bd23f7237ae78d37d"
+    },
+    "default_ice_dig.1.ogg": {
+      "author": "dheming",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "origin": "https://freesound.org/people/dheming/sounds/268023/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dig.1.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "c84f1fd1c31bb9e62026de3576ea4f43e9ad162f76ae9d0c0bf87aa493fc1bb8"
+    },
+    "default_ice_dug.ogg": {
+      "author": "Angel_Perez_Grandi",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "origin": "https://freesound.org/people/Angel_Perez_Grandi/sounds/49190/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dug.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "d26c2435196e0297ee2a4cae6a3fe030bca2ce3f94846002694ec0c0c6ddbb8a"
+    },
+    "default_break_glass.1.ogg": {
+      "author": "cmusounddesign",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "origin": "https://freesound.org/people/cmusounddesign/sounds/71947/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_break_glass.1.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "fce70466ad16acccc7719b0b1030ced883c0fd77ff978c27b56ba0a7dce1a8a3"
+    },
+    "default_place_node_hard.1.ogg": {
+      "author": "Mito551",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "origin": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "16a251fb493a3f58795c0b05aa3d019adc8703bcfd6aaf04f97097414a85517e"
+    },
+    "default_place_node_hard.2.ogg": {
+      "author": "Mito551",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "origin": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "51bd85c0739b82eb1512625b82125bb9b9f5e5dfae309c5a844f932549a72328"
+    },
+    "default_hard_footstep.3.ogg": {
+      "author": "Erdie",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "origin": "https://freesound.org/people/Erdie/sounds/41579/",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.3.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "cba812d1765a7432bd4cc8b9da7d70e457b16fd69e88a75b638663355a2c293d"
+    },
+    "default_dug_node.2.ogg": {
+      "author": "Mito551",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "origin": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg",
+      "repo_file": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg",
+      "credit_registry": "https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt",
+      "sha256": "1c8e95dd7fe9366903ef24aeb58197af147d0ca06137c2fd804d6a895d8080cb"
+    },
+    "Qubodup-synth001.ogg": {
+      "author": "Iwan Gabovitch (qubodup)",
+      "original_filename": "sounds/bang/1.ogg",
+      "origin": "https://opengameart.org/content/synthesized-explosion",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_registry": "https://github.com/cxong/cdogs-sdl/blob/master/sounds/bang/license.txt",
+      "independent_license_registry": "https://sources.debian.org/copyright/license/cdogs-sdl/2.1.0%2Bdfsg-2/",
+      "sha256": "532e49c429e436fcb788ec8661a55c6ebeeec89d31f3819ecefd3080e4220d4d",
+      "git_blob": "0dbec91a9c8665aecd0a0b2b706be6fafbad74b7",
+      "repo_file": "https://github.com/cxong/cdogs-sdl/blob/master/sounds/bang/1.ogg",
+      "metrics": {
+        "duration": 0.6324036281179138,
+        "centroid_first_460ms_hz": 287.83545351661115,
+        "rolloff90_hz": 754.3478260869565,
+        "peak": 1.2684993743896484,
+        "envelope_db_relative": [
+          -6.9,
+          -9.6,
+          -12.7,
+          -11.5,
+          -12.9,
+          -13.2,
+          -15.0,
+          -14.7,
+          -15.6,
+          -13.7,
+          -16.9,
+          -17.5,
+          -17.0,
+          -19.3,
+          -17.8,
+          -19.2,
+          -18.9,
+          -21.9,
+          -23.7
+        ]
+      },
+      "credit_registry": "https://github.com/cxong/cdogs-sdl/blob/master/sounds/bang/license.txt"
+    },
+    "default_dirt_footstep.1.ogg": {
+      "author": "Mito551",
+      "origin": "https://github.com/minetest-game/default/blob/master/sounds/default_dirt_footstep.1.ogg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_dirt_footstep.1.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "93487ddc7cb1649974d84de92d41201c68371986f79c5fc7c982c2edf511f28e"
+    },
+    "default_tool_breaks.2.ogg": {
+      "author": "HerbertBoland",
+      "title": "CrackingDryWood.wav",
+      "origin": "https://freesound.org/people/HerbertBoland/sounds/33206/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_tool_breaks.2.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "license_note": "Repository derivative credited as CC BY 3.0; the original Freesound page currently displays CC BY 4.0.",
+      "sha256": "28974734c394c6d3fac5abae88d39e8a7278a8e949e604992a0a64d7a4b86ebd",
+      "upstream_credit": "Tool breaking sounds added by sofar: CC-BY-3.0",
+      "credit_url": "https://github.com/minetest-game/default#sounds"
+    },
+    "pickaxe.mp3": {
+      "author": "Sadiquecat",
+      "title": "Garden pickaxe hitting rock",
+      "origin": "https://freesound.org/people/Sadiquecat/sounds/855629/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "preview": "https://cdn.freesound.org/previews/855/855629_5287430-hq.mp3",
+      "sha256": "e0bc14bd06a82b0b1c509108ce05aa9dd49a5904f96cd0232fe6649ab8be649a"
+    },
+    "default_gravel_dug.2.ogg": {
+      "author": "lolamadeus",
+      "origin": "https://freesound.org/people/lolamadeus/sounds/179341/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_gravel_dug.2.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "871c2efd0ccf8d8a946c32f673fda987d331acb5ae66929d4faec1101738d094"
+    }
+  },
+  "provenance": "Selected exact materials 1–6 hit/break plus approved TNT C only; no rejected original TNT taps/break or other options; old 0.4.1 release/snap unchanged. Raw palette/C sources here; retained release/snap raw sources in sfx-foley archive."
+}

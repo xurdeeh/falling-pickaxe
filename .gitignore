@@ -1,0 +1,25 @@
+# Godot imports, exported binaries and machine-specific settings
+.godot/
+.export/
+artifacts/
+*.apk
+*.aab
+*.idsig
+local.properties
+export_credentials.cfg
+# Signing and local credentials
+.env
+.env.*
+*.pem
+*.jks
+*.keystore
+*.p12
+*.pfx
+signing/
+# Local profiles and transient files
+progress.json*
+feedback.json*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

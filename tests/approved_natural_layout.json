@@ -1,0 +1,684 @@
+{
+  "logical_size": [
+    480,
+    1040
+  ],
+  "cell_size": 60,
+  "columns": 8,
+  "legend": {
+    ".": "void",
+    "s": "stone",
+    "d": "dark_stone",
+    "g": "gold_ore",
+    "r": "red_ore",
+    "b": "dirt",
+    "t": "tnt",
+    "c": "coal_ore",
+    "i": "iron_ore",
+    "p": "copper_ore",
+    "l": "lapis_ore",
+    "e": "emerald_ore",
+    "m": "diamond_ore",
+    "a": "amethyst_ore",
+    "h": "grass",
+    "u": "gravel",
+    "o": "obsidian"
+  },
+  "rows": [
+    "h.......",
+    "bh......",
+    "sbh.....",
+    "dsb.....",
+    "scs.....",
+    "gds....h",
+    "gss....b",
+    "tds....e",
+    "sds...cs",
+    "sis...sg",
+    "dsgs.sgd",
+    "sdgsmmss",
+    "dsmsmdsd",
+    "srsdsggs",
+    "srsdgsgd",
+    "sdpplood",
+    "sdpladud",
+    "sddsaoud"
+  ],
+  "heights": [
+    0,
+    1,
+    2,
+    10,
+    11,
+    10,
+    8,
+    5
+  ],
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "material": "grass",
+      "texture": "grass.png"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "material": "dirt",
+      "texture": "dirt_1.png"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "material": "grass",
+      "texture": "grass_2.png"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "material": "stone",
+      "texture": "stone_2.png"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "material": "dirt",
+      "texture": "dirt.png"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "material": "grass",
+      "texture": "grass_1.png"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "material": "dark_stone",
+      "texture": "dark_stone_4.png"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "material": "stone",
+      "texture": "stone_1.png"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "material": "dirt",
+      "texture": "dirt_2.png"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "material": "stone",
+      "texture": "stone_4.png"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "material": "coal_ore",
+      "texture": "coal_ore_1.png"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "material": "stone",
+      "texture": "stone.png"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "material": "gold_ore",
+      "texture": "gold_ore_1.png"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "material": "dark_stone",
+      "texture": "dark_stone_2.png"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "material": "stone",
+      "texture": "stone_1.png"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "material": "grass",
+      "texture": "grass.png"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "material": "gold_ore",
+      "texture": "gold_ore_2.png"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "material": "stone",
+      "texture": "stone_1.png"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "material": "stone",
+      "texture": "stone_2.png"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "material": "dirt",
+      "texture": "dirt_1.png"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "material": "tnt",
+      "texture": "tnt.png"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "material": "dark_stone",
+      "texture": "dark_stone_4.png"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "material": "emerald_ore",
+      "texture": "emerald_ore.png"
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "material": "stone",
+      "texture": "stone_2.png"
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "material": "dark_stone",
+      "texture": "dark_stone.png"
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "material": "stone",
+      "texture": "stone_4.png"
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "material": "coal_ore",
+      "texture": "coal_ore.png"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 0,
+      "y": 9,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "material": "iron_ore",
+      "texture": "iron_ore.png"
+    },
+    {
+      "x": 2,
+      "y": 9,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 7,
+      "y": 9,
+      "material": "gold_ore",
+      "texture": "gold_ore_3.png"
+    },
+    {
+      "x": 0,
+      "y": 10,
+      "material": "dark_stone",
+      "texture": "dark_stone.png"
+    },
+    {
+      "x": 1,
+      "y": 10,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "material": "gold_ore",
+      "texture": "gold_ore.png"
+    },
+    {
+      "x": 3,
+      "y": 10,
+      "material": "stone",
+      "texture": "stone_1.png"
+    },
+    {
+      "x": 5,
+      "y": 10,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 6,
+      "y": 10,
+      "material": "gold_ore",
+      "texture": "gold_ore.png"
+    },
+    {
+      "x": 7,
+      "y": 10,
+      "material": "dark_stone",
+      "texture": "dark_stone_4.png"
+    },
+    {
+      "x": 0,
+      "y": 11,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 1,
+      "y": 11,
+      "material": "dark_stone",
+      "texture": "dark_stone_3.png"
+    },
+    {
+      "x": 2,
+      "y": 11,
+      "material": "gold_ore",
+      "texture": "gold_ore_3.png"
+    },
+    {
+      "x": 3,
+      "y": 11,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 4,
+      "y": 11,
+      "material": "diamond_ore",
+      "texture": "diamond_ore_1.png"
+    },
+    {
+      "x": 5,
+      "y": 11,
+      "material": "diamond_ore",
+      "texture": "diamond_ore_1.png"
+    },
+    {
+      "x": 6,
+      "y": 11,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 7,
+      "y": 11,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 0,
+      "y": 12,
+      "material": "dark_stone",
+      "texture": "dark_stone_1.png"
+    },
+    {
+      "x": 1,
+      "y": 12,
+      "material": "stone",
+      "texture": "stone_1.png"
+    },
+    {
+      "x": 2,
+      "y": 12,
+      "material": "diamond_ore",
+      "texture": "diamond_ore.png"
+    },
+    {
+      "x": 3,
+      "y": 12,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 4,
+      "y": 12,
+      "material": "diamond_ore",
+      "texture": "diamond_ore.png"
+    },
+    {
+      "x": 5,
+      "y": 12,
+      "material": "dark_stone",
+      "texture": "dark_stone_1.png"
+    },
+    {
+      "x": 6,
+      "y": 12,
+      "material": "stone",
+      "texture": "stone.png"
+    },
+    {
+      "x": 7,
+      "y": 12,
+      "material": "dark_stone",
+      "texture": "dark_stone_2.png"
+    },
+    {
+      "x": 0,
+      "y": 13,
+      "material": "stone",
+      "texture": "stone_1.png"
+    },
+    {
+      "x": 1,
+      "y": 13,
+      "material": "red_ore",
+      "texture": "red_ore.png"
+    },
+    {
+      "x": 2,
+      "y": 13,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 3,
+      "y": 13,
+      "material": "dark_stone",
+      "texture": "dark_stone_2.png"
+    },
+    {
+      "x": 4,
+      "y": 13,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 5,
+      "y": 13,
+      "material": "gold_ore",
+      "texture": "gold_ore_3.png"
+    },
+    {
+      "x": 6,
+      "y": 13,
+      "material": "gold_ore",
+      "texture": "gold_ore_1.png"
+    },
+    {
+      "x": 7,
+      "y": 13,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 0,
+      "y": 14,
+      "material": "stone",
+      "texture": "stone_2.png"
+    },
+    {
+      "x": 1,
+      "y": 14,
+      "material": "red_ore",
+      "texture": "red_ore.png"
+    },
+    {
+      "x": 2,
+      "y": 14,
+      "material": "stone",
+      "texture": "stone_4.png"
+    },
+    {
+      "x": 3,
+      "y": 14,
+      "material": "dark_stone",
+      "texture": "dark_stone_4.png"
+    },
+    {
+      "x": 4,
+      "y": 14,
+      "material": "gold_ore",
+      "texture": "gold_ore_2.png"
+    },
+    {
+      "x": 5,
+      "y": 14,
+      "material": "stone",
+      "texture": "stone_1.png"
+    },
+    {
+      "x": 6,
+      "y": 14,
+      "material": "gold_ore",
+      "texture": "gold_ore.png"
+    },
+    {
+      "x": 7,
+      "y": 14,
+      "material": "dark_stone",
+      "texture": "dark_stone.png"
+    },
+    {
+      "x": 0,
+      "y": 15,
+      "material": "stone",
+      "texture": "stone_3.png"
+    },
+    {
+      "x": 1,
+      "y": 15,
+      "material": "dark_stone",
+      "texture": "dark_stone_2.png"
+    },
+    {
+      "x": 2,
+      "y": 15,
+      "material": "copper_ore",
+      "texture": "copper_ore.png"
+    },
+    {
+      "x": 3,
+      "y": 15,
+      "material": "copper_ore",
+      "texture": "copper_ore.png"
+    },
+    {
+      "x": 4,
+      "y": 15,
+      "material": "lapis_ore",
+      "texture": "lapis_ore.png"
+    },
+    {
+      "x": 5,
+      "y": 15,
+      "material": "obsidian",
+      "texture": "obsidian.png"
+    },
+    {
+      "x": 6,
+      "y": 15,
+      "material": "obsidian",
+      "texture": "obsidian.png"
+    },
+    {
+      "x": 7,
+      "y": 15,
+      "material": "dark_stone",
+      "texture": "dark_stone_4.png"
+    },
+    {
+      "x": 0,
+      "y": 16,
+      "material": "stone",
+      "texture": "stone_4.png"
+    },
+    {
+      "x": 1,
+      "y": 16,
+      "material": "dark_stone",
+      "texture": "dark_stone_3.png"
+    },
+    {
+      "x": 2,
+      "y": 16,
+      "material": "copper_ore",
+      "texture": "copper_ore.png"
+    },
+    {
+      "x": 3,
+      "y": 16,
+      "material": "lapis_ore",
+      "texture": "lapis_ore.png"
+    },
+    {
+      "x": 4,
+      "y": 16,
+      "material": "amethyst_ore",
+      "texture": "amethyst_ore.png"
+    },
+    {
+      "x": 5,
+      "y": 16,
+      "material": "dark_stone",
+      "texture": "dark_stone_3.png"
+    },
+    {
+      "x": 6,
+      "y": 16,
+      "material": "gravel",
+      "texture": "gravel.png"
+    },
+    {
+      "x": 7,
+      "y": 16,
+      "material": "dark_stone",
+      "texture": "dark_stone_3.png"
+    },
+    {
+      "x": 0,
+      "y": 17,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 1,
+      "y": 17,
+      "material": "dark_stone",
+      "texture": "dark_stone_4.png"
+    },
+    {
+      "x": 2,
+      "y": 17,
+      "material": "dark_stone",
+      "texture": "dark_stone_2.png"
+    },
+    {
+      "x": 3,
+      "y": 17,
+      "material": "stone",
+      "texture": "stone_5.png"
+    },
+    {
+      "x": 4,
+      "y": 17,
+      "material": "amethyst_ore",
+      "texture": "amethyst_ore.png"
+    },
+    {
+      "x": 5,
+      "y": 17,
+      "material": "obsidian",
+      "texture": "obsidian.png"
+    },
+    {
+      "x": 6,
+      "y": 17,
+      "material": "gravel",
+      "texture": "gravel.png"
+    },
+    {
+      "x": 7,
+      "y": 17,
+      "material": "dark_stone",
+      "texture": "dark_stone_2.png"
+    }
+  ],
+  "variant_formula": "posmod(x*7+y*13+x*y*3, variant_count)",
+  "decorations": [
+    {
+      "x": 1,
+      "y": 1,
+      "texture": "grass_tuft.png",
+      "width": 55,
+      "height": 42
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "texture": "grass_tuft_1.png",
+      "width": 49,
+      "height": 39
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "texture": "flower_tuft.png",
+      "width": 57,
+      "height": 42
+    }
+  ],
+  "pickaxe": {
+    "sprite": "pickaxe.png",
+    "position": [
+      274,
+      518
+    ],
+    "rotation_rad": -0.06,
+    "alpha_bbox": [
+      13,
+      10,
+      115,
+      118
+    ],
+    "visible_longest_bbox_edge": 69
+  },
+  "health_label_preview": "362/400 (falling frame)",
+  "edge_depth": 4,
+  "edge_geometry": "top: only if empty above, 4px skewed top-face strip from upper 14px of 64px texture, brightness 1.16; right: only if empty right, 4px skewed strip from rightmost 14px, brightness .74; draw exposed faces before front faces. Front textures nearest sized 60x60, 1px low-contrast right/bottom seam. No colliders for tufts.",
+  "note": "Authored visual preview, not actual runtime or APK. Lower gameplay generation after row 17 unchanged unless requested."
+}

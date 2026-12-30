@@ -1,0 +1,32 @@
+{
+  "review": "E — stone chip; accepted actual trace 965b6d7316db29ac49380fe91269a8a1bf9dcebe1c0ca3d722a48ce812aaa824",
+  "files": {
+    "assets/contact_sfx/stone.wav": {
+      "source": "assets/sfx/stone_break.wav",
+      "source_sha256": "e09150162fe4d65e666912a9fd0d93827002e205ebcd7e3b5a6be7a4c2d3bc74",
+      "reference": "assets/sfx/stone_hit_1.wav",
+      "reference_sha256": "2e3205d61af80486cb54f7134daca49dc2b2ebc24071a3ebac967044c33d8783",
+      "samples": 1676,
+      "rate": 44100,
+      "duration_ms": 38.00453514739229,
+      "gain_db": -11,
+      "license": "CC BY 3.0",
+      "pcm_peak": 0.09137473404299828,
+      "sha256": "a724c4802174f6510b02c5326f1aae5ed9baedbbeb3ec5566f11467cfe6ef6cd"
+    },
+    "assets/contact_sfx/hard.wav": {
+      "source": "assets/sfx/hard_break.wav",
+      "source_sha256": "91ebc5612ba7364154f7e20c5d224dcbb3ef2f8f6b1c2757b67079b66ad3dae4",
+      "reference": "assets/sfx/hard_hit_1.wav",
+      "reference_sha256": "597c822e84dd0732746efafb31be76c37aa7f4e42fa44d67234a52c45d99525a",
+      "samples": 1676,
+      "rate": 44100,
+      "duration_ms": 38.00453514739229,
+      "gain_db": -11,
+      "license": "CC BY-SA 3.0",
+      "pcm_peak": 0.18316099222473908,
+      "sha256": "3666440aec1660a3af3fdfcc4deb684624ac2f2bae2efe107a2e7ddb4f117986"
+    }
+  },
+  "transform": "PCM16 mono44.1k, first 38ms of exact licensed material break; causal Butterworth order2 bandpass180–2100Hz, .5ms attack and 14ms cosine tail, target 67% reference hit energy/limited peak; runtime -11dB, no added audio material. The reference hit contributes only level calibration."
+}

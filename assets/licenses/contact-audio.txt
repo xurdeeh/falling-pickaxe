@@ -1,0 +1,21 @@
+Глубже — approved E quiet stone-contact effects (0.5.12).
+These two audio derivatives do not change the original gameplay or UI sound assets.
+See assets/licenses/Material-audio.txt for complete original source notices, preserved unchanged.
+
+assets/contact_sfx/stone.wav
+Derived from existing assets/sfx/stone_break.wav: source default_hard_footstep.2.ogg, Erdie.
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+License: Creative Commons Attribution 3.0 (CC BY 3.0) https://creativecommons.org/licenses/by/3.0/
+Changes: cropped first 38 ms, causal bandpass 180–2100 Hz, quiet level calibration, short attack and raised-cosine end fade.
+
+assets/contact_sfx/hard.wav
+Derived from existing assets/sfx/hard_break.wav, previously approved mix:
+- default_hard_footstep.3.ogg — Erdie, https://freesound.org/people/Erdie/sounds/41579/ , CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+  https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.3.ogg
+- default_dug_node.2.ogg — Mito551, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+  https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Result licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0) https://creativecommons.org/licenses/by-sa/3.0/; applies only to this derivative audio, not game code.
+Changes: cropped first 38 ms, causal bandpass 180–2100 Hz, quiet level calibration, short attack and raised-cosine end fade. Original author and prior mix attribution preserved above.
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Exact provenance and reproduction: assets/source/contact-sfx/manifest.json and reproduce.py. No music, no new recordings or proprietary content.

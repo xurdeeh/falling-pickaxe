@@ -1,0 +1,240 @@
+Глубже 0.4.2: approved per-material SFX, audio licenses only. No music. CC BY-SA applies to the relevant derivative audio only, not game code.
+Original material palette source archive SHA 28cfac203cfe95fe8d4718da734454c4050925d9073448742a89e125431a5672
+Approved C boom source archive SHA d5beab03996ae73445a506c66c5507952ea4e0b192c031ceafc2dfc441d38663
+TNT is existing CC0 designed arcade effect by Iwan Gabovitch (qubodup), not a newly generated or real-world effect. No rejected TNT hit/break alternatives are runtime assets.
+
+assets/sfx/stone_hit_1.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"source": "default_dig_cracky.1.ogg", "trim_sec": [0.0, 0.05766439909297052], "peak_dbfs": -14, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}
+Source: default_dig_cracky.1.ogg — Benboncan
+Original: https://freesound.org/people/Benboncan/sounds/71823/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/stone_hit_2.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"source": "default_dig_cracky.2.ogg", "trim_sec": [0.0, 0.08807256235827664], "peak_dbfs": -13.5, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}
+Source: default_dig_cracky.2.ogg — Benboncan
+Original: https://freesound.org/people/Benboncan/sounds/71823/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/stone_break.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"source": "default_hard_footstep.2.ogg", "trim_sec": [0.0, 0.22689342403628118], "peak_dbfs": -8.5, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}
+Source: default_hard_footstep.2.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/dirt_hit_1.wav
+Audio license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification / exact approved edit: {"source": "default_dig_crumbly.ogg", "trim_sec": [0.0, 0.18], "peak_dbfs": -15, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by-sa/3.0/"}
+Source: default_dig_crumbly.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/dirt_hit_2.wav
+Audio license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification / exact approved edit: {"source": "default_dig_crumbly.ogg", "trim_sec": [0.0, 0.15], "peak_dbfs": -14, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by-sa/3.0/"}
+Source: default_dig_crumbly.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_crumbly.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/dirt_break.wav
+Audio license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification / exact approved edit: {"layers": [{"input": {"source": "default_dirt_footstep.2.ogg", "trim_sec": [0.0, 0.32], "peak_dbfs": -10, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by-sa/3.0/"}, "delay_sec": 0, "gain_db": 0}, {"input": {"source": "default_grass_footstep.1.ogg", "trim_sec": [0.0, 0.33], "peak_dbfs": -12, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by-sa/3.0/"}, "delay_sec": 0.018, "gain_db": -11}], "peak_dbfs": -9.5}
+Source: default_dirt_footstep.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dirt_footstep.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dirt_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_grass_footstep.1.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_grass_footstep.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_grass_footstep.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/gravel_hit_1.wav
+Audio license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification / exact approved edit: {"source": "default_gravel_dig.1.ogg", "trim_sec": [0.029546485260770975, 0.22954648526077098], "peak_dbfs": -15, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}
+Source: default_gravel_dig.1.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/gravel_hit_2.wav
+Audio license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification / exact approved edit: {"source": "default_gravel_dig.1.ogg", "trim_sec": [0.029546485260770975, 0.24954648526077097], "peak_dbfs": -14, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}
+Source: default_gravel_dig.1.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/gravel_break.wav
+Audio license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification / exact approved edit: {"source": "default_gravel_dug.3.ogg", "trim_sec": [0.0, 0.2800907029478458], "peak_dbfs": -8.5, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}
+Source: default_gravel_dug.3.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_gravel_dug.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/ore_hit_1.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"layers": [{"input": {"source": "default_dig_cracky.2.ogg", "trim_sec": [0.0, 0.08807256235827664], "peak_dbfs": -13, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0, "gain_db": 0}, {"input": {"source": "default_dig_metal.ogg", "trim_sec": [0.032517006802721085, 0.13251700680272108], "peak_dbfs": -13, "lowpass_hz": 4800, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0.006, "gain_db": -10}], "peak_dbfs": -14}
+Source: default_dig_cracky.2.ogg — Benboncan
+Original: https://freesound.org/people/Benboncan/sounds/71823/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dig_metal.ogg — yadronoff
+Original: https://freesound.org/people/yadronoff/sounds/320397/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_metal.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/ore_hit_2.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"layers": [{"input": {"source": "default_dig_cracky.1.ogg", "trim_sec": [0.0, 0.05766439909297052], "peak_dbfs": -13, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0, "gain_db": 0}, {"input": {"source": "default_dig_metal.ogg", "trim_sec": [0.032517006802721085, 0.1525170068027211], "peak_dbfs": -12, "lowpass_hz": 4800, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0.004, "gain_db": -9}], "peak_dbfs": -13}
+Source: default_dig_cracky.1.ogg — Benboncan
+Original: https://freesound.org/people/Benboncan/sounds/71823/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_cracky.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dig_metal.ogg — yadronoff
+Original: https://freesound.org/people/yadronoff/sounds/320397/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_metal.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/ore_break.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"layers": [{"input": {"source": "default_hard_footstep.2.ogg", "trim_sec": [0.0, 0.22689342403628118], "peak_dbfs": -8.5, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0, "gain_db": 0}, {"input": {"source": "default_dug_metal.1.ogg", "trim_sec": [0.0, 0.24], "peak_dbfs": -11, "lowpass_hz": 5300, "fade_out_sec": 0.016, "license": "https://creativecommons.org/publicdomain/zero/1.0/"}, "delay_sec": 0.02, "gain_db": -11}], "peak_dbfs": -8.5}
+Source: default_hard_footstep.2.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dug_metal.1.ogg — Iwan Gabovitch (qubodup)
+Original: https://opengameart.org/users/qubodup
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_metal.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/amethyst_hit_1.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"source": "default_ice_dig.1.ogg", "trim_sec": [0.0, 0.18], "peak_dbfs": -14, "lowpass_hz": 7800, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}
+Source: default_ice_dig.1.ogg — dheming
+Original: https://freesound.org/people/dheming/sounds/268023/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/amethyst_hit_2.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"layers": [{"input": {"source": "default_ice_dig.1.ogg", "trim_sec": [0.0, 0.18], "peak_dbfs": -13, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0, "gain_db": 0}, {"input": {"source": "default_dig_metal.ogg", "trim_sec": [0.032517006802721085, 0.09251700680272108], "peak_dbfs": -14, "lowpass_hz": null, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0.008, "gain_db": -16}], "peak_dbfs": -13.5}
+Source: default_ice_dig.1.ogg — dheming
+Original: https://freesound.org/people/dheming/sounds/268023/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dig.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dig_metal.ogg — yadronoff
+Original: https://freesound.org/people/yadronoff/sounds/320397/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dig_metal.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/amethyst_break.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"layers": [{"input": {"source": "default_ice_dug.ogg", "trim_sec": [0.0, 0.28], "peak_dbfs": -10, "lowpass_hz": 7800, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0, "gain_db": 0}, {"input": {"source": "default_break_glass.1.ogg", "trim_sec": [0.011609977324263039, 0.30160997732426303], "peak_dbfs": -10, "lowpass_hz": 9200, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0.018, "gain_db": -6}], "peak_dbfs": -8.5}
+Source: default_ice_dug.ogg — Angel_Perez_Grandi
+Original: https://freesound.org/people/Angel_Perez_Grandi/sounds/49190/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_ice_dug.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_break_glass.1.ogg — cmusounddesign
+Original: https://freesound.org/people/cmusounddesign/sounds/71947/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_break_glass.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/hard_hit_1.wav
+Audio license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification / exact approved edit: {"source": "default_place_node_hard.1.ogg", "trim_sec": [0.0, 0.09197278911564626], "peak_dbfs": -13.5, "lowpass_hz": 4800, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by-sa/3.0/"}
+Source: default_place_node_hard.1.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.1.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/hard_hit_2.wav
+Audio license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification / exact approved edit: {"source": "default_place_node_hard.2.ogg", "trim_sec": [0.0, 0.07585034013605442], "peak_dbfs": -12.5, "lowpass_hz": 4800, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by-sa/3.0/"}
+Source: default_place_node_hard.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_place_node_hard.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/hard_break.wav
+Audio license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification / exact approved edit: {"layers": [{"input": {"source": "default_hard_footstep.3.ogg", "trim_sec": [0.0, 0.20811791383219955], "peak_dbfs": -9, "lowpass_hz": 5500, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by/3.0/"}, "delay_sec": 0, "gain_db": 0}, {"input": {"source": "default_dug_node.2.ogg", "trim_sec": [0.0, 0.26709750566893425], "peak_dbfs": -9, "lowpass_hz": 4200, "fade_out_sec": 0.016, "license": "https://creativecommons.org/licenses/by-sa/3.0/"}, "delay_sec": 0.024, "gain_db": -7}], "peak_dbfs": -8.5}
+Source: default_hard_footstep.3.ogg — Erdie
+Original: https://freesound.org/people/Erdie/sounds/41579/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_hard_footstep.3.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+Source: default_dug_node.2.ogg — Mito551
+Original: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/sounds/default_dug_node.2.ogg
+Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
+
+assets/sfx/tnt_break.wav
+Audio license: https://creativecommons.org/publicdomain/zero/1.0/
+Modification / exact approved edit: {"source": "Qubodup-synth001.ogg", "trim_sec": [0.0, 0.4049886621315193], "peak_dbfs": -8.5, "fade_out_sec": 0.06, "additional_pitch_or_EQ": false}
+Source: Qubodup-synth001.ogg — Iwan Gabovitch (qubodup)
+Original: https://opengameart.org/content/synthesized-explosion
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/cxong/cdogs-sdl/blob/master/sounds/bang/1.ogg
+Credit registry: https://github.com/cxong/cdogs-sdl/blob/master/sounds/bang/license.txt
+
+assets/sfx/drop.wav
+Audio license: https://creativecommons.org/licenses/by-sa/3.0/
+Modification / exact approved edit: {"type": "truncate to 115ms, band-limit, 12ms fade-in and 31ms fade-out, peak -18dBFS", "approved_stem_operations": [{"filter_input": {"source": "default_dirt_footstep.1.ogg", "trim_seconds": [0.0, 0.4], "highpass_hz": 55, "lowpass_hz": 4200, "fade_out_seconds": 0.025, "peak_dbfs": -9}, "highpass_hz": 200, "lowpass_hz": 5300, "cut_duration": 0.14, "fade_out_seconds": 0.021, "peak_dbfs": -11}]}
+Source: default_dirt_footstep.1.ogg — Mito551
+Original: https://github.com/minetest-game/default/blob/master/sounds/default_dirt_footstep.1.ogg
+Source license: https://creativecommons.org/licenses/by-sa/3.0/
+Source repository: https://github.com/minetest-game/default/blob/master/sounds/default_dirt_footstep.1.ogg
+Credit registry: https://github.com/minetest-game/default#sounds
+
+assets/sfx/break.wav
+Audio license: https://creativecommons.org/licenses/by/3.0/
+Modification / exact approved edit: {"type": "actual dry wood crack + quiet D tool/stone grit", "wood_trim_seconds": [0.00925170068027211, 0.3192517006802721], "wood_highpass_hz": 100, "wood_lowpass_hz": 6500, "layer_delay_seconds": 0.048, "layer_gain_db": -10, "peak_dbfs": -8.5, "approved_stem_operations": [{"main": {"source": "pickaxe.mp3", "trim_seconds": [8.289002267573697, 8.371995464852608], "highpass_hz": 200, "lowpass_hz": 8200, "fade_out_seconds": 0.03, "peak_dbfs": -9}, "layer": {"source": "default_gravel_dug.2.ogg", "trim_seconds": [0.0, 0.13], "highpass_hz": 220, "lowpass_hz": 7700, "fade_out_seconds": 0.02, "peak_dbfs": -9}, "delay_seconds": 0.012, "layer_gain_db": -12, "peak_dbfs": -8.5}]}
+Source: default_tool_breaks.2.ogg — HerbertBoland
+Original: https://freesound.org/people/HerbertBoland/sounds/33206/
+Source license: https://creativecommons.org/licenses/by/3.0/
+Source repository: https://github.com/minetest-game/default/blob/master/sounds/default_tool_breaks.2.ogg
+Credit registry: https://github.com/minetest-game/default#sounds
+Tool breaking sounds added by sofar: CC-BY-3.0 — https://github.com/minetest-game/default#sounds
+Repository derivative credited as CC BY 3.0; the original Freesound page currently displays CC BY 4.0.
+Source: pickaxe.mp3 — Sadiquecat
+Original: https://freesound.org/people/Sadiquecat/sounds/855629/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: 
+Credit registry: 
+Source: default_gravel_dug.2.ogg — lolamadeus
+Original: https://freesound.org/people/lolamadeus/sounds/179341/
+Source license: https://creativecommons.org/publicdomain/zero/1.0/
+Source repository: https://github.com/minetest-game/default/blob/master/sounds/default_gravel_dug.2.ogg
+Credit registry: https://github.com/minetest-game/default#sounds

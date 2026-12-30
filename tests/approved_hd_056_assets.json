@@ -1,0 +1,2406 @@
+{
+  "base_sha256": "6dd60162cb8f2a639237046851fdbe95071660d757d3f232fff4e94417202165",
+  "files": {
+    "assets/amethyst_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "c75d8592a05f404f7f64b3bb62abbac28e4a533ab7af960885d25c54b90e16a5",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "7e709804e446aa03ebb2ef4f9bf7342c50d83cca6012062c6ea5800234f498ba",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/background.png": {
+      "pack": "ordinary",
+      "prior_sha256": "bc8839fab12c22c9b3e6112b498a961a7cf11d8b019ebf3c9863a434c319ad21",
+      "prior_size": [
+        480,
+        1040
+      ],
+      "sha256": "33308619fe98da95d30137e6fa053092d7a461ab46feb1173fdf477a7cd7e5b8",
+      "size": [
+        852,
+        1846
+      ]
+    },
+    "assets/background_fire.png": {
+      "pack": "late",
+      "prior_sha256": "faa2735594a6c1ba9eac194c9dfd56f8e3aa88eb9fe9f3a782d81cb6d4f617ba",
+      "prior_size": [
+        480,
+        1040
+      ],
+      "sha256": "28f1b0afa2f7a6ca51a362ffe10b27084fbbbb7e2cc46504e29da3ed82f5bb36",
+      "size": [
+        852,
+        1846
+      ]
+    },
+    "assets/background_void.png": {
+      "pack": "late",
+      "prior_sha256": "567a74241283636a3817a43d8967082b7ca645bcba6e9dcc89a9986e3b11c939",
+      "prior_size": [
+        480,
+        1040
+      ],
+      "sha256": "9c3edfc5ca49a014d7697d15d2128f7e609ba0c6f0579a73964166978ef03c5a",
+      "size": [
+        852,
+        1846
+      ]
+    },
+    "assets/basalt.png": {
+      "pack": "late",
+      "prior_sha256": "40facfd51a31d3813c8816e890fd234969b4e643146c70cab2abc449a961dc6a",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "ff9556071a070264d39e47895fd279beb62acd4576b931610e225e056b287b3b",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/bedrock.png": {
+      "pack": "ordinary",
+      "prior_sha256": "f091bf90dc8bb642f3bd55315eaa0ac2383aaa45fc1eec2d1b89a9e1b5554a3d",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "e109b596a30f19fdadebc7042159b41493147cce9899aaab79a18575467a95a3",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/blackstone.png": {
+      "pack": "late",
+      "prior_sha256": "378793d4e21093223d72e51acac18eb60940f23e30f65a0bf2d22d944641192a",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "177d40bc7015a82b9556c3d1927a4c1535ce271c850bcab39a88c62044de69d4",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/bone_block.png": {
+      "pack": "late",
+      "prior_sha256": "9eed5441422bae06e25c94d79c39a71306533bd234bb916071c946b7644ae2c5",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "26dd8f1b4f245c17713e32f4d2d2f43eff36c310d49e77c3508d101a2dbe4c56",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/chorus_flower.png": {
+      "pack": "late",
+      "prior_sha256": "346cb145e6856f95af7b966229d0a05a5993bf982caa4ac7a7ccc0a4fe1e19d6",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "098a166c5e5cd8a1334724dacb13db26f3e246b3fb0327727ba11c07077056c1",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/chorus_plant.png": {
+      "pack": "late",
+      "prior_sha256": "092acbfeafd0d25f10baa6573f667f2639c166a6bb1da629170e2952123692a4",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "273e2b658684fa3226ca9ea9efac17b14ff71e70bffd4da474c94dcfa8be9d7a",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/coal_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "9ecdf583737da4f588b16c8612b08b4f5cd671ac19784def86f8f5a2801480d9",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "7f3c7b7f8f1f65e757018be1ef95d541ba2b0c0518ce06abc5d27cb99b29b999",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/coal_ore_1.png": {
+      "pack": "ordinary",
+      "prior_sha256": "d26edb4f6b569891745bbd3b9c9d032fcc1776484103c38ddf2676e2196e0e4d",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "c47bcd8830bd81ce10f798b85816f47921eff7692a1206af0c51c3310216b76d",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/copper_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "c97758c3adb6d9e13689a2bbd24c893b460318640169ce305ec9c9761623d919",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "aa990dd367099c3bd0769f6afae0ed75418047f0bc6900fd66fc9178440e8279",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/crimson_nylium.png": {
+      "pack": "late",
+      "prior_sha256": "5373e46fdc6316e684f238069e9d87eee340eb332825313b3dbc3c7b72d2d038",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "78215ed43639a096ea3ca81a76be5da8f43d266acda939f6992fe2f5565e889b",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/crying_obsidian.png": {
+      "pack": "late",
+      "prior_sha256": "cbd790f8af0c3ac155762a4d29b0b432c83ed633d65dde01eb4c3cef2c2a8ce1",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "51bd0c21ffc921ad3260f4aa2e869ed58dc9e245f85b9b5b71f13eebddc66ea7",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/dark_stone.png": {
+      "pack": "ordinary",
+      "prior_sha256": "6ef21dceb6e3009ef501a0e2c619297184b8a38a2f8f0896182073b2c6fd6208",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "92dc2b7815a3d4635e80e08deec0614e9bdce1e10ed8bf14f083d36efe8388c6",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/dark_stone_1.png": {
+      "pack": "ordinary",
+      "prior_sha256": "ba6965379ba7d02f158bae4225b05e63be73841fd316563468098f22619d4264",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "3f5264a897db6c5e6f148e964cd92ad755f3707f0b22d99c7d10913f4266b18b",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/dark_stone_2.png": {
+      "pack": "ordinary",
+      "prior_sha256": "f6ed485f69f3067ba7cce3cae6de5045526cd5c8b256f5f7a378db59ad4f8bab",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "2e3130777826246d78c3c7d66f154d2ec50152b75260ba31f243ab1525574314",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/dark_stone_3.png": {
+      "pack": "ordinary",
+      "prior_sha256": "f2222f8648035778a9b7c8530240af8b636c5c4b85fce060ebe14dca55ca1281",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "4174a05bd440a17c50d12c188cf519d6237f1e146ede65449b95a9cb0067fff7",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/dark_stone_4.png": {
+      "pack": "ordinary",
+      "prior_sha256": "797bfb69b7e7893cf46a8b4e12aed811435b2c88f164f963f0c321b891c3da98",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "42610802d1bde6c0637d713a681d1660cb1638905a9efc45fb7949bac2672703",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/diamond_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "b03c81f33f17e7c85456b324633af24148e6ab10750f5a9d3dd028bd986c3b36",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "28a965df775892f351c2190e6c5573c6dd4e4375352c1b80bb31853551b2a48f",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/diamond_ore_1.png": {
+      "pack": "ordinary",
+      "prior_sha256": "a197c85c5aaea76809da0c4cc336e7004da2b2901b08e2d5529389d640819cd6",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "d07b338aaf167a3e6aec2c8676083d722dd4167b3da80339742168ff4a9c3e8f",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/dirt.png": {
+      "pack": "ordinary",
+      "prior_sha256": "ce57ab88870b786a9286379f205bbe4c6ba23ab1d0c1cbe0ec59175b27c93324",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "71274654c656c09ed2c87101e0d05ffde7126599de1b7327ca95fef11811225f",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/dirt_1.png": {
+      "pack": "ordinary",
+      "prior_sha256": "3cfe4d53678292c33144b26c10acfcf03cbf9ace4fb86b62ef24a390f53ef856",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "46cc31e7a520c083eed41b98ed60c2cdc18cd6629930a850dcd692a2e2838e52",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/dirt_2.png": {
+      "pack": "ordinary",
+      "prior_sha256": "5fbc4111f9c148c558b7f7d255f083988f87d434abcc125bb135a7371a221bc9",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "749007f37a6e6558ab30dc29c779431c18c5ba607a4d62ec42c248a7adcd025c",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/emerald_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "907eb09b39d8b432731b7700e43d91993e8785ba9de272ffad74613a76d52f61",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "9747df3c2589835149e66a38d171c0258743f1bf9f99ef0eb9ee96c50000aeec",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/end_portal_frame.png": {
+      "pack": "late",
+      "prior_sha256": "e8c1655b4f84a6e3c91c284d800fa7f6e1d1d330d80e9d22311effd96144bdc6",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "13f82cbce39236de9897678b0f339edc7d8c256bf961289252d7ab0ebc428966",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/end_stone.png": {
+      "pack": "late",
+      "prior_sha256": "785b6d21c9ed0ec5ed1fc980d5de0cb939e4679e0d18c9d60a07e03b6683fc22",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "a680bc4bbbf8fa31c926509b497665d7cb341e7f13b4166af39c2764f3c14c7c",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/end_stone_bricks.png": {
+      "pack": "late",
+      "prior_sha256": "2bc1fb67b8b474b11c25b5233558e9a71109685eed8d69e2b6d118e8bb3cab83",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "7f0d78036022c7e05979c6a7b75ec52c1f4df433b586558b3d9e38322f89ce27",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/fire_ore.png": {
+      "pack": "late",
+      "prior_sha256": "f634b9b46e8219646aa21888e23f31fdf11612ac0d946a02ff5054baa573069c",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "42542e7576c03be0a5fa20d6e593204de141bf57d1da6aad0287902488942a29",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/fire_stone.png": {
+      "pack": "late",
+      "prior_sha256": "ba2e02021d8b8f8de943c9a0a0568ce6e40af964e89a97d02ca8c422da79e295",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "d8c1b99f0e02dcfe2d3eea6c553f127f108f77b32ae2ac06339e660fa8c6cd34",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/glowstone.png": {
+      "pack": "late",
+      "prior_sha256": "3e71f486d3623ae7ad94ae2328874ae99f6e470c4bd66278c81d9e70d7fde96a",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "0cb6e4b70f6698ade6016262abc93cbe01a0fc43f5ffcaf73585d56dd790ca7e",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/gold_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "dfbee5a080a8a6ca5415dc57f3b1e0cb0dfc242786281bbd088166fcafe06841",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "1dd2b20411ae8d4ee9065b63a1966cb75987694f8df9c3147dafb2f341bdb75c",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/gold_ore_1.png": {
+      "pack": "ordinary",
+      "prior_sha256": "1019693ec0d6885ff153f20927dcacef6996f9dcb9f5958a5978181f2dad78a8",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "64cf749d01968416cefb7ae1b5bbe1bc0601440996066e61f02b86947a9ea583",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/gold_ore_2.png": {
+      "pack": "ordinary",
+      "prior_sha256": "e2470fb5b6376404ed264403e569c521c6a5afe1c1b82bbf36107f05eca35279",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "66b053bac6e319501e25325059b2c39a252367c92ad7d99668676de7e7b96e70",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/gold_ore_3.png": {
+      "pack": "ordinary",
+      "prior_sha256": "521375ebf3d57327c391c6138a5617162d007d84ba17a04fb5b7676913425e41",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "bdef22918d2fcf4ff3dde6a730786978aec783d3f060f180bdce1aecde7dd3b7",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/grass.png": {
+      "pack": "ordinary",
+      "prior_sha256": "af3b76036d763df8ba867b16a2d5e3ff6b7122d0a711143b3a65f124616e846b",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "380646cccec970ebf39e76a78b21e5da3183c91a3c8eb751eb2c7616be3a1a04",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/grass_1.png": {
+      "pack": "ordinary",
+      "prior_sha256": "954f069c08e40cca4639a33ff9447a1da5b46772f98fb63b304eda70fc965d19",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "30fa7eaaace131c3822ec4743c4b9da17d1e7a20509eff354be4dd1dc5695981",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/grass_2.png": {
+      "pack": "ordinary",
+      "prior_sha256": "d53c75fdca075255313accb5fd6d9528a833e1d40c17c64dca44960a5e6fc446",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "3b95b011d897db280debc543bf4abfb7f6ab3106c2e35d14925d135b6d42fe08",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/gravel.png": {
+      "pack": "ordinary",
+      "prior_sha256": "768767a2da5d8e973fde7b031f1d3d3074c9e18a7c72fffe93ad6496b6af1f75",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "0c49be675a519a4c72d19eba3cfc6cb1395171e42faef8239ca6cfa628c98a39",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/iron_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "b9f62c613798e526499f0df947f98fb358fdb50e96b5bc76a38470e208de5cdd",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "fe668532c23fb0758be42ce5b2b55c8e2c7b0ae47ed8890c1d6635d284ee8e43",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/lapis_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "e5363dd8853c06dc4a0e510f989a5168095a956aeba241008458ac427fbc9132",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "dbae90ab0637c5b142cb8d0b3c8299e58036b1f49d7959987e2a54428531671b",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/magenta_glass.png": {
+      "pack": "late",
+      "prior_sha256": "fbf3993e3c13cf9b5fc8e5ef0a72697567974eef2fcc78a82311acac76481d2e",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "75687934c4b1c8c1032c64f7f37d4256e00032242b1a8c37b7b9db8bf45a05b5",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/magma.png": {
+      "pack": "late",
+      "prior_sha256": "235b27657b9f1679999a2b3211143f78ae08e41ee041ca45afbc14bf5eea4345",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "5c95b2fc92c4d6b6c448adfd2f01e3d05dfaed9cbd85cd774113c8ba9013f622",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/nether_bricks.png": {
+      "pack": "late",
+      "prior_sha256": "63bb59a84fbd67d3ab17549ab4e0cc1d5f0fc428e2f5167916d15dc3c8c015ce",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "1d85f8edc1fc4e34e047120ab84b9a634a20a858edb0b02235e05cd45c5912f2",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/obsidian.png": {
+      "pack": "ordinary",
+      "prior_sha256": "870f4d54f2fceb8db705e358e262f852724c42ffd41ac3fd4673db831cd7c2e0",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "e94750ea72e3114e7a4d13b7a69245a40227f05f1316158d5c66ad67937210bc",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/purple_shulker.png": {
+      "pack": "late",
+      "prior_sha256": "fd80ee424f3929bbfd3d23d4dc6685b757fa62469442bc14e4eb83b6a8e5f677",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "797676ae7c8b9c408577694e863c2d104ba65836c04dd6150f786c993744387a",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/purpur.png": {
+      "pack": "late",
+      "prior_sha256": "9103f41201709991cd2f64c5385b61bc7b71ffaa7063fc5e388197915f5bcef9",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "e9693bd0dfbbabf0c6642340afd24e840fddc992c57820e69d410326651cd211",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/purpur_pillar.png": {
+      "pack": "late",
+      "prior_sha256": "77d32d064a580f5fba5ad13bc80ea7269e3b50f7f4101be935f9ca94a2406a48",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "b7ffc0079af436c72b031fefbcd46e6419b9df8413c84cc7f9e78b0c5caf9659",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/quartz_ore.png": {
+      "pack": "late",
+      "prior_sha256": "23633a7102437ff22103dc1d766f4f4d05895a1c1bc7de22717c3827cf310328",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "3938de47d931beb75112837c260b403e7bcf4f6c06f6bbbfdae8e3e9563e58b5",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/red_nether_bricks.png": {
+      "pack": "late",
+      "prior_sha256": "0e5bb48bcca2035cb318672a84e17223ccd329c8ef59d82f13daf7395672c51d",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "5bbe05ca78200b2b3257062d2aca768d297667029b3626f318347fbac144cfa8",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/red_ore.png": {
+      "pack": "ordinary",
+      "prior_sha256": "e33b3009ab0441da05525cded700da4bf18f051880dffa8dfe7345d91da41978",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "979f1f8b6cbe4a423fa297a66c28874f754cb54bcc480cbd038a04933409c3f6",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/shroomlight.png": {
+      "pack": "late",
+      "prior_sha256": "f1f1bd5f3eaeba589e88d51811e0f9333a29dab6d9fce2169ffb807c75fd8974",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "980fa983cfc62e0be81d69a7c7755c0526db3c54d900c88ac2b5b54620a0fdcd",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/soul_sand.png": {
+      "pack": "late",
+      "prior_sha256": "eab94d7a46d8f115e467c2994e53b2333d44abec9235a03f93bad6739470824b",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "bfe6ac1534c0ad777ebd912e8cf3ce8a788e069e14703c02aa9402edf4ed462e",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/soul_soil.png": {
+      "pack": "late",
+      "prior_sha256": "b54e5af7da76b6bc6305fc7361a0a9240ea36e48c70f74adfb558d1a1b47184f",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "034b1215de8480423d6f543335a64f0d6fdf094aaed5b57178f11f3420f9d261",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/stone.png": {
+      "pack": "ordinary",
+      "prior_sha256": "2b0748aeeaa97b4daab55e557a26e51f03f959f263f432fcb78ae623e955e712",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "ecaa1df66bb8921ce69da20b9785ac3005cdb4f8e3e93d84445b55e0481a9d78",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/stone_1.png": {
+      "pack": "ordinary",
+      "prior_sha256": "19e88935cc7cd12046ba06998648fab913142fb55a3c775afb61b84013bc725c",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "32ce5eaf2a7a5083529d872ca010dc1a924f6cd5f39585a32340450121b16fd7",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/stone_2.png": {
+      "pack": "ordinary",
+      "prior_sha256": "f1a12c73413983b4dd7533c0f171b0237a09e5a392a1459d6bc22a607ab927ec",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "57d1cdde52efd63bebc7ac2eb5eaa1abec1ce1bb83647d8093028d9a25554bd5",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/stone_3.png": {
+      "pack": "ordinary",
+      "prior_sha256": "6d8f6388a3a57639779fb38df2d9b3b3244682f90370b8395e29d5617f9c3fac",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "44e6711ca09e30ab35aa8615891362481581e37df5714257dbba0163277e1176",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/stone_4.png": {
+      "pack": "ordinary",
+      "prior_sha256": "c544c68e43d15de72ce3f2f767c5e23e87316ca9b164ed7c40a54ad2aeef6e25",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "2c540b8a610abb2596138fa820be773b7ceba01690f6d635324584c8b2e73a7b",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/stone_5.png": {
+      "pack": "ordinary",
+      "prior_sha256": "5b67253ae43e7a156bfe831852f26b8e88ef9e5fc1c9cd6e88ab61bb2b573168",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "61336c6683c7b547f799298953146ae5a86903912c3a619215081ddf6eef755f",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tnt.png": {
+      "pack": "ordinary",
+      "prior_sha256": "01ad831015909e4a0c023c5a74b1292af3658e78c0fa721c6ec76464e4c00e0a",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "09c9ac67abd8e677a5fa9e2bf971e6c538b806dd369f127ac7d1d3596eac7773",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_copper.png": {
+      "pack": "ordinary",
+      "prior_sha256": "70fd40de1133c6135c2ac006b10d2fea5c70717448959695f3a4b45631061eb5",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "89aaea7290f033824a38e96162463d418eb9d5cd0eb222651d3d63d88b936fbc",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_diamond.png": {
+      "pack": "ordinary",
+      "prior_sha256": "328c51850ed30c145400a8e44ee5b86906ac84f767c1a5dd1966b7c61254cc0b",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "1011ec31d29298d34f0a15469b01dd1fe65701704b877f32f572d260f4e924e7",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_fire_obsidian.png": {
+      "pack": "ordinary",
+      "prior_sha256": "44ba0c3316361e05e41df3ab215201462c2c28da96ca388e4f281af6616c4e80",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "770cf14545daab3717001563adef4dd840cf43c134807bb89ae17b658a8a5241",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_gold.png": {
+      "pack": "ordinary",
+      "prior_sha256": "8b70d5639f19cd8b1e70d43e427b6cbc466710d45fb7d15ba79a6be5c30b0ef8",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "2eadccfd42feb8f615486892d1858410bd2a4c358198eb896e4580ddbd58eb29",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_iron.png": {
+      "pack": "ordinary",
+      "prior_sha256": "6405a7255b7e00b19df6b9fb1bb82348447daf82b013eaa168f64200251d68e9",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "21849a0c723a86f5abdf480ab654a6ccec7184b10a5983c04a17eb575bbed9a0",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_netherite.png": {
+      "pack": "ordinary",
+      "prior_sha256": "53a475646884f30c56cb17a7f4b4fadb34f7b24f7b83018ee2c369ffa545467b",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "89cc29c3037c4765926f6104bbbe795a6cd90e08f249cc36e2eefc215311a965",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_stone.png": {
+      "pack": "ordinary",
+      "prior_sha256": "2146327bb122823e512dc45495c24ef27aece9f271f0bd0943018647851c9fe8",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "5d6b5e8e318cfd4be79709e7c65c6ad9169868001ffc18049b10e6c61866e2c2",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_void.png": {
+      "pack": "ordinary",
+      "prior_sha256": "565d27d63802142c8512141ff38dc20ea9e23c2778e41dcb36a54bf681c4f315",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "60cac04a1afb9fea23808e0e7185d796a1067d7cf674d3995ed28ea0c15496fc",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/tools/pickaxe_wood.png": {
+      "pack": "ordinary",
+      "prior_sha256": "9e870d53ae158741ee2e10f7162988c12ece0d1eec6961d2ae87e16fe41bb7f6",
+      "prior_size": [
+        128,
+        128
+      ],
+      "sha256": "886510190c7d7a68a3628bbe2ee64e94bb10cc5b0a8d5faecdad758562455490",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/void_crystal.png": {
+      "pack": "late",
+      "prior_sha256": "2ce3b6d27501525228ac1026099b00ff250b607f7e67a191d6af5b00ce54ffba",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "bd90f725c7e6ac480365135e264c399d89c5fab5d39aa3171816ee96f1660b16",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/warped_nylium.png": {
+      "pack": "late",
+      "prior_sha256": "87b74de339566d16e80e9a7df3dadbae5bd9aa80881f47a6b641831db992807c",
+      "prior_size": [
+        64,
+        64
+      ],
+      "sha256": "10aad3d4d3a59d02a935f9da2326f33cb58e6bad125ef1d537dc6802f73f2e47",
+      "size": [
+        128,
+        128
+      ]
+    },
+    "assets/workshop_r20/skins/create.png": {
+      "pack": "skins",
+      "prior_sha256": "2b09602240d0bcf44bf5e5d66ef818403cd4e6575018be8119bf375d74080265",
+      "prior_size": [
+        651,
+        119
+      ],
+      "sha256": "404515d61f9b6b8165bca61310e3029afd600f56b4155df043557f2dd297e0d5",
+      "size": [
+        651,
+        119
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_00.png": {
+      "pack": "skins",
+      "prior_sha256": "c79a53080eb5ba65e4e56cb1057b7d190ab52a4eea6465edc34bf13e6c5fddb7",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_01.png": {
+      "pack": "skins",
+      "prior_sha256": "4a860b5dc0be24a6bb90255c4a7b860af6f93c2f0533b1cedca7efd155d39c72",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_02.png": {
+      "pack": "skins",
+      "prior_sha256": "e198d723b60ea8323e46a54b8a11b2ce75a256290c7f0086418c6a913f3d5d51",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_03.png": {
+      "pack": "skins",
+      "prior_sha256": "948e711dfec106cc00e93187d0f51d044748136dae1030c86a9f21478b07d1a5",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_04.png": {
+      "pack": "skins",
+      "prior_sha256": "0b2790e8c0a9e1d13afc932b315f6fa7a88455c00eb7c4a62192646b39247e7e",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_05.png": {
+      "pack": "skins",
+      "prior_sha256": "5622ee573952565a6ea58a1c8406243ab3325db78906fa9f2a527abdd831e318",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_06.png": {
+      "pack": "skins",
+      "prior_sha256": "9a401c4d44b22351f8ee9d907e99d2bc6ed226fdf3023e7baa3b68be9a5952c1",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_07.png": {
+      "pack": "skins",
+      "prior_sha256": "6078337c3e7d14e3a2e4b68064621f1508cfdb22a9f44ce3504aab699145160a",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_08.png": {
+      "pack": "skins",
+      "prior_sha256": "c7bd101392bdcdbbb5306b247f2c0ec3b0d9266d04405e4df9f8bba3ffe5b1e7",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_09.png": {
+      "pack": "skins",
+      "prior_sha256": "1b362068ee9d9239a251f1b93564592aff58affc70e00def89a893c44a8db9b1",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_10.png": {
+      "pack": "skins",
+      "prior_sha256": "78c47d5b237599f369a71b8ffe6f3fd33f46c12c2820306912f3b0f714537b73",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_11.png": {
+      "pack": "skins",
+      "prior_sha256": "e44a8fd2a010e4da8615d644c1a47ab9ff135b729a39840fba8739682261fbc7",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_12.png": {
+      "pack": "skins",
+      "prior_sha256": "6753c50eca54ca0e394578fa37c270ecd7b25434130ad49c9444b576fd3d4b4a",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_13.png": {
+      "pack": "skins",
+      "prior_sha256": "7e16156ce08642f9b97da3f9375503dd508e90455977d60bbbf6f4a79c2da486",
+      "prior_size": [
+        109,
+        111
+      ],
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_body.png": {
+      "pack": "skins",
+      "prior_sha256": "4b93c8bf0377035c93e0e7eea26f4c02928d6de35a44739617f240c2dedd3aad",
+      "prior_size": [
+        830,
+        257
+      ],
+      "sha256": "c768cc8ce35c931ca466ae217ddac5a4981aa7e79d7caaa1aedfbee324c72886",
+      "size": [
+        830,
+        257
+      ]
+    },
+    "assets/workshop_r20/skins/inventory_header.png": {
+      "pack": "skins",
+      "prior_sha256": "2d5f8865cf4e33d4c73edbc0f7269e872a5b48df812cff786b15c38380936f61",
+      "prior_size": [
+        565,
+        79
+      ],
+      "sha256": "063b3eec33877e5dab0e08bcc0f7ac270ffa7d619261f63210bb3f3e5e041e10",
+      "size": [
+        565,
+        79
+      ]
+    },
+    "assets/workshop_r20/skins/mine.png": {
+      "pack": "skins",
+      "prior_sha256": "633e208d17e41339a2b46e8474db18049ca1045c80779fe2612ed4c33092ee1c",
+      "prior_size": [
+        720,
+        161
+      ],
+      "sha256": "a0cfc75fd689d754179ad9d26cff32cbb56c78f06f3768576550b9e4c697973d",
+      "size": [
+        720,
+        161
+      ]
+    },
+    "assets/workshop_r20/skins/nav_active.png": {
+      "pack": "skins",
+      "prior_sha256": "f49558055255dfc4d82e33364f2f4177096ebb94ef27adb1c712c9ad13ba6189",
+      "prior_size": [
+        265,
+        140
+      ],
+      "sha256": "35ad3264eb649eb24d34bbfe4fcfc2ef00d0bbdd43de8546262ee912f75f4cb5",
+      "size": [
+        265,
+        140
+      ]
+    },
+    "assets/workshop_r20/skins/nav_inactive.png": {
+      "pack": "skins",
+      "prior_sha256": "88b3e157750259b42671828e4a297f5d8f02b200c10926f951e0746ad5a13047",
+      "prior_size": [
+        266,
+        140
+      ],
+      "sha256": "011e5dfcf5ef911d476858c684d480da04236099b9f60d85baf30399920c76a3",
+      "size": [
+        266,
+        140
+      ]
+    },
+    "assets/workshop_r20/skins/nav_worlds.png": {
+      "pack": "skins",
+      "prior_sha256": "c753d3be46af8e5452d9424c2f3d717fa2213a0bb8f6942ca50f06e966777c05",
+      "prior_size": [
+        265,
+        140
+      ],
+      "sha256": "711e44167fc20a50d555d5cbc8ea54dc46cf68d32c8e2a26c36ecc109a712c2e",
+      "size": [
+        265,
+        140
+      ]
+    },
+    "assets/workshop_r20/skins/pager.png": {
+      "pack": "skins",
+      "prior_sha256": "b6e0f1443e8db46951fb64c98209533b8cc8e9c5a5c8915cd300ff7427012e1f",
+      "prior_size": [
+        268,
+        79
+      ],
+      "sha256": "2b0029226224385865ede6371d471abe79d43ad883b1b26e4878f0d3aa4a1b95",
+      "size": [
+        268,
+        79
+      ]
+    },
+    "assets/workshop_r20/skins/panel.png": {
+      "pack": "skins",
+      "prior_sha256": "32dbfe7f7529971c2843d71b87de43f031882adf5fda56d62e6a87e93965547a",
+      "prior_size": [
+        842,
+        392
+      ],
+      "sha256": "b230775512fc0ba081d562fa844fb64b958e7ec9d7b5117397b63a26708cdeeb",
+      "size": [
+        842,
+        392
+      ]
+    },
+    "assets/workshop_r20/skins/recipe_gold.png": {
+      "pack": "skins",
+      "prior_sha256": "06d971c4b803e8600d9721baa34eb0d335fce01ca9610d1eeafe289bb35186fa",
+      "prior_size": [
+        160,
+        158
+      ],
+      "sha256": "d6c3c7307b825f2a23574e3b38b80a068a9dfd88b58d508ea72c4486abad1d0e",
+      "size": [
+        160,
+        158
+      ]
+    },
+    "assets/workshop_r20/skins/recipe_output.png": {
+      "pack": "skins",
+      "prior_sha256": "317df00030737d08b3b315d4a3f660f699c8ea4c298accceca796db3a35415e0",
+      "prior_size": [
+        162,
+        158
+      ],
+      "sha256": "4f5edac1c6b6103eff2a0330c7d9d97203add543152d2c81b3b6ff66d4136693",
+      "size": [
+        162,
+        158
+      ]
+    },
+    "assets/workshop_r20/skins/recipe_stone.png": {
+      "pack": "skins",
+      "prior_sha256": "abc3c4f958796dce44686eed4c6289a24c3455179118562c7d0ca04492d7be8e",
+      "prior_size": [
+        157,
+        158
+      ],
+      "sha256": "0fdf084f6d504432a2612deb08d2522a03b330da618468371849c335961d4018",
+      "size": [
+        157,
+        158
+      ]
+    },
+    "assets/workshop_r20/skins/title.png": {
+      "pack": "skins",
+      "prior_sha256": "513a205ba94db161fcf2e23fd4621998c264c760605c8a98cf0528e2d9f56995",
+      "prior_size": [
+        391,
+        95
+      ],
+      "sha256": "02f55557e62c3e195f9cef66f6e3f48bd336f7a2b4bee69f8136ce915be51555",
+      "size": [
+        391,
+        95
+      ]
+    },
+    "assets/workshop_r20/skins/tool_0.png": {
+      "pack": "skins",
+      "prior_sha256": "a7099789f8a101fe8967bb0dc12251c60dff50a693ed140041e29656b6716975",
+      "prior_size": [
+        137,
+        131
+      ],
+      "sha256": "6ebc57a039a2b0b96b2453e0566be8abf937fcaf888dfe7f37cf8fcb86bc2db1",
+      "size": [
+        137,
+        131
+      ]
+    },
+    "assets/workshop_r20/skins/tool_1.png": {
+      "pack": "skins",
+      "prior_sha256": "255594b1e048edaa6396fc7d7cf5f868ccc32635bf75e195d346d587a8e3679c",
+      "prior_size": [
+        137,
+        131
+      ],
+      "sha256": "6ebc57a039a2b0b96b2453e0566be8abf937fcaf888dfe7f37cf8fcb86bc2db1",
+      "size": [
+        137,
+        131
+      ]
+    },
+    "assets/workshop_r20/skins/tool_2.png": {
+      "pack": "skins",
+      "prior_sha256": "05afeb669c9d5a3e03b158d24131e774428cf472e066afdb332e23b2850fac50",
+      "prior_size": [
+        138,
+        131
+      ],
+      "sha256": "0490a1c0cb278b9242b57bde67ff73f4ade734e3f015141cf505e69506bc75fc",
+      "size": [
+        138,
+        131
+      ]
+    },
+    "assets/workshop_r20/skins/tool_3.png": {
+      "pack": "skins",
+      "prior_sha256": "03501336d781eaec07e5aafe83dd0df7bf8104039c10f284ee42dfea3cf3aa01",
+      "prior_size": [
+        138,
+        131
+      ],
+      "sha256": "0490a1c0cb278b9242b57bde67ff73f4ade734e3f015141cf505e69506bc75fc",
+      "size": [
+        138,
+        131
+      ]
+    },
+    "assets/workshop_r20/skins/tool_pager.png": {
+      "pack": "skins",
+      "prior_sha256": "7bf29c78a74ee4e44c39d574cc1f9da49834f5a563fb5e914f567eb0cb7b19cc",
+      "prior_size": [
+        139,
+        131
+      ],
+      "sha256": "6161961fd37d95d4664712d1977548b3d7e9fa1c95c0abcd627f5d510256747e",
+      "size": [
+        139,
+        131
+      ]
+    },
+    "assets/workshop_r20/skins/tool_selected.png": {
+      "pack": "skins",
+      "prior_sha256": "ec5e2096f029d0b992195bfdc26d9094c9169d07ca5ea3058f5cd1a1745e7d31",
+      "prior_size": [
+        140,
+        132
+      ],
+      "sha256": "df8f84944d185f51e637afd5bc60e3d15b2848b80dc187a0cd98695e4f895eac",
+      "size": [
+        140,
+        132
+      ]
+    },
+    "assets/workshop_r202_resources/amethyst_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "b830b74be88a3ac2f9c8157b023f5aa37b400cbcec61427ed0d38249197081c2",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "1245a6241eb428e519d9f95947c3b8a61988af807ebed4296cf003b8315fd46b",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/basalt.png": {
+      "pack": "resources",
+      "prior_sha256": "0ff5df7602d600267efbcb448dd5fe0dc6ed114cded2de892d1168efc6badb3b",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "02af1786501595046576b58be67af60858d613d4c621302f9b13629d6903d15c",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/bedrock.png": {
+      "pack": "resources",
+      "prior_sha256": "9a2e76a12af43af8298acd143e08f19ef2045190f6350afc5e30bcc7ab58f02d",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "c044d7aa03abefe859b97fcdbc31b13750fcc995d957453063d5778d57870cb9",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/blackstone.png": {
+      "pack": "resources",
+      "prior_sha256": "293e00f90ece46122747964ff0dcbf378591bb2ae81c7417655b7627059e2fe5",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "3accd9600199613df4d9384f271377e787e083032d7e9a78b4fc541b0acb9acb",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/bone_block.png": {
+      "pack": "resources",
+      "prior_sha256": "191778d069b2fbfea1d7bfbd78ad229c77b18b38f42478856d6b57b07c537cfe",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "e11244a629143644730f0c5af65992bfa94460853946b09c4e75f0becc136789",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/chorus_flower.png": {
+      "pack": "resources",
+      "prior_sha256": "0fd2d09a5850159f11540bfbb11e99c74cd41ea9b513897292bf5c084f72fd7d",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "e4acc2989957a8ee0d9d9d3e50e6aeaeb1c3a5f8843931fe0c16d6056ac1bc50",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/chorus_plant.png": {
+      "pack": "resources",
+      "prior_sha256": "26b97f81a3719a654db05dda9f8f64c7fcea994a130f8d42b540c625bbd6fe38",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "1451d23b733a21b1d7bcd6ffc39b1d3c0938241508860d9dfb5099baf1f04920",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/coal_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "bde4d047b1fab2e1fe5fa569be22e3fe45a158acba9f1cd0e3e13ae24de650ec",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "86be276ae2356d9a4afe14c0acb6dad5cc016039438724ab0edc8f24580fe7cf",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/copper_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "cad9631ec8870a7478a9b9c5dbbfe8c3c32316a6cdfe6158410acdb62d59424c",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "2191a74de991b54026f0a98f9dd0972b762a9cc2b02a866751704b4fee988483",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/crimson_nylium.png": {
+      "pack": "resources",
+      "prior_sha256": "9b5fc292db151a53a11314c3367e01ae8dae1b098c7ee03276ca058d3835e6d6",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "851b3ebacdd0c403a548aa56d576577cf1f79d9a2065a30800b4a42830ae2024",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/crying_obsidian.png": {
+      "pack": "resources",
+      "prior_sha256": "5822ff23693c4f1380d2efc11d555f70b96f9c225659bb6c8dbd556feba72f0c",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "44a7c5e6fd0490008b2224f572b341e1b14d76683d2cd9646b895786bb4c26de",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/dark_stone.png": {
+      "pack": "resources",
+      "prior_sha256": "84e11aa6c75add4c80895572b0612cc9ab32e0e3fc4b6cda1a3f57d932218d63",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "72da2f46810845b80109e41fcb37f44bcabdd7c932e893df14f7cf2dd9ef5ac9",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/diamond_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "c837a4cbda149d1a6e2b716b486811bf38e039884714f9a98439082595f0b4a2",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "c12c209cc78b018d5928afea6969675ee9ea009e75663adb206012cb48f82126",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/dirt.png": {
+      "pack": "resources",
+      "prior_sha256": "a87b02ddd1d401ab2cbfc2a2d8dc03691cd9c030241b7dc4a033e1f75af377ef",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "b66d6867bb6300bd4b4318170ea8d47bef04cae65b089ccbe7e336be6070ea5a",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/emerald_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "cb9b7ad3ef2fd1cb2da9de653db87dd9bf8921044cbea9052f26d528ebc3c561",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "895a6066ff50c6af90607dc29d0bb8f54a0fd0483b2d233e73dd23aefeed9dca",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/end_portal_frame.png": {
+      "pack": "resources",
+      "prior_sha256": "87a041542b1192307604cc343d196c221694375e5a5a944f6f57863dd6c148fe",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "a150d0946b82ebd60e647f987622328c0b89853b20ec1a4e167c87b122b0fa87",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/end_stone.png": {
+      "pack": "resources",
+      "prior_sha256": "866e9a41a74172765bf97ca6ffbc43c40b45179a69d11218e4a85819018d3a1c",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "42d51542b20a679da187a7ad7ebcd1c3139ae378cf2d05081a4928aeab92b1c8",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/end_stone_bricks.png": {
+      "pack": "resources",
+      "prior_sha256": "fa2b3f51d39c3129bf2cf3f0c83dc38576bda5f1797befaf010e4b97096b0fa2",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "237d0c2aa185c1da74db66d7e43cba371a9c8026dcfc35123e76833a5e072806",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/fire_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "c5e89d1dd15a9a76a7eb24e986fbc5aa97f39388de4d4de3cd1f8dcb5cb32afe",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "09ca04a34b7091c59ce7a8e2c50723daf6c82c488905aa65112d3d93502193bf",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/fire_stone.png": {
+      "pack": "resources",
+      "prior_sha256": "f35e5abfa488395549fe337b13bdacff61d104985241c8b34a5af6113d850df9",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "7b303526c5d7c05d4c6f8face66f9e577126706a2446274303671b3d12bcabb5",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/glowstone.png": {
+      "pack": "resources",
+      "prior_sha256": "c73b267660ef50fc78a66d8d0fde7e3432580fa1c6aa77cee7501d613a7b9eec",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "4eba1af969740e7effe0743bd1916beb5d005cc7bf7168998925215640e7b2df",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/gold_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "6a093aac24943d53991161c2d7bc7ec34b24e59b165c4c3633b8a4a5bbd8e482",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "99052e382f84952a593698fdd886de872f766b4b360962a92155c95306aa73b1",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/grass.png": {
+      "pack": "resources",
+      "prior_sha256": "971ddeda2ecdd85b636404ad691325636819834904a1fb920141a3a3eaca703c",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "00bbfce558a6c01114fbcd9a529cf32e566359ec12ff52c2865adc4b4d762830",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/gravel.png": {
+      "pack": "resources",
+      "prior_sha256": "f0c8715a8dcf992620ec1353837b0c9303449f99be7b0ba87350322fa7f593f8",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "cf024be665fb762e5109f857110d86cf010b76ebc0359f22079894f9ea4942b7",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/iron_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "773c5404213281daa32cb132f988ff45c748c629f107dda689ff13c56481eccb",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "db77a1a0293dde95e174e901379e15d8939f63e8fad92e57b8dcc400e16d6ab4",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/lapis_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "374561ace630fbcbb72445e8917a5991f35d634e41bf156b79d5ae7390044f10",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "74cbf5e411fda5737c3040ea3c7e38421273e48cf97ab38b89c7679df00d295d",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/magenta_glass.png": {
+      "pack": "resources",
+      "prior_sha256": "b16aae9e9cdffad303922ddbbe8116e9e43fa7cb6485bd74a0135a34b3128d3b",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "ffd06f32b5c70c8ed7b0024805652a95ff125d88e2bdc3c306c8d7d815a7c3b1",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/magma.png": {
+      "pack": "resources",
+      "prior_sha256": "f3fe5c18da5d67561be893ef7a771dea255475eec8d15a1a25b5bc360d2d78f8",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "7ef78c3087da7c3c1ba54bb82e3d661edc0d74e6fd61e187fed64532ba580b51",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/nether_bricks.png": {
+      "pack": "resources",
+      "prior_sha256": "891f482d17dfb52044b03c34d5ec7c90de4a89ec09c4be7cc0be8ec4b65ee23d",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "49f73ab8daedf1b74866b4ebd42ebbbed5827c62df45041df3f3328544a94faa",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/obsidian.png": {
+      "pack": "resources",
+      "prior_sha256": "7a0bc4b35077cdb097fd4f55ec856d933f70a622c6b98ebb26f1af4eec01901c",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "029a8ebed0cc36af0abb0a20b7c9c59522a7f2585d359d1d23796feb38a5a560",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/purple_shulker.png": {
+      "pack": "resources",
+      "prior_sha256": "2a4ca200d3bd7b8bd9cadff08de180d166294903911fb99894ea2178c45a13c3",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "746e3f0975ffd1de57edcf2ec71a750697cb4fab0df8ed2576b8dc706c6c3da1",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/purpur.png": {
+      "pack": "resources",
+      "prior_sha256": "f50028a8f57ca8d6ef8e066d3ab232a28cf4a807e070d31272a010e1e9cd46ec",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "acf99c9898431db8debb7ca2d75ba84be59e06d86dd31530da7af25a7b4b6ebf",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/purpur_pillar.png": {
+      "pack": "resources",
+      "prior_sha256": "bb2d3e4fbab1cff175484baef859b622fd079bfaf5b35ed52a268e96a7ac98bd",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "cdf1b02f3473f777f7614f5be142fd832ec2a4f5755bdf61930a31754ea37606",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/quartz_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "add6442c53dec438baf9037dec059e2e7df7fad959ecbfcfdf7aea5aa8562b14",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "66be517d1f5e48112feda9793b4350d93612602391a84ac39b3ab6554d1a36e4",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/recipe/gold_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "39ac2f8a050183ea5336ceaa235b006c03771330b2b35d574f1899f50477d639",
+      "prior_size": [
+        90,
+        90
+      ],
+      "sha256": "33681a434de235712164966e8d1595b7d2d6efbe325a5f12a4c2937bc5d94312",
+      "size": [
+        180,
+        180
+      ]
+    },
+    "assets/workshop_r202_resources/recipe/stone.png": {
+      "pack": "resources",
+      "prior_sha256": "b98c184092af2e734cd2ad72bac530b493049b3a024178d18b9031be9267c9b0",
+      "prior_size": [
+        90,
+        90
+      ],
+      "sha256": "2d358d5fdab5cb6a4c3be23569f50d8589863e50c63bf8ccb0591a6a6e797d80",
+      "size": [
+        180,
+        180
+      ]
+    },
+    "assets/workshop_r202_resources/red_nether_bricks.png": {
+      "pack": "resources",
+      "prior_sha256": "56476ab9e02824e8f76b4c84082cfd1d6c840ef7114653b5dc39d7562d74e452",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "b081618bbe8985bbe044a88765430a7d63969f49e1b78365254a66a504e690e4",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/red_ore.png": {
+      "pack": "resources",
+      "prior_sha256": "13703b89860a838a7d5dfed3408fceda3b9c6000ef52f4e40df5b5728d6ec2a8",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "23e9889c3e88452cc32c6822bbcee810248786593f957251d6c4f07ce404a73f",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/shroomlight.png": {
+      "pack": "resources",
+      "prior_sha256": "01370671f531052e20cf5cc970c2e8e170d0e1bb6ebcc5b60fa06b6176fde41f",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "cf590936d4fe19eac2c101660c51ccc36f2888ddaf9ce91d8d82948075543dd8",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/soul_sand.png": {
+      "pack": "resources",
+      "prior_sha256": "5b13145222daaad17ec5477837a58a135de13f555ef46508c3e0dc7a91e9ee1d",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "16cbe2d314cbd85712c55613138d483bc39fff306e64b2d8be00c8cda19c0c5b",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/soul_soil.png": {
+      "pack": "resources",
+      "prior_sha256": "982d6a11606ff8fafb56ece81c0c07bc1b9beaf071dbaeb36c6438bdcfdcca19",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "d022b99aca357ed4b9dd7326cc57847c8e81d1b41a113d59d8f54ed06845acac",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/stone.png": {
+      "pack": "resources",
+      "prior_sha256": "dcd7a8e14fc7922cbebbc262e2f3e3fecc09ccb788436969526e8643442a1cdb",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "e156d64fa3f8494c28318606201864abbee4dbb079af40997095b5db40ba5fbd",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/tnt.png": {
+      "pack": "resources",
+      "prior_sha256": "fe6919fd18c583a760b66fb039d4d52c7856d419a3fb39b36a535207ee1d6fae",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "c6c1cddc5bf38e769020e2a09c3ce4a7ddf9927cf9a21040c4f75d6749dd266b",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/void_crystal.png": {
+      "pack": "resources",
+      "prior_sha256": "b2ed5a31bf8bbbf9013a360b9ddab881161e57bb2578825b493b935187ff05b6",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "2222feb53d6c0973c0fd77f0339ae56c3fc37ec1b725701b1a5fef498f1ecbed",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r202_resources/warped_nylium.png": {
+      "pack": "resources",
+      "prior_sha256": "f86ed99c92ce820732e80c760c9cb38ddf3ce08bc1e8f703e3246a06a198008b",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "ac64dd5ad0099511f884cb05ef2029f6ddf67e6a34474c3a7b3442f5017a71a5",
+      "size": [
+        116,
+        116
+      ]
+    },
+    "assets/workshop_r21/upgrade_disabled.png": {
+      "pack": "skins",
+      "prior_sha256": "3742ea43897fd0c681de12f1c3d0da2dba157c7b4f0dd49966dbd000a287e2b1",
+      "prior_size": [
+        294,
+        98
+      ],
+      "sha256": "1a8a9bea293aff82b6b9b2bdb91666ac08dfb13311a66e54569ec75d825988e9",
+      "size": [
+        294,
+        98
+      ]
+    },
+    "assets/workshop_r21/upgrade_enabled.png": {
+      "pack": "skins",
+      "prior_sha256": "bff3f1362565f94eb43556e1d4c68199e351da05707b92b87206e0e04011dae8",
+      "prior_size": [
+        294,
+        98
+      ],
+      "sha256": "4f0f37cc71cfd0e5faa8830425ed7487d6178a33caef92ec9ce3315166036895",
+      "size": [
+        294,
+        98
+      ]
+    },
+    "assets/workshop_r21/world_inactive.png": {
+      "pack": "skins",
+      "prior_sha256": "5dc6bbb2521da0f07a7350cd4d85b76a8e5f3a35e5df5091d9cf1b6c96e05007",
+      "prior_size": [
+        812,
+        183
+      ],
+      "sha256": "c6536930eedbf901b8f0523a9e7103ecb7cee5c80d35c042e18337309dafab32",
+      "size": [
+        812,
+        183
+      ]
+    },
+    "assets/workshop_r21/world_selected.png": {
+      "pack": "skins",
+      "prior_sha256": "a156423a9cb9082d47bdfba03b346e29536fe94914834730c21d2432e6c12191",
+      "prior_size": [
+        812,
+        183
+      ],
+      "sha256": "afba82305288c60650ebcf176ef2a74c842f039ab7f5abcec227dd75d891030b",
+      "size": [
+        812,
+        183
+      ]
+    },
+    "assets/workshop_tool_glyphs/copper.png": {
+      "pack": "tools",
+      "prior_sha256": "f1e0f925d323b42c2fc057676de3b9ba997e19cc099b44204042b149ce62825f",
+      "prior_size": [
+        72,
+        72
+      ],
+      "sha256": "521d6b2b83df84fb82b57fb032c1c67b290d579f8e203a4310393aab03ce02d8",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/diamond.png": {
+      "pack": "tools",
+      "prior_sha256": "011eaf4f2ee865a0d6c3ba16a974e7f28b2e3ff4769e46c11093e2539eb978c6",
+      "prior_size": [
+        74,
+        74
+      ],
+      "sha256": "4cd5b9b8211aa4a1181e27a1da2fe53b50fce967dfe1d1a652f961557213d493",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/fire.png": {
+      "pack": "tools",
+      "prior_sha256": "e56e40e4a6783fd81b7619fcb75603844a48f5c84c8b70eaa5fc2831b2507157",
+      "prior_size": [
+        74,
+        74
+      ],
+      "sha256": "ba534d1f04015be92fe4a3f5e59b0976ca48b29bb7f3ed7d861f02a3ce8c6b8a",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/gold.png": {
+      "pack": "tools",
+      "prior_sha256": "79f42e6301c1fcb71fa4b652b6349d6fac095aaa2f5ad6f0539d09455dbd65c9",
+      "prior_size": [
+        73,
+        72
+      ],
+      "sha256": "b4ac2992dabefa5b133b94d7e013116ebaa869937ddd95b2813c77104588f0cb",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/gold_result.png": {
+      "pack": "tools",
+      "prior_sha256": "d76f0f440665c55e9fb555a5d50b758884f325e3875b6b9a958493ee07d4c7ae",
+      "prior_size": [
+        96,
+        98
+      ],
+      "sha256": "b4ac2992dabefa5b133b94d7e013116ebaa869937ddd95b2813c77104588f0cb",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/iron.png": {
+      "pack": "tools",
+      "prior_sha256": "9cba862a66973e42c1706cc0bf5ff02b969be75ad5884b8b904583af13238ddf",
+      "prior_size": [
+        74,
+        73
+      ],
+      "sha256": "e0f43e1088085e403336edbfbf12dcac0bb5c25b9e5531036b784055a791eff8",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/netherite.png": {
+      "pack": "tools",
+      "prior_sha256": "a415d4f466881d26712b0b2e394caf0d70e164490643a91448678b1e2f3a31b2",
+      "prior_size": [
+        74,
+        74
+      ],
+      "sha256": "4d7d7f2d6f8b2fc4aa8d7475c0cdc53ad63340bd1ccf80182f11aafb81959416",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/stone.png": {
+      "pack": "tools",
+      "prior_sha256": "bc3860f92e9628b45b48394695cc031836836fb9e20f2383b70d7f02f036cbe7",
+      "prior_size": [
+        73,
+        72
+      ],
+      "sha256": "c660d2a24085acb5b7ac9fbe67b4d6cdeb30367b6227d616a697066fd5a4d6b2",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/void.png": {
+      "pack": "tools",
+      "prior_sha256": "8a64b3a5f7cdb506f83f1912c5a1476d10de333a3b0daac3779546a17826cf40",
+      "prior_size": [
+        74,
+        74
+      ],
+      "sha256": "421313186a90cc78513a3a30a6a1d018f9f3dbd6b294cd4c76e787542b01c152",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/wood.png": {
+      "pack": "tools",
+      "prior_sha256": "5d343b3e4703c6d92467146d4b547cce600c444cc22fce1d05233fb69560790c",
+      "prior_size": [
+        73,
+        72
+      ],
+      "sha256": "acbf8971007e2347f5be6faf35edf6508bc14a9a07d15edbc1dba690679c6a43",
+      "size": [
+        108,
+        108
+      ]
+    },
+    "assets/workshop_ui_glyphs/craft.png": {
+      "pack": "nav_hd",
+      "prior_sha256": "8b6eba43170dd50b30bae026a3e64c7bde5dfb6a13e7f975a44eef18ad0b2a9f",
+      "prior_size": [
+        58,
+        58
+      ],
+      "sha256": "fd4dc8105e6d103d28908185a3d2b1cf4615df454dfd64f682e055d742378324",
+      "size": [
+        232,
+        232
+      ]
+    },
+    "assets/workshop_ui_glyphs/mine.png": {
+      "pack": "skins",
+      "prior_sha256": "f26ad48e6fcc2852b5c17fc5327b3dcee972ef918c94ecda39f6faff18e6d9b7",
+      "prior_size": [
+        99,
+        75
+      ],
+      "sha256": "667f2c40ee6f19c31c1a65dfe7d2f613b9e8effc4db12856253685fd1aec5d69",
+      "size": [
+        198,
+        150
+      ]
+    },
+    "assets/workshop_ui_glyphs/upgrades.png": {
+      "pack": "nav_hd",
+      "prior_sha256": "d923302b9307611bf2d9140a9d8d9155383d3d7f150d0c0ddc5dbe91c98ce89c",
+      "prior_size": [
+        53,
+        42
+      ],
+      "sha256": "0733442edb20bb9319a1df93042a99f2cc0ae696648ccf1cbd8e4560fce8653d",
+      "size": [
+        212,
+        168
+      ]
+    },
+    "assets/workshop_ui_glyphs/worlds.png": {
+      "pack": "nav_hd",
+      "prior_sha256": "053472ead456f2d422ea09da819f50b2eba3364d4575c5183041e3d3aa313817",
+      "prior_size": [
+        53,
+        55
+      ],
+      "sha256": "6e8d963a0742bb09d2f3786bb9c4d9e85eb9afe9d6aeba59aa8d63987faf29e0",
+      "size": [
+        212,
+        220
+      ],
+      "supersedes_sha256": "04cfd6068904986676ed9cd265ed92f45f4f969b36be7506f91d93f784a8ad1c"
+    },
+    "assets/workshop_ui_skins/create.png": {
+      "pack": "skins",
+      "prior_sha256": "d3ce18dc11bed0a41821fda7cf4c0c18967b2fc1792e6b5c3665a56c53156087",
+      "prior_size": [
+        65,
+        61
+      ],
+      "sha256": "df9a929e3b70eef74e7321089b04078d00c7b637da9eff87dc09499443186097",
+      "size": [
+        65,
+        61
+      ]
+    },
+    "assets/workshop_ui_skins/disabled.png": {
+      "pack": "skins",
+      "prior_sha256": "464288241df824e13df593cfc03bdaa3cdcff24638725d54550a23ef59f5c7cb",
+      "prior_size": [
+        64,
+        60
+      ],
+      "sha256": "fa92cf66fff049b65e510f3d65fa6e99dfa3cd0d07739acf9d980f20a6aeae33",
+      "size": [
+        64,
+        60
+      ]
+    },
+    "assets/workshop_ui_skins/inventory_header.png": {
+      "pack": "skins",
+      "prior_sha256": "ac0f3f581fb9198b467ac9adc85bbf07586ad693baee00f35a13f413ddc273de",
+      "prior_size": [
+        57,
+        53
+      ],
+      "sha256": "61c97abb4c07eeee113d185a61f0855fbf74ab1789a5ac4e27dbd883f8a7ea25",
+      "size": [
+        57,
+        53
+      ]
+    },
+    "assets/workshop_ui_skins/mine.png": {
+      "pack": "skins",
+      "prior_sha256": "7298aec8604f90a0bc5f82aa0e2cbb6de3725393ac012bed3d751160751a15b6",
+      "prior_size": [
+        67,
+        63
+      ],
+      "sha256": "b5b1cbeb6a1169eb57c4f26e21ac72b09c4d18501d39dec045b5d52470cbf90b",
+      "size": [
+        67,
+        63
+      ]
+    },
+    "assets/workshop_ui_skins/nav_active.png": {
+      "pack": "skins",
+      "prior_sha256": "65e06ed81df2c79f6ff89e3245736113b4c838bedaca7ee88882a5d6117cd89c",
+      "prior_size": [
+        63,
+        59
+      ],
+      "sha256": "ca63bd7b8523e7fd34c3a16a074133e5390d18028e3f6532c4e491df52e718dc",
+      "size": [
+        63,
+        59
+      ]
+    },
+    "assets/workshop_ui_skins/nav_inactive.png": {
+      "pack": "skins",
+      "prior_sha256": "c15f582b7021f2a847b64a22e9c2377daa5347cfed1e2e656575ae8f68766c9f",
+      "prior_size": [
+        63,
+        59
+      ],
+      "sha256": "05fb0ab214030f38e2ab36e1baa8f60e07f1aadb855cf4fcde7d748c6dd5c6bf",
+      "size": [
+        63,
+        59
+      ]
+    },
+    "assets/workshop_ui_skins/pager.png": {
+      "pack": "skins",
+      "prior_sha256": "9dbc5fa2df2aa1311112e27d8fdb13f22e9206ddba385e49c2610a5af8dfc937",
+      "prior_size": [
+        57,
+        53
+      ],
+      "sha256": "fa5deb86fa9ec773ce0fac2c79beb5e382884788e2ced265119f90b4b23934c2",
+      "size": [
+        57,
+        53
+      ]
+    },
+    "assets/workshop_ui_skins/panel.png": {
+      "pack": "skins",
+      "prior_sha256": "1ee55bf70df5a0f171c6dcdae0a82ad9d4f28a47f0d5956e454388a156284132",
+      "prior_size": [
+        65,
+        61
+      ],
+      "sha256": "1190904440b04a61c56669544a24d3f8ad9df26fa95d4bc3614b11e16bc7d922",
+      "size": [
+        65,
+        61
+      ]
+    },
+    "assets/workshop_ui_skins/slot.png": {
+      "pack": "skins",
+      "prior_sha256": "b92a5796d3c8cada32032c70a2e6759bcbf89141d1ceccf18b9ced9cbef4269a",
+      "prior_size": [
+        61,
+        57
+      ],
+      "sha256": "932fe1d13fa0969a43741dd00757f00a15f9d6bc0e673b892518857cbd3cb17a",
+      "size": [
+        61,
+        57
+      ]
+    },
+    "assets/workshop_ui_skins/slot_selected.png": {
+      "pack": "skins",
+      "prior_sha256": "f1bf92942c313643826169bdc9191bf18863f7e2cb8c99ad1a3b92ca170ee95d",
+      "prior_size": [
+        57,
+        53
+      ],
+      "sha256": "20fe9f365bfc3c0d563341e9e9c9992661a31f9030e8cff24daafb994dfc29bf",
+      "size": [
+        57,
+        53
+      ]
+    },
+    "assets/workshop_ui_skins/title.png": {
+      "pack": "skins",
+      "prior_sha256": "b09dba9ce25d1991e8dec9052f9257987e6423bc10fc03af41ee4e4aa2c6effa",
+      "prior_size": [
+        61,
+        57
+      ],
+      "sha256": "6d00d3e820a6ad2f0ecd7b1c884474d1a7a3dfabf5de818496b3b0ce8c8378a5",
+      "size": [
+        61,
+        57
+      ]
+    }
+  },
+  "packs": {
+    "late": {
+      "count": 28,
+      "manifest_sha256": "512c2aa7b6ee39dcfd2ce4ad8ccae50da454456a4ab530644a691a7039ccd766",
+      "sha256": "8bf0c8d061aee92ede8984fa54b97f53bc3d036a4c0836b336965aed73777930"
+    },
+    "nav": {
+      "count": 1,
+      "manifest_sha256": "caf67a3f48d5d784b09090475d82f3ee0fe62e7f97415018994922fca5825c95",
+      "sha256": "12e064feba36ab975019a6a613199ec40d6aae5ee7e43f043113a18c324a85a0"
+    },
+    "nav_hd": {
+      "count": 3,
+      "manifest_sha256": "88445f8137cd74f5abda2d25d120d47bb3e1963684c22be0e05b2218922ae93c",
+      "sha256": "4ca55b2b26ce50bafb02cfcc5310b03c3b64d53943ab946fd433c794270e8da9"
+    },
+    "ordinary": {
+      "count": 45,
+      "manifest_sha256": "9335fc0db1cb308593f23c045679a3407d3c82fa7ecc4fbaa29aeaad84a91286",
+      "sha256": "8bc335b6b210b25cf8cb550cd3814a719422fc222d3b2f4c170e2aa915a6d12a"
+    },
+    "resources": {
+      "count": 45,
+      "manifest_sha256": "cca24f6f9d3bcabfcffe017bcf72c0fa85b2eff25d3bf4068c3f8976180646c4",
+      "sha256": "2c6fdd7e8a8a8d78689bcc82444d6471ab8caf8dc1e4145aa1def5043c47946c"
+    },
+    "skins": {
+      "count": 49,
+      "manifest_sha256": "54897740e3bb9b60b23af59f4f164f5b2198364abcfea6acf31a2015a4871550",
+      "sha256": "7906dbe208662656ee7fe06714c8762db70bab95d81786cb3a7d5ea1852f9299"
+    },
+    "tools": {
+      "count": 10,
+      "manifest_sha256": "f415b1d388300babb87af3dc618a1417a320569f3450059ea6359a6d93bfe8ce",
+      "sha256": "fd146b7d5923b23fcfe04585205ccf5688d398dc26e00c2e78ce93cff0687f35"
+    }
+  },
+  "source_files": {
+    "assets/source/hd_056/late/HD-late-world-manifest.json": "512c2aa7b6ee39dcfd2ce4ad8ccae50da454456a4ab530644a691a7039ccd766",
+    "assets/source/hd_056/late/extract_late_hd.py": "a29288d90ccf3de6c8118a4bac8556967a9abb592c582a0215533a3fcce9f7b4",
+    "assets/source/hd_056/late/source/endHD-source.png": "0616e6197d62f5774e6a173f399c6d51bcbb1404b1173e5dfd365eebb7885298",
+    "assets/source/hd_056/late/source/fire-source-reference.png": "6e3e581e670bbc31af36425508ea606978cbad4a355b1a1624554b1b7fbcf675",
+    "assets/source/hd_056/late/source/netherHD-source.png": "23b094f5c1a0b96d4fccc8dcd2fcd98e3e6fe4c48acd6d91dc589517968b898a",
+    "assets/source/hd_056/late/source/void-source-reference.png": "8e7aaf2d21e2298188de02e68956676cf6dfb3e8eccdcc0bbd356e2bf7c302c1",
+    "assets/source/hd_056/nav/docs/r29-nav-grass-fix.json": "caf67a3f48d5d784b09090475d82f3ee0fe62e7f97415018994922fca5825c95",
+    "assets/source/hd_056/nav_hd/docs/r29-hd-nav-glyphs-manifest.json": "88445f8137cd74f5abda2d25d120d47bb3e1963684c22be0e05b2218922ae93c",
+    "assets/source/hd_056/ordinary/build_ordinary_hd_stage.py": "76d36fff5c9c16acf051b04255936bcc35d455765dcd8861da4606e84db59e51",
+    "assets/source/hd_056/ordinary/groups.json": "ab43befd9a2fc5149929dbb9cc8dd4f0adf509e117427508de86eb640dd329ee",
+    "assets/source/hd_056/ordinary/licenses/REFI-ATTRIBUTION.txt": "171f6aa4a6be11ab10ccc91e08e321b77ef0f06342457c0f7139112de1a55e5b",
+    "assets/source/hd_056/ordinary/licenses/REFI-License.txt": "6b67e989695e02875ea717461e357e2437ca880d88401bb71940f6d33536f9c6",
+    "assets/source/hd_056/ordinary/licenses/REFI-README.md": "5c3102ab7b38fdba99c8aba8dc7f05fac001ad43ebaeff2d2bde38e5f187cab5",
+    "assets/source/hd_056/ordinary/manifest.json": "9335fc0db1cb308593f23c045679a3407d3c82fa7ecc4fbaa29aeaad84a91286",
+    "assets/source/hd_056/ordinary/sources/approved-B-source-atlas.png": "7e0c407496642b6e9a124795f2973a6617eb7736cc26a1a9e0ffd9cfc9b0c62e",
+    "assets/source/hd_056/ordinary/sources/ore-generated-atlas.png": "bd2fb2fc2a7d10cb671b1d3da6b662f44b230511d9a47458144a3e5263eeb034",
+    "assets/source/hd_056/ordinary/sources/rock-generated-atlas.png": "da7a300c23559d7b2f290340e50be1c48563697e8f487faf7ed0cfd00c64ea41",
+    "assets/source/hd_056/ordinary/sources/soil-generated-atlas.png": "2d6a260ea0a2c19e1fc70b192d1262c6a72d221720a6029615332a3d9c82562e",
+    "assets/source/hd_056/resources/docs/r29-hd-resource-glyphs-manifest.json": "cca24f6f9d3bcabfcffe017bcf72c0fa85b2eff25d3bf4068c3f8976180646c4",
+    "assets/source/hd_056/skins/docs/r29-sharp-skins-manifest.json": "54897740e3bb9b60b23af59f4f164f5b2198364abcfea6acf31a2015a4871550",
+    "assets/source/hd_056/tools/docs/r29-hd-tool-glyphs-manifest.json": "f415b1d388300babb87af3dc618a1417a320569f3450059ea6359a6d93bfe8ce"
+  }
+}

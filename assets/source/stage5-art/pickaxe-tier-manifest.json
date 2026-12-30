@@ -1,0 +1,1810 @@
+{
+  "project": "Falling Pickaxe Stage5",
+  "status": "FINAL USER-APPROVED STAGE5 ART: seven ordinary A geometry/colors, exact Fire F2, exact Void V8 selected, unchanged approved workshop background. No rejected variants in runtime.",
+  "A_palette_preview_library_id": "archived-design-reference",
+  "A_geometry_preview_library_id": "archived-design-reference",
+  "canonical_diamond": {
+    "runtime_path": "assets/pickaxe.png",
+    "sha256": "01f48e1f772e5907e0159097eeaa12ca3a4ea21f6332c5d682db11d0fb8bc9f7",
+    "alpha_bbox": [
+      10,
+      10,
+      118,
+      118
+    ],
+    "dimensions": [
+      128,
+      128
+    ],
+    "status": "retained byte-for-byte; not overwritten by candidate. Separate A palette candidate at assets/tools/pickaxe_diamond.png."
+  },
+  "selected_derivatives": [
+    {
+      "id": "wood",
+      "label": "Деревянная",
+      "sha256": "9e870d53ae158741ee2e10f7162988c12ece0d1eec6961d2ae87e16fe41bb7f6",
+      "source_path": "textures/default_mcl_core/tools/default_tool_woodpick.png",
+      "source_sha256": "b668c8101e9507137b94ca8bd0de3acb3a07ac49e672174240739dd1b80e1d89",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "color_map": [
+        {
+          "from": [
+            41,
+            34,
+            15,
+            255
+          ],
+          "to": [
+            43,
+            32,
+            14,
+            255
+          ]
+        },
+        {
+          "from": [
+            47,
+            47,
+            47,
+            255
+          ],
+          "to": [
+            74,
+            55,
+            24,
+            255
+          ]
+        },
+        {
+          "from": [
+            59,
+            49,
+            22,
+            255
+          ],
+          "to": [
+            58,
+            43,
+            19,
+            255
+          ]
+        },
+        {
+          "from": [
+            66,
+            55,
+            24,
+            255
+          ],
+          "to": [
+            78,
+            57,
+            25,
+            255
+          ]
+        },
+        {
+          "from": [
+            104,
+            87,
+            42,
+            255
+          ],
+          "to": [
+            133,
+            98,
+            41,
+            255
+          ]
+        },
+        {
+          "from": [
+            158,
+            123,
+            74,
+            255
+          ],
+          "to": [
+            136,
+            105,
+            47,
+            255
+          ]
+        },
+        {
+          "from": [
+            181,
+            139,
+            79,
+            255
+          ],
+          "to": [
+            170,
+            131,
+            59,
+            255
+          ]
+        },
+        {
+          "from": [
+            184,
+            141,
+            80,
+            255
+          ],
+          "to": [
+            173,
+            135,
+            61,
+            255
+          ]
+        },
+        {
+          "from": [
+            186,
+            147,
+            92,
+            255
+          ],
+          "to": [
+            182,
+            145,
+            72,
+            255
+          ]
+        },
+        {
+          "from": [
+            187,
+            140,
+            73,
+            255
+          ],
+          "to": [
+            179,
+            139,
+            64,
+            255
+          ]
+        },
+        {
+          "from": [
+            197,
+            155,
+            95,
+            255
+          ],
+          "to": [
+            199,
+            159,
+            83,
+            255
+          ]
+        }
+      ],
+      "runtime_path": "assets/tools/pickaxe_wood.png",
+      "original_A_source": "assets/source/stage5-art/refi-original-A/wood.png",
+      "method": "A_palette_only",
+      "size_bytes": 615
+    },
+    {
+      "id": "stone",
+      "label": "Каменная",
+      "sha256": "2146327bb122823e512dc45495c24ef27aece9f271f0bd0943018647851c9fe8",
+      "source_path": "textures/default_mcl_core/tools/default_tool_stonepick.png",
+      "source_sha256": "8d77dce0fc319a985c4517ff9012f6662423713aa20e9761fcf1b8cad3325d96",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "color_map": [
+        {
+          "from": [
+            41,
+            34,
+            15,
+            255
+          ],
+          "to": [
+            43,
+            32,
+            14,
+            255
+          ]
+        },
+        {
+          "from": [
+            47,
+            47,
+            47,
+            255
+          ],
+          "to": [
+            60,
+            60,
+            59,
+            255
+          ]
+        },
+        {
+          "from": [
+            59,
+            49,
+            22,
+            255
+          ],
+          "to": [
+            58,
+            43,
+            19,
+            255
+          ]
+        },
+        {
+          "from": [
+            66,
+            55,
+            24,
+            255
+          ],
+          "to": [
+            78,
+            57,
+            25,
+            255
+          ]
+        },
+        {
+          "from": [
+            104,
+            87,
+            42,
+            255
+          ],
+          "to": [
+            133,
+            98,
+            41,
+            255
+          ]
+        },
+        {
+          "from": [
+            107,
+            107,
+            107,
+            255
+          ],
+          "to": [
+            112,
+            114,
+            110,
+            255
+          ]
+        },
+        {
+          "from": [
+            110,
+            110,
+            110,
+            255
+          ],
+          "to": [
+            119,
+            121,
+            116,
+            255
+          ]
+        },
+        {
+          "from": [
+            116,
+            116,
+            116,
+            255
+          ],
+          "to": [
+            134,
+            136,
+            131,
+            255
+          ]
+        },
+        {
+          "from": [
+            124,
+            124,
+            124,
+            255
+          ],
+          "to": [
+            150,
+            151,
+            146,
+            255
+          ]
+        },
+        {
+          "from": [
+            127,
+            127,
+            127,
+            255
+          ],
+          "to": [
+            158,
+            159,
+            153,
+            255
+          ]
+        },
+        {
+          "from": [
+            142,
+            142,
+            142,
+            255
+          ],
+          "to": [
+            185,
+            186,
+            181,
+            255
+          ]
+        }
+      ],
+      "runtime_path": "assets/tools/pickaxe_stone.png",
+      "original_A_source": "assets/source/stage5-art/refi-original-A/stone.png",
+      "method": "A_palette_only",
+      "size_bytes": 600
+    },
+    {
+      "id": "copper",
+      "label": "Медная",
+      "sha256": "70fd40de1133c6135c2ac006b10d2fea5c70717448959695f3a4b45631061eb5",
+      "source_path": "textures/default_mcl_core/tools/mcl_copper_tool_pick.png",
+      "source_sha256": "0d56a2b1babccd77736eb8ae46be23c8572096f8f351b849927f7d25bff3bebf",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "color_map": [
+        {
+          "from": [
+            0,
+            40,
+            1,
+            255
+          ],
+          "to": [
+            70,
+            31,
+            20,
+            255
+          ]
+        },
+        {
+          "from": [
+            41,
+            34,
+            15,
+            255
+          ],
+          "to": [
+            43,
+            32,
+            14,
+            255
+          ]
+        },
+        {
+          "from": [
+            59,
+            49,
+            22,
+            255
+          ],
+          "to": [
+            58,
+            43,
+            19,
+            255
+          ]
+        },
+        {
+          "from": [
+            66,
+            55,
+            24,
+            255
+          ],
+          "to": [
+            78,
+            57,
+            25,
+            255
+          ]
+        },
+        {
+          "from": [
+            85,
+            95,
+            19,
+            255
+          ],
+          "to": [
+            169,
+            76,
+            45,
+            255
+          ]
+        },
+        {
+          "from": [
+            87,
+            96,
+            21,
+            255
+          ],
+          "to": [
+            180,
+            85,
+            53,
+            255
+          ]
+        },
+        {
+          "from": [
+            89,
+            95,
+            21,
+            255
+          ],
+          "to": [
+            193,
+            95,
+            62,
+            255
+          ]
+        },
+        {
+          "from": [
+            98,
+            102,
+            25,
+            255
+          ],
+          "to": [
+            215,
+            111,
+            76,
+            255
+          ]
+        },
+        {
+          "from": [
+            104,
+            87,
+            42,
+            255
+          ],
+          "to": [
+            133,
+            98,
+            41,
+            255
+          ]
+        },
+        {
+          "from": [
+            130,
+            121,
+            38,
+            255
+          ],
+          "to": [
+            245,
+            151,
+            123,
+            255
+          ]
+        }
+      ],
+      "runtime_path": "assets/tools/pickaxe_copper.png",
+      "original_A_source": "assets/source/stage5-art/refi-original-A/copper.png",
+      "method": "A_palette_only",
+      "size_bytes": 622
+    },
+    {
+      "id": "iron",
+      "label": "Железная",
+      "sha256": "6405a7255b7e00b19df6b9fb1bb82348447daf82b013eaa168f64200251d68e9",
+      "source_path": "textures/default_mcl_core/tools/default_tool_steelpick.png",
+      "source_sha256": "0ad62339434874cd17750a46aaf32c4ecb3c6e3247343a1cb3e71be1bf33fa90",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "color_map": [
+        {
+          "from": [
+            41,
+            34,
+            15,
+            255
+          ],
+          "to": [
+            43,
+            32,
+            14,
+            255
+          ]
+        },
+        {
+          "from": [
+            47,
+            47,
+            47,
+            255
+          ],
+          "to": [
+            50,
+            53,
+            55,
+            255
+          ]
+        },
+        {
+          "from": [
+            59,
+            49,
+            22,
+            255
+          ],
+          "to": [
+            58,
+            43,
+            19,
+            255
+          ]
+        },
+        {
+          "from": [
+            66,
+            55,
+            24,
+            255
+          ],
+          "to": [
+            78,
+            57,
+            25,
+            255
+          ]
+        },
+        {
+          "from": [
+            104,
+            87,
+            42,
+            255
+          ],
+          "to": [
+            133,
+            98,
+            41,
+            255
+          ]
+        },
+        {
+          "from": [
+            174,
+            174,
+            174,
+            255
+          ],
+          "to": [
+            187,
+            193,
+            192,
+            255
+          ]
+        },
+        {
+          "from": [
+            194,
+            194,
+            194,
+            255
+          ],
+          "to": [
+            232,
+            236,
+            230,
+            255
+          ]
+        }
+      ],
+      "runtime_path": "assets/tools/pickaxe_iron.png",
+      "original_A_source": "assets/source/stage5-art/refi-original-A/iron.png",
+      "method": "A_palette_only",
+      "size_bytes": 597
+    },
+    {
+      "id": "gold",
+      "label": "Золотая",
+      "sha256": "8b70d5639f19cd8b1e70d43e427b6cbc466710d45fb7d15ba79a6be5c30b0ef8",
+      "source_path": "textures/default_mcl_core/tools/default_tool_goldpick.png",
+      "source_sha256": "216280acc41bc2ddbbb2739ed9004b1d664d994e94007cbf5c12501588bca84d",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "color_map": [
+        {
+          "from": [
+            41,
+            34,
+            15,
+            255
+          ],
+          "to": [
+            43,
+            32,
+            14,
+            255
+          ]
+        },
+        {
+          "from": [
+            47,
+            47,
+            47,
+            255
+          ],
+          "to": [
+            94,
+            68,
+            16,
+            255
+          ]
+        },
+        {
+          "from": [
+            54,
+            44,
+            2,
+            255
+          ],
+          "to": [
+            43,
+            32,
+            14,
+            255
+          ]
+        },
+        {
+          "from": [
+            66,
+            55,
+            24,
+            255
+          ],
+          "to": [
+            78,
+            57,
+            25,
+            255
+          ]
+        },
+        {
+          "from": [
+            87,
+            70,
+            3,
+            255
+          ],
+          "to": [
+            58,
+            43,
+            19,
+            255
+          ]
+        },
+        {
+          "from": [
+            104,
+            87,
+            42,
+            255
+          ],
+          "to": [
+            133,
+            98,
+            41,
+            255
+          ]
+        },
+        {
+          "from": [
+            135,
+            110,
+            11,
+            255
+          ],
+          "to": [
+            133,
+            98,
+            41,
+            255
+          ]
+        },
+        {
+          "from": [
+            236,
+            202,
+            65,
+            255
+          ],
+          "to": [
+            235,
+            193,
+            35,
+            255
+          ]
+        },
+        {
+          "from": [
+            255,
+            218,
+            71,
+            255
+          ],
+          "to": [
+            255,
+            233,
+            94,
+            255
+          ]
+        }
+      ],
+      "runtime_path": "assets/tools/pickaxe_gold.png",
+      "original_A_source": "assets/source/stage5-art/refi-original-A/gold.png",
+      "method": "A_palette_only",
+      "size_bytes": 592
+    },
+    {
+      "id": "diamond",
+      "label": "Алмазная",
+      "sha256": "328c51850ed30c145400a8e44ee5b86906ac84f767c1a5dd1966b7c61254cc0b",
+      "source_path": "textures/default_mcl_core/tools/default_tool_diamondpick.png",
+      "source_sha256": "dee7aebbe50ea264e65136b0065cfbbf666fb4a9e6641909717c67b2677cdc23",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "color_map": [
+        {
+          "from": [
+            41,
+            34,
+            15,
+            255
+          ],
+          "to": [
+            43,
+            32,
+            14,
+            255
+          ]
+        },
+        {
+          "from": [
+            47,
+            47,
+            47,
+            255
+          ],
+          "to": [
+            18,
+            61,
+            62,
+            255
+          ]
+        },
+        {
+          "from": [
+            59,
+            49,
+            22,
+            255
+          ],
+          "to": [
+            58,
+            43,
+            19,
+            255
+          ]
+        },
+        {
+          "from": [
+            63,
+            166,
+            205,
+            255
+          ],
+          "to": [
+            29,
+            162,
+            149,
+            255
+          ]
+        },
+        {
+          "from": [
+            66,
+            55,
+            24,
+            255
+          ],
+          "to": [
+            78,
+            57,
+            25,
+            255
+          ]
+        },
+        {
+          "from": [
+            104,
+            87,
+            42,
+            255
+          ],
+          "to": [
+            133,
+            98,
+            41,
+            255
+          ]
+        },
+        {
+          "from": [
+            127,
+            195,
+            227,
+            255
+          ],
+          "to": [
+            39,
+            199,
+            181,
+            255
+          ]
+        },
+        {
+          "from": [
+            189,
+            202,
+            219,
+            255
+          ],
+          "to": [
+            73,
+            224,
+            206,
+            255
+          ]
+        }
+      ],
+      "runtime_path": "assets/tools/pickaxe_diamond.png",
+      "original_A_source": "assets/source/stage5-art/refi-original-A/diamond.png",
+      "method": "A_palette_only",
+      "size_bytes": 611
+    },
+    {
+      "id": "netherite",
+      "label": "Незеритовая",
+      "sha256": "53a475646884f30c56cb17a7f4b4fadb34f7b24f7b83018ee2c369ffa545467b",
+      "source_path": "textures/mcl_nether/netherite/default_tool_netheritepick.png",
+      "source_sha256": "1d431aea2554dc414bda511dc609c48e6b8b8d84476feb4e83da00b7317675ef",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "color_map": [
+        {
+          "from": [
+            15,
+            14,
+            14,
+            255
+          ],
+          "to": [
+            34,
+            31,
+            34,
+            255
+          ]
+        },
+        {
+          "from": [
+            41,
+            34,
+            15,
+            255
+          ],
+          "to": [
+            48,
+            32,
+            23,
+            255
+          ]
+        },
+        {
+          "from": [
+            54,
+            44,
+            2,
+            255
+          ],
+          "to": [
+            48,
+            32,
+            23,
+            255
+          ]
+        },
+        {
+          "from": [
+            58,
+            58,
+            58,
+            255
+          ],
+          "to": [
+            82,
+            74,
+            78,
+            255
+          ]
+        },
+        {
+          "from": [
+            63,
+            63,
+            63,
+            255
+          ],
+          "to": [
+            98,
+            87,
+            93,
+            255
+          ]
+        },
+        {
+          "from": [
+            66,
+            55,
+            24,
+            255
+          ],
+          "to": [
+            79,
+            54,
+            34,
+            255
+          ]
+        },
+        {
+          "from": [
+            73,
+            73,
+            73,
+            255
+          ],
+          "to": [
+            121,
+            110,
+            115,
+            255
+          ]
+        },
+        {
+          "from": [
+            87,
+            70,
+            3,
+            255
+          ],
+          "to": [
+            62,
+            42,
+            29,
+            255
+          ]
+        },
+        {
+          "from": [
+            104,
+            87,
+            42,
+            255
+          ],
+          "to": [
+            117,
+            83,
+            48,
+            255
+          ]
+        },
+        {
+          "from": [
+            124,
+            106,
+            58,
+            255
+          ],
+          "to": [
+            143,
+            131,
+            131,
+            255
+          ]
+        },
+        {
+          "from": [
+            135,
+            110,
+            11,
+            255
+          ],
+          "to": [
+            111,
+            78,
+            43,
+            255
+          ]
+        }
+      ],
+      "runtime_path": "assets/tools/pickaxe_netherite.png",
+      "original_A_source": "assets/source/stage5-art/refi-original-A/netherite.png",
+      "method": "A_palette_only",
+      "size_bytes": 626
+    },
+    {
+      "id": "fire",
+      "name": "Огненная",
+      "description": "Раскалённая кромка",
+      "sha256": "44ba0c3316361e05e41df3ab215201462c2c28da96ca388e4f281af6616c4e80",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "head_source_cells": 48,
+      "head_material_pattern": {
+        "0": [
+          4,
+          "DMYODSK"
+        ],
+        "1": [
+          3,
+          "KDSSMGOK"
+        ],
+        "2": [
+          2,
+          "DODSDKKK"
+        ],
+        "3": [
+          1,
+          "RODK"
+        ],
+        "4": [
+          0,
+          "YMSK"
+        ],
+        "5": [
+          0,
+          "OSK"
+        ],
+        "6": [
+          0,
+          "RDK"
+        ],
+        "7": [
+          0,
+          "OSK"
+        ],
+        "8": [
+          0,
+          "YDK"
+        ],
+        "9": [
+          0,
+          "RDK"
+        ],
+        "10": [
+          0,
+          "MK"
+        ]
+      },
+      "handle_palette": [
+        [
+          35,
+          24,
+          25
+        ],
+        [
+          106,
+          62,
+          38
+        ],
+        [
+          68,
+          41,
+          31
+        ],
+        [
+          49,
+          31,
+          29
+        ]
+      ],
+      "approved_variant": "F2",
+      "runtime_path": "assets/tools/pickaxe_fire_obsidian.png",
+      "color_key": {
+        "D": [
+          45,
+          40,
+          47
+        ],
+        "G": [
+          86,
+          75,
+          79
+        ],
+        "K": [
+          24,
+          22,
+          32
+        ],
+        "M": [
+          105,
+          41,
+          31
+        ],
+        "O": [
+          241,
+          89,
+          31
+        ],
+        "R": [
+          171,
+          43,
+          24
+        ],
+        "S": [
+          64,
+          58,
+          66
+        ],
+        "Y": [
+          255,
+          176,
+          77
+        ]
+      },
+      "neck_wrap_rgb": [
+        119,
+        53,
+        35
+      ],
+      "method": "F2_V8_exact",
+      "size_bytes": 719
+    },
+    {
+      "id": "void",
+      "name": "Пустотная",
+      "description": "Обсидиан и кристаллы Энда",
+      "sha256": "565d27d63802142c8512141ff38dc20ea9e23c2778e41dcb36a54bf681c4f315",
+      "dimensions": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "head_source_cells": 48,
+      "head_material_pattern": {
+        "0": [
+          4,
+          "DDSPSED"
+        ],
+        "1": [
+          3,
+          "DSPMPEWD"
+        ],
+        "2": [
+          2,
+          "DPMPDDDD"
+        ],
+        "3": [
+          1,
+          "SLED"
+        ],
+        "4": [
+          0,
+          "DPMD"
+        ],
+        "5": [
+          0,
+          "DSD"
+        ],
+        "6": [
+          0,
+          "MPD"
+        ],
+        "7": [
+          0,
+          "DLD"
+        ],
+        "8": [
+          0,
+          "EWD"
+        ],
+        "9": [
+          0,
+          "SLD"
+        ],
+        "10": [
+          0,
+          "DD"
+        ]
+      },
+      "handle_palette": [
+        [
+          22,
+          22,
+          36
+        ],
+        [
+          74,
+          69,
+          101
+        ],
+        [
+          47,
+          44,
+          72
+        ],
+        [
+          35,
+          34,
+          52
+        ]
+      ],
+      "approved_variant": "V8",
+      "runtime_path": "assets/tools/pickaxe_void.png",
+      "color_key": {
+        "D": [
+          20,
+          11,
+          37
+        ],
+        "S": [
+          28,
+          17,
+          48
+        ],
+        "P": [
+          59,
+          29,
+          101
+        ],
+        "M": [
+          80,
+          43,
+          124
+        ],
+        "E": [
+          205,
+          198,
+          132
+        ],
+        "L": [
+          235,
+          230,
+          172
+        ],
+        "W": [
+          241,
+          236,
+          183
+        ]
+      },
+      "neck_wrap_rgb": [
+        98,
+        69,
+        131
+      ],
+      "method": "F2_V8_exact",
+      "base_approved_V2_sha256": "dc737a6c533d8636718016eef68563d4bfb7001f8468f8b1bf5f081ebc4642c2",
+      "palette_world_art_zip_sha256": "628e4fedf7bcb60fa56bbb98b3793e8cca765c38eb1e47423ab8a69ce6f1946c",
+      "palette_world_art_library_id": "archived-design-reference",
+      "palette_source_tile_sha256": {
+        "end_stone": "785b6d21c9ed0ec5ed1fc980d5de0cb939e4679e0d18c9d60a07e03b6683fc22",
+        "purpur": "9103f41201709991cd2f64c5385b61bc7b71ffaa7063fc5e388197915f5bcef9",
+        "chorus_flower": "346cb145e6856f95af7b966229d0a05a5993bf982caa4ac7a7ccc0a4fe1e19d6",
+        "void_crystal": "2ce3b6d27501525228ac1026099b00ff250b607f7e67a191d6af5b00ce54ffba",
+        "crying_obsidian": "cbd790f8af0c3ac155762a4d29b0b432c83ed633d65dde01eb4c3cef2c2a8ce1",
+        "background_void": "567a74241283636a3817a43d8967082b7ca645bcba6e9dcc89a9986e3b11c939"
+      },
+      "palette_source_tile_sampled_clusters": {
+        "end_stone": [
+          {
+            "count": 650,
+            "rgb": [
+              163,
+              157,
+              102
+            ]
+          },
+          {
+            "count": 598,
+            "rgb": [
+              235,
+              230,
+              172
+            ]
+          },
+          {
+            "count": 577,
+            "rgb": [
+              205,
+              198,
+              132
+            ]
+          },
+          {
+            "count": 567,
+            "rgb": [
+              191,
+              184,
+              121
+            ]
+          },
+          {
+            "count": 557,
+            "rgb": [
+              241,
+              236,
+              183
+            ]
+          },
+          {
+            "count": 482,
+            "rgb": [
+              230,
+              224,
+              163
+            ]
+          },
+          {
+            "count": 418,
+            "rgb": [
+              219,
+              212,
+              147
+            ]
+          },
+          {
+            "count": 247,
+            "rgb": [
+              174,
+              167,
+              109
+            ]
+          }
+        ],
+        "purpur": [
+          {
+            "count": 619,
+            "rgb": [
+              155,
+              98,
+              155
+            ]
+          },
+          {
+            "count": 591,
+            "rgb": [
+              119,
+              71,
+              123
+            ]
+          },
+          {
+            "count": 581,
+            "rgb": [
+              204,
+              143,
+              199
+            ]
+          },
+          {
+            "count": 577,
+            "rgb": [
+              177,
+              114,
+              175
+            ]
+          },
+          {
+            "count": 561,
+            "rgb": [
+              169,
+              108,
+              168
+            ]
+          },
+          {
+            "count": 495,
+            "rgb": [
+              162,
+              102,
+              162
+            ]
+          },
+          {
+            "count": 443,
+            "rgb": [
+              188,
+              125,
+              185
+            ]
+          },
+          {
+            "count": 229,
+            "rgb": [
+              138,
+              85,
+              140
+            ]
+          }
+        ],
+        "chorus_flower": [
+          {
+            "count": 691,
+            "rgb": [
+              62,
+              24,
+              69
+            ]
+          },
+          {
+            "count": 629,
+            "rgb": [
+              152,
+              87,
+              157
+            ]
+          },
+          {
+            "count": 567,
+            "rgb": [
+              95,
+              40,
+              102
+            ]
+          },
+          {
+            "count": 494,
+            "rgb": [
+              193,
+              125,
+              192
+            ]
+          },
+          {
+            "count": 479,
+            "rgb": [
+              232,
+              203,
+              191
+            ]
+          },
+          {
+            "count": 473,
+            "rgb": [
+              74,
+              30,
+              81
+            ]
+          },
+          {
+            "count": 411,
+            "rgb": [
+              124,
+              63,
+              132
+            ]
+          },
+          {
+            "count": 352,
+            "rgb": [
+              55,
+              21,
+              62
+            ]
+          }
+        ],
+        "void_crystal": [
+          {
+            "count": 885,
+            "rgb": [
+              32,
+              23,
+              53
+            ]
+          },
+          {
+            "count": 609,
+            "rgb": [
+              44,
+              34,
+              70
+            ]
+          },
+          {
+            "count": 587,
+            "rgb": [
+              28,
+              20,
+              45
+            ]
+          },
+          {
+            "count": 529,
+            "rgb": [
+              93,
+              52,
+              151
+            ]
+          },
+          {
+            "count": 520,
+            "rgb": [
+              159,
+              120,
+              233
+            ]
+          },
+          {
+            "count": 362,
+            "rgb": [
+              47,
+              26,
+              81
+            ]
+          },
+          {
+            "count": 307,
+            "rgb": [
+              24,
+              16,
+              41
+            ]
+          },
+          {
+            "count": 297,
+            "rgb": [
+              69,
+              39,
+              116
+            ]
+          }
+        ],
+        "crying_obsidian": [
+          {
+            "count": 761,
+            "rgb": [
+              20,
+              11,
+              37
+            ]
+          },
+          {
+            "count": 689,
+            "rgb": [
+              28,
+              17,
+              48
+            ]
+          },
+          {
+            "count": 627,
+            "rgb": [
+              18,
+              10,
+              34
+            ]
+          },
+          {
+            "count": 567,
+            "rgb": [
+              80,
+              43,
+              124
+            ]
+          },
+          {
+            "count": 475,
+            "rgb": [
+              59,
+              29,
+              101
+            ]
+          },
+          {
+            "count": 473,
+            "rgb": [
+              34,
+              12,
+              64
+            ]
+          },
+          {
+            "count": 295,
+            "rgb": [
+              16,
+              8,
+              31
+            ]
+          },
+          {
+            "count": 209,
+            "rgb": [
+              59,
+              20,
+              107
+            ]
+          }
+        ]
+      },
+      "palette_note": "Head-only change: 48 native cells. Exact RGB median-cut cluster representatives sampled from our approved End world textures; V2 shaft, neck, silhouette/alpha unchanged. No external reference art bytes.",
+      "size_bytes": 694
+    }
+  ],
+  "workshop_background": {
+    "asset": "assets/workshop_background.png",
+    "sha256": "6bd8f673e757910250ba4336cd055e6e88f2518c2bc4585fbbf8cc230bd5a0d0",
+    "size_bytes": 577541,
+    "dimensions": [
+      480,
+      1040
+    ],
+    "mode": "RGB",
+    "source": "assets/source/stage5-art/workshop-background-imagegen-source.png",
+    "source_sha256": "a34921f4211cca8db66a83fb9c22fa8353bb2d786bebe1116a828da4d5ef57a4",
+    "source_dimensions": [
+      852,
+      1846
+    ],
+    "method": "Original ImageGen scene generation from previously approved E1 refined generated reference. Text-free scenery, empty bench; no baked UI, no pickaxe, no text. RGB resize using Pillow Lanczos to native viewport, full image with no cropping.",
+    "reference": {
+      "library_file_id": "archived-design-reference",
+      "sha256": "10d8f2d959496b19019495258014e888475cd25e2a29f39110fceff6d651fe26"
+    },
+    "prompt_summary": "Natural dark voxel cave workshop; warm left lantern/furnace, blue mountain opening, empty wooden bench and right anvil in upper third; quiet dark slate lower screen. Explicit no text, UI, inventory, pickaxe or people.",
+    "license_note": "Original generated scenery; no external texture files, no copied official Minecraft art. No REFI license on background."
+  },
+  "source_author": "MysticTempest / REFI Textures",
+  "upstream": "https://github.com/MysticTempest/REFI_Textures",
+  "commit": "ab86c832875212f3aff151687a8ccf5d63e67166",
+  "source_files": {
+    "approved-diamond-source.png": "01f48e1f772e5907e0159097eeaa12ca3a4ea21f6332c5d682db11d0fb8bc9f7",
+    "workshop-background-provenance.json": "0b64d36743497e8bd7289e0b16d2667b967ef51e95a188c81d9fc1c826d1e3d3",
+    "refi-original-diamondpick.png": "d803d3a0f8fe1cc856cd76c07f10c8215586e6e3df0b91591d6b256c6cdb6be1",
+    "workshop-background-imagegen-source.png": "a34921f4211cca8db66a83fb9c22fa8353bb2d786bebe1116a828da4d5ef57a4",
+    "refi-original-A/copper.png": "0d56a2b1babccd77736eb8ae46be23c8572096f8f351b849927f7d25bff3bebf",
+    "refi-original-A/gold.png": "216280acc41bc2ddbbb2739ed9004b1d664d994e94007cbf5c12501588bca84d",
+    "refi-original-A/iron.png": "0ad62339434874cd17750a46aaf32c4ecb3c6e3247343a1cb3e71be1bf33fa90",
+    "refi-original-A/diamond.png": "dee7aebbe50ea264e65136b0065cfbbf666fb4a9e6641909717c67b2677cdc23",
+    "refi-original-A/stone.png": "8d77dce0fc319a985c4517ff9012f6662423713aa20e9761fcf1b8cad3325d96",
+    "refi-original-A/netherite.png": "1d431aea2554dc414bda511dc609c48e6b8b8d84476feb4e83da00b7317675ef",
+    "refi-original-A/wood.png": "b668c8101e9507137b94ca8bd0de3acb3a07ac49e672174240739dd1b80e1d89"
+  },
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "palette_references": [
+    {
+      "source": "Official Minecraft Education pickaxe visual",
+      "url": "https://education.minecraft.net/lessonsupportfiles/FINAL-Resources-Visual-3.pdf",
+      "focus": "diamond teal/cyan/dark outline"
+    },
+    {
+      "source": "Official Minecraft Copper Age",
+      "url": "https://www.minecraft.net/en-us/updates/copper-age-drop",
+      "focus": "copper nonoxidized rose/rust and shaft"
+    },
+    {
+      "source": "Official Copper Age rendered marketing image, dominant approximate RGB clusters inspected in memory only",
+      "url": "https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/game-characters/FGD-25_Image-0_Copper-Pickaxe_270x200.png?v=1758099751315",
+      "focus": "copper dark (66,28,17), body (214,109,72), pale highlights (252,153,130), brown shaft (40,30,11)/(73,54,21)/(137,103,39); derivative colours intentionally approximated"
+    },
+    {
+      "source": "Official Minecraft Taking Inventory example",
+      "url": "https://www.minecraft.net/en-us/article/taking-inventory-pickaxe",
+      "focus": "wood and iron"
+    },
+    {
+      "source": "Nintendo Europe official Minecraft character comparison",
+      "url": "https://x.com/NintendoEurope/status/1312418424744816646",
+      "focus": "iron silver, gold yellow, diamond turquoise outlines"
+    },
+    {
+      "source": "Actual in-game item frame visual",
+      "url": "https://www.techtudo.com.br/dicas-e-tutoriais/2020/07/como-fazer-picareta-no-minecraft.ghtml",
+      "focus": "wood, stone neutrality, dark muted netherite vs brighter metal tiers"
+    }
+  ],
+  "palette_reference_note": "Approximate original colour ramps grounded in public visual references, not official texture geometry. Official Copper Age image viewed in memory and coarse dominant colour clusters inspected; no official image or texture bytes retained or shipped. Shaft adjusted toward classic warm ochre-brown. Other materials visually compared with public in-game item frame and official Nintendo pickaxe illustrations.",
+  "operation": "Seven A original source sprites exact alpha and geometry: rotated 90° CCW, palette-only RGB mapping, nearest-neighbor 15x15 to 108x108 in 128x128. Nine runtime PNGs include retained exact approved Fire F2 and final Void V8 with 48 head cell material recolor only. All original source art CC BY-SA4. No official reference imagery embedded.",
+  "void_V8_preview_library_id": "archived-design-reference",
+  "approval": "User selected V8 — обсидиан и кристаллы (archived-design-reference). Eight other exact runtime sprites and workshop frozen."
+}

@@ -1,0 +1,135 @@
+{
+  "author": "MysticTempest",
+  "title": "REFI Textures",
+  "source": "https://github.com/MysticTempest/REFI_Textures",
+  "commit": "ab86c832875212f3aff151687a8ccf5d63e67166",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "files": [
+    {
+      "name": "refi_diamondpick.png",
+      "path": "textures/default_mcl_core/tools/default_tool_diamondpick.png",
+      "url": "https://raw.githubusercontent.com/MysticTempest/REFI_Textures/ab86c832875212f3aff151687a8ccf5d63e67166/textures/default_mcl_core/tools/default_tool_diamondpick.png",
+      "sha256": "dee7aebbe50ea264e65136b0065cfbbf666fb4a9e6641909717c67b2677cdc23",
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        0,
+        16,
+        15
+      ]
+    },
+    {
+      "name": "refi_diamondpick_alt.png",
+      "path": "alternate_textures/texture_alts/diamonds/default_tool_diamondpick_alt.png",
+      "url": "https://raw.githubusercontent.com/MysticTempest/REFI_Textures/ab86c832875212f3aff151687a8ccf5d63e67166/alternate_textures/texture_alts/diamonds/default_tool_diamondpick_alt.png",
+      "sha256": "d803d3a0f8fe1cc856cd76c07f10c8215586e6e3df0b91591d6b256c6cdb6be1",
+      "size": [
+        16,
+        16
+      ],
+      "bbox": [
+        1,
+        0,
+        16,
+        15
+      ]
+    }
+  ],
+  "modifications": "Raw original files unmodified. Preview crops transparent margins and nearest-neighbor scales to 69px; artistic geometry and colors unaltered. Preview CC BY-SA 4.0.",
+  "preview_sprite_results": [
+    {
+      "src": "refi_diamondpick_alt.png",
+      "file": "licensed_pickaxe_1.png",
+      "sprite_mode": "RGBA",
+      "sprite_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "visible_rendered_bbox": [
+        0,
+        0,
+        69,
+        69
+      ],
+      "changed_scene_rect": [
+        240,
+        484,
+        309,
+        553
+      ],
+      "angle_rad": 0
+    },
+    {
+      "src": "refi_diamondpick.png",
+      "file": "licensed_pickaxe_2.png",
+      "sprite_mode": "RGBA",
+      "sprite_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "visible_rendered_bbox": [
+        0,
+        0,
+        69,
+        69
+      ],
+      "changed_scene_rect": [
+        240,
+        484,
+        309,
+        553
+      ],
+      "angle_rad": 0
+    },
+    {
+      "src": "generated_pickaxe.png",
+      "file": "generated_pickaxe_3.png",
+      "sprite_mode": "RGBA",
+      "sprite_size": [
+        128,
+        128
+      ],
+      "alpha_bbox": [
+        11,
+        10,
+        116,
+        118
+      ],
+      "visible_rendered_bbox": [
+        0,
+        0,
+        67,
+        69
+      ],
+      "changed_scene_rect": [
+        241,
+        484,
+        309,
+        553
+      ],
+      "angle_rad": 0
+    }
+  ],
+  "approved_base": "../natural-world-assets/natural-world-map-preview.png",
+  "generated_option": {
+    "source": "exec-10f08084-c37e-414c-a079-d2fdb42994cd.png",
+    "sha256": "8996d5164d774c921af4b21ae42f454a7dd980b23057e2e6042a0505065510eb",
+    "origin": "our generated sprite, no external artwork; alpha threshold 128 only removes faint transparent specks, cropped original silhouette; nearest scaling, no recoloring or redesign"
+  }
+}

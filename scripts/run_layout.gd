@@ -1,0 +1,403 @@
+extends RefCounted
+# Pure world-space layout: seed and absolute chunk index are its only
+# inputs. No SceneTree, no gameplay/FX RNG, no global or growing cache.
+const COLS:=8
+const CHUNK_ROWS:=16
+const SURFACE_ROW:=5
+const CHUNK_CELLS:=COLS*CHUNK_ROWS
+const AIR:=-1
+const TNT:=5
+const GRASS:=13
+const ANVIL:=43
+const WORKBENCH:=44
+const RUNE:=51
+const TEMPLE:=[
+    {45:41,46:31,47:5,48:22,49:3,50:18,51:2,52:6},
+    {45:35,46:32,47:7,48:16,49:5,50:22,51:2,52:9},
+    {45:29,46:30,47:9,48:12,49:7,50:27,51:3,52:11},
+    {45:24,46:29,47:11,48:8,49:10,50:30,51:3,52:13}]
+const TEMPLE_CENTRAL:=[{47:2,49:1,51:1},{47:3,49:2,51:1},{47:4,49:3,51:1},{47:5,49:4,51:1}]
+# Each material pack is [host rock, secondary rock, ore vein, accent vein].
+# The first two rocks are soft. A dedicated generator keeps the 4 palettes in
+# contiguous, gently offset beds rather than scattering 50 colours at random.
+const ENDLESS_PACKS:=[
+    [[0,1,7,2],[1,0,9,11],[0,14,8,6],[1,0,12,15],[0,1,3,10],[0,4,6,8]],
+    [[16,17,20,22],[17,18,26,21],[16,27,22,32],[17,28,31,30],[18,29,33,19]],
+    [[23,24,25,38],[34,23,41,39],[24,35,25,40],[23,34,42,37],[35,24,36,39]],
+    [[45,48,47,51],[46,45,49,52],[48,46,50,51],[45,46,52,47]]]
+const ENDLESS_COUNTS:=[16,9,4,3]
+const BED_EDGE:=[0,1,1,1,0,-1,-1,-1] # zero sum preserves exactly 32 cells per world
+const HP:=preload("res://scripts/block_durability.gd").HP
+# Each stratum spans two 16-row chunks (32 m). Exact quotas total 128 cells.
+# Start rich in accessible materials, gradually enrich hard/deep ore; the fourth
+# stratum repeats indefinitely. Overlays consume only common materials.
+const ORDINARY:=[{0:52,1:12,2:4,3:4,4:9,6:9,7:7,8:9,9:4,10:2,11:1,12:5,14:7,15:3},
+    {0:43,1:25,2:6,3:4,4:4,6:7,7:9,8:8,9:5,10:2,11:4,12:3,14:4,15:4},
+    {0:37,1:29,2:7,3:4,4:3,6:6,7:8,8:5,9:5,10:4,11:9,12:4,14:3,15:4},
+    {0:32,1:31,2:7,3:4,4:3,6:4,7:6,8:4,9:5,10:5,11:14,12:5,14:3,15:5}]
+const FIRE:=[{2:5,15:3,16:34,17:9,18:7,19:7,20:14,21:6,22:2,26:2,27:5,28:5,29:6,30:7,31:5,32:6,33:5},
+    {2:5,15:5,16:30,17:11,18:10,19:5,20:11,21:5,22:6,26:5,27:6,28:6,29:6,30:4,31:4,32:4,33:5},
+    {2:5,15:7,16:27,17:14,18:11,19:4,20:8,21:5,22:8,26:7,27:6,28:6,29:5,30:4,31:3,32:4,33:4},
+    {2:5,15:9,16:25,17:15,18:12,19:4,20:7,21:4,22:10,26:9,27:5,28:6,29:4,30:3,31:3,32:3,33:4}]
+const VOID:=[{1:5,12:7,15:8,21:5,23:48,24:16,25:2,34:11,35:5,36:4,37:6,38:2,39:4,40:3,41:1,42:1},
+    {1:4,12:6,15:10,21:4,23:42,24:18,25:5,34:12,35:7,36:3,37:4,38:2,39:4,40:3,41:2,42:2},
+    {1:2,12:6,15:13,21:2,23:35,24:18,25:8,34:10,35:8,36:3,37:4,38:4,39:3,40:4,41:4,42:4},
+    {1:1,12:5,15:16,21:1,23:28,24:20,25:10,34:9,35:8,36:3,37:3,38:5,39:3,40:4,41:6,42:6}]
+const ORDINARY_CENTRAL:=[{6:3,7:4,8:4,10:1,11:1,12:2,15:1},
+    {2:2,6:3,7:4,8:3,10:1,11:3,12:1,15:1},
+    {2:3,6:2,7:3,8:2,10:2,11:5,12:2,15:1},
+    {2:3,6:2,7:3,8:2,10:2,11:7,12:2,15:2}]
+const FIRE_CENTRAL:=[{2:2,15:2,20:4,22:2},
+    {2:2,15:3,20:4,22:3},
+    {2:2,15:4,20:3,22:5},
+    {2:2,15:5,20:3,22:6}]
+const VOID_CENTRAL:=[{12:4,15:3,25:1},
+    {12:3,15:4,25:3},
+    {12:3,15:4,25:5,38:1,41:1},
+    {12:2,15:5,25:6,38:2,41:2,42:2}]
+# Bands in game metres below the row-five ground datum. Every pair of
+# adjacent bands has a two-row gap; no retries or arbitrary relocation.
+const BUFF_BANDS:=[Vector3i(WORKBENCH,7,11),Vector3i(ANVIL,14,18),Vector3i(WORKBENCH,21,25),
+    Vector3i(ANVIL,28,32),Vector3i(WORKBENCH,35,37),Vector3i(ANVIL,40,43)]
+# Only the third pair moves for the higher-capacity equipped tiers. The
+# first two pairs (including start-of-run opportunities and the canonical
+# first-two-chunk fingerprint) remain exact. No HP-adaptive placement, no
+# new buffs in the infinite tail, and no variation in the six RNG draws.
+const LATE_BUFF_BANDS:Dictionary={
+    "diamond":[Vector3i(WORKBENCH,64,74),Vector3i(ANVIL,82,94)],
+    "netherite":[Vector3i(WORKBENCH,72,84),Vector3i(ANVIL,94,106)],
+    "fire":[Vector3i(WORKBENCH,82,96),Vector3i(ANVIL,106,118)],
+    "void":[Vector3i(WORKBENCH,88,102),Vector3i(ANVIL,114,128)],
+    "legendary":[Vector3i(WORKBENCH,104,118),Vector3i(ANVIL,132,146)],
+}
+var seed_hex:String
+var world:String
+var surface_heights:=PackedInt32Array()
+var surface:PackedInt32Array:
+    get:return surface_heights.duplicate()
+var specials:Dictionary={}
+var variant_salt:int
+
+static func attempt_seed(salt:String,attempt:int,world_id:String,nonce:int=0)->String:
+    # Length-framed keys avoid delimiter collisions and do not consume the
+    # gameplay/particle PRNG. Persisted attempt serial supplies uniqueness.
+    return ("mine-layout-v1|%d:%s|%d|%d:%s|%d"%[salt.length(),salt,attempt,world_id.length(),world_id,nonce]).sha256_text()
+static func chunk_index(absrow:int)->int:
+    # Integer floor division also for negative rows (no float precision).
+    var n:=absrow-SURFACE_ROW
+    return (n-posmod(n,CHUNK_ROWS))/CHUNK_ROWS
+static func chunk_start(index:int)->int:return SURFACE_ROW+index*CHUNK_ROWS
+static func cell_slot(cell:Vector2i)->int:return (cell.y-chunk_start(chunk_index(cell.y)))*COLS+cell.x
+
+func buff_plan(tool_id:String)->Array:
+    var bands:Array=BUFF_BANDS.duplicate()
+    if LATE_BUFF_BANDS.has(tool_id):
+        bands[4]=LATE_BUFF_BANDS[tool_id][0]
+        bands[5]=LATE_BUFF_BANDS[tool_id][1]
+    return bands
+
+func _init(seed:String,world_id:String,tool_id:String="")->void:
+    seed_hex=seed
+    world=world_id
+    var g:=_rng("surface",0)
+    var h:=g.randi_range(3,5)
+    for x in range(COLS):
+        if x>0:h=clampi(h+g.randi_range(-1,1),3,5)
+        surface_heights.append(h)
+    # Force a real central landing datum, with adjoining steps no larger
+    # than a single cell. Guarantee at least one lower surface shoulder.
+    var middle:=g.randi_range(2,5)
+    _level_peak(middle,5)
+    if not surface_heights.has(3):
+        var edge:=0 if g.randi_range(0,1)==0 else COLS-1
+        _level_peak(edge,3)
+    variant_salt=_rng("variants",0).randi_range(0,2147483647)
+    var buffs:=_rng("finite-buffs",0)
+    for band:Vector3i in buff_plan(tool_id):
+        var c:=Vector2i(buffs.randi_range(2,5),SURFACE_ROW+buffs.randi_range(band.y,band.z))
+        specials[c]=band.x
+
+func _level_peak(x:int,height:int)->void:
+    surface_heights[x]=height
+    for i in range(x-1,-1,-1):
+        surface_heights[i]=clampi(surface_heights[i],surface_heights[i+1]-1,surface_heights[i+1]+1)
+    for i in range(x+1,COLS):
+        surface_heights[i]=clampi(surface_heights[i],surface_heights[i-1]-1,surface_heights[i-1]+1)
+func _rng(domain:String,index:int)->RandomNumberGenerator:
+    var g:=RandomNumberGenerator.new()
+    var digest:=("%s|%s|%s|%d"%[seed_hex,world,domain,index]).sha256_text()
+    # 60 bits fit signed GDScript int on each platform.
+    g.seed=digest.substr(0,15).hex_to_int()
+    return g
+
+func _endless_packs(index:int)->Array:
+    var g:=_rng("bed-materials",index)
+    var packs:=[]
+    for options:Array in ENDLESS_PACKS:packs.append(options[g.randi_range(0,options.size()-1)])
+    return packs
+
+func quota(index:int)->Dictionary:
+    if world=="endless":
+        var counts:={}
+        for pack:Array in _endless_packs(index):
+            for i in 4:counts[pack[i]]=ENDLESS_COUNTS[i]
+        return counts
+    var band:=clampi(index>>1,0,3)
+    if world=="fire":return FIRE[band].duplicate()
+    if world=="void":return VOID[band].duplicate()
+    if world=="temple":return TEMPLE[band].duplicate()
+    return ORDINARY[band].duplicate()
+func central_minima(index:int)->Dictionary:
+    if world=="endless":return {} # coverage by family/stratum, not individual ore
+    var band:=clampi(index>>1,0,3)
+    if world=="fire":return FIRE_CENTRAL[band].duplicate()
+    if world=="void":return VOID_CENTRAL[band].duplicate()
+    if world=="temple":return TEMPLE_CENTRAL[band].duplicate()
+    return ORDINARY_CENTRAL[band].duplicate()
+func replacement_materials()->Array[int]:
+    if world=="endless":return [0,1,16,17,18,23,24,34,35,45,46,48] # host rock only
+    if world=="fire":return [16,17,18,19,29,26,27,28]
+    if world=="void":return [23,24,34,35]
+    if world=="temple":return [45,46,48]
+    return [0,1,4,14]
+
+func _tnt_cell(index:int)->Vector2i:
+    if index<0:return Vector2i(-1,-1)
+    # Fire/Void exactly one of each pair of neighbouring chunks, chosen
+    # from a separate seed domain. Never at chunk boundaries or near buffs.
+    if world!="ordinary" and posmod(index,2)!=_rng("tnt-pair",(index-posmod(index,2))/2).randi_range(0,1):
+        return Vector2i(-1,-1)
+    var choices:Array[Vector2i]=[]
+    for y in range(chunk_start(index)+2,chunk_start(index)+14):
+        for x in range(1,7):
+            var cell:=Vector2i(x,y)
+            var okay:=true
+            for b:Vector2i in specials:
+                if maxi(absi(cell.x-b.x),absi(cell.y-b.y))<=1:okay=false;break
+            if okay:choices.append(cell)
+    # The six finite bands cannot occupy all 72 eligible interior slots.
+    assert(not choices.is_empty(),"no safe TNT cell in seeded chunk")
+    return choices[_rng("tnt-cell",index).randi_range(0,choices.size()-1)]
+
+# Private to exactly one chunk build, never kept by the generator. Updating
+# counts beside a newly assigned tile replaces repeated four-way neighbor
+# probes for every material and every candidate without changing the order,
+# weights or number of RNG draws.
+class ChunkBag:
+    const MATERIALS:=53
+    var adjacency:=PackedByteArray()
+    var remaining:=PackedInt32Array()
+    var kinds:=PackedInt32Array()
+    var soft:=PackedInt32Array()
+    var common_soft:=PackedInt32Array()
+    var cumulative:=PackedInt32Array()
+
+    func _init(counts:Dictionary,common:Array[int])->void:
+        adjacency.resize(CHUNK_CELLS*MATERIALS)
+        remaining.resize(MATERIALS)
+        cumulative.resize(CHUNK_CELLS)
+        # Iteration order must match the 0.5.14 quota dictionary.
+        for k:int in counts:
+            remaining[k]=counts[k]
+            kinds.append(k)
+            if HP[k]<=10:
+                soft.append(k)
+                if common.has(k):common_soft.append(k)
+
+    func assign(out:PackedInt32Array,slot:int,k:int)->void:
+        assert(out[slot]==AIR and remaining[k]>0,"invalid quota assignment")
+        out[slot]=k;remaining[k]-=1
+        var ix:=slot*MATERIALS+k
+        var x:=slot%COLS
+        if x>0:adjacency[ix-MATERIALS]+=1
+        if x<COLS-1:adjacency[ix+MATERIALS]+=1
+        if slot>=COLS:adjacency[ix-COLS*MATERIALS]+=1
+        if slot<CHUNK_CELLS-COLS:adjacency[ix+COLS*MATERIALS]+=1
+
+    # Finds the same half-open interval as subtracting weights in order.
+    # Zero-count kinds can have duplicate cumulative endpoints.
+    func choose(g:RandomNumberGenerator,count:int,total:int)->int:
+        assert(count>0 and total>0,"empty weighted bag")
+        var draw:=g.randi_range(0,total-1)
+        var low:=0;var high:=count-1
+        while low<high:
+            var mid:=(low+high)>>1
+            if draw<cumulative[mid]:high=mid
+            else:low=mid+1
+        return low
+
+    func pick_type(g:RandomNumberGenerator,slot:int,order:PackedInt32Array)->int:
+        var base:=slot*MATERIALS
+        var total:=0
+        for i in order.size():
+            var k:=order[i]
+            total+=remaining[k]*(8+9*adjacency[base+k])
+            cumulative[i]=total
+        return order[choose(g,order.size(),total)]
+
+    func vein_slot(g:RandomNumberGenerator,positions:Array[int],k:int)->int:
+        var total:=0
+        for i in positions.size():
+            total+=1+6*adjacency[positions[i]*MATERIALS+k]
+            cumulative[i]=total
+        return positions[choose(g,positions.size(),total)]
+
+func _center_candidates(out:PackedInt32Array,k:int)->Array[int]:
+    var slots:Array[int]=[]
+    for y in range(CHUNK_ROWS):
+        var hard:=0
+        for x in range(2,6):
+            var cell:=out[y*COLS+x]
+            if cell>=0 and HP[cell]>10:hard+=1
+        if HP[k]>10 and hard>=2:continue
+        for x in range(2,6):
+            var slot:=y*COLS+x
+            if out[slot]==AIR:slots.append(slot)
+    return slots
+func base_chunk(index:int)->PackedInt32Array:
+    return _base_chunk(index,_tnt_cell(index))
+
+# Choose a cell touching the growing vein where possible. If a body guard
+# divides the bed, start a neighbouring pocket rather than violating the
+# protected central lane or changing the material quota.
+func _pack_vein(out:PackedInt32Array,available:Array[int],kind:int,count:int,g:RandomNumberGenerator)->void:
+    assert(available.size()>=count,"endless bed exhausted")
+    for step in count:
+        var best:=-1;var ties:=0;var chosen:=0
+        for i in available.size():
+            var slot:=available[i];var x:=slot%COLS;var near:=0
+            if x>0 and out[slot-1]==kind:near+=1
+            if x<COLS-1 and out[slot+1]==kind:near+=1
+            if slot>=COLS and out[slot-COLS]==kind:near+=1
+            if slot<CHUNK_CELLS-COLS and out[slot+COLS]==kind:near+=1
+            if near>best:best=near;ties=1;chosen=i
+            elif near==best:
+                ties+=1
+                if g.randi_range(1,ties)==1:chosen=i
+        out[available[chosen]]=kind
+        available.remove_at(chosen)
+
+func _endless_chunk(index:int,tnt_cell:Vector2i)->PackedInt32Array:
+    var packs:=_endless_packs(index)
+    var g:=_rng("bed-shape",index)
+    for i in range(3,0,-1):
+        var j:=g.randi_range(0,i)
+        var swap:Array=packs[i];packs[i]=packs[j];packs[j]=swap
+    var shifts:=[g.randi_range(0,7),g.randi_range(0,7),g.randi_range(0,7)]
+    var out:=PackedInt32Array();out.resize(CHUNK_CELLS)
+    var beds:Array=[[],[],[],[]]
+    var soft_lane:=PackedByteArray();soft_lane.resize(CHUNK_CELLS)
+    var overlays:={}
+    if tnt_cell.x>=0:overlays[cell_slot(tnt_cell)]=true
+    for cell:Vector2i in specials:
+        if chunk_index(cell.y)==index:overlays[cell_slot(cell)]=true
+    for y in CHUNK_ROWS:
+        # Keep two soft central slots at every depth, including bed boundaries.
+        var left:=g.randi_range(2,4)
+        for x in COLS:
+            var bed:=0
+            while bed<3 and y>=(bed+1)*4+int(BED_EDGE[(x+int(shifts[bed]))%COLS]):bed+=1
+            var slot:=y*COLS+x
+            out[slot]=packs[bed][0]
+            soft_lane[slot]=int(x==left or x==left+1)
+            if not overlays.has(slot):beds[bed].append(slot)
+    # Rare pockets first; the larger secondary vein grows in remaining rock.
+    for bed in 4:
+        var pack:Array=packs[bed]
+        for face in [2,3,1]:
+            var kind:int=pack[face]
+            var available:Array[int]=[]
+            for slot:int in beds[bed]:
+                if out[slot]==pack[0] and (HP[kind]<=10 or soft_lane[slot]==0):
+                    available.append(slot)
+            _pack_vein(out,available,kind,ENDLESS_COUNTS[face],g)
+    return out
+
+func _base_chunk(index:int,tnt_cell:Vector2i)->PackedInt32Array:
+    if world=="endless" and index>=0:return _endless_chunk(index,tnt_cell)
+    # Exposed for deterministic quota diagnostics. Caller receives a unique
+    # array, never a reference into mutable generator state.
+    var out:=PackedInt32Array()
+    out.resize(CHUNK_CELLS);out.fill(AIR)
+    if index<0:
+        if index==-1:
+            for y in range(chunk_start(index),SURFACE_ROW):
+                for x in range(COLS):
+                    if y>=surface_heights[x]:
+                        var k:=GRASS if y==surface_heights[x] else 4
+                        if world=="fire":k=16
+                        elif world=="void":k=23
+                        elif world=="temple":k=48
+                        elif world=="endless":k=1
+                        out[(y-chunk_start(index))*COLS+x]=k
+        return out
+    var bag:=ChunkBag.new(quota(index),replacement_materials())
+    var g:=_rng("chunk-bag",index)
+    # Reserve special underlying material before placement, ensuring overlays
+    # consume only common strata, never a rare/progression vein.
+    var reserved:Array[int]=[]
+    for c:Vector2i in specials:
+        if chunk_index(c.y)==index:reserved.append(cell_slot(c))
+    if tnt_cell.x>=0:reserved.append(cell_slot(tnt_cell))
+    if world=="ordinary" and index==0:
+        for x in range(COLS):
+            if surface_heights[x]==SURFACE_ROW:reserved.append(x)
+    for slot:int in reserved:
+        # Reservations are distinct by bands/interior restrictions. At
+        # most a handful of common cells per chunk.
+        if out[slot]==AIR:bag.assign(out,slot,bag.pick_type(g,slot,bag.common_soft))
+    # Seed actual veins into the 4-column playable center. Allocate high
+    # HP veins first, while limiting each row to at most two hard cells.
+    var minima:=central_minima(index)
+    var ordered:Array=minima.keys()
+    ordered.sort_custom(func(a,b):return HP[a]>HP[b] if HP[a]!=HP[b] else int(a)<int(b))
+    for k:int in ordered:
+        for step in range(int(minima[k])):
+            var candidates:=_center_candidates(out,k)
+            bag.assign(out,bag.vein_slot(g,candidates,k),k)
+    # Reserve at least two genuinely soft central cells in every row.
+    # This holds irrespective of the later bag fill or special overlays.
+    for y in range(CHUNK_ROWS):
+        var soft:=0
+        var free:Array[int]=[]
+        for x in range(2,6):
+            var slot:=y*COLS+x
+            if out[slot]==AIR:free.append(slot)
+            elif HP[out[slot]]<=10:soft+=1
+        while soft<2:
+            var i:=g.randi_range(0,free.size()-1)
+            var slot:=free[i];free.remove_at(i)
+            bag.assign(out,slot,bag.pick_type(g,slot,bag.soft))
+            soft+=1
+    # Remaining cells, exactly weighted by the unconsumed bag. Alternating
+    # traversal direction avoids fixed left-biased veins.
+    for y in range(CHUNK_ROWS):
+        var reverse:=g.randi_range(0,1)==1
+        for j in range(COLS):
+            var x:=COLS-1-j if reverse else j
+            var slot:=y*COLS+x
+            if out[slot]==AIR:bag.assign(out,slot,bag.pick_type(g,slot,bag.kinds))
+    assert(bag.remaining.count(0)==bag.remaining.size(),"quota discrepancy")
+    return out
+
+func chunk(index:int)->PackedInt32Array:
+    var tnt_cell:=_tnt_cell(index)
+    var out:=_base_chunk(index,tnt_cell)
+    if index<0:return out
+    if world=="ordinary" and index==0:
+        for x in range(COLS):
+            if surface_heights[x]==SURFACE_ROW:out[x]=GRASS
+    for c:Vector2i in specials:
+        if chunk_index(c.y)==index:out[cell_slot(c)]=int(specials[c])
+    if tnt_cell.x>=0:out[cell_slot(tnt_cell)]=TNT
+    return out
+func cell_at(cell:Vector2i)->int:
+    if cell.x<0 or cell.x>=COLS or cell.y<chunk_start(-1):return AIR
+    return chunk(chunk_index(cell.y))[cell_slot(cell)]
+func fingerprint()->String:
+    var h:=HashingContext.new()
+    h.start(HashingContext.HASH_SHA256)
+    h.update(surface_heights.to_byte_array())
+    h.update(chunk(0).to_byte_array())
+    h.update(chunk(1).to_byte_array())
+    return h.finish().hex_encode()

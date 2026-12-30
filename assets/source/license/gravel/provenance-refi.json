@@ -1,0 +1,20 @@
+{
+  "origin": "REFI Textures by MysticTempest, independently authored; CC BY-SA 4.0.",
+  "repository": "https://github.com/MysticTempest/REFI_Textures",
+  "revision": "ab86c832875212f3aff151687a8ccf5d63e67166",
+  "author": "MysticTempest",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source_path": "textures/default_mcl_core/stone/default_gravel.png",
+  "source_url": "https://raw.githubusercontent.com/MysticTempest/REFI_Textures/ab86c832875212f3aff151687a8ccf5d63e67166/textures/default_mcl_core/stone/default_gravel.png",
+  "source_sha256": "3f929fb31a92b4d5be16cae6a293205fd31a09cb7f0db3eb22230a03a672286e",
+  "source_copy": "refi_gravel_source.png",
+  "output_file": "gravel_refi.png",
+  "sha256": "768767a2da5d8e973fde7b031f1d3d3074c9e18a7c72fffe93ad6496b6af1f75",
+  "dimensions": [
+    64,
+    64
+  ],
+  "mode": "RGB",
+  "transform": "Original artwork unchanged except lossless nearest-neighbor integer 4\u00d7 upscale to 64\u00d764."
+}

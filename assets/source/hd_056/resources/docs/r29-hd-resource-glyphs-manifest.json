@@ -1,0 +1,3788 @@
+{
+  "status": "staged UI-only HD material glyphs, not project edits",
+  "canonical_old_sha256": "6dd60162cb8f2a639237046851fdbe95071660d757d3f232fff4e94417202165",
+  "method": "Same exact approved normalized six-vertex/three-face geometry at 2x, same original directional lighting (1.12/0.88/0.66), sampled actual newly staged B material fronts. Exact approved special top faces from originals for grass, nyliums, TNT; portal right Eye all three original approved faces. All IDs unchanged. No gameplay or runtime geometry changes.",
+  "files": {
+    "assets/workshop_r202_resources/stone.png": {
+      "id": "stone",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "e156d64fa3f8494c28318606201864abbee4dbb079af40997095b5db40ba5fbd",
+      "original_sha256": "dcd7a8e14fc7922cbebbc262e2f3e3fecc09ccb788436969526e8643442a1cdb",
+      "front_source_filename": "stone.png",
+      "front_source_sha256": "ecaa1df66bb8921ce69da20b9785ac3005cdb4f8e3e93d84445b55e0481a9d78",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/recipe/stone.png": {
+      "id": "stone",
+      "role": "recipe",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "2d358d5fdab5cb6a4c3be23569f50d8589863e50c63bf8ccb0591a6a6e797d80",
+      "original_sha256": "b98c184092af2e734cd2ad72bac530b493049b3a024178d18b9031be9267c9b0",
+      "front_source_filename": "stone.png",
+      "front_source_sha256": "ecaa1df66bb8921ce69da20b9785ac3005cdb4f8e3e93d84445b55e0481a9d78",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "01f3cd5dad6ef9bf95c21b40ea7bee5650ff88cde8636f651fbc809368358965",
+      "alpha_bbox": [
+        0,
+        0,
+        180,
+        180
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            90.0,
+            0.5
+          ],
+          [
+            179.5,
+            45.0
+          ],
+          [
+            90.0,
+            90.0
+          ],
+          [
+            0.5,
+            45.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            45.0
+          ],
+          [
+            90.0,
+            90.0
+          ],
+          [
+            90.0,
+            179.5
+          ],
+          [
+            0.5,
+            135.0
+          ]
+        ],
+        [
+          [
+            90.0,
+            90.0
+          ],
+          [
+            179.5,
+            45.0
+          ],
+          [
+            179.5,
+            135.0
+          ],
+          [
+            90.0,
+            179.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/dark_stone.png": {
+      "id": "dark_stone",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "72da2f46810845b80109e41fcb37f44bcabdd7c932e893df14f7cf2dd9ef5ac9",
+      "original_sha256": "84e11aa6c75add4c80895572b0612cc9ab32e0e3fc4b6cda1a3f57d932218d63",
+      "front_source_filename": "dark_stone.png",
+      "front_source_sha256": "92dc2b7815a3d4635e80e08deec0614e9bdce1e10ed8bf14f083d36efe8388c6",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/gold_ore.png": {
+      "id": "gold_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "99052e382f84952a593698fdd886de872f766b4b360962a92155c95306aa73b1",
+      "original_sha256": "6a093aac24943d53991161c2d7bc7ec34b24e59b165c4c3633b8a4a5bbd8e482",
+      "front_source_filename": "gold_ore.png",
+      "front_source_sha256": "1dd2b20411ae8d4ee9065b63a1966cb75987694f8df9c3147dafb2f341bdb75c",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/recipe/gold_ore.png": {
+      "id": "gold_ore",
+      "role": "recipe",
+      "size": [
+        180,
+        180
+      ],
+      "sha256": "33681a434de235712164966e8d1595b7d2d6efbe325a5f12a4c2937bc5d94312",
+      "original_sha256": "39ac2f8a050183ea5336ceaa235b006c03771330b2b35d574f1899f50477d639",
+      "front_source_filename": "gold_ore.png",
+      "front_source_sha256": "1dd2b20411ae8d4ee9065b63a1966cb75987694f8df9c3147dafb2f341bdb75c",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "01f3cd5dad6ef9bf95c21b40ea7bee5650ff88cde8636f651fbc809368358965",
+      "alpha_bbox": [
+        0,
+        0,
+        180,
+        180
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            90.0,
+            0.5
+          ],
+          [
+            179.5,
+            45.0
+          ],
+          [
+            90.0,
+            90.0
+          ],
+          [
+            0.5,
+            45.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            45.0
+          ],
+          [
+            90.0,
+            90.0
+          ],
+          [
+            90.0,
+            179.5
+          ],
+          [
+            0.5,
+            135.0
+          ]
+        ],
+        [
+          [
+            90.0,
+            90.0
+          ],
+          [
+            179.5,
+            45.0
+          ],
+          [
+            179.5,
+            135.0
+          ],
+          [
+            90.0,
+            179.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/red_ore.png": {
+      "id": "red_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "23e9889c3e88452cc32c6822bbcee810248786593f957251d6c4f07ce404a73f",
+      "original_sha256": "13703b89860a838a7d5dfed3408fceda3b9c6000ef52f4e40df5b5728d6ec2a8",
+      "front_source_filename": "red_ore.png",
+      "front_source_sha256": "979f1f8b6cbe4a423fa297a66c28874f754cb54bcc480cbd038a04933409c3f6",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/dirt.png": {
+      "id": "dirt",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "b66d6867bb6300bd4b4318170ea8d47bef04cae65b089ccbe7e336be6070ea5a",
+      "original_sha256": "a87b02ddd1d401ab2cbfc2a2d8dc03691cd9c030241b7dc4a033e1f75af377ef",
+      "front_source_filename": "dirt.png",
+      "front_source_sha256": "71274654c656c09ed2c87101e0d05ffde7126599de1b7327ca95fef11811225f",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/tnt.png": {
+      "id": "tnt",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "c6c1cddc5bf38e769020e2a09c3ce4a7ddf9927cf9a21040c4f75d6749dd266b",
+      "original_sha256": "fe6919fd18c583a760b66fb039d4d52c7856d419a3fb39b36a535207ee1d6fae",
+      "front_source_filename": "tnt.png",
+      "front_source_sha256": "09c9ac67abd8e677a5fa9e2bf971e6c538b806dd369f127ac7d1d3596eac7773",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": [
+        {
+          "face": 0,
+          "source": "Workshop-Craft-R16-design-only.png",
+          "sha256": "e2e850e131652857a72cae5f5c43acd86119a4fcbbf31962d9bb81a99eaa6d3a",
+          "source_quad": [
+            [
+              668,
+              1204
+            ],
+            [
+              697,
+              1218
+            ],
+            [
+              668.5,
+              1232
+            ],
+            [
+              640,
+              1218
+            ]
+          ],
+          "inset": 0.02,
+          "preserve_original_approved_lighting": true
+        }
+      ]
+    },
+    "assets/workshop_r202_resources/coal_ore.png": {
+      "id": "coal_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "86be276ae2356d9a4afe14c0acb6dad5cc016039438724ab0edc8f24580fe7cf",
+      "original_sha256": "bde4d047b1fab2e1fe5fa569be22e3fe45a158acba9f1cd0e3e13ae24de650ec",
+      "front_source_filename": "coal_ore.png",
+      "front_source_sha256": "7f3c7b7f8f1f65e757018be1ef95d541ba2b0c0518ce06abc5d27cb99b29b999",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/iron_ore.png": {
+      "id": "iron_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "db77a1a0293dde95e174e901379e15d8939f63e8fad92e57b8dcc400e16d6ab4",
+      "original_sha256": "773c5404213281daa32cb132f988ff45c748c629f107dda689ff13c56481eccb",
+      "front_source_filename": "iron_ore.png",
+      "front_source_sha256": "fe668532c23fb0758be42ce5b2b55c8e2c7b0ae47ed8890c1d6635d284ee8e43",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/copper_ore.png": {
+      "id": "copper_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "2191a74de991b54026f0a98f9dd0972b762a9cc2b02a866751704b4fee988483",
+      "original_sha256": "cad9631ec8870a7478a9b9c5dbbfe8c3c32316a6cdfe6158410acdb62d59424c",
+      "front_source_filename": "copper_ore.png",
+      "front_source_sha256": "aa990dd367099c3bd0769f6afae0ed75418047f0bc6900fd66fc9178440e8279",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/lapis_ore.png": {
+      "id": "lapis_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "74cbf5e411fda5737c3040ea3c7e38421273e48cf97ab38b89c7679df00d295d",
+      "original_sha256": "374561ace630fbcbb72445e8917a5991f35d634e41bf156b79d5ae7390044f10",
+      "front_source_filename": "lapis_ore.png",
+      "front_source_sha256": "dbae90ab0637c5b142cb8d0b3c8299e58036b1f49d7959987e2a54428531671b",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/emerald_ore.png": {
+      "id": "emerald_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "895a6066ff50c6af90607dc29d0bb8f54a0fd0483b2d233e73dd23aefeed9dca",
+      "original_sha256": "cb9b7ad3ef2fd1cb2da9de653db87dd9bf8921044cbea9052f26d528ebc3c561",
+      "front_source_filename": "emerald_ore.png",
+      "front_source_sha256": "9747df3c2589835149e66a38d171c0258743f1bf9f99ef0eb9ee96c50000aeec",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/diamond_ore.png": {
+      "id": "diamond_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "c12c209cc78b018d5928afea6969675ee9ea009e75663adb206012cb48f82126",
+      "original_sha256": "c837a4cbda149d1a6e2b716b486811bf38e039884714f9a98439082595f0b4a2",
+      "front_source_filename": "diamond_ore.png",
+      "front_source_sha256": "28a965df775892f351c2190e6c5573c6dd4e4375352c1b80bb31853551b2a48f",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/amethyst_ore.png": {
+      "id": "amethyst_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "1245a6241eb428e519d9f95947c3b8a61988af807ebed4296cf003b8315fd46b",
+      "original_sha256": "b830b74be88a3ac2f9c8157b023f5aa37b400cbcec61427ed0d38249197081c2",
+      "front_source_filename": "amethyst_ore.png",
+      "front_source_sha256": "7e709804e446aa03ebb2ef4f9bf7342c50d83cca6012062c6ea5800234f498ba",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/grass.png": {
+      "id": "grass",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "00bbfce558a6c01114fbcd9a529cf32e566359ec12ff52c2865adc4b4d762830",
+      "original_sha256": "971ddeda2ecdd85b636404ad691325636819834904a1fb920141a3a3eaca703c",
+      "front_source_filename": "grass.png",
+      "front_source_sha256": "380646cccec970ebf39e76a78b21e5da3183c91a3c8eb751eb2c7616be3a1a04",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": [
+        {
+          "face": 0,
+          "source": "Grass-green-top-design.png",
+          "sha256": "ca3717b775d4e4c6d29023437bbeea063658b2d110a1939f6b32258b4d217c49",
+          "source_quad": [
+            [
+              630,
+              48
+            ],
+            [
+              1153,
+              329
+            ],
+            [
+              628,
+              606
+            ],
+            [
+              92,
+              329
+            ]
+          ],
+          "inset": 0.02,
+          "preserve_original_approved_lighting": true
+        }
+      ]
+    },
+    "assets/workshop_r202_resources/gravel.png": {
+      "id": "gravel",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "cf024be665fb762e5109f857110d86cf010b76ebc0359f22079894f9ea4942b7",
+      "original_sha256": "f0c8715a8dcf992620ec1353837b0c9303449f99be7b0ba87350322fa7f593f8",
+      "front_source_filename": "gravel.png",
+      "front_source_sha256": "0c49be675a519a4c72d19eba3cfc6cb1395171e42faef8239ca6cfa628c98a39",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/obsidian.png": {
+      "id": "obsidian",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "029a8ebed0cc36af0abb0a20b7c9c59522a7f2585d359d1d23796feb38a5a560",
+      "original_sha256": "7a0bc4b35077cdb097fd4f55ec856d933f70a622c6b98ebb26f1af4eec01901c",
+      "front_source_filename": "obsidian.png",
+      "front_source_sha256": "e94750ea72e3114e7a4d13b7a69245a40227f05f1316158d5c66ad67937210bc",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/fire_stone.png": {
+      "id": "fire_stone",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "7b303526c5d7c05d4c6f8face66f9e577126706a2446274303671b3d12bcabb5",
+      "original_sha256": "f35e5abfa488395549fe337b13bdacff61d104985241c8b34a5af6113d850df9",
+      "front_source_filename": "fire_stone.png",
+      "front_source_sha256": "d8c1b99f0e02dcfe2d3eea6c553f127f108f77b32ae2ac06339e660fa8c6cd34",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/basalt.png": {
+      "id": "basalt",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "02af1786501595046576b58be67af60858d613d4c621302f9b13629d6903d15c",
+      "original_sha256": "0ff5df7602d600267efbcb448dd5fe0dc6ed114cded2de892d1168efc6badb3b",
+      "front_source_filename": "basalt.png",
+      "front_source_sha256": "ff9556071a070264d39e47895fd279beb62acd4576b931610e225e056b287b3b",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/blackstone.png": {
+      "id": "blackstone",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "3accd9600199613df4d9384f271377e787e083032d7e9a78b4fc541b0acb9acb",
+      "original_sha256": "293e00f90ece46122747964ff0dcbf378591bb2ae81c7417655b7627059e2fe5",
+      "front_source_filename": "blackstone.png",
+      "front_source_sha256": "177d40bc7015a82b9556c3d1927a4c1535ce271c850bcab39a88c62044de69d4",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/soul_sand.png": {
+      "id": "soul_sand",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "16cbe2d314cbd85712c55613138d483bc39fff306e64b2d8be00c8cda19c0c5b",
+      "original_sha256": "5b13145222daaad17ec5477837a58a135de13f555ef46508c3e0dc7a91e9ee1d",
+      "front_source_filename": "soul_sand.png",
+      "front_source_sha256": "bfe6ac1534c0ad777ebd912e8cf3ce8a788e069e14703c02aa9402edf4ed462e",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/quartz_ore.png": {
+      "id": "quartz_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "66be517d1f5e48112feda9793b4350d93612602391a84ac39b3ab6554d1a36e4",
+      "original_sha256": "add6442c53dec438baf9037dec059e2e7df7fad959ecbfcfdf7aea5aa8562b14",
+      "front_source_filename": "quartz_ore.png",
+      "front_source_sha256": "3938de47d931beb75112837c260b403e7bcf4f6c06f6bbbfdae8e3e9563e58b5",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/glowstone.png": {
+      "id": "glowstone",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "4eba1af969740e7effe0743bd1916beb5d005cc7bf7168998925215640e7b2df",
+      "original_sha256": "c73b267660ef50fc78a66d8d0fde7e3432580fa1c6aa77cee7501d613a7b9eec",
+      "front_source_filename": "glowstone.png",
+      "front_source_sha256": "0cb6e4b70f6698ade6016262abc93cbe01a0fc43f5ffcaf73585d56dd790ca7e",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/fire_ore.png": {
+      "id": "fire_ore",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "09ca04a34b7091c59ce7a8e2c50723daf6c82c488905aa65112d3d93502193bf",
+      "original_sha256": "c5e89d1dd15a9a76a7eb24e986fbc5aa97f39388de4d4de3cd1f8dcb5cb32afe",
+      "front_source_filename": "fire_ore.png",
+      "front_source_sha256": "42542e7576c03be0a5fa20d6e593204de141bf57d1da6aad0287902488942a29",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/end_stone.png": {
+      "id": "end_stone",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "42d51542b20a679da187a7ad7ebcd1c3139ae378cf2d05081a4928aeab92b1c8",
+      "original_sha256": "866e9a41a74172765bf97ca6ffbc43c40b45179a69d11218e4a85819018d3a1c",
+      "front_source_filename": "end_stone.png",
+      "front_source_sha256": "a680bc4bbbf8fa31c926509b497665d7cb341e7f13b4166af39c2764f3c14c7c",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/purpur.png": {
+      "id": "purpur",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "acf99c9898431db8debb7ca2d75ba84be59e06d86dd31530da7af25a7b4b6ebf",
+      "original_sha256": "f50028a8f57ca8d6ef8e066d3ab232a28cf4a807e070d31272a010e1e9cd46ec",
+      "front_source_filename": "purpur.png",
+      "front_source_sha256": "e9693bd0dfbbabf0c6642340afd24e840fddc992c57820e69d410326651cd211",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/void_crystal.png": {
+      "id": "void_crystal",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "2222feb53d6c0973c0fd77f0339ae56c3fc37ec1b725701b1a5fef498f1ecbed",
+      "original_sha256": "b2ed5a31bf8bbbf9013a360b9ddab881161e57bb2578825b493b935187ff05b6",
+      "front_source_filename": "void_crystal.png",
+      "front_source_sha256": "bd90f725c7e6ac480365135e264c399d89c5fab5d39aa3171816ee96f1660b16",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/magma.png": {
+      "id": "magma",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "7ef78c3087da7c3c1ba54bb82e3d661edc0d74e6fd61e187fed64532ba580b51",
+      "original_sha256": "f3fe5c18da5d67561be893ef7a771dea255475eec8d15a1a25b5bc360d2d78f8",
+      "front_source_filename": "magma.png",
+      "front_source_sha256": "5c95b2fc92c4d6b6c448adfd2f01e3d05dfaed9cbd85cd774113c8ba9013f622",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/nether_bricks.png": {
+      "id": "nether_bricks",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "49f73ab8daedf1b74866b4ebd42ebbbed5827c62df45041df3f3328544a94faa",
+      "original_sha256": "891f482d17dfb52044b03c34d5ec7c90de4a89ec09c4be7cc0be8ec4b65ee23d",
+      "front_source_filename": "nether_bricks.png",
+      "front_source_sha256": "1d85f8edc1fc4e34e047120ab84b9a634a20a858edb0b02235e05cd45c5912f2",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/red_nether_bricks.png": {
+      "id": "red_nether_bricks",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "b081618bbe8985bbe044a88765430a7d63969f49e1b78365254a66a504e690e4",
+      "original_sha256": "56476ab9e02824e8f76b4c84082cfd1d6c840ef7114653b5dc39d7562d74e452",
+      "front_source_filename": "red_nether_bricks.png",
+      "front_source_sha256": "5bbe05ca78200b2b3257062d2aca768d297667029b3626f318347fbac144cfa8",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/soul_soil.png": {
+      "id": "soul_soil",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "d022b99aca357ed4b9dd7326cc57847c8e81d1b41a113d59d8f54ed06845acac",
+      "original_sha256": "982d6a11606ff8fafb56ece81c0c07bc1b9beaf071dbaeb36c6438bdcfdcca19",
+      "front_source_filename": "soul_soil.png",
+      "front_source_sha256": "034b1215de8480423d6f543335a64f0d6fdf094aaed5b57178f11f3420f9d261",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/crimson_nylium.png": {
+      "id": "crimson_nylium",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "851b3ebacdd0c403a548aa56d576577cf1f79d9a2065a30800b4a42830ae2024",
+      "original_sha256": "9b5fc292db151a53a11314c3367e01ae8dae1b098c7ee03276ca058d3835e6d6",
+      "front_source_filename": "crimson_nylium.png",
+      "front_source_sha256": "78215ed43639a096ea3ca81a76be5da8f43d266acda939f6992fe2f5565e889b",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": [
+        {
+          "face": 0,
+          "source": "R221-top-faces-design.png",
+          "sha256": "174e6b0d3a68b5e5bfcb0a815521cb3dde5224d7dc9e60a9222a39d9a0b0dbe9",
+          "source_quad": [
+            [
+              430,
+              88
+            ],
+            [
+              675,
+              216
+            ],
+            [
+              430,
+              341
+            ],
+            [
+              185,
+              216
+            ]
+          ],
+          "inset": 0.025,
+          "preserve_original_approved_lighting": true
+        }
+      ]
+    },
+    "assets/workshop_r202_resources/warped_nylium.png": {
+      "id": "warped_nylium",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "ac64dd5ad0099511f884cb05ef2029f6ddf67e6a34474c3a7b3442f5017a71a5",
+      "original_sha256": "f86ed99c92ce820732e80c760c9cb38ddf3ce08bc1e8f703e3246a06a198008b",
+      "front_source_filename": "warped_nylium.png",
+      "front_source_sha256": "10aad3d4d3a59d02a935f9da2326f33cb58e6bad125ef1d537dc6802f73f2e47",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": [
+        {
+          "face": 0,
+          "source": "R221-top-faces-design.png",
+          "sha256": "174e6b0d3a68b5e5bfcb0a815521cb3dde5224d7dc9e60a9222a39d9a0b0dbe9",
+          "source_quad": [
+            [
+              1086,
+              88
+            ],
+            [
+              1330,
+              216
+            ],
+            [
+              1085,
+              343
+            ],
+            [
+              842,
+              216
+            ]
+          ],
+          "inset": 0.025,
+          "preserve_original_approved_lighting": true
+        }
+      ]
+    },
+    "assets/workshop_r202_resources/shroomlight.png": {
+      "id": "shroomlight",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "cf590936d4fe19eac2c101660c51ccc36f2888ddaf9ce91d8d82948075543dd8",
+      "original_sha256": "01370671f531052e20cf5cc970c2e8e170d0e1bb6ebcc5b60fa06b6176fde41f",
+      "front_source_filename": "shroomlight.png",
+      "front_source_sha256": "980fa983cfc62e0be81d69a7c7755c0526db3c54d900c88ac2b5b54620a0fdcd",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/bone_block.png": {
+      "id": "bone_block",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "e11244a629143644730f0c5af65992bfa94460853946b09c4e75f0becc136789",
+      "original_sha256": "191778d069b2fbfea1d7bfbd78ad229c77b18b38f42478856d6b57b07c537cfe",
+      "front_source_filename": "bone_block.png",
+      "front_source_sha256": "26dd8f1b4f245c17713e32f4d2d2f43eff36c310d49e77c3508d101a2dbe4c56",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/end_stone_bricks.png": {
+      "id": "end_stone_bricks",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "237d0c2aa185c1da74db66d7e43cba371a9c8026dcfc35123e76833a5e072806",
+      "original_sha256": "fa2b3f51d39c3129bf2cf3f0c83dc38576bda5f1797befaf010e4b97096b0fa2",
+      "front_source_filename": "end_stone_bricks.png",
+      "front_source_sha256": "7f0d78036022c7e05979c6a7b75ec52c1f4df433b586558b3d9e38322f89ce27",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/purpur_pillar.png": {
+      "id": "purpur_pillar",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "cdf1b02f3473f777f7614f5be142fd832ec2a4f5755bdf61930a31754ea37606",
+      "original_sha256": "bb2d3e4fbab1cff175484baef859b622fd079bfaf5b35ed52a268e96a7ac98bd",
+      "front_source_filename": "purpur_pillar.png",
+      "front_source_sha256": "b7ffc0079af436c72b031fefbcd46e6419b9df8413c84cc7f9e78b0c5caf9659",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/chorus_plant.png": {
+      "id": "chorus_plant",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "1451d23b733a21b1d7bcd6ffc39b1d3c0938241508860d9dfb5099baf1f04920",
+      "original_sha256": "26b97f81a3719a654db05dda9f8f64c7fcea994a130f8d42b540c625bbd6fe38",
+      "front_source_filename": "chorus_plant.png",
+      "front_source_sha256": "273e2b658684fa3226ca9ea9efac17b14ff71e70bffd4da474c94dcfa8be9d7a",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/chorus_flower.png": {
+      "id": "chorus_flower",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "e4acc2989957a8ee0d9d9d3e50e6aeaeb1c3a5f8843931fe0c16d6056ac1bc50",
+      "original_sha256": "0fd2d09a5850159f11540bfbb11e99c74cd41ea9b513897292bf5c084f72fd7d",
+      "front_source_filename": "chorus_flower.png",
+      "front_source_sha256": "098a166c5e5cd8a1334724dacb13db26f3e246b3fb0327727ba11c07077056c1",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/crying_obsidian.png": {
+      "id": "crying_obsidian",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "44a7c5e6fd0490008b2224f572b341e1b14d76683d2cd9646b895786bb4c26de",
+      "original_sha256": "5822ff23693c4f1380d2efc11d555f70b96f9c225659bb6c8dbd556feba72f0c",
+      "front_source_filename": "crying_obsidian.png",
+      "front_source_sha256": "51bd0c21ffc921ad3260f4aa2e869ed58dc9e245f85b9b5b71f13eebddc66ea7",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/magenta_glass.png": {
+      "id": "magenta_glass",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "ffd06f32b5c70c8ed7b0024805652a95ff125d88e2bdc3c306c8d7d815a7c3b1",
+      "original_sha256": "b16aae9e9cdffad303922ddbbe8116e9e43fa7cb6485bd74a0135a34b3128d3b",
+      "front_source_filename": "magenta_glass.png",
+      "front_source_sha256": "75687934c4b1c8c1032c64f7f37d4256e00032242b1a8c37b7b9db8bf45a05b5",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/purple_shulker.png": {
+      "id": "purple_shulker",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "746e3f0975ffd1de57edcf2ec71a750697cb4fab0df8ed2576b8dc706c6c3da1",
+      "original_sha256": "2a4ca200d3bd7b8bd9cadff08de180d166294903911fb99894ea2178c45a13c3",
+      "front_source_filename": "purple_shulker.png",
+      "front_source_sha256": "797676ae7c8b9c408577694e863c2d104ba65836c04dd6150f786c993744387a",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/bedrock.png": {
+      "id": "bedrock",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "c044d7aa03abefe859b97fcdbc31b13750fcc995d957453063d5778d57870cb9",
+      "original_sha256": "9a2e76a12af43af8298acd143e08f19ef2045190f6350afc5e30bcc7ab58f02d",
+      "front_source_filename": "bedrock.png",
+      "front_source_sha256": "e109b596a30f19fdadebc7042159b41493147cce9899aaab79a18575467a95a3",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": []
+    },
+    "assets/workshop_r202_resources/end_portal_frame.png": {
+      "id": "end_portal_frame",
+      "role": "inventory/result/upgrade",
+      "size": [
+        116,
+        116
+      ],
+      "sha256": "a150d0946b82ebd60e647f987622328c0b89853b20ec1a4e167c87b122b0fa87",
+      "original_sha256": "87a041542b1192307604cc343d196c221694375e5a5a944f6f57863dd6c148fe",
+      "front_source_filename": "end_portal_frame.png",
+      "front_source_sha256": "13f82cbce39236de9897678b0f339edc7d8c256bf961289252d7ab0ebc428966",
+      "front_size": [
+        128,
+        128
+      ],
+      "alpha_sha256": "02a54732a49d8b43b204653f77e3b4b687b081fffed92ebb21738231162c3b94",
+      "alpha_bbox": [
+        0,
+        0,
+        116,
+        116
+      ],
+      "normalized_face_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "special_faces": [
+        {
+          "face": 0,
+          "source": "exec-a3e9e163-be46-435f-ba2e-786ee5aaad0d.png",
+          "sha256": "450aebc7393f96ef2129bfec28f6e2a85f5cd55c6715e1cdd6bc0fa88a01078c",
+          "source_quad": [
+            [
+              1308,
+              119
+            ],
+            [
+              1640,
+              298
+            ],
+            [
+              1308,
+              482
+            ],
+            [
+              976,
+              298
+            ]
+          ],
+          "inset": 0.012,
+          "preserve_original_approved_lighting": true
+        },
+        {
+          "face": 1,
+          "source": "exec-a3e9e163-be46-435f-ba2e-786ee5aaad0d.png",
+          "sha256": "450aebc7393f96ef2129bfec28f6e2a85f5cd55c6715e1cdd6bc0fa88a01078c",
+          "source_quad": [
+            [
+              976,
+              298
+            ],
+            [
+              1308,
+              482
+            ],
+            [
+              1308,
+              768
+            ],
+            [
+              976,
+              583
+            ]
+          ],
+          "inset": 0.012,
+          "preserve_original_approved_lighting": true
+        },
+        {
+          "face": 2,
+          "source": "exec-a3e9e163-be46-435f-ba2e-786ee5aaad0d.png",
+          "sha256": "450aebc7393f96ef2129bfec28f6e2a85f5cd55c6715e1cdd6bc0fa88a01078c",
+          "source_quad": [
+            [
+              1308,
+              482
+            ],
+            [
+              1640,
+              298
+            ],
+            [
+              1640,
+              583
+            ],
+            [
+              1308,
+              768
+            ]
+          ],
+          "inset": 0.012,
+          "preserve_original_approved_lighting": true
+        }
+      ]
+    }
+  },
+  "missing": []
+}

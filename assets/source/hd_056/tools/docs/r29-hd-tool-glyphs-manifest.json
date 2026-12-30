@@ -1,0 +1,308 @@
+{
+  "title": "Staged exact approved B pickaxe UI glyphs only",
+  "canonical_old_sha256": "6dd60162cb8f2a639237046851fdbe95071660d757d3f232fff4e94417202165",
+  "source_art_zip_sha256": "8bc335b6b210b25cf8cb550cd3814a719422fc222d3b2f4c170e2aa915a6d12a",
+  "method": "Direct exact crop of approved runtime sprite alpha bbox. No image interpolation, no generic padding, no new material or silhouette. Same 10 existing UI paths and unchanged explicit KEEP_ASPECT_CENTERED native display rects; on-table hero material logic untouched.",
+  "files": {
+    "assets/workshop_tool_glyphs/wood.png": {
+      "id": "wood",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        73,
+        72
+      ],
+      "sha256": "acbf8971007e2347f5be6faf35edf6508bc14a9a07d15edbc1dba690679c6a43",
+      "prior_sha256": "5d343b3e4703c6d92467146d4b547cce600c444cc22fce1d05233fb69560790c",
+      "source_runtime_path": "assets/tools/pickaxe_wood.png",
+      "source_runtime_sha256": "886510190c7d7a68a3628bbe2ee64e94bb10cc5b0a8d5faecdad758562455490",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/stone.png": {
+      "id": "stone",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        73,
+        72
+      ],
+      "sha256": "c660d2a24085acb5b7ac9fbe67b4d6cdeb30367b6227d616a697066fd5a4d6b2",
+      "prior_sha256": "bc3860f92e9628b45b48394695cc031836836fb9e20f2383b70d7f02f036cbe7",
+      "source_runtime_path": "assets/tools/pickaxe_stone.png",
+      "source_runtime_sha256": "5d6b5e8e318cfd4be79709e7c65c6ad9169868001ffc18049b10e6c61866e2c2",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/copper.png": {
+      "id": "copper",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        72,
+        72
+      ],
+      "sha256": "521d6b2b83df84fb82b57fb032c1c67b290d579f8e203a4310393aab03ce02d8",
+      "prior_sha256": "f1e0f925d323b42c2fc057676de3b9ba997e19cc099b44204042b149ce62825f",
+      "source_runtime_path": "assets/tools/pickaxe_copper.png",
+      "source_runtime_sha256": "89aaea7290f033824a38e96162463d418eb9d5cd0eb222651d3d63d88b936fbc",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/iron.png": {
+      "id": "iron",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        74,
+        73
+      ],
+      "sha256": "e0f43e1088085e403336edbfbf12dcac0bb5c25b9e5531036b784055a791eff8",
+      "prior_sha256": "9cba862a66973e42c1706cc0bf5ff02b969be75ad5884b8b904583af13238ddf",
+      "source_runtime_path": "assets/tools/pickaxe_iron.png",
+      "source_runtime_sha256": "21849a0c723a86f5abdf480ab654a6ccec7184b10a5983c04a17eb575bbed9a0",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/gold.png": {
+      "id": "gold",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        73,
+        72
+      ],
+      "sha256": "b4ac2992dabefa5b133b94d7e013116ebaa869937ddd95b2813c77104588f0cb",
+      "prior_sha256": "79f42e6301c1fcb71fa4b652b6349d6fac095aaa2f5ad6f0539d09455dbd65c9",
+      "source_runtime_path": "assets/tools/pickaxe_gold.png",
+      "source_runtime_sha256": "2eadccfd42feb8f615486892d1858410bd2a4c358198eb896e4580ddbd58eb29",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/diamond.png": {
+      "id": "diamond",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        74,
+        74
+      ],
+      "sha256": "4cd5b9b8211aa4a1181e27a1da2fe53b50fce967dfe1d1a652f961557213d493",
+      "prior_sha256": "011eaf4f2ee865a0d6c3ba16a974e7f28b2e3ff4769e46c11093e2539eb978c6",
+      "source_runtime_path": "assets/tools/pickaxe_diamond.png",
+      "source_runtime_sha256": "1011ec31d29298d34f0a15469b01dd1fe65701704b877f32f572d260f4e924e7",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/netherite.png": {
+      "id": "netherite",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        74,
+        74
+      ],
+      "sha256": "4d7d7f2d6f8b2fc4aa8d7475c0cdc53ad63340bd1ccf80182f11aafb81959416",
+      "prior_sha256": "a415d4f466881d26712b0b2e394caf0d70e164490643a91448678b1e2f3a31b2",
+      "source_runtime_path": "assets/tools/pickaxe_netherite.png",
+      "source_runtime_sha256": "89cc29c3037c4765926f6104bbbe795a6cd90e08f249cc36e2eefc215311a965",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/fire.png": {
+      "id": "fire",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        74,
+        74
+      ],
+      "sha256": "ba534d1f04015be92fe4a3f5e59b0976ca48b29bb7f3ed7d861f02a3ce8c6b8a",
+      "prior_sha256": "e56e40e4a6783fd81b7619fcb75603844a48f5c84c8b70eaa5fc2831b2507157",
+      "source_runtime_path": "assets/tools/pickaxe_fire_obsidian.png",
+      "source_runtime_sha256": "770cf14545daab3717001563adef4dd840cf43c134807bb89ae17b658a8a5241",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/void.png": {
+      "id": "void",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        74,
+        74
+      ],
+      "sha256": "421313186a90cc78513a3a30a6a1d018f9f3dbd6b294cd4c76e787542b01c152",
+      "prior_sha256": "8a64b3a5f7cdb506f83f1912c5a1476d10de333a3b0daac3779546a17826cf40",
+      "source_runtime_path": "assets/tools/pickaxe_void.png",
+      "source_runtime_sha256": "60cac04a1afb9fea23808e0e7185d796a1067d7cf674d3995ed28ea0c15496fc",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    },
+    "assets/workshop_tool_glyphs/gold_result.png": {
+      "id": "gold_result",
+      "size": [
+        108,
+        108
+      ],
+      "prior_size": [
+        96,
+        98
+      ],
+      "sha256": "b4ac2992dabefa5b133b94d7e013116ebaa869937ddd95b2813c77104588f0cb",
+      "prior_sha256": "d76f0f440665c55e9fb555a5d50b758884f325e3875b6b9a958493ee07d4c7ae",
+      "source_runtime_path": "assets/tools/pickaxe_gold.png",
+      "source_runtime_sha256": "2eadccfd42feb8f615486892d1858410bd2a4c358198eb896e4580ddbd58eb29",
+      "source_crop": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "source_rgba_crop_exact": true,
+      "source_gameplay_alpha_equal_prior": true,
+      "alpha_sha256": "22ca10487c80e1120b930db5b671ef3271447ce8a85931e7d8bf225e1c10d5c3",
+      "alpha_bbox": [
+        0,
+        0,
+        108,
+        108
+      ]
+    }
+  }
+}

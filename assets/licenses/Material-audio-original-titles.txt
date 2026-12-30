@@ -1,0 +1,64 @@
+Original sound titles and attribution supplement
+Falling Pickaxe | material and contact SFX
+
+Keep this file with Material-audio.txt, contact-audio.txt and ui-feedback-cc0.txt. Those files identify the derived game WAVs, sources, authors, edits, and applicable licenses. The public author pages below identify the source recordings by title. No music is included.
+
+For the repository-provided CC BY 3.0 source edits the upstream credit registries identify the licensed edits and their creators. On verification the corresponding original Freesound pages showed CC BY 4.0. Both records are preserved; this does not change the license of an existing distributed derivative or relicense another author’s work.
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Upstream material credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/4492ce6ff8d856daa4567abe2ea689f4e7a39842/mods/CORE/mcl_sounds/README.txt
+Upstream default/tool-breaking registry: https://github.com/minetest-game/default/blob/823aa83496a7edbd853095cd1efdc96bcc2bb95b/README.md#sounds
+
+Ice Breaking.wav | Angel_Perez_Grandi
+https://freesound.org/people/Angel_Perez_Grandi/sounds/49190/
+Author page: https://creativecommons.org/licenses/by/4.0/
+Input(s): default_ice_dug.ogg
+
+Pickaxe Striking Rock.wav | Benboncan
+https://freesound.org/people/Benboncan/sounds/71823/
+Author page: https://creativecommons.org/licenses/by/4.0/
+Input(s): default_dig_cracky.1.ogg, default_dig_cracky.2.ogg
+
+bm_Glass_Break.wav | cmusounddesign
+https://freesound.org/people/cmusounddesign/sounds/71947/
+Author page: https://creativecommons.org/licenses/by/4.0/
+Input(s): default_break_glass.1.ogg
+
+Breaking_Ice_01.wav | dheming
+https://freesound.org/people/dheming/sounds/268023/
+Author page: https://creativecommons.org/licenses/by/4.0/
+Input(s): default_ice_dig.1.ogg
+
+steps-on-stone01.ogg | Erdie
+https://freesound.org/people/Erdie/sounds/41579/
+Author page: https://creativecommons.org/licenses/by/4.0/
+Input(s): default_hard_footstep.2.ogg, default_hard_footstep.3.ogg
+
+CrackingDryWood.wav | HerbertBoland
+https://freesound.org/people/HerbertBoland/sounds/33206/
+Author page: https://creativecommons.org/licenses/by/4.0/
+Input(s): default_tool_breaks.2.ogg
+
+Gravel Impacts and Falls.wav | lolamadeus
+https://freesound.org/people/lolamadeus/sounds/179341/
+Author page: https://creativecommons.org/publicdomain/zero/1.0/
+Input(s): default_gravel_dig.1.ogg, default_gravel_dug.2.ogg, default_gravel_dug.3.ogg
+
+Garden pickaxe hitting rock | Sadiquecat
+https://freesound.org/people/Sadiquecat/sounds/855629/
+Author page: https://creativecommons.org/publicdomain/zero/1.0/
+Input(s): pickaxe.mp3
+
+Metal Rumble.wav | yadronoff
+https://freesound.org/people/yadronoff/sounds/320397/
+Author page: https://creativecommons.org/licenses/by/4.0/
+Input(s): default_dig_metal.ogg
+
+Additional credits for the same effects:
+Mito551 | repository-supplied dirt, grass, node, placement and hard-material sounds: filenames, applicable CC BY-SA 3.0 and edit details in Material-audio.txt and contact-audio.txt.
+Iwan Gabovitch (qubodup) | original synthesized explosion effect (CC0 1.0): https://opengameart.org/content/synthesized-explosion ; metal contact source attribution/credit registry in Material-audio.txt.
+sofar | repository tool-breaking adaptations, per https://github.com/minetest-game/default/blob/823aa83496a7edbd853095cd1efdc96bcc2bb95b/README.md#sounds .
+FOSSarts | soft button click 4; Jummit | Soft UI Button Click. Source links, CC0 1.0 and edits in ui-feedback-cc0.txt.
+Names identify contributors, not endorsements. No claim is made over the underlying sounds.

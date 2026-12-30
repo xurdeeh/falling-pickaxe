@@ -1,0 +1,71 @@
+{
+  "scope": "User-selected J original ImageGen art only; Minecraft reference-only, no original Mojang pixel assets included.",
+  "approved_pack_sha256": "61a10e3399cc5e83ab8ab90027e5a140863c6bf773dfd3bedde0902edf9a9c17",
+  "canonical_source_sha256": "19b9c854401234cfaddbcb0fd5121c90074e6ba213bb0359d26e277261c69c02",
+  "source_atlas_sha256": "a61b8ee742f04afcd8ae09825611db004e195fbe57fc15f047defafd3b22b3d1",
+  "method": "Built-in ImageGen directly referenced exact vanilla face/proportions sheet and own approved B game atlas; output chroma isolated and BOX128 downsampled. No proprietary reference pixels used in the runtime candidates.",
+  "reference_sources": [
+    "https://minecraft.wiki/w/Crafting_Table",
+    "https://minecraft.wiki/w/Anvil",
+    "https://github.com/InventivetalentDev/minecraft-assets/tree/1.21.8/assets/minecraft/textures/block",
+    "https://github.com/InventivetalentDev/minecraft-assets/blob/1.21.8/assets/minecraft/models/block/template_anvil.json"
+  ],
+  "selected": {
+    "anvil": {
+      "runtime_path": "assets/anvil.png",
+      "option": "J",
+      "material": "anvil",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "2f4160d4f11b60b641a139e67513e07faeb4f84c74c8b0d6653fbee66acac4c5",
+      "alpha_bbox": [
+        1,
+        0,
+        127,
+        128
+      ],
+      "source_crop": [
+        28,
+        26,
+        591,
+        598
+      ],
+      "source_cell": [
+        627,
+        627,
+        1254,
+        1254
+      ]
+    },
+    "workbench": {
+      "runtime_path": "assets/workbench.png",
+      "option": "J",
+      "material": "workbench",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "baced09bb80a2e3de0c9b5403311212ef814af108d18963fe269d7ab70e02615",
+      "alpha_bbox": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "source_crop": [
+        35,
+        25,
+        601,
+        599
+      ],
+      "source_cell": [
+        0,
+        627,
+        627,
+        1254
+      ]
+    }
+  }
+}

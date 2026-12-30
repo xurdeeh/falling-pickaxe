@@ -1,0 +1,901 @@
+{
+  "design_only": true,
+  "approved_concept_library": "archived-design-reference",
+  "source_sha256": "161a4d9b2b36fca9e68b50c9e366da8cf86a3786d14e2356297bcab384640233",
+  "old_portable_sha256": "6dd60162cb8f2a639237046851fdbe95071660d757d3f232fff4e94417202165",
+  "source_rects": {
+    "panel": [
+      [
+        18,
+        185,
+        1038,
+        655
+      ],
+      42,
+      [
+        818,
+        958
+      ],
+      [
+        938,
+        982
+      ],
+      [
+        317,
+        430
+      ],
+      [
+        691,
+        294,
+        941,
+        453
+      ]
+    ],
+    "slot": [
+      [
+        190,
+        18,
+        351,
+        170
+      ],
+      23,
+      [
+        224,
+        314
+      ],
+      [
+        224,
+        314
+      ],
+      [
+        70,
+        111
+      ],
+      [
+        649,
+        942,
+        688,
+        1002
+      ]
+    ],
+    "slot_selected": [
+      [
+        17,
+        17,
+        180,
+        171
+      ],
+      22,
+      [
+        51,
+        111
+      ],
+      [
+        56,
+        109
+      ],
+      [
+        76,
+        112
+      ],
+      [
+        649,
+        942,
+        688,
+        1002
+      ]
+    ],
+    "tool_pager": [
+      [
+        878,
+        18,
+        1039,
+        170
+      ],
+      23,
+      [
+        916,
+        1001
+      ],
+      [
+        916,
+        1001
+      ],
+      [
+        66,
+        105
+      ],
+      [
+        649,
+        942,
+        688,
+        1002
+      ]
+    ],
+    "recipe": [
+      [
+        430,
+        281,
+        624,
+        453
+      ],
+      25,
+      [
+        466,
+        581
+      ],
+      [
+        466,
+        531
+      ],
+      [
+        331,
+        385
+      ],
+      [
+        649,
+        942,
+        688,
+        1002
+      ]
+    ],
+    "inventory": [
+      [
+        600,
+        912,
+        731,
+        1035
+      ],
+      20,
+      [
+        632,
+        698
+      ],
+      [
+        632,
+        698
+      ],
+      [
+        951,
+        993
+      ],
+      [
+        630,
+        939,
+        702,
+        1009
+      ]
+    ],
+    "header": [
+      [
+        20,
+        672,
+        604,
+        758
+      ],
+      24,
+      [
+        484,
+        548
+      ],
+      [
+        490,
+        548
+      ],
+      [
+        704,
+        729
+      ],
+      [
+        691,
+        294,
+        941,
+        453
+      ]
+    ],
+    "disabled": [
+      [
+        127,
+        491,
+        925,
+        628
+      ],
+      23,
+      [
+        190,
+        286
+      ],
+      [
+        683,
+        791
+      ],
+      [
+        536,
+        580
+      ],
+      [
+        177,
+        527,
+        283,
+        592
+      ]
+    ],
+    "nav_inactive": [
+      [
+        370,
+        1070,
+        694,
+        1225
+      ],
+      32,
+      [
+        405,
+        476
+      ],
+      [
+        405,
+        476
+      ],
+      [
+        1110,
+        1166
+      ],
+      [
+        691,
+        294,
+        941,
+        453
+      ]
+    ],
+    "nav_active": [
+      [
+        36,
+        1070,
+        357,
+        1226
+      ],
+      32,
+      [
+        74,
+        142
+      ],
+      [
+        74,
+        113
+      ],
+      [
+        1110,
+        1144
+      ],
+      [
+        68,
+        1102,
+        119,
+        1141
+      ]
+    ],
+    "mine": [
+      [
+        48,
+        1246,
+        1007,
+        1448
+      ],
+      44,
+      [
+        671,
+        895
+      ],
+      [
+        908,
+        950
+      ],
+      [
+        1292,
+        1390
+      ],
+      [
+        82,
+        1289,
+        177,
+        1390
+      ]
+    ]
+  },
+  "files": {
+    "assets/workshop_r20/skins/create.png": {
+      "original_sha256": "2b09602240d0bcf44bf5e5d66ef818403cd4e6575018be8119bf375d74080265",
+      "sha256": "404515d61f9b6b8165bca61310e3029afd600f56b4155df043557f2dd297e0d5",
+      "size": [
+        651,
+        119
+      ],
+      "alpha_sha256": "332865b07698bcef13753e85152ec2b3fe3c3d8f1a97e76522481530328102e1",
+      "old_alpha_exact": true,
+      "source": "mine",
+      "margin": 27
+    },
+    "assets/workshop_r20/skins/inventory_00.png": {
+      "original_sha256": "c79a53080eb5ba65e4e56cb1057b7d190ab52a4eea6465edc34bf13e6c5fddb7",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_01.png": {
+      "original_sha256": "4a860b5dc0be24a6bb90255c4a7b860af6f93c2f0533b1cedca7efd155d39c72",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_02.png": {
+      "original_sha256": "e198d723b60ea8323e46a54b8a11b2ce75a256290c7f0086418c6a913f3d5d51",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_03.png": {
+      "original_sha256": "948e711dfec106cc00e93187d0f51d044748136dae1030c86a9f21478b07d1a5",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_04.png": {
+      "original_sha256": "0b2790e8c0a9e1d13afc932b315f6fa7a88455c00eb7c4a62192646b39247e7e",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_05.png": {
+      "original_sha256": "5622ee573952565a6ea58a1c8406243ab3325db78906fa9f2a527abdd831e318",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_06.png": {
+      "original_sha256": "9a401c4d44b22351f8ee9d907e99d2bc6ed226fdf3023e7baa3b68be9a5952c1",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_07.png": {
+      "original_sha256": "6078337c3e7d14e3a2e4b68064621f1508cfdb22a9f44ce3504aab699145160a",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_08.png": {
+      "original_sha256": "c7bd101392bdcdbbb5306b247f2c0ec3b0d9266d04405e4df9f8bba3ffe5b1e7",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_09.png": {
+      "original_sha256": "1b362068ee9d9239a251f1b93564592aff58affc70e00def89a893c44a8db9b1",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_10.png": {
+      "original_sha256": "78c47d5b237599f369a71b8ffe6f3fd33f46c12c2820306912f3b0f714537b73",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_11.png": {
+      "original_sha256": "e44a8fd2a010e4da8615d644c1a47ab9ff135b729a39840fba8739682261fbc7",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_12.png": {
+      "original_sha256": "6753c50eca54ca0e394578fa37c270ecd7b25434130ad49c9444b576fd3d4b4a",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_13.png": {
+      "original_sha256": "7e16156ce08642f9b97da3f9375503dd508e90455977d60bbbf6f4a79c2da486",
+      "sha256": "60c5cf4f23c120782bc74b18a1f0a6fff8d689b27cf02b84da83235a1ec2e151",
+      "size": [
+        109,
+        111
+      ],
+      "alpha_sha256": "d15befbeaa08877168606fa0d5b79bf6713f3169db040cc825b4cd53f411804f",
+      "old_alpha_exact": true,
+      "source": "inventory",
+      "margin": 16
+    },
+    "assets/workshop_r20/skins/inventory_body.png": {
+      "original_sha256": "4b93c8bf0377035c93e0e7eea26f4c02928d6de35a44739617f240c2dedd3aad",
+      "sha256": "c768cc8ce35c931ca466ae217ddac5a4981aa7e79d7caaa1aedfbee324c72886",
+      "size": [
+        830,
+        257
+      ],
+      "alpha_sha256": "d12068e2d28edb615e3ee9df1185c1ae62c544dd9ca77b9bae3f66f593e7fef3",
+      "old_alpha_exact": true,
+      "source": "panel",
+      "margin": 10,
+      "notes": "Original tray rim/shadow retained; only inner material changed to avoid narrow-margin corner seam."
+    },
+    "assets/workshop_r20/skins/inventory_header.png": {
+      "original_sha256": "2d5f8865cf4e33d4c73edbc0f7269e872a5b48df812cff786b15c38380936f61",
+      "sha256": "063b3eec33877e5dab0e08bcc0f7ac270ffa7d619261f63210bb3f3e5e041e10",
+      "size": [
+        565,
+        79
+      ],
+      "alpha_sha256": "6b4c1572a84126164f0489e1b24e01d3b194e6fced67b1b992500d95f3bd6f67",
+      "old_alpha_exact": true,
+      "source": "header",
+      "margin": 21
+    },
+    "assets/workshop_r20/skins/mine.png": {
+      "original_sha256": "633e208d17e41339a2b46e8474db18049ca1045c80779fe2612ed4c33092ee1c",
+      "sha256": "a0cfc75fd689d754179ad9d26cff32cbb56c78f06f3768576550b9e4c697973d",
+      "size": [
+        720,
+        161
+      ],
+      "alpha_sha256": "ab20d618ccfe42f79057470584ef893194b835725eee52e84066cca363fac3bd",
+      "old_alpha_exact": true,
+      "source": "mine",
+      "margin": 30
+    },
+    "assets/workshop_r20/skins/nav_active.png": {
+      "original_sha256": "f49558055255dfc4d82e33364f2f4177096ebb94ef27adb1c712c9ad13ba6189",
+      "sha256": "35ad3264eb649eb24d34bbfe4fcfc2ef00d0bbdd43de8546262ee912f75f4cb5",
+      "size": [
+        265,
+        140
+      ],
+      "alpha_sha256": "f7ce69884aa05b86082afade5f4a46c01df887d3e2f7951896032b047fd8a9c7",
+      "old_alpha_exact": true,
+      "source": "nav_active",
+      "margin": 26
+    },
+    "assets/workshop_r20/skins/nav_inactive.png": {
+      "original_sha256": "88b3e157750259b42671828e4a297f5d8f02b200c10926f951e0746ad5a13047",
+      "sha256": "011e5dfcf5ef911d476858c684d480da04236099b9f60d85baf30399920c76a3",
+      "size": [
+        266,
+        140
+      ],
+      "alpha_sha256": "95ef8a638650f5307cc385856bb126791e029f41718a355c060e40e4b53e820f",
+      "old_alpha_exact": true,
+      "source": "nav_inactive",
+      "margin": 26
+    },
+    "assets/workshop_r20/skins/nav_worlds.png": {
+      "original_sha256": "c753d3be46af8e5452d9424c2f3d717fa2213a0bb8f6942ca50f06e966777c05",
+      "sha256": "711e44167fc20a50d555d5cbc8ea54dc46cf68d32c8e2a26c36ecc109a712c2e",
+      "size": [
+        265,
+        140
+      ],
+      "alpha_sha256": "f7ce69884aa05b86082afade5f4a46c01df887d3e2f7951896032b047fd8a9c7",
+      "old_alpha_exact": true,
+      "source": "nav_inactive",
+      "margin": 26
+    },
+    "assets/workshop_r20/skins/pager.png": {
+      "original_sha256": "b6e0f1443e8db46951fb64c98209533b8cc8e9c5a5c8915cd300ff7427012e1f",
+      "sha256": "2b0029226224385865ede6371d471abe79d43ad883b1b26e4878f0d3aa4a1b95",
+      "size": [
+        268,
+        79
+      ],
+      "alpha_sha256": "2a1cbf0e44134cc275d40f1c3040b10921e32d004a75627a07697314d28120b0",
+      "old_alpha_exact": true,
+      "source": "header",
+      "margin": 20
+    },
+    "assets/workshop_r20/skins/panel.png": {
+      "original_sha256": "32dbfe7f7529971c2843d71b87de43f031882adf5fda56d62e6a87e93965547a",
+      "sha256": "b230775512fc0ba081d562fa844fb64b958e7ec9d7b5117397b63a26708cdeeb",
+      "size": [
+        842,
+        392
+      ],
+      "alpha_sha256": "1868311c93266d1f2b304b5105c09aa9475bdd85370bf553f53856fb22879ad6",
+      "old_alpha_exact": true,
+      "source": "panel",
+      "margin": 28
+    },
+    "assets/workshop_r20/skins/recipe_gold.png": {
+      "original_sha256": "06d971c4b803e8600d9721baa34eb0d335fce01ca9610d1eeafe289bb35186fa",
+      "sha256": "d6c3c7307b825f2a23574e3b38b80a068a9dfd88b58d508ea72c4486abad1d0e",
+      "size": [
+        160,
+        158
+      ],
+      "alpha_sha256": "efdd34795b0d9328e08bc94387ebf068d351a63b2aa6ad1f503f9cb45fb5a100",
+      "old_alpha_exact": true,
+      "source": "recipe",
+      "margin": 24
+    },
+    "assets/workshop_r20/skins/recipe_output.png": {
+      "original_sha256": "317df00030737d08b3b315d4a3f660f699c8ea4c298accceca796db3a35415e0",
+      "sha256": "4f5edac1c6b6103eff2a0330c7d9d97203add543152d2c81b3b6ff66d4136693",
+      "size": [
+        162,
+        158
+      ],
+      "alpha_sha256": "05824b5500254f47b0dc5d37901162cc31e61e7a37326a48ec63f731bbc36963",
+      "old_alpha_exact": true,
+      "source": "recipe",
+      "margin": 24
+    },
+    "assets/workshop_r20/skins/recipe_stone.png": {
+      "original_sha256": "abc3c4f958796dce44686eed4c6289a24c3455179118562c7d0ca04492d7be8e",
+      "sha256": "0fdf084f6d504432a2612deb08d2522a03b330da618468371849c335961d4018",
+      "size": [
+        157,
+        158
+      ],
+      "alpha_sha256": "530df34ab88042c427070098229a64ac25336e3976148243bab2daa17151a7ab",
+      "old_alpha_exact": true,
+      "source": "recipe",
+      "margin": 24
+    },
+    "assets/workshop_r20/skins/title.png": {
+      "original_sha256": "513a205ba94db161fcf2e23fd4621998c264c760605c8a98cf0528e2d9f56995",
+      "sha256": "02f55557e62c3e195f9cef66f6e3f48bd336f7a2b4bee69f8136ce915be51555",
+      "size": [
+        391,
+        95
+      ],
+      "alpha_sha256": "bf825f2d9b91cc37f1f28e282a40e834ad6fe2bac9a81da75e019ea9df8101a3",
+      "old_alpha_exact": true,
+      "source": "header",
+      "margin": 24
+    },
+    "assets/workshop_r20/skins/tool_0.png": {
+      "original_sha256": "a7099789f8a101fe8967bb0dc12251c60dff50a693ed140041e29656b6716975",
+      "sha256": "6ebc57a039a2b0b96b2453e0566be8abf937fcaf888dfe7f37cf8fcb86bc2db1",
+      "size": [
+        137,
+        131
+      ],
+      "alpha_sha256": "becc3d1ad9b89b283797aa00ac1b08a4e442e1e42aef9175fc10be920521c0a8",
+      "old_alpha_exact": true,
+      "source": "slot",
+      "margin": 23
+    },
+    "assets/workshop_r20/skins/tool_1.png": {
+      "original_sha256": "255594b1e048edaa6396fc7d7cf5f868ccc32635bf75e195d346d587a8e3679c",
+      "sha256": "6ebc57a039a2b0b96b2453e0566be8abf937fcaf888dfe7f37cf8fcb86bc2db1",
+      "size": [
+        137,
+        131
+      ],
+      "alpha_sha256": "becc3d1ad9b89b283797aa00ac1b08a4e442e1e42aef9175fc10be920521c0a8",
+      "old_alpha_exact": true,
+      "source": "slot",
+      "margin": 23
+    },
+    "assets/workshop_r20/skins/tool_2.png": {
+      "original_sha256": "05afeb669c9d5a3e03b158d24131e774428cf472e066afdb332e23b2850fac50",
+      "sha256": "0490a1c0cb278b9242b57bde67ff73f4ade734e3f015141cf505e69506bc75fc",
+      "size": [
+        138,
+        131
+      ],
+      "alpha_sha256": "fb520e9e1ff3596400d09ee5d9dfc34516d6ef89f2e692d99b7ae1464744c657",
+      "old_alpha_exact": true,
+      "source": "slot",
+      "margin": 23
+    },
+    "assets/workshop_r20/skins/tool_3.png": {
+      "original_sha256": "03501336d781eaec07e5aafe83dd0df7bf8104039c10f284ee42dfea3cf3aa01",
+      "sha256": "0490a1c0cb278b9242b57bde67ff73f4ade734e3f015141cf505e69506bc75fc",
+      "size": [
+        138,
+        131
+      ],
+      "alpha_sha256": "fb520e9e1ff3596400d09ee5d9dfc34516d6ef89f2e692d99b7ae1464744c657",
+      "old_alpha_exact": true,
+      "source": "slot",
+      "margin": 23
+    },
+    "assets/workshop_r20/skins/tool_pager.png": {
+      "original_sha256": "7bf29c78a74ee4e44c39d574cc1f9da49834f5a563fb5e914f567eb0cb7b19cc",
+      "sha256": "6161961fd37d95d4664712d1977548b3d7e9fa1c95c0abcd627f5d510256747e",
+      "size": [
+        139,
+        131
+      ],
+      "alpha_sha256": "25b5d7b8943b6df85d53170af6db33fee59a1405b606c911b98835dfc90e7f8f",
+      "old_alpha_exact": true,
+      "source": "tool_pager",
+      "margin": 23
+    },
+    "assets/workshop_r20/skins/tool_selected.png": {
+      "original_sha256": "ec5e2096f029d0b992195bfdc26d9094c9169d07ca5ea3058f5cd1a1745e7d31",
+      "sha256": "df8f84944d185f51e637afd5bc60e3d15b2848b80dc187a0cd98695e4f895eac",
+      "size": [
+        140,
+        132
+      ],
+      "alpha_sha256": "aa33884390744774e5bb29b78a28cc5fd492e09e3c5cc2cc68659ec1a5dc4e3d",
+      "old_alpha_exact": true,
+      "source": "slot_selected",
+      "margin": 23
+    },
+    "assets/workshop_r21/upgrade_disabled.png": {
+      "original_sha256": "3742ea43897fd0c681de12f1c3d0da2dba157c7b4f0dd49966dbd000a287e2b1",
+      "sha256": "1a8a9bea293aff82b6b9b2bdb91666ac08dfb13311a66e54569ec75d825988e9",
+      "size": [
+        294,
+        98
+      ],
+      "alpha_sha256": "052df9de2b5dc983ce1a5a94eafc71ce8f3b7080293340aee6ede2a23eef63b2",
+      "old_alpha_exact": true,
+      "source": "disabled",
+      "margin": 24
+    },
+    "assets/workshop_r21/upgrade_enabled.png": {
+      "original_sha256": "bff3f1362565f94eb43556e1d4c68199e351da05707b92b87206e0e04011dae8",
+      "sha256": "4f0f37cc71cfd0e5faa8830425ed7487d6178a33caef92ec9ce3315166036895",
+      "size": [
+        294,
+        98
+      ],
+      "alpha_sha256": "052df9de2b5dc983ce1a5a94eafc71ce8f3b7080293340aee6ede2a23eef63b2",
+      "old_alpha_exact": true,
+      "source": "mine",
+      "margin": 24
+    },
+    "assets/workshop_r21/world_inactive.png": {
+      "original_sha256": "5dc6bbb2521da0f07a7350cd4d85b76a8e5f3a35e5df5091d9cf1b6c96e05007",
+      "sha256": "c6536930eedbf901b8f0523a9e7103ecb7cee5c80d35c042e18337309dafab32",
+      "size": [
+        812,
+        183
+      ],
+      "alpha_sha256": "20373b5acb1f1806dacfabc43ecb1e01253ff20ae11b84748ae9bd083c8b30ef",
+      "old_alpha_exact": true,
+      "source": "panel",
+      "margin": 28
+    },
+    "assets/workshop_r21/world_selected.png": {
+      "original_sha256": "a156423a9cb9082d47bdfba03b346e29536fe94914834730c21d2432e6c12191",
+      "sha256": "afba82305288c60650ebcf176ef2a74c842f039ab7f5abcec227dd75d891030b",
+      "size": [
+        812,
+        183
+      ],
+      "alpha_sha256": "20373b5acb1f1806dacfabc43ecb1e01253ff20ae11b84748ae9bd083c8b30ef",
+      "old_alpha_exact": true,
+      "source": "nav_active",
+      "margin": 28
+    },
+    "assets/workshop_ui_skins/create.png": {
+      "original_sha256": "d3ce18dc11bed0a41821fda7cf4c0c18967b2fc1792e6b5c3665a56c53156087",
+      "sha256": "df9a929e3b70eef74e7321089b04078d00c7b637da9eff87dc09499443186097",
+      "size": [
+        65,
+        61
+      ],
+      "alpha_sha256": "1046651032f5bdd78821cf075531b5f1258a0b8c73ce9f9376e48f87ccb1f918",
+      "old_alpha_exact": true,
+      "source": "mine",
+      "margin": 15
+    },
+    "assets/workshop_ui_skins/disabled.png": {
+      "original_sha256": "464288241df824e13df593cfc03bdaa3cdcff24638725d54550a23ef59f5c7cb",
+      "sha256": "fa92cf66fff049b65e510f3d65fa6e99dfa3cd0d07739acf9d980f20a6aeae33",
+      "size": [
+        64,
+        60
+      ],
+      "alpha_sha256": "c8893ec44a7be7095dc10f0c29ceac1631f376b2b94358a84851e1481643b0f9",
+      "old_alpha_exact": true,
+      "source": "disabled",
+      "margin": 14
+    },
+    "assets/workshop_ui_skins/inventory_header.png": {
+      "original_sha256": "ac0f3f581fb9198b467ac9adc85bbf07586ad693baee00f35a13f413ddc273de",
+      "sha256": "61c97abb4c07eeee113d185a61f0855fbf74ab1789a5ac4e27dbd883f8a7ea25",
+      "size": [
+        57,
+        53
+      ],
+      "alpha_sha256": "9934cf4aa787c9ce5fc5a00d56e94280af937eafa26d88c0d8167ec10acffedc",
+      "old_alpha_exact": true,
+      "source": "header",
+      "margin": 11
+    },
+    "assets/workshop_ui_skins/mine.png": {
+      "original_sha256": "7298aec8604f90a0bc5f82aa0e2cbb6de3725393ac012bed3d751160751a15b6",
+      "sha256": "b5b1cbeb6a1169eb57c4f26e21ac72b09c4d18501d39dec045b5d52470cbf90b",
+      "size": [
+        67,
+        63
+      ],
+      "alpha_sha256": "43b18e1c3aa1c733f65a170584539a8011a2cd2fd030e8b2541355be2a9a5402",
+      "old_alpha_exact": true,
+      "source": "mine",
+      "margin": 16
+    },
+    "assets/workshop_ui_skins/nav_active.png": {
+      "original_sha256": "65e06ed81df2c79f6ff89e3245736113b4c838bedaca7ee88882a5d6117cd89c",
+      "sha256": "ca63bd7b8523e7fd34c3a16a074133e5390d18028e3f6532c4e491df52e718dc",
+      "size": [
+        63,
+        59
+      ],
+      "alpha_sha256": "46662fa5141685198db9c31c66670d30bb15f9e48b4b357bf6d0280e662d4b1f",
+      "old_alpha_exact": true,
+      "source": "nav_active",
+      "margin": 14
+    },
+    "assets/workshop_ui_skins/nav_inactive.png": {
+      "original_sha256": "c15f582b7021f2a847b64a22e9c2377daa5347cfed1e2e656575ae8f68766c9f",
+      "sha256": "05fb0ab214030f38e2ab36e1baa8f60e07f1aadb855cf4fcde7d748c6dd5c6bf",
+      "size": [
+        63,
+        59
+      ],
+      "alpha_sha256": "46662fa5141685198db9c31c66670d30bb15f9e48b4b357bf6d0280e662d4b1f",
+      "old_alpha_exact": true,
+      "source": "nav_inactive",
+      "margin": 14
+    },
+    "assets/workshop_ui_skins/pager.png": {
+      "original_sha256": "9dbc5fa2df2aa1311112e27d8fdb13f22e9206ddba385e49c2610a5af8dfc937",
+      "sha256": "fa5deb86fa9ec773ce0fac2c79beb5e382884788e2ced265119f90b4b23934c2",
+      "size": [
+        57,
+        53
+      ],
+      "alpha_sha256": "642faae6f1d463ef9099b7dd6e9a0aa930efad1448d0cfec26c832c3bc87c2bd",
+      "old_alpha_exact": true,
+      "source": "header",
+      "margin": 11
+    },
+    "assets/workshop_ui_skins/panel.png": {
+      "original_sha256": "1ee55bf70df5a0f171c6dcdae0a82ad9d4f28a47f0d5956e454388a156284132",
+      "sha256": "1190904440b04a61c56669544a24d3f8ad9df26fa95d4bc3614b11e16bc7d922",
+      "size": [
+        65,
+        61
+      ],
+      "alpha_sha256": "bcb8d5b1b786871d9db41d42830ba15652e034e937f78d350e726ad8148938c0",
+      "old_alpha_exact": true,
+      "source": "panel",
+      "margin": 15
+    },
+    "assets/workshop_ui_skins/slot.png": {
+      "original_sha256": "b92a5796d3c8cada32032c70a2e6759bcbf89141d1ceccf18b9ced9cbef4269a",
+      "sha256": "932fe1d13fa0969a43741dd00757f00a15f9d6bc0e673b892518857cbd3cb17a",
+      "size": [
+        61,
+        57
+      ],
+      "alpha_sha256": "ea0c2d07e3f62d7381c1a5644e959b7179a3628e0f19909d024d6df593d918e9",
+      "old_alpha_exact": true,
+      "source": "slot",
+      "margin": 13
+    },
+    "assets/workshop_ui_skins/slot_selected.png": {
+      "original_sha256": "f1bf92942c313643826169bdc9191bf18863f7e2cb8c99ad1a3b92ca170ee95d",
+      "sha256": "20fe9f365bfc3c0d563341e9e9c9992661a31f9030e8cff24daafb994dfc29bf",
+      "size": [
+        57,
+        53
+      ],
+      "alpha_sha256": "f5fe52805d746828b4f56c73e573d41bc135402cb08d2f4f6237cfba56df5d4d",
+      "old_alpha_exact": true,
+      "source": "slot_selected",
+      "margin": 11
+    },
+    "assets/workshop_ui_skins/title.png": {
+      "original_sha256": "b09dba9ce25d1991e8dec9052f9257987e6423bc10fc03af41ee4e4aa2c6effa",
+      "sha256": "6d00d3e820a6ad2f0ecd7b1c884474d1a7a3dfabf5de818496b3b0ce8c8378a5",
+      "size": [
+        61,
+        57
+      ],
+      "alpha_sha256": "7b75d064ffc4d3a33adb0a7db39ea6f5fb66cba9f68b8883d590cb42d0515748",
+      "old_alpha_exact": true,
+      "source": "header",
+      "margin": 13
+    },
+    "assets/workshop_ui_glyphs/mine.png": {
+      "original_sha256": "f26ad48e6fcc2852b5c17fc5327b3dcee972ef918c94ecda39f6faff18e6d9b7",
+      "sha256": "667f2c40ee6f19c31c1a65dfe7d2f613b9e8effc4db12856253685fd1aec5d69",
+      "size": [
+        198,
+        150
+      ],
+      "source_sha256": "34b8e0f8e0e1d3a8a67a86f87a0b6a349212c5166c505fae68c93927995d8ebe",
+      "source_crop": [
+        150,
+        93,
+        1291,
+        974
+      ],
+      "original_art_exact_same_crop": true
+    }
+  },
+  "notes": "Native textures only, original dimensions and alpha exact for every frame; no code, no hitbox, no text, no gameplay assets. Mine same approved original high-resolution crop, 2x only."
+}

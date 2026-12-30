@@ -1,0 +1,110 @@
+{
+  "legacy/copper": {
+    "height": 136,
+    "png_sha256": "bd5292c71272409e04209e8db305b5196e5c3dfca1e427665d1a8af1a0e1711b",
+    "rgba_sha256": "eb7e1da2e545d500d36da21ccbd2d1de1abc2ac7bdccba9872b419fe23e5ed12",
+    "width": 200
+  },
+  "legacy/diamond": {
+    "height": 136,
+    "png_sha256": "a671506032d22cf1f28ab12da78e2c06b6735bdb1cfeec7121984d3802584032",
+    "rgba_sha256": "c55f9d0de07016eb4be80b44d8e8c6b7ad2a200271ce0d7e8f9f4f63f9fb1380",
+    "width": 200
+  },
+  "legacy/fire": {
+    "height": 136,
+    "png_sha256": "fe19ebeb78f9a961f2348a141d489d9fed4e47dcd3b4ead450ad01877a443a9b",
+    "rgba_sha256": "229a69f1e63a8c10e770bf652bbea416692e1f9e9940c6901eb0ee30102f6ec7",
+    "width": 200
+  },
+  "legacy/gold": {
+    "height": 136,
+    "png_sha256": "1522299df6fa53cf9701629d56071dfc1f877bf13b05b1bab229d9a151bcbe4d",
+    "rgba_sha256": "fbc3385ef69be92853b024a80a4942b8cd686669157cf790a32ef3886fc245f1",
+    "width": 200
+  },
+  "legacy/legendary": {
+    "height": 136,
+    "png_sha256": "f41c25df748ccfb805b7d86979e9bd9efe0c0713e83723fc63125111b067170b",
+    "rgba_sha256": "bd8623b65f08d02651a31bd8e2b4c1b39bd787141b5d4cdbd49d1cbb77d1d841",
+    "width": 200
+  },
+  "legacy/netherite": {
+    "height": 136,
+    "png_sha256": "dc30bc1863078b4029897c6b0a200414bb9fe18692d3c445b952989b87ca9628",
+    "rgba_sha256": "3b7ad66102751d4e2bd25b4a9d399668cd4d6ae539e9cdebec097e90108ed550",
+    "width": 200
+  },
+  "legacy/stone": {
+    "height": 136,
+    "png_sha256": "a8ce39046bdf60f3219186887fc4982d48fb23108bc16d6c9724cd5474ca46d5",
+    "rgba_sha256": "25599da2efc0d71d8422d83c05f86be092d82e15d5cfa1054db9c44f7c66e077",
+    "width": 200
+  },
+  "legacy/void": {
+    "height": 136,
+    "png_sha256": "21764be46ce964a853c69e63e0b0cfb70c57232b9648a06574155fe6db6d1dd9",
+    "rgba_sha256": "c1eda7bda847e4061d7344d064d3053eae52ebc114aef811ed0a9214ddf90f2d",
+    "width": 200
+  },
+  "legacy/wood": {
+    "height": 136,
+    "png_sha256": "a1b850f62735a09ed2f22d58ae7c8dbd704252a757d72a2483cb41361122e9c3",
+    "rgba_sha256": "c25fc40277c2dbff0bccc485d95b5993c023424c8eb4c1660be594756634cbca",
+    "width": 200
+  },
+  "reference/copper": {
+    "height": 210,
+    "png_sha256": "e561c8ab89d2b6ff5fdff16194770668866a1db1c905fcc31fd43bdb97e41176",
+    "rgba_sha256": "549afabae8671710da771401228322520395949357875b6d8017d6f090d650ba",
+    "width": 307
+  },
+  "reference/diamond": {
+    "height": 210,
+    "png_sha256": "064b7a22f3ef8b07d5bba8ba27316192d905e9461c9441051f57985cdd1389c0",
+    "rgba_sha256": "31a55c6e9b36badc19ae3c4f1e98b19d5c0d7be7d82a26b68df359d4b9304f41",
+    "width": 307
+  },
+  "reference/fire": {
+    "height": 210,
+    "png_sha256": "967a2333ccb65ac1ab6e4892f961f5902c6d747196759fc60e51bb36588c06bf",
+    "rgba_sha256": "81b360564804b9ffc4c80d0b60dd307f9bc83e1bcb359904207914b877747383",
+    "width": 307
+  },
+  "reference/gold": {
+    "height": 210,
+    "png_sha256": "7f554de8ed9468312a3c7d12b487d8b7c51b5934782ea465fc1ed81fbfa43f9c",
+    "rgba_sha256": "58727b843fc99a6be2480e5481473924f4715ed22288572ee004a02dfa2f9947",
+    "width": 307
+  },
+  "reference/legendary": {
+    "height": 210,
+    "png_sha256": "d6462bc929529b8d892ded03ee6a92ae17a7aa7b8489f5dd799f18889226542a",
+    "rgba_sha256": "381f083d7c46b6ebfafdc6d7bb07fcda5a92b0ef5f708856032a099dbcc49c6a",
+    "width": 307
+  },
+  "reference/netherite": {
+    "height": 210,
+    "png_sha256": "f636f66635a676a091c47cf5a2f3205a8f8e96728f0d5c19b42f9ff05d0c361b",
+    "rgba_sha256": "0a6a805315df9981b4d56b4244c2759b8e49efe41beeb61b8fd20b6091924161",
+    "width": 307
+  },
+  "reference/stone": {
+    "height": 210,
+    "png_sha256": "93fd80684baa326e41b1450d3cf88ad3df94512082dc36039c1d1eaa1fc4ce31",
+    "rgba_sha256": "aff8a0b9390bbc4c28ff82af68ea87fff79e1f45b86a2d2c91e9e5368ed394f1",
+    "width": 307
+  },
+  "reference/void": {
+    "height": 210,
+    "png_sha256": "e6b5f6551c992a12ec7f4226ea2b128a3d054b9baedea1735543b42da7e82fe7",
+    "rgba_sha256": "c1cd496e6e9d9a94c3efe276567d6514f622599c75166bcea10c6dada11d419d",
+    "width": 307
+  },
+  "reference/wood": {
+    "height": 210,
+    "png_sha256": "d9407baa4d5cba8241602a0a592690b4f0810b7e0e55db630859a0028c5da5c0",
+    "rgba_sha256": "32abf5c9261b03644b1711debe4e7baa7bfa3e446c8b1a2a2216ea5da0e4d3e8",
+    "width": 307
+  }
+}

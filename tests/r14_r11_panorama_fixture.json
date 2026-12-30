@@ -1,0 +1,48 @@
+{
+  "asset": "res://assets/background.png",
+  "asset_pixels": "dc57cb0f1f68174c7d095c85b076827c75460b848be0b0ddf93997b8018b18a8",
+  "expand": 1,
+  "filter": 2,
+  "frame_filter": 1,
+  "frame_rect": [
+    32.0,
+    97.0,
+    416.0,
+    161.0
+  ],
+  "image_rect": [
+    4.0,
+    4.0,
+    408.0,
+    153.0
+  ],
+  "stretch": 6,
+  "style_axis": [
+    1,
+    1
+  ],
+  "style_margins": [
+    [
+      13.0,
+      5.0,
+      0.0
+    ],
+    [
+      13.0,
+      5.0,
+      0.0
+    ],
+    [
+      13.0,
+      5.0,
+      0.0
+    ],
+    [
+      13.0,
+      5.0,
+      0.0
+    ]
+  ],
+  "style_pixels": "0e282604b9c681a4f0a2918dc1092f712ddd0fc785a5d8b68fb4258eedc57c37",
+  "style_type": "StyleBoxTexture"
+}

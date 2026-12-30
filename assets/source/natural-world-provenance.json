@@ -1,0 +1,561 @@
+{
+  "stone": {
+    "source_rect": [
+      365,
+      1072,
+      486,
+      1193
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "stone_1": {
+    "source_rect": [
+      111,
+      1200,
+      233,
+      1318
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "stone_2": {
+    "source_rect": [
+      238,
+      1328,
+      358,
+      1448
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "stone_3": {
+    "source_rect": [
+      365,
+      1456,
+      485,
+      1575
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "stone_4": {
+    "source_rect": [
+      618,
+      1583,
+      738,
+      1703
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "stone_5": {
+    "source_rect": [
+      112,
+      618,
+      233,
+      731
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "dark_stone": {
+    "supersedes": {
+      "source_rect": [
+        238,
+        1456,
+        360,
+        1575
+      ],
+      "transform": "crop isolated front face and BOX resize to 64x64"
+    },
+    "current": {
+      "file": "dark_stone.png",
+      "sha256": "6ef21dceb6e3009ef501a0e2c619297184b8a38a2f8f0896182073b2c6fd6208",
+      "source": "deepslate-source.png",
+      "source_box": [
+        2,
+        2,
+        625,
+        625
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "Crop inset 2px, BOX 24x24, brightness ×1.12, saturation ×0.5, nearest 64x64"
+    },
+    "provenance_file": "mineral-corrections-v2/provenance.json",
+    "origin": "Original generated ImageGen art; no third-party textures incorporated."
+  },
+  "dark_stone_1": {
+    "supersedes": {
+      "source_rect": [
+        365,
+        1583,
+        485,
+        1704
+      ],
+      "transform": "crop isolated front face and BOX resize to 64x64"
+    },
+    "current": {
+      "file": "dark_stone_1.png",
+      "sha256": "ba6965379ba7d02f158bae4225b05e63be73841fd316563468098f22619d4264",
+      "source": "deepslate-source.png",
+      "source_box": [
+        629,
+        2,
+        1252,
+        625
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "Crop inset 2px, BOX 24x24, brightness ×1.12, saturation ×0.5, nearest 64x64"
+    },
+    "provenance_file": "mineral-corrections-v2/provenance.json",
+    "origin": "Original generated ImageGen art; no third-party textures incorporated."
+  },
+  "dark_stone_2": {
+    "supersedes": {
+      "source_rect": [
+        491,
+        1583,
+        612,
+        1705
+      ],
+      "transform": "crop isolated front face and BOX resize to 64x64"
+    },
+    "current": {
+      "file": "dark_stone_2.png",
+      "sha256": "f6ed485f69f3067ba7cce3cae6de5045526cd5c8b256f5f7a378db59ad4f8bab",
+      "source": "deepslate-source.png",
+      "source_box": [
+        2,
+        629,
+        625,
+        1252
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "Crop inset 2px, BOX 24x24, brightness ×1.12, saturation ×0.5, nearest 64x64"
+    },
+    "provenance_file": "mineral-corrections-v2/provenance.json",
+    "origin": "Original generated ImageGen art; no third-party textures incorporated."
+  },
+  "dark_stone_3": {
+    "supersedes": {
+      "source_rect": [
+        112,
+        1326,
+        232,
+        1448
+      ],
+      "transform": "crop isolated front face and BOX resize to 64x64"
+    },
+    "current": {
+      "file": "dark_stone_3.png",
+      "sha256": "f2222f8648035778a9b7c8530240af8b636c5c4b85fce060ebe14dca55ca1281",
+      "source": "deepslate-source.png",
+      "source_box": [
+        629,
+        629,
+        1252,
+        1252
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "Crop inset 2px, BOX 24x24, brightness ×1.12, saturation ×0.5, nearest 64x64"
+    },
+    "provenance_file": "mineral-corrections-v2/provenance.json",
+    "origin": "Original generated ImageGen art; no third-party textures incorporated."
+  },
+  "dark_stone_4": {
+    "supersedes": {
+      "source_rect": [
+        743,
+        1326,
+        850,
+        1448
+      ],
+      "transform": "crop isolated front face and BOX resize to 64x64"
+    },
+    "current": {
+      "file": "dark_stone_4.png",
+      "sha256": "797bfb69b7e7893cf46a8b4e12aed811435b2c88f164f963f0c321b891c3da98",
+      "source": "deepslate-source.png",
+      "source_box": [
+        2,
+        2,
+        625,
+        625
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "Crop inset 2px, BOX 24x24, brightness ×1.12, saturation ×0.5, nearest 64x64, horizontal mirror"
+    },
+    "provenance_file": "mineral-corrections-v2/provenance.json",
+    "origin": "Original generated ImageGen art; no third-party textures incorporated."
+  },
+  "gold_ore": {
+    "source_rect": [
+      238,
+      1071,
+      360,
+      1194
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "gold_ore_1": {
+    "source_rect": [
+      618,
+      1072,
+      738,
+      1194
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "gold_ore_2": {
+    "source_rect": [
+      492,
+      1456,
+      611,
+      1576
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "gold_ore_3": {
+    "source_rect": [
+      618,
+      1456,
+      738,
+      1577
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "red_ore": {
+    "source_rect": [
+      111,
+      1455,
+      232,
+      1575
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "dirt": {
+    "source_rect": [
+      3,
+      132,
+      107,
+      248
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "dirt_1": {
+    "source_rect": [
+      743,
+      617,
+      848,
+      729
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "dirt_2": {
+    "source_rect": [
+      112,
+      268,
+      233,
+      375
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "tnt": {
+    "source_rect": [
+      2,
+      918,
+      107,
+      1062
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "coal_ore": {
+    "source_rect": [
+      111,
+      381,
+      233,
+      499
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "coal_ore_1": {
+    "source_rect": [
+      607,
+      950,
+      738,
+      1066
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "emerald_ore": {
+    "source_rect": [
+      741,
+      841,
+      850,
+      945
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "diamond_ore": {
+    "source_rect": [
+      491,
+      1200,
+      612,
+      1319
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "diamond_ore_1": {
+    "source_rect": [
+      365,
+      1327,
+      485,
+      1448
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "grass": {
+    "source_rect": [
+      2,
+      89,
+      107,
+      248
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "grass_1": {
+    "source_rect": [
+      744,
+      570,
+      849,
+      730
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "grass_2": {
+    "source_rect": [
+      183,
+      234,
+      258,
+      375
+    ],
+    "transform": "crop isolated front face and BOX resize to 64x64"
+  },
+  "iron_ore": {
+    "derived_from": "gold_ore_1",
+    "transform": "selective metallic hue desaturation and brightness change; original gray matrix unchanged"
+  },
+  "copper_ore": {
+    "derived_from": "gold_ore_3",
+    "transform": "selective warm copper hue reduction with green patina in two small existing crystal regions"
+  },
+  "lapis_ore": {
+    "derived_from": "diamond_ore_1",
+    "transform": "selective cyan to cobalt transformation; source crystal geometry unchanged"
+  },
+  "amethyst_ore": {
+    "supersedes": {
+      "derived_from": "diamond_ore",
+      "transform": "whole face purple; existing cyan faceted crystals become amethyst"
+    },
+    "current": {
+      "file": "amethyst_ore.png",
+      "sha256": "c75d8592a05f404f7f64b3bb62abbac28e4a533ab7af960885d25c54b90e16a5",
+      "source": "source-top.png",
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "BOX 24x24, nearest to 64x64"
+    },
+    "provenance_file": "mineral-corrections-v2/provenance.json",
+    "origin": "Original generated ImageGen art; no third-party textures incorporated."
+  },
+  "obsidian": {
+    "supersedes": {
+      "derived_from": "dark_stone_3",
+      "transform": "blue-violet shift and reduced luminance; source natural stone facets preserved"
+    },
+    "current": {
+      "file": "obsidian.png",
+      "sha256": "870f4d54f2fceb8db705e358e262f852724c42ffd41ac3fd4673db831cd7c2e0",
+      "source": "source-top.png",
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "BOX 24x24, nearest to 64x64"
+    },
+    "provenance_file": "mineral-corrections-v2/provenance.json",
+    "origin": "Original generated ImageGen art; no third-party textures incorporated."
+  },
+  "gravel": {
+    "supersedes": {
+      "derived_from": [
+        "stone",
+        "stone_1",
+        "stone_2",
+        "stone_4"
+      ],
+      "transform": "source faces scaled to 32px, rotated/flipped and composed 2x2 for smaller aggregate"
+    },
+    "previous_sha256": "718a0133ab51a2095140e73cdb5b8ca280ebf699a45f7c74d599c7066d7e8f70",
+    "current": {
+      "origin": "REFI Textures by MysticTempest, independently authored; CC BY-SA 4.0.",
+      "repository": "https://github.com/MysticTempest/REFI_Textures",
+      "revision": "ab86c832875212f3aff151687a8ccf5d63e67166",
+      "author": "MysticTempest",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_path": "textures/default_mcl_core/stone/default_gravel.png",
+      "source_url": "https://raw.githubusercontent.com/MysticTempest/REFI_Textures/ab86c832875212f3aff151687a8ccf5d63e67166/textures/default_mcl_core/stone/default_gravel.png",
+      "source_sha256": "3f929fb31a92b4d5be16cae6a293205fd31a09cb7f0db3eb22230a03a672286e",
+      "source_copy": "refi_gravel_source.png",
+      "output_file": "gravel_refi.png",
+      "sha256": "768767a2da5d8e973fde7b031f1d3d3074c9e18a7c72fffe93ad6496b6af1f75",
+      "dimensions": [
+        64,
+        64
+      ],
+      "mode": "RGB",
+      "transform": "Original artwork unchanged except lossless nearest-neighbor integer 4× upscale to 64×64."
+    },
+    "provenance_file": "license/gravel/provenance-refi.json"
+  },
+  "pickaxe": {
+    "source_rect": [
+      388,
+      875,
+      540,
+      1036
+    ],
+    "source_mask_bbox_relative": [
+      4,
+      5,
+      148,
+      157
+    ],
+    "transform": "connected chromatic segmentation; fill enclosed highlights; transparent centered resize",
+    "output_bbox": [
+      13,
+      10,
+      115,
+      118
+    ]
+  },
+  "heart": {
+    "source_rect": [
+      348,
+      791,
+      405,
+      850
+    ],
+    "source_mask_bbox_relative": [
+      5,
+      7,
+      52,
+      55
+    ],
+    "transform": "connected chromatic segmentation; fill enclosed highlights; transparent centered resize",
+    "output_bbox": [
+      2,
+      1,
+      30,
+      30
+    ]
+  },
+  "grass_tuft": {
+    "source_rect": [
+      65,
+      14,
+      177,
+      89
+    ],
+    "source_mask_bbox_relative": [
+      0,
+      5,
+      112,
+      75
+    ],
+    "transform": "green/yellow foliage isolated from underlying original concept sky; decoration, no collision",
+    "output_bbox": [
+      2,
+      26,
+      62,
+      64
+    ]
+  },
+  "grass_tuft_1": {
+    "source_rect": [
+      184,
+      154,
+      274,
+      234
+    ],
+    "source_mask_bbox_relative": [
+      0,
+      8,
+      87,
+      80
+    ],
+    "transform": "green/yellow foliage isolated from underlying original concept sky; decoration, no collision",
+    "output_bbox": [
+      2,
+      14,
+      62,
+      64
+    ]
+  },
+  "flower_tuft": {
+    "source_rect": [
+      744,
+      507,
+      851,
+      570
+    ],
+    "source_mask_bbox_relative": [
+      0,
+      0,
+      107,
+      63
+    ],
+    "transform": "green/yellow foliage isolated from underlying original concept sky; decoration, no collision",
+    "output_bbox": [
+      2,
+      29,
+      62,
+      64
+    ]
+  },
+  "source": {
+    "file": "exec-77231963-d1a0-4237-9e69-a501c69299eb.png",
+    "sha256": "62dd94e6684a87f351f98e74743452493b6e3bcf156b3d6066ef239b381ada6f",
+    "dimensions": [
+      852,
+      1846
+    ],
+    "origin": "our generated concept, approved by user"
+  }
+}

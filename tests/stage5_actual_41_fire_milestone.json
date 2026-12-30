@@ -1,0 +1,125 @@
+{
+  "source": "actual empty-profile 123-run Godot headless balance proof, milestone after manual fire craft (89 runs); only add two zero entries, select unlocked Void",
+  "source_sha256": "40819d1110f88d706c10a35fae9205fff94d02df2dca014db869514c48d6f9f8",
+  "previous_void_craft_run": 121,
+  "previous_fire_seconds": 2547.81666666667,
+  "previous_void_seconds": 3533.68333333333,
+  "profile": {
+    "version": 1,
+    "resources": {
+      "amethyst_ore": 207,
+      "basalt": 517,
+      "blackstone": 564,
+      "bone_block": 45,
+      "chorus_flower": 0,
+      "chorus_plant": 0,
+      "coal_ore": 318,
+      "copper_ore": 251,
+      "crimson_nylium": 36,
+      "crying_obsidian": 0,
+      "dark_stone": 15,
+      "diamond_ore": 52,
+      "dirt": 118,
+      "emerald_ore": 22,
+      "end_stone": 0,
+      "end_stone_bricks": 0,
+      "fire_ore": 1,
+      "fire_stone": 1310,
+      "glowstone": 210,
+      "gold_ore": 479,
+      "grass": 0,
+      "gravel": 135,
+      "iron_ore": 268,
+      "lapis_ore": 191,
+      "magenta_glass": 0,
+      "magma": 52,
+      "nether_bricks": 126,
+      "obsidian": 360,
+      "purple_shulker": 0,
+      "purpur": 0,
+      "purpur_pillar": 0,
+      "quartz_ore": 420,
+      "red_nether_bricks": 21,
+      "red_ore": 129,
+      "shroomlight": 52,
+      "soul_sand": 284,
+      "soul_soil": 3,
+      "stone": 1232,
+      "tnt": 18,
+      "void_crystal": 0,
+      "warped_nylium": 7,
+      "bedrock": 0,
+      "end_portal_frame": 0
+    },
+    "tools": {
+      "wood": {
+        "owned": true,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      },
+      "stone": {
+        "owned": true,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      },
+      "copper": {
+        "owned": true,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      },
+      "iron": {
+        "owned": true,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      },
+      "gold": {
+        "owned": false,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      },
+      "diamond": {
+        "owned": true,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      },
+      "netherite": {
+        "owned": true,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      },
+      "fire": {
+        "owned": true,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      },
+      "void": {
+        "owned": false,
+        "durability_rank": 0,
+        "efficiency_rank": 0
+      }
+    },
+    "selected_tool": "fire",
+    "selected_world": "void",
+    "worlds": {
+      "ordinary": true,
+      "fire": true,
+      "void": true
+    },
+    "best_depth": {
+      "ordinary": 44,
+      "fire": 44,
+      "void": 0
+    },
+    "world_completed": {
+      "ordinary": true,
+      "fire": true,
+      "void": false
+    },
+    "completed_runs": {
+      "ordinary": 54,
+      "fire": 35,
+      "void": 0
+    },
+    "last_run_id": 89
+  }
+}

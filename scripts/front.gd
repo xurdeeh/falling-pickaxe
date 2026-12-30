@@ -1,0 +1,1083 @@
+extends Node2D
+var game
+var collection:=preload("res://scripts/collection.gd").new()
+var base_view:=preload("res://scripts/base_view.gd").new()
+var menu_transform:=Transform2D.IDENTITY
+var loot_page:int=0
+const LOOT_PAGE_SIZE:=8
+const MenuView:=preload("res://scripts/main_menu_ui.gd")
+const DISABLED_SKIN:=preload("res://assets/workshop_ui_skins/disabled.png")
+var font: Font = ThemeDB.fallback_font
+const HEALTH_FONT := preload("res://assets/DejaVuSans-Bold.ttf")
+const INK := Color("#17242b")
+const Layout := preload("res://scripts/mobile_layout.gd")
+const GEAR_SKIN:=preload("res://assets/workshop_r20/skins/tool_0.png")
+const WORKSHOP_SKIN:=preload("res://assets/workshop_r20/skins/inventory_header.png")
+const GEAR_ICON:=preload("res://assets/workshop_ui_glyphs/settings_metal.png")
+# User-approved O-unified item art, source dimensions match the actual
+# in-game tool glyphs. Crop alpha padding to size the actual visible ink.
+const CONTINUE_ICON:=preload("res://assets/menu_button_icons/wooden-sign.png")
+const FINISH_ICON:=preload("res://assets/menu_button_icons/acacia-door.png")
+const CONTINUE_SOURCE:=Rect2(10,10,108,108)
+const FINISH_SOURCE:=Rect2(27,10,74,108)
+const PAUSE_ICON:=preload("res://assets/workshop_ui_glyphs/pause_metal.png")
+const PAUSE_NEUTRAL:=preload("res://assets/workshop_r20/skins/nav_inactive.png")
+const WORKSHOP_ICON:=preload("res://assets/workshop_ui_glyphs/craft.png")
+const RESULT_PANEL:=preload("res://assets/workshop_r20/skins/panel.png")
+const RESULT_SLOT:=preload("res://assets/workshop_r20/skins/inventory_00.png")
+const RESULT_GREEN:=preload("res://assets/workshop_r21/upgrade_enabled.png")
+const RESULT_ARROW:=preload("res://assets/workshop_r20/glyphs/header_back.png")
+const RESULT_MINE:=preload("res://assets/workshop_ui_glyphs/mine.png")
+const CREAM:=Color("#fbe8c1")
+var _gear_style:StyleBoxTexture
+var _workshop_style:StyleBoxTexture
+var _result_panel_style:StyleBoxTexture
+var _result_slot_style:StyleBoxTexture
+var _result_green_style:StyleBoxTexture
+var _pause_neutral_style:StyleBoxTexture
+var _menu_disabled_style:StyleBoxTexture
+var _result_glyphs:Dictionary={}
+# Approved G2: one line, no frame/icon. Metrics are cached once; never create
+# a texture, image, resource, formatted String or Control per notice frame.
+const PRESSURE_LABEL:="Износ кирки  "
+const PRESSURE_AMOUNTS:=["","+6%","+12%","+18%","+24%","+30%"]
+const PRESSURE_CREAM:=Color("#fff0d9")
+const PRESSURE_CORAL:=Color("#ff826e")
+const PRESSURE_INK:=Color("#161316")
+const PRESSURE_LABEL_FS:=23
+const PRESSURE_AMOUNT_FS:=28
+var _pressure_label_width:=0.0
+var _pressure_amount_widths:=PackedFloat32Array()
+var _pressure_label_baseline:=0.0
+var _pressure_amount_baseline:=0.0
+var _pressure_full_height:=0.0
+
+
+func _process(delta:float)->void:
+    if collection.advance_tabs(delta):queue_redraw()
+
+func _ready()->void:
+    texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+    _pressure_label_width=HEALTH_FONT.get_string_size(PRESSURE_LABEL,HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_LABEL_FS).x
+    _pressure_amount_widths.resize(PRESSURE_AMOUNTS.size())
+    for i in range(1,PRESSURE_AMOUNTS.size()):
+        _pressure_amount_widths[i]=HEALTH_FONT.get_string_size(PRESSURE_AMOUNTS[i],HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_AMOUNT_FS).x
+    _pressure_label_baseline=(HEALTH_FONT.get_ascent(PRESSURE_LABEL_FS)-HEALTH_FONT.get_descent(PRESSURE_LABEL_FS))*.5
+    _pressure_amount_baseline=(HEALTH_FONT.get_ascent(PRESSURE_AMOUNT_FS)-HEALTH_FONT.get_descent(PRESSURE_AMOUNT_FS))*.5
+    _pressure_full_height=HEALTH_FONT.get_height(PRESSURE_AMOUNT_FS)+16.0
+    _gear_style=_skin(GEAR_SKIN,23)
+    _workshop_style=_skin(WORKSHOP_SKIN,21)
+    _result_panel_style=_skin(RESULT_PANEL,28)
+    _result_slot_style=_skin(RESULT_SLOT,16)
+    _result_green_style=_skin(RESULT_GREEN,24)
+    _pause_neutral_style=_skin(PAUSE_NEUTRAL,26)
+    _menu_disabled_style=_skin(DISABLED_SKIN,24)
+    for id in game.progression.get_resource_defs():
+        _result_glyphs[id]=load("res://assets/workshop_r202_resources/"+id+".png") as Texture2D
+
+func _safe() -> Rect2:
+    return game.mobile.safe_area if is_instance_valid(game.mobile) else Layout.LOGICAL
+
+func _fitting_size(face:Font,label:String,wanted:int,max_width:float) -> int:
+    var width:=face.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,wanted).x
+    if width>max_width:
+        return maxi(1,floori(wanted*max_width/maxf(width,1)))
+    return wanted
+
+func _card_text(panel:Rect2,offset:float,label:String,wanted:int,color:Color,base_height:float)->void:
+    var y_scale:=minf(1,panel.size.y/base_height)
+    var size:=_fitting_size(font,label,maxi(1,floori(wanted*y_scale)),maxf(1,panel.size.x-16))
+    glyph(Vector2(panel.get_center().x,panel.position.y+offset*y_scale),label,size,color,0,true)
+
+func _prompt(label:String,safe:Rect2)->void:
+    var panel:=Layout.fit_panel(Rect2(87,915,306,57),safe)
+    draw_rect(panel,Color(0.055,0.10,0.12,0.91))
+    draw_rect(Rect2(panel.position,Vector2(minf(4,panel.size.x),panel.size.y)),Color("#64c6b7"))
+    _card_text(panel,34,label,20,Color("#fff6e2"),57)
+
+func glyph(pos: Vector2, label: String, size: int, color: Color, outline: int=3, centered: bool=false) -> void:
+    if centered:
+        pos.x -= font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x * 0.5
+    if outline>0:
+        draw_string_outline(font,pos,label,HORIZONTAL_ALIGNMENT_LEFT,-1,size,outline,Color(INK, color.a*0.94))
+    draw_string(font,pos,label,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
+
+# READY-only fallback: the original HP placement is preserved whenever it
+# clears the fixed top-start tool. A physical safe inset can clamp the old
+# above-tool HUD down onto the tool (Android cutouts/status bars). In that
+# case, keep the same heart, font, width and x-alignment below the actual
+# approved visible pick bounds. Do not move the rigid body or change play.
+func _health_ink_bounds(origin:Vector2,text_width:float,fs:int)->Rect2:
+    var top:=maxf(23,HEALTH_FONT.get_ascent(fs)+4)
+    var bottom:=maxf(2,HEALTH_FONT.get_descent(fs)+4)
+    return Rect2(origin-Vector2(4,top),Vector2(text_width+38,top+bottom))
+
+func health_display_origin(pos:Vector2,text_width:float,fs:int,safe:Rect2)->Vector2:
+    var start:=Layout.health_origin(pos,text_width,safe)
+    if game.mode!=game.READY or not is_instance_valid(game.pick_face):return start
+    var visible:Rect2=game.pick_face.visible_rect()
+    var tool_bounds:=Rect2(pos+visible.position,visible.size)
+    if not _health_ink_bounds(start,text_width,fs).grow(4).intersects(tool_bounds):return start
+    var top:=maxf(23,HEALTH_FONT.get_ascent(fs)+4)
+    var bottom:=maxf(2,HEALTH_FONT.get_descent(fs)+4)
+    start.y=maxf(safe.position.y+4,tool_bounds.end.y+8)+top
+    var gear:=settings_visual_rect(safe)
+    if _health_ink_bounds(start,text_width,fs).grow(4).intersects(gear):
+        start.y=gear.end.y+8+top
+    if not game.progression.get_profile_notice().is_empty() and not game.progression.profile_blocked():
+        var notice:=profile_notice_rect(safe)
+        if _health_ink_bounds(start,text_width,fs).grow(4).intersects(notice):
+            start.y=notice.end.y+8+top
+    start.y=clampf(start.y,safe.position.y+top,maxf(safe.position.y+top,safe.end.y-bottom))
+    return start
+
+# Main menu is simply another view of the existing native canvas. The
+# game controller owns visibility, all actions and the gesture quarantine.
+func _offer_endless()->bool:
+    return game.progression.can_enter_endless()
+
+func _endless_record()->int:
+    return int(game.progression.snapshot().best_depth.endless) if _offer_endless() else -1
+
+func _offer_base()->bool:
+    return game.progression.base_unlocked() and not game.progression.profile_blocked() and not game.progression.active() and not game.progression.pending_save()
+
+func _base_total()->int:
+    if not _offer_base():return -1
+    var total:=0
+    for rank in game.progression.base_levels().values():total+=int(rank)
+    return total
+
+func _mobile_min_hit(safe:Rect2)->float:
+    return float(game.mobile.min_hit) if is_instance_valid(game.mobile) and safe==game.mobile.safe_area else 72.0
+
+func _menu_bounds(safe:Rect2)->Rect2:
+    return game.mobile.presentation_bounds if is_instance_valid(game.mobile) and safe==game.mobile.safe_area else Layout.LOGICAL
+
+func main_menu_layout(safe:Rect2)->Dictionary:return MenuView.layout(safe,_offer_endless(),_offer_base(),_mobile_min_hit(safe),_menu_bounds(safe).size.x>481.0)
+func menu_caption(kind:String)->String:return MenuView.caption(kind)
+func menu_action_rect(kind:String,safe:Rect2)->Rect2:
+    if kind=="play" and game.progression.profile_blocked():return Rect2()
+    return MenuView.action_rect(kind,safe,_offer_endless(),_offer_base(),_mobile_min_hit(safe),_menu_bounds(safe).size.x>481.0)
+
+func menu_button_content(kind:String,safe:Rect2)->Dictionary:
+    var content:=MenuView.button_content(self,kind,safe,_endless_record(),_base_total(),_mobile_min_hit(safe),_menu_bounds(safe).size.x>481.0)
+    if not content.is_empty():content.hit=menu_action_rect(kind,safe)
+    return content
+
+func menu_notice()->String:
+    var msg:String=game.progression.get_profile_notice()
+    return "Сохранение несовместимо" if msg.is_empty() and game.progression.profile_blocked() else msg
+
+func menu_notice_rect(safe:Rect2)->Rect2:
+    var hits:Dictionary=main_menu_layout(safe).hits
+    var top:Rect2=hits.get("base",hits.get("endless",hits.play))
+    if hits.has("base"):
+        var h:=maxf(1,minf(62,top.position.y-safe.position.y-16))
+        return Layout.fit_panel(Rect2(20,top.position.y-h-8,440,h),safe)
+    return Layout.fit_panel(Rect2(20,top.position.y-74,440,62),safe)
+
+func _draw_main_menu(safe:Rect2)->void:
+    MenuView.draw(self,safe,not game.progression.profile_blocked(),_endless_record(),_base_total(),_mobile_min_hit(safe),_menu_bounds(safe))
+    if collection.has_notifications(game.progression):
+        var r:Rect2=menu_button_content("collection",safe).visual
+        var scale_:=clampf(r.size.y/56.0,.65,1.0)
+        collection.draw_notification_dot(self,Vector2(r.end.x-19*scale_,r.position.y+16*scale_),7.5*scale_)
+    var msg:=menu_notice()
+    if msg.is_empty():return
+    # Surface exact model diagnostic (not a generic substitute or an
+    # invented save state). Visible above, not on, any real menu action.
+    var panel:=menu_notice_rect(safe)
+    _paint_skin(_result_panel_style,panel)
+    var lines:Array[String]=[]
+    var fs:=17
+    while true:
+        lines.clear()
+        var line:=""
+        for word in msg.split(" ",false):
+            var candidate:=word if line.is_empty() else line+" "+word
+            if not line.is_empty() and HEALTH_FONT.get_string_size(candidate,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>panel.size.x-24:
+                lines.append(line)
+                line=word
+            else:line=candidate
+        if not line.is_empty():lines.append(line)
+        if lines.size()<=2 or fs<=13:break
+        fs-=1
+    var spacing:=float(fs)+4.0
+    var top:=panel.get_center().y-(lines.size()-1)*spacing*.5
+    for i in lines.size():
+        _result_text(lines[i],Vector2(panel.get_center().x,top+i*spacing),fs,panel.size.x-24,Color("#efbaa8") if game.progression.profile_blocked() else CREAM)
+
+
+# Same painted anchor as the visible pick. At <=60 Hz the child's local
+# transform is identity and this is exactly the original rigidbody position.
+func presented_pick_screen_position()->Vector2:
+    return game.pick.transform*game.pick_face.position-Vector2(0,game.visual_camera_y())
+
+const DEPTH_GOLD:=Color("#ffce64")
+const STATS_ATLAS:=preload("res://assets/depth_hud/stats.png")
+
+func depth_layout(safe:Rect2,depth:int,best:int)->Dictionary:
+    var digits:=Layout.group_integer(maxi(depth,best)).length()
+    var width:=minf(172.0+maxi(0,digits-3)*14.0,safe.size.x-(_mobile_min_hit(safe)+40.0))
+    var endless:bool=game.get("active_world")=="endless"
+    var card:=Rect2(safe.position+Vector2(19,20),Vector2(width,146 if endless else 124))
+    return {"card":card,"depth":depth,"best":best,"mode_title":"БЕЗДОННАЯ" if endless else ""}
+
+func _draw_depth(h:Dictionary)->void:
+    var card:Rect2=h.card
+    var age:float=game.active_run_seconds-game.record_crossed_at
+    var flash:=(1.0-smoothstep(1.05,1.65,age)) if game.record_crossed_at>=0 else 0.0
+    _paint_skin(_gear_style,card)
+    var center:=card.get_center()
+    if not String(h.mode_title).is_empty():
+        _result_text(h.mode_title,Vector2(center.x,card.position.y+18),16,card.size.x-28,DEPTH_GOLD)
+        center.y+=11.0
+    var icon_x:=card.position.x+51
+    var number_x:=card.position.x+card.size.x*.5+34
+    var text_width:=card.size.x-96
+    draw_texture_rect_region(STATS_ATLAS,Rect2(icon_x-26,center.y-54,52,52),Rect2(54,21,59,57))
+    draw_texture_rect_region(STATS_ATLAS,Rect2(icon_x-28,center.y+7,56,46),Rect2(53,87,62,50))
+    draw_texture_rect_region(STATS_ATLAS,Rect2(card.position.x+19,center.y-2,card.size.x-38,5),Rect2(47,78,142,5))
+    _result_text("%s м"%Layout.group_integer(h.depth),Vector2(number_x,center.y-28),29,text_width,CREAM.lerp(DEPTH_GOLD,flash))
+    _result_text("%s м"%Layout.group_integer(h.best),Vector2(number_x,center.y+28),29,text_width,CREAM)
+    if flash>0:
+        var msg:="Новый рекорд!"
+        var size:=_fitting_size(HEALTH_FONT,msg,20,card.size.x)
+        var at:=Vector2(card.position.x,card.end.y+24-5*(1-flash))
+        draw_string_outline(HEALTH_FONT,at,msg,HORIZONTAL_ALIGNMENT_CENTER,card.size.x,size,5,Color(0,0,0,flash))
+        draw_string(HEALTH_FONT,at,msg,HORIZONTAL_ALIGNMENT_CENTER,card.size.x,size,Color(DEPTH_GOLD,flash))
+
+# Layout includes the heavy shadow/outline. Preserve the approved centered
+# anchor unless actual HP or the painted pick occupies it. Never cover either,
+# the original controls or record notice; skip only if no top-safe space fits.
+func pressure_notice_rect(safe:Rect2,card:Rect2,controls:Rect2,hp_ink:Rect2,pick_pos:Vector2,percent:int,pulse:float)->Rect2:
+    if percent<=0 or percent>30 or percent%6!=0 or _pressure_amount_widths.is_empty():return Rect2()
+    var base_width:=_pressure_label_width+_pressure_amount_widths[percent/6]+20.0
+    var scale:=minf(clampf(pulse,1.0,1.07),maxf(0.0,(safe.size.x-16.0)/base_width))
+    if scale<.7:return Rect2()
+    var extent:=Vector2(base_width,_pressure_full_height)*scale
+    var top_end:=maxf(card.end.y,controls.end.y)
+    var y:=maxf(top_end+32.0,top_end+4.0+extent.y*.5)
+    if game.record_crossed_at>=0.0 and game.active_run_seconds-game.record_crossed_at<1.65:y+=27.0
+    var rect:=Rect2(Vector2(safe.get_center().x,y)-extent*.5,extent)
+    # The approved 69px tool can rotate; a 104px square covers its full ink
+    # and transient workbench glow. HP bounds already include the heart.
+    var pick_bounds:=Rect2(pick_pos-Vector2(52,52),Vector2(104,104))
+    var avoid:=hp_ink.merge(pick_bounds).grow(6)
+    if rect.intersects(avoid):rect.position.y=avoid.end.y+8.0
+    if rect.end.y>safe.position.y+safe.size.y*.36 or not safe.encloses(rect):return Rect2()
+    return rect
+
+func _draw_pressure_notice(safe:Rect2,card:Rect2,controls:Rect2,hp_ink:Rect2,pick_pos:Vector2)->void:
+    if not game.has_method("pressure_notice_percent"):return
+    var amount:int=game.pressure_notice_percent()
+    if amount==0:return
+    var opacity:float=game.pressure_notice_alpha()
+    var rect:=pressure_notice_rect(safe,card,controls,hp_ink,pick_pos,amount,game.pressure_notice_scale())
+    if not rect.has_area() or opacity<=0.0:return
+    var idx:=amount/6
+    var total_width:=_pressure_label_width+_pressure_amount_widths[idx]
+    var scale:=rect.size.x/(total_width+20.0)
+    draw_set_transform(rect.get_center(),0.0,Vector2.ONE*scale)
+    var label_at:=Vector2(-total_width*.5,_pressure_label_baseline)
+    var amount_at:=Vector2(-total_width*.5+_pressure_label_width,_pressure_amount_baseline)
+    var shadow:=Color(.02,.015,.01,.77*opacity)
+    var ink:=Color(PRESSURE_INK,opacity)
+    draw_string_outline(HEALTH_FONT,label_at+Vector2(0,2),PRESSURE_LABEL,HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_LABEL_FS,9,shadow)
+    draw_string_outline(HEALTH_FONT,label_at,PRESSURE_LABEL,HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_LABEL_FS,7,ink)
+    draw_string(HEALTH_FONT,label_at,PRESSURE_LABEL,HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_LABEL_FS,Color(PRESSURE_CREAM,opacity))
+    draw_string_outline(HEALTH_FONT,amount_at+Vector2(0,2),PRESSURE_AMOUNTS[idx],HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_AMOUNT_FS,10,shadow)
+    draw_string_outline(HEALTH_FONT,amount_at,PRESSURE_AMOUNTS[idx],HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_AMOUNT_FS,8,ink)
+    draw_string(HEALTH_FONT,amount_at,PRESSURE_AMOUNTS[idx],HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_AMOUNT_FS,Color(PRESSURE_CORAL,opacity))
+    draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+
+func trial_notice_rect(safe:Rect2,card:Rect2,controls:Rect2,hp:Rect2,pos:Vector2)->Rect2:
+    var top:=maxf(card.end.y,controls.end.y)+10.0
+    if game.record_crossed_at>=0 and game.active_run_seconds-game.record_crossed_at<1.65:top+=28
+    var pressure:=pressure_notice_rect(safe,card,controls,hp,pos,game.pressure_notice_percent(),1.07)
+    if pressure.has_area():top=maxf(top,pressure.end.y+8)
+    var width:=minf(356.0,safe.size.x-20.0)
+    var r:=Rect2(safe.get_center().x-width*.5,top,width,80)
+    var avoid:=hp.merge(Rect2(pos-Vector2(52,52),Vector2(104,104))).grow(6)
+    if r.intersects(avoid):r.position.y=avoid.end.y+6
+    if not safe.encloses(r) or width<220:return Rect2()
+    return r
+
+func _draw_trial_notice(safe:Rect2,card:Rect2,controls:Rect2,hp:Rect2,pos:Vector2)->void:
+    if not game.has_method("trial_notice"):return
+    var id:String=game.trial_notice()
+    if id.is_empty():return
+    var r:=trial_notice_rect(safe,card,controls,hp,pos)
+    if not r.has_area():return
+    var goal:Dictionary=collection.Challenges.GOALS[id]
+    _paint_skin(_result_panel_style,r)
+    collection._icon(self,goal.icon,r.position+Vector2(42,40),54)
+    var center:=r.get_center()+Vector2(31,0)
+    var width:=r.size.x-92
+    _result_text("Испытание выполнено!",center-Vector2(0,13),20,width,DEPTH_GOLD)
+    _result_text("%s · %d/%d"%[goal.title,goal.goal,goal.goal],center+Vector2(0,13),19,width)
+
+func _draw() -> void:
+    if base_view.opened:
+        texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+        base_view.draw(self,_safe())
+        return
+    if collection.opened or game.get("menu_open")==true:
+        if texture_filter!=CanvasItem.TEXTURE_FILTER_LINEAR:texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+        if collection.opened:
+            menu_transform=collection.fit(_safe())
+            draw_set_transform_matrix(menu_transform)
+            collection.draw(self)
+            menu_transform=Transform2D.IDENTITY
+            draw_set_transform_matrix(menu_transform)
+        else:_draw_main_menu(_safe())
+        return
+    if texture_filter!=CanvasItem.TEXTURE_FILTER_NEAREST:texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+    if not is_instance_valid(game.pick):
+        return
+    var cy: float = game.visual_camera_y()
+    var safe:=_safe()
+    for f:Dictionary in game.chips:
+        var p:Vector2=f.p-Vector2(0,cy)
+        var s:float=f.size
+        # Render the actual texture crop, nearest sampled, with only a short
+        # natural end-of-life fade. No popup, outline, ring or colour overlay.
+        if not Rect2(-8,-8,496,1056).has_point(p):continue
+        draw_texture_rect_region(f.tex,Rect2(p.round(),Vector2(s,s)),game.scaled_terrain_region(f.src,f.tex.get_size()),Color(1,1,1,clampf(f.t/0.11,0,1)))
+    var pos:=presented_pick_screen_position()
+    var health := str(game.durability)+"/"+str(game.max_durability)
+    var hs:=_fitting_size(HEALTH_FONT,health,26,maxf(1,safe.size.x-135))
+    var w:=HEALTH_FONT.get_string_size(health,HORIZONTAL_ALIGNMENT_LEFT,-1,hs).x
+    var start:=health_display_origin(pos,w,hs,safe)
+    if game.mode==game.FALLING:
+        var hud:=depth_layout(safe,game.depth_m(),game.run_best_m)
+        var ink:=_health_ink_bounds(start,w,hs)
+        var controls:=pause_visual_rect(safe)
+        if game.speed_limit>0:controls=controls.merge(speed_visual_rect(safe))
+        if ink.intersects(hud.card.grow(6)) or ink.intersects(controls):
+            start.y=maxf(hud.card.end.y,controls.end.y)+36+start.y-ink.position.y
+        _draw_depth(hud)
+        _draw_pressure_notice(safe,hud.card,controls,_health_ink_bounds(start,w,hs),pos)
+        _draw_trial_notice(safe,hud.card,controls,_health_ink_bounds(start,w,hs),pos)
+    var heal:float=game.anvil_feedback_strength() if game.has_method("anvil_feedback_strength") else 0.0
+    if heal>0:
+        var glow:=_health_ink_bounds(start,w,hs).grow(2).intersection(safe)
+        if glow.has_area():draw_rect(glow,Color(.42,.82,.30,.10*heal))
+    if game.heart_tex:
+        draw_texture_rect_region(game.heart_tex,Rect2(start+Vector2(0,-23),Vector2(25,25)),Rect2(2,1,28,29))
+    draw_string_outline(HEALTH_FONT,start+Vector2(30,0),health,HORIZONTAL_ALIGNMENT_LEFT,-1,hs,6,Color("#120f10"))
+    draw_string(HEALTH_FONT,start+Vector2(30,0),health,HORIZONTAL_ALIGNMENT_LEFT,-1,hs,CREAM.lerp(Color("#b9ec91"),heal*.75))
+    if is_instance_valid(game.mobile) and game.mobile.resume_required:
+        _prompt("Коснись, чтобы продолжить",safe)
+    elif game.mode==game.READY:
+        if not ready_start_error().is_empty():_draw_ready_start_error(safe)
+        elif game.progression.profile_blocked():_prompt("Сохранение несовместимо",safe)
+        elif game.get("tutorial_visible")==true:_draw_tutorial(safe)
+        else:_ready_hint(safe)
+        if workshop_rect(safe).has_area():_workshop_button(safe)
+        _settings_button(settings_rect(safe))
+        _ready_menu_button(safe)
+        var note:String=game.progression.get_profile_notice()
+        if not note.is_empty() and not game.progression.profile_blocked():
+            var banner:=profile_notice_rect(safe)
+            draw_rect(banner,Color(0.055,0.10,0.12,0.95))
+            _card_text(banner,31,note,16,Color("#f1bf9c"),51)
+    elif game.mode==game.FALLING:
+        _pause_entry(safe)
+        if game.speed_limit>0 and not game.manual_paused:_speed_entry(safe)
+        if game.manual_paused and not game.settings_open():
+            if game.get("end_confirm_open")==true:_draw_finish_confirmation(safe)
+            else:_draw_manual_pause(safe)
+    elif game.mode==game.ENDED:
+        _draw_end(safe)
+
+# The height is a function of total positive keys, not the current page.
+# The final short page therefore keeps exactly the same panel and targets.
+func result_save_notice_lines()->Array[String]:
+    if not game.progression.pending_save():return []
+    var p=game.progression
+    var reason:=String(p.get_profile_notice() if p.profile_blocked() else p.last_error)
+    if reason.is_empty():reason="Не удалось сохранить результат; повторите попытку"
+    var lines:Array[String]=[reason]
+    if p.profile_blocked():
+        # Keep the protected profile and held tally. A version/conflict fence
+        # is deliberately sticky; a pretend Retry would never resolve it.
+        if reason.contains("более новый профиль"):
+            lines.append("Откройте подходящую версию игры.")
+        elif not reason.contains("Перезапустите игру"):
+            lines.append("Проверьте файл сохранения перед перезапуском.")
+        lines.append("Текущая добыча может быть потеряна.")
+    return lines
+
+func results_layout(safe:Rect2)->Dictionary:
+    var count:=_loot_items().size()
+    var pending:bool=game.progression.pending_save()
+    var overflow:bool=not pending and not game.progression.latest_run.get("overflow",{}).is_empty()
+    var pager:=count>LOOT_PAGE_SIZE
+    var rows:=maxi(1,ceili(float(mini(count,LOOT_PAGE_SIZE))/4.0))
+    var run:Dictionary=game.progression.latest_run
+    var best:bool=not pending and run.get("new_record",false)
+    var rule_y:=144 if pending else (204 if best and run.get("previous_best_depth",0)>0 else (184 if best else 173))
+    var badge_h:=86 if not pending and (game.progression.new_badges>0 or not game.progression.new_artifacts.is_empty()) else 0
+    var header:=rule_y+badge_h+49+(26 if pending or overflow else 0)
+    var row_h:=90 if rows==1 else 70
+    var grid_h:=rows*row_h+(rows-1)*7
+    var pager_y:=header+grid_h+6
+    var guide:Dictionary=game.progression.result_guidance() if not pending else {}
+    var base_goal:Dictionary=guide.get("base",{})
+    var goal_lines:=result_goal_lines()
+    var has_goal:=not pending and (not goal_lines.is_empty() or not base_goal.is_empty())
+    var goal_y:=header+grid_h+8+(74 if pager else 0)
+    var progress:Dictionary=game.progression.goal_progress() if has_goal and base_goal.is_empty() and String(run.get("world",""))!="endless" else {}
+    var goal_h:=80 if has_goal else 0
+    if not progress.is_empty():goal_h=result_goal_height(progress.rows)
+    if not base_goal.is_empty():goal_h=56+42*ceili(float(base_goal.rows.size())/2.0)
+    var notice_y:=goal_y+goal_h+10
+    var notice_lines:Array[String]=[]
+    for line in result_save_notice_lines():notice_lines.append_array(_wrap_save_notice(line,380,17))
+    var notice_h:=0 if notice_lines.is_empty() else 24+notice_lines.size()*22
+    var footer_y:=notice_y+notice_h
+    var retryable:bool=pending and not game.progression.profile_blocked()
+    var height:=footer_y+((72 if retryable else 0) if pending else 150)+18
+    var panel:=Layout.fit_panel(Rect2(28,(1040.0-height)*.5,424,height),safe)
+    var scale_v:=panel.size/Vector2(424,height)
+    var save_notice:=_result_rect({"panel":panel,"scale":scale_v},Rect2(18,notice_y,388,notice_h)) if notice_h>0 else Rect2()
+    return {"count":count,"panel":panel,"rule_y":rule_y,"badge_h":badge_h,"progress":progress,"rows":rows,"row_h":row_h,"gap":7,"header":header,"grid_h":grid_h,"grid_y":panel.position.y+header*scale_v.y,"pager_y":pager_y,"goal_y":goal_y,"goal_h":goal_h,"has_goal":has_goal,"footer_hit_y":panel.position.y+footer_y*scale_v.y,"footer_y":footer_y,"height":height,"scale":scale_v,"pager":pager,"pending":pending,"overflow":overflow,"guidance":guide,"base_goal":base_goal,"save_notice":save_notice,"save_notice_lines":notice_lines,"retryable":retryable}
+
+func end_panel(safe:Rect2)->Rect2:return results_layout(safe).panel
+
+func _result_rect(layout:Dictionary,local:Rect2)->Rect2:
+    return Rect2(layout.panel.position+local.position*layout.scale,local.size*layout.scale)
+
+func result_slot_rect(i:int,safe:Rect2)->Rect2:
+    var r:=results_layout(safe)
+    return _loot_cell(r,i)
+
+func _loot_cell(r:Dictionary,i:int)->Rect2:
+    var used:=clampi(int(r.count)-loot_page*LOOT_PAGE_SIZE-(i/4)*4,1,4)
+    var x:=16+(4-used)*49.5+(i%4)*99
+    return _result_rect(r,Rect2(x,r.header+floori(float(i)/4.0)*77,94,r.row_h))
+
+func result_action_rect(kind:String,safe:Rect2)->Rect2:
+    var r:=results_layout(safe)
+    if kind=="retry" and r.retryable:return _result_rect(r,Rect2(18,r.footer_y,388,72))
+    if r.pending:return Rect2()
+    var primary:String=String(r.guidance.get("primary","restart"))
+    var secondary:Array=r.guidance.get("secondary",["menu"] if String(game.progression.latest_run.get("world",""))=="endless" else ["workshop","menu"])
+    if kind==primary:return _result_rect(r,Rect2(18,r.footer_y,388,72))
+    var index:=secondary.find(kind)
+    if index<0:return Rect2()
+    var width:float=(388.0-8.0*(secondary.size()-1))/secondary.size()
+    return _result_rect(r,Rect2(18+index*(width+8),r.footer_y+78,width,72))
+
+# Stage 5.5 pause/confirmation use distinct view states and the existing
+# native gesture dispatcher. Their hit areas never overlap one another.
+func pause_rect(safe:Rect2)->Rect2:return settings_rect(safe)
+func pause_visual_rect(safe:Rect2)->Rect2:return settings_visual_rect(safe)
+func pause_panel(safe:Rect2)->Rect2:return Layout.fit_panel(Rect2(32,316,416,358),safe)
+func pause_action_rect(kind:String,safe:Rect2)->Rect2:
+    if kind not in ["continue","settings","finish"]:return Rect2()
+    var panel:=pause_panel(safe)
+    var scale_v:=panel.size/Vector2(416,358)
+    var y:float={"continue":91.0,"settings":177.0,"finish":261.0}[kind]
+    return Rect2(panel.position+Vector2(28,y)*scale_v,Vector2(360,72)*scale_v)
+
+func confirm_panel(safe:Rect2)->Rect2:return Layout.fit_panel(Rect2(34,331,412,338),safe)
+func confirm_action_rect(kind:String,safe:Rect2)->Rect2:
+    if kind not in ["cancel","finish"]:return Rect2()
+    var panel:=confirm_panel(safe)
+    var scale_v:=panel.size/Vector2(412,338)
+    return Rect2(panel.position+Vector2(27,178 if kind=="cancel" else 252)*scale_v,Vector2(358,72)*scale_v)
+
+func speed_rect(safe:Rect2)->Rect2:
+    var hit:=pause_rect(safe)
+    hit.position.y=hit.end.y
+    return hit.intersection(safe)
+
+func speed_visual_rect(safe:Rect2)->Rect2:
+    var rect:=pause_visual_rect(safe)
+    rect.position.y+=rect.size.y+10
+    return rect
+
+func _speed_entry(safe:Rect2)->void:
+    var rect:=speed_visual_rect(safe)
+    _paint_skin(_gear_style,rect)
+    var value:String=["×1","×1,5","×2"][game.speed_index]
+    var fs:=17 if game.speed_index==1 else 26
+    var pos:=rect.position+Vector2(0,rect.size.y/2+fs*0.35)
+    draw_string_outline(HEALTH_FONT,pos,value,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,fs,4,Color.BLACK)
+    draw_string(HEALTH_FONT,pos,value,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,fs,CREAM if game.speed_index==0 else DEPTH_GOLD)
+
+func _pause_entry(safe:Rect2)->void:
+    var visual:=pause_visual_rect(safe)
+    var fit:=visual.size.x/58.0
+    _paint_skin(_gear_style,visual)
+    draw_texture_rect(PAUSE_ICON,Rect2(visual.position+Vector2(9,9)*fit,Vector2(40,38)*fit),false)
+
+func _modal_rule(panel:Rect2,y:float,fit:float)->void:
+    var pad:=25.0*fit
+    draw_line(Vector2(panel.position.x+pad,y),Vector2(panel.end.x-pad,y),Color("#544c44"),maxf(1,fit))
+
+# Content rectangles are the actual rectangles handed to the native
+# drawing calls. The approved art is fitted by visible aspect ratio,
+# while the pre-existing settings tile retains its original square size.
+func _modal_button_content(hit:Rect2,caption:String,fs:int,tex:Texture2D,source:Rect2=Rect2())->Dictionary:
+    if not hit.has_area():return {}
+    var visual:=Rect2(hit.position+Vector2(0,4),Vector2(hit.size.x,hit.size.y-8))
+    var icon_size:=Vector2.ZERO
+    var cropped:=source.has_area()
+    if tex:
+        if not cropped:source=Rect2(Vector2.ZERO,tex.get_size())
+        var isize:=minf(34.0,visual.size.y*.53) if cropped else minf(30.0,visual.size.y*.48)
+        icon_size=source.size*(isize/maxf(source.size.x,source.size.y)) if cropped else Vector2(isize,isize)
+    var gap:=0.0 if tex==null else 10.0
+    var font_size:=_fitting_size(HEALTH_FONT,caption,fs,maxf(1,visual.size.x-30-icon_size.x-gap))
+    var width:=HEALTH_FONT.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
+    var left:=visual.get_center().x-(icon_size.x+gap+width)*.5
+    var icon:=Rect2(Vector2(left,visual.get_center().y-icon_size.y*.5),icon_size)
+    var th:=HEALTH_FONT.get_height(font_size)
+    var text_rect:=Rect2(icon.end.x+gap,visual.get_center().y-th*.5,width,th)
+    return {"hit":hit,"visual":visual,"icon":icon,"text_rect":text_rect,"font_size":font_size,"caption":caption,"texture":tex,"source":source,"cropped":cropped,"max_width":visual.size.x-20}
+
+func pause_button_content(kind:String,safe:Rect2)->Dictionary:
+    var hit:=pause_action_rect(kind,safe)
+    if not hit.has_area():return {}
+    var v:=pause_panel(safe).size/Vector2(416,358)
+    var fit:=minf(v.x,v.y)
+    match kind:
+        "continue":return _modal_button_content(hit,"Продолжить",maxi(1,floori(28*fit)),CONTINUE_ICON,CONTINUE_SOURCE)
+        "settings":return _modal_button_content(hit,"Настройки",maxi(1,floori(25*fit)),GEAR_ICON)
+        "finish":return _modal_button_content(hit,"Завершить забег",maxi(1,floori(24*fit)),FINISH_ICON,FINISH_SOURCE)
+    return {}
+
+func confirm_button_content(kind:String,safe:Rect2)->Dictionary:
+    var hit:=confirm_action_rect(kind,safe)
+    if not hit.has_area():return {}
+    var v:=confirm_panel(safe).size/Vector2(412,338)
+    var fit:=minf(v.x,v.y)
+    if kind=="cancel":return _modal_button_content(hit,"Продолжить",maxi(1,floori(25*fit)),CONTINUE_ICON,CONTINUE_SOURCE)
+    return _modal_button_content(hit,"Завершить",maxi(1,floori(24*fit)),FINISH_ICON,FINISH_SOURCE)
+
+func _modal_button(content:Dictionary,style:StyleBoxTexture,tint:Color=CREAM)->void:
+    if content.is_empty():return
+    _paint_skin(style,content.visual)
+    if content.texture:
+        if content.cropped:draw_texture_rect_region(content.texture,content.icon,content.source)
+        else:draw_texture_rect(content.texture,content.icon,false)
+    _result_text(content.caption,content.text_rect.get_center(),content.font_size,content.max_width,tint)
+
+func _draw_manual_pause(safe:Rect2)->void:
+    draw_rect(Layout.LOGICAL,Color8(6,9,12,117))
+    var panel:=pause_panel(safe)
+    _paint_skin(_result_panel_style,panel)
+    var v:=panel.size/Vector2(416,358)
+    var fit:=minf(v.x,v.y)
+    _result_text("Забег восстановлен" if game.restored_pause else "Пауза",panel.position+Vector2(208,42)*v,maxi(1,floori(34*fit)),panel.size.x-30)
+    _modal_rule(panel,panel.position.y+77*v.y,fit)
+    _modal_button(pause_button_content("continue",safe),_result_green_style)
+    _modal_button(pause_button_content("settings",safe),_pause_neutral_style)
+    _modal_button(pause_button_content("finish",safe),_pause_neutral_style,Color("#efbaa8"))
+
+func _draw_finish_confirmation(safe:Rect2)->void:
+    draw_rect(Layout.LOGICAL,Color8(6,9,12,153))
+    var panel:=confirm_panel(safe)
+    var v:=panel.size/Vector2(412,338)
+    var fit:=minf(v.x,v.y)
+    _paint_skin(_result_panel_style,panel)
+    _result_text("Завершить забег?",panel.position+Vector2(206,43)*v,maxi(1,floori(29*fit)),panel.size.x-28)
+    _modal_rule(panel,panel.position.y+74*v.y,fit)
+    _result_text("Забег закончится.",panel.position+Vector2(206,102)*v,maxi(1,floori(19*fit)),panel.size.x-36)
+    _result_text("Добыча будет учтена",panel.position+Vector2(206,134)*v,maxi(1,floori(17*fit)),panel.size.x-36,Color("#c5beb1"))
+    _result_text("в результате забега.",panel.position+Vector2(206,157)*v,maxi(1,floori(17*fit)),panel.size.x-36,Color("#c5beb1"))
+    _modal_button(confirm_button_content("cancel",safe),_result_green_style)
+    _modal_button(confirm_button_content("finish",safe),_pause_neutral_style,Color("#efbaa8"))
+
+func settings_rect(safe:Rect2)->Rect2:
+    var side:=minf(_mobile_min_hit(safe),safe.size.x*.3)
+    return Layout.fit_panel(Rect2(safe.end.x-12-side,safe.position.y+12,side,side),safe)
+
+# Draw exact source UI skin at half source scale, preserving the per-edge
+# texture margins and the existing gameplay canvas filtering.
+func _skin(texture:Texture2D,margin:float)->StyleBoxTexture:
+    var style:=StyleBoxTexture.new()
+    style.texture=texture
+    for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:style.set_texture_margin(side,margin)
+    style.axis_stretch_horizontal=StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+    style.axis_stretch_vertical=StyleBoxTexture.AXIS_STRETCH_MODE_STRETCH
+    return style
+
+func _paint_skin(style:StyleBoxTexture,rect:Rect2)->void:
+    if not style or not rect.has_area():return
+    draw_set_transform_matrix(menu_transform*Transform2D(0,Vector2(.5,.5),0,rect.position))
+    draw_style_box(style,Rect2(Vector2.ZERO,rect.size*2.0))
+    draw_set_transform_matrix(menu_transform)
+
+func ready_menu_rect(safe:Rect2)->Rect2:
+    var side:=minf(_mobile_min_hit(safe),safe.size.x*.3)
+    return Layout.fit_panel(Rect2(safe.position.x+12,safe.position.y+12,side,side),safe)
+
+func _ready_menu_visual_rect(safe:Rect2)->Rect2:
+    var hit:=ready_menu_rect(safe)
+    var fit:=minf(hit.size.x/72.0,hit.size.y/72.0)
+    var size:=Vector2(58,56)*fit
+    return Rect2(hit.get_center()-size*.5,size)
+
+func _ready_menu_button(safe:Rect2)->void:
+    var rect:=_ready_menu_visual_rect(safe)
+    _paint_skin(_gear_style,rect)
+    var size:=Vector2(30,26)*(rect.size.x/58.0)
+    draw_texture_rect(RESULT_ARROW,Rect2(rect.get_center()-size*.5,size),false)
+
+func settings_visual_rect(safe:Rect2)->Rect2:
+    var hit:=settings_rect(safe)
+    var fit:=minf(hit.size.x/72.0,hit.size.y/72.0)
+    var size:=Vector2(58,56)*fit
+    return Rect2(hit.get_center()-size*.5,size)
+
+func _settings_button(rect:Rect2)->void:
+    var fit:=minf(rect.size.x/72.0,rect.size.y/72.0)
+    var visual:=Rect2(rect.get_center()-Vector2(29,28)*fit,Vector2(58,56)*fit)
+    _paint_skin(_gear_style,visual)
+    draw_texture_rect(GEAR_ICON,Rect2(visual.position+Vector2(9,9)*fit,Vector2(40,38)*fit),false)
+
+func profile_notice_rect(safe:Rect2)->Rect2:
+    # Notice is exceptional diagnostic UI, not part of the default design.
+    # Place below the existing actual gear touch target, never on top of it.
+    return Layout.fit_panel(Rect2(24,settings_rect(safe).end.y+8,432,51),safe)
+
+func workshop_rect(safe:Rect2)->Rect2:
+    if game.mode==game.ENDED:
+        return result_action_rect("workshop",safe)
+    if game.mode==game.READY and game.get("tutorial_visible")==true:return Rect2()
+    # Visual remains the approved 180x53. Real target stays >=48dp at 320.
+    # The hint is fitted upward when Android reserves the bottom of the
+    # screen. Move its sibling hit/skin with it, keeping the authored 13px
+    # gap: the text asking the player to tap must never open the workbench.
+    var y:=minf(830.0,_ready_hint_rect(safe).position.y-13.0-72.0)
+    return Layout.fit_panel(Rect2(146,y,188,72),safe)
+
+func workshop_visual_rect(safe:Rect2)->Rect2:
+    var hit:=workshop_rect(safe)
+    var ended:bool=game.mode==game.ENDED
+    var fit:=minf(hit.size.x/(190.0 if ended else 188.0),hit.size.y/72.0)
+    var size:=Vector2(188 if ended else 180,54 if ended else 53)*fit
+    return Rect2(hit.get_center()-size*.5+Vector2(0,0 if ended else 3.5)*fit,size)
+
+func _cream_text(label:String,center:Vector2,size:int,outline:int=0)->void:
+    var width:=HEALTH_FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
+    var baseline:=Vector2(center.x-width*.5,center.y+(HEALTH_FONT.get_ascent(size)-HEALTH_FONT.get_descent(size))*.5)
+    if outline>0:draw_string_outline(HEALTH_FONT,baseline+Vector2(0,1),label,HORIZONTAL_ALIGNMENT_LEFT,-1,size,outline,Color("#171f20"))
+    draw_string(HEALTH_FONT,baseline+Vector2(0,1),label,HORIZONTAL_ALIGNMENT_LEFT,-1,size,Color(0,0,0,.7))
+    if outline>0:draw_string_outline(HEALTH_FONT,baseline,label,HORIZONTAL_ALIGNMENT_LEFT,-1,size,outline,Color("#171f20"))
+    draw_string(HEALTH_FONT,baseline,label,HORIZONTAL_ALIGNMENT_LEFT,-1,size,CREAM)
+
+func _workshop_button(safe:Rect2)->void:
+    var r:=workshop_visual_rect(safe)
+    var fit:=r.size.y/53.0
+    _paint_skin(_workshop_style,r)
+    draw_texture_rect(WORKSHOP_ICON,Rect2(r.position+Vector2(16,11)*fit,Vector2(32,32)*fit),false)
+    var label_center:=r.get_center()+Vector2(13,0)*fit
+    _cream_text("Верстак",label_center,maxi(1,floori(21*fit)))
+
+# Both failure views use the original panel/font; wrap at canonical width
+# before scaling, never truncate a real save diagnostic.
+func _wrap_save_notice(message:String,width:float,fs:int)->Array[String]:
+    var lines:Array[String]=[]
+    var line:=""
+    for word in message.split(" ",false):
+        var next:=word if line.is_empty() else line+" "+word
+        if not line.is_empty() and HEALTH_FONT.get_string_size(next,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>width:
+            lines.append(line)
+            line=word
+        else:line=next
+    if not line.is_empty():lines.append(line)
+    return lines
+
+func ready_start_error()->String:
+    return String(game.run_start_error) if game.mode==game.READY and not game.menu_open else ""
+
+func ready_hint_caption()->String:
+    if ready_start_error().is_empty():return "Коснись экрана"
+    return "Вернись в меню" if game.progression.profile_blocked() else "Коснись, чтобы повторить"
+
+func _ready_error_lines()->Array[String]:
+    return _wrap_save_notice(ready_start_error(),360,18)
+
+func _ready_hint_rect(safe:Rect2)->Rect2:
+    if not ready_start_error().is_empty():
+        var h:=maxf(98.0,46+_ready_error_lines().size()*23)
+        return Layout.fit_panel(Rect2(40,973-h,400,h),safe)
+    return Layout.fit_panel(Rect2(87,915,306,57),safe)
+
+func _draw_ready_start_error(safe:Rect2)->void:
+    var panel:=_ready_hint_rect(safe)
+    var lines:=_ready_error_lines()
+    var h:=maxf(98.0,46+lines.size()*23)
+    var v:=panel.size/Vector2(400,h)
+    var fit:=minf(v.x,v.y)
+    _paint_skin(_result_panel_style,panel)
+    for i in lines.size():
+        _result_text(lines[i],panel.position+Vector2(200,20+i*23)*v,maxi(1,floori(18*fit)),panel.size.x-24,Color("#efbaa8"))
+    _result_text(ready_hint_caption(),panel.position+Vector2(200,h-20)*v,maxi(1,floori(19*fit)),panel.size.x-24)
+
+
+func _ready_hint(safe:Rect2)->void:
+    var region:=_ready_hint_rect(safe)
+    var fit:=minf(region.size.x/306.0,region.size.y/57.0)
+    var center:=region.get_center()+Vector2(0,-3.5)*fit
+    _cream_text(ready_hint_caption(),center,maxi(1,floori(20*fit)),2)
+
+func tutorial_lines()->Array[String]:return ["Коснись экрана","Кирка падает сама.","Добывай блоки и улучшай кирку."]
+
+func tutorial_action_rect(kind:String,safe:Rect2)->Rect2:
+    if kind!="ack":return Rect2()
+    return Layout.fit_panel(Rect2(40,850,400,124),safe)
+
+func _draw_tutorial(safe:Rect2)->void:
+    var panel:=tutorial_action_rect("ack",safe)
+    var v:=panel.size/Vector2(400,124)
+    var fit:=minf(v.x,v.y)
+    _paint_skin(_result_panel_style,panel)
+    var lines:=tutorial_lines()
+    _result_text(lines[0],panel.position+Vector2(200,33)*v,maxi(1,floori(27*fit)),panel.size.x-24)
+    _result_text(lines[1],panel.position+Vector2(200,71)*v,maxi(1,floori(18*fit)),panel.size.x-24)
+    _result_text(lines[2],panel.position+Vector2(200,98)*v,maxi(1,floori(16*fit)),panel.size.x-24,Color("#c5beb1"))
+
+func _in_panel(panel:Rect2,local:Rect2)->Rect2:
+    var scale_v:=panel.size/Vector2(432,560)
+    return Rect2(panel.position+local.position*scale_v,local.size*scale_v)
+
+func _button(rect:Rect2,label:String,wanted:int)->void:
+    draw_rect(rect,Color(0.055,0.10,0.12,0.94))
+    draw_rect(rect,Color("#69c3ae"),false,2.0)
+    var size:=_fitting_size(font,label,maxi(1,floori(wanted*minf(1,rect.size.y/46))),maxf(1,rect.size.x-12))
+    glyph(rect.get_center()+Vector2(0,size*0.35),label,size,Color("#ddf5df"),0,true)
+
+func _summary()->Dictionary:
+    return game.result_summary() if game.has_method("result_summary") else {}
+
+func result_record_lines(summary:Dictionary={})->Array[String]:
+    var data:=_summary() if summary.is_empty() else summary
+    var lines:Array[String]=[]
+    if not bool(data.get("saved",false)):return lines
+    var previous:=int(data.get("previous_best_depth",0))
+    var depth:=int(data.get("depth",0))
+    if bool(data.get("new_record",false)) and depth>previous:
+        lines.append("Новый рекорд!")
+        lines.append("Предыдущий: %s м"%Layout.group_integer(previous))
+    else:lines.append("Рекорд: %s м"%Layout.group_integer(maxi(previous,depth)))
+    return lines
+
+func result_goal_lines(summary:Dictionary={})->Array[String]:
+    var data:=_summary() if summary.is_empty() else summary
+    var lines:Array[String]=[]
+    if not bool(data.get("saved",false)):return lines
+    if data.get("world","")=="endless":
+        if game.progression.latest_run.get("world","")=="endless" and (summary.is_empty() or data.get("id",-1)==game.progression.latest_run.get("id",-2)):
+            var target:Dictionary=game.progression.result_guidance().get("base",{})
+            if not target.is_empty():lines=["База: "+String(target.title),"Ранг %d → %d"%[int(target.rank),int(target.rank)+1]]
+        return lines
+    var goal:Dictionary=data.get("next_goal",{})
+    var text:=String(goal.get("text",""))
+    var detail:=String(goal.get("detail",""))
+    if not text.is_empty():lines.append(text)
+    if not detail.is_empty():lines.append(detail)
+    return lines
+
+func _loot()->Dictionary:
+    if game.progression.pending_save():return game.progression.get_run_loot()
+    var data:=_summary()
+    if bool(data.get("saved",false)):return data.get("earned",{})
+    # The canonical R2 standalone view fixtures expose the actual ledger.
+    return game.progression.latest_loot
+
+func _loot_items()->Array[String]:
+    var result:Array[String]=[]
+    var all:Dictionary=_loot()
+    for id in _result_glyphs:
+        if int(all.get(id,0))>0:result.append(id)
+    return result
+
+func loot_page_count()->int:
+    return maxi(1,ceili(float(_loot_items().size())/LOOT_PAGE_SIZE))
+
+func loot_page_button(direction:int,safe:Rect2)->Rect2:
+    var r:=results_layout(safe)
+    if not r.pager:return Rect2()
+    # Width 80 remains at least 48dp in the 320dp safe-inset fixture.
+    return _result_rect(r,Rect2(100 if direction<0 else 244,r.pager_y,80,72))
+
+func change_loot_page(direction:int)->void:
+    if game.mode==game.ENDED:
+        loot_page=clampi(loot_page+direction,0,loot_page_count()-1)
+        queue_redraw()
+
+func _result_text(text:String,center:Vector2,size:int,max_width:float,tint:Color=CREAM)->void:
+    var fs:=_fitting_size(HEALTH_FONT,text,size,max_width)
+    var width:=HEALTH_FONT.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x
+    var at:=Vector2(center.x-width*.5,center.y+(HEALTH_FONT.get_ascent(fs)-HEALTH_FONT.get_descent(fs))*.5)
+    draw_string(HEALTH_FONT,at+Vector2(0,1),text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,Color(0,0,0,.7))
+    draw_string(HEALTH_FONT,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,tint)
+
+# Measure the real native font before arranging the approved icon/text group.
+# The group's center is independent of text length and viewport scale; no
+# glyph touches the icon or the beveled right rim.
+func result_footer_content(kind:String,safe:Rect2)->Dictionary:
+    var hit:=result_action_rect(kind,safe)
+    if not hit.has_area():return {}
+    var r:=results_layout(safe)
+    var endless_menu:=kind=="menu" and String(game.progression.latest_run.get("world",""))=="endless"
+    var primary:bool=kind==r.guidance.get("primary","restart") or kind=="retry"
+    var broad:bool=hit.size.x>=r.panel.size.x*.85
+    var small:bool=not broad and hit.size.x<r.panel.size.x*.35
+    var fit:=minf(hit.size.x/(388.0 if broad else (124.0 if small else 190.0)),hit.size.y/72.0)
+    var visual_size:=Vector2(386 if broad else (122 if small else 188),64 if broad else 58)*fit
+    var visual:=Rect2(hit.get_center()-visual_size*.5,visual_size)
+    var caption:="В меню" if endless_menu else String({"restart":"Ещё раз","workshop":"Верстак","menu":"Меню","retry":"Повторить сохранение","base":"На базу","claim":"Награда"}.get(kind,""))
+    if kind=="workshop" and primary:caption="Создать кирку" if r.guidance.workshop.branch=="craft" else "Улучшить кирку"
+    if kind=="claim":caption="К награде · "+String(r.guidance.trial.title)
+    var icon_size:=Vector2.ZERO
+    if not small and kind=="restart":icon_size=Vector2(46,35)*fit
+    elif not small and kind in ["workshop","base"]:icon_size=Vector2(30,30)*fit
+    elif kind=="claim":icon_size=Vector2.ONE*38*fit
+    var gap:=maxf(6.0,8.0*fit) if icon_size.x>0 else 0.0
+    var pad:=maxf(8.0,8.0*fit)
+    var max_width:=maxf(1.0,visual.size.x-2.0*pad-icon_size.x-gap)
+    var base_fs:=29 if primary and kind in ["restart","workshop","base"] else (20 if kind=="retry" or small else 22)
+    var fs:=_fitting_size(HEALTH_FONT,caption,maxi(1,floori(base_fs*fit)),max_width)
+    var width:=HEALTH_FONT.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x
+    while fs>1 and width>max_width:
+        fs-=1
+        width=HEALTH_FONT.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x
+    var left:=visual.get_center().x-(icon_size.x+gap+width)*.5
+    var icon_rect:=Rect2(Vector2(left,visual.get_center().y-icon_size.y*.5),icon_size)
+    var text_height:=HEALTH_FONT.get_height(fs)
+    var text_rect:=Rect2(Vector2(icon_rect.end.x+gap,visual.get_center().y-text_height*.5),Vector2(width,text_height))
+    return {"visual":visual,"fit":fit,"icon":icon_rect,"text_rect":text_rect,"caption":caption,"font_size":fs,"max_width":max_width,"primary":primary}
+
+func _result_footer_button(kind:String,safe:Rect2)->void:
+    var content:=result_footer_content(kind,safe)
+    if content.is_empty():return
+    var visual:Rect2=content.visual
+    _paint_skin(_result_green_style if content.primary else _workshop_style,visual)
+    if (content.icon as Rect2).has_area():
+        var icon:Texture2D=WORKSHOP_ICON if kind in ["workshop","base"] else RESULT_MINE
+        if kind=="claim":icon=_result_glyphs.get(game.progression.result_guidance().trial.reward)
+        if icon:draw_texture_rect(icon,content.icon,false)
+    var text_rect:Rect2=content.text_rect
+    _result_text(content.caption,text_rect.get_center(),content.font_size,content.max_width)
+
+func _result_pager(direction:int,safe:Rect2)->void:
+    var hit:=loot_page_button(direction,safe)
+    var fit:=minf(hit.size.x/80.0,hit.size.y/72.0)
+    var active:=loot_page>0 if direction<0 else loot_page<loot_page_count()-1
+    var visual:=Rect2(hit.get_center()-Vector2(35,32)*fit,Vector2(70,64)*fit)
+    _paint_skin(_gear_style,visual)
+    var icon:=Rect2(hit.get_center()-Vector2(13,19)*fit,Vector2(26,38)*fit)
+    # The original left chevron is mirrored for Next by the native canvas;
+    # neither decoration is a separate hit target.
+    draw_set_transform(icon.get_center(),0,Vector2(1 if direction<0 else -1,1))
+    draw_texture_rect(RESULT_ARROW,Rect2(-icon.size*.5,icon.size),false,Color.WHITE if active else Color(.45,.45,.45))
+    draw_set_transform(Vector2.ZERO)
+
+func result_title()->String:
+    var summary:=_summary()
+    if summary.get("world","")=="endless":return MenuView.ENDLESS_TITLE
+    return "Забег завершён" if String(summary.get("finish_reason","natural"))=="manual" else "Кирка сломалась"
+
+func result_depth_m()->int:
+    # Preserve the actual authoritative depth for R2 replay/legacy views.
+    return int(_summary().get("depth",game.depth_m()))
+
+const RESULT_GOLD:=Color("#ffce59")
+const RESULT_LIME:=Color("#c1ef47")
+
+func _record_sparks(r:Dictionary,number:String,fs:int)->void:
+    var t:float=game.end_time
+    if t<0 or t>=1:return
+    var edge:float=HEALTH_FONT.get_string_size(number,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x/(2*r.scale.x)+12
+    if edge>181:return
+    # Analytic paths keep the effect independent of frame rate and gameplay RNG.
+    for side in [-1,1]:
+        for i in 9:
+            var age:float=t-((i*5+side+1)%7)*.019
+            if age<0:continue
+            var x:=edge+(184-edge)*minf(1,age*(.85+.22*(i%4)))
+            var y:float=102+age*(-142+21*i+side*7)+135*age*age
+            if y>127:continue
+            var size:=4+(i*3)%5
+            var tint:=RESULT_GOLD if i%2 else Color("#ffef9f")
+            tint.a=1.0-smoothstep(.55,1.0,t)
+            draw_rect(_result_rect(r,Rect2(212+side*x-size*.5,y,size,size)),tint)
+
+func _result_badge(r:Dictionary,fit:float)->void:
+    var badges:Array=game.progression.result_badges
+    var finds:Array=game.progression.new_artifacts
+    var idx:=floori(game.end_time/2.5)%(badges.size()+finds.size())
+    var label:String
+    var title:String
+    var y:float=r.rule_y+r.badge_h*.5
+    if idx<finds.size():
+        var id:String=finds[idx]
+        label="Найден артефакт" if finds.size()==1 else "Артефакты  %d / %d"%[idx+1,finds.size()]
+        title=collection.Artifacts.ITEMS[id].name
+        collection.artifact_icon(self,collection.Artifacts.ITEMS.keys().find(id),_result_rect(r,Rect2(40,y-30,60,60)).get_center(),60*fit)
+    else:
+        idx-=finds.size()
+        label="Достижение открыто" if badges.size()==1 else "Достижения  %d / %d"%[idx+1,badges.size()]
+        var badge:Dictionary=badges[idx]
+        title=badge.title
+        collection._icon(self,badge.id,_result_rect(r,Rect2(40,y-30,60,60)).get_center(),60*fit)
+    if not finds.is_empty() and not badges.is_empty():
+        label+="  ·  %d/%d"%[1+floori(game.end_time/2.5)%(badges.size()+finds.size()),badges.size()+finds.size()]
+    var x:float=r.panel.position.x+253*r.scale.x
+    _result_text(label,Vector2(x,r.panel.position.y+(y-15)*r.scale.y),floori(17*fit),282*r.scale.x,Color("#d4cabc"))
+    _result_text(title,Vector2(x,r.panel.position.y+(y+12)*r.scale.y),floori(25*fit),282*r.scale.x,RESULT_GOLD)
+    _modal_rule(r.panel,r.panel.position.y+(r.rule_y+r.badge_h)*r.scale.y,fit)
+
+func result_goal_ready(rows:Array)->bool:
+    for row in rows:
+        if row.have<row.need:return false
+    return not rows.is_empty()
+
+func result_goal_height(rows:Array)->int:
+    return 49+41*rows.size()+(32 if result_goal_ready(rows) else 0)
+
+func _progress_goal(r:Dictionary,fit:float)->void:
+    var info:Dictionary=r.progress
+    var center:float=r.panel.get_center().x
+    var base:float=r.panel.position.y+r.goal_y*r.scale.y
+    var width:float=r.panel.size.x-40
+    var title:String=info.title
+    if info.kind!="craft" and info.tool!=game.progression.latest_run.get("tool",""):
+        title+=" · "+String(game.progression.Defs.TOOLS[info.tool].name)
+    _result_text(title,Vector2(center,base+23*r.scale.y),floori(23*fit),width)
+    var y:float=r.goal_y+60
+    for row in info.rows:
+        var ratio:float=float(row.have)/row.need
+        draw_texture_rect(_result_glyphs[row.id],_result_rect(r,Rect2(30,y-18,36,36)),false)
+        var bar:=_result_rect(r,Rect2(79,y-12,226,24))
+        metal_progress(bar,ratio)
+        _result_text("%d/%d"%[row.have,row.need],Vector2(r.panel.position.x+353*r.scale.x,r.panel.position.y+y*r.scale.y),floori(20*fit),87*r.scale.x)
+        y+=41
+    var at:=Vector2(center,base+(r.goal_h-19)*r.scale.y)
+    if result_goal_ready(info.rows):
+        _result_text("Можно создать" if info.kind=="craft" else "Можно улучшить",at,floori(20*fit),width,RESULT_LIME)
+
+# Compact per-module objective; all (including five-item) recipes fit in
+# two columns, each row reports the real bank/price and this run's credit.
+func _draw_base_goal(r:Dictionary,fit:float)->void:
+    var goal:Dictionary=r.base_goal
+    var center:float=r.panel.get_center().x
+    var y:float=r.goal_y
+    _modal_rule(r.panel,r.panel.position.y+y*r.scale.y,fit)
+    _result_text("База: %s · %d→%d/10"%[goal.title,goal.rank,goal.rank+1],Vector2(center,r.panel.position.y+(y+24)*r.scale.y),maxi(1,floori(21*fit)),r.panel.size.x-32,RESULT_LIME if goal.ready else CREAM)
+    _result_text("В запасе/нужно · за забег + · ещё не хватает",Vector2(center,r.panel.position.y+(y+43)*r.scale.y),maxi(1,floori(13*fit)),r.panel.size.x-32,Color("#c5beb1"))
+    y+=56
+    for i in goal.rows.size():
+        var row:Dictionary=goal.rows[i]
+        var x:float=20+200*(i%2)
+        var yy:float=y+42*floori(i/2.0)
+        var rect:=_result_rect(r,Rect2(x,yy,190,36))
+        _paint_skin(_result_slot_style,rect)
+        var glyph:Texture2D=_result_glyphs.get(row.id)
+        if glyph:draw_texture_rect(glyph,_result_rect(r,Rect2(x+5,yy+4,28,28)),false)
+        var right:float=r.panel.position.x+(x+110)*r.scale.x
+        _result_text("%d/%d"%[row.have,row.need],Vector2(right,r.panel.position.y+(yy+10)*r.scale.y),maxi(1,floori(16*fit)),145*r.scale.x,RESULT_LIME if row.missing==0 else CREAM)
+        var detail:="+%d · готово"%row.earned if row.missing==0 else "+%d · ещё %d"%[row.earned,row.missing]
+        _result_text(detail,Vector2(right,r.panel.position.y+(yy+26)*r.scale.y),maxi(1,floori(14*fit)),145*r.scale.x,Color("#c5beb1"))
+
+func _cut_rect(r:Rect2,c:float,color:Color)->void:
+    if not r.has_area():return
+    # A tiny progress fill can be narrower than two bevels. Clamping to
+    # half its width produces coincident vertices and invalid triangles.
+    # Draw only that sliver as a rectangle, preserving full-size art.
+    if c<=0.0 or minf(r.size.x,r.size.y)<=2.0*c+.001:
+        draw_rect(r,color)
+        return
+    var a:=r.position
+    var b:=r.end
+    draw_colored_polygon(PackedVector2Array([Vector2(a.x+c,a.y),Vector2(b.x-c,a.y),Vector2(b.x,a.y+c),Vector2(b.x,b.y-c),Vector2(b.x-c,b.y),Vector2(a.x+c,b.y),Vector2(a.x,b.y-c),Vector2(a.x,a.y+c)]),color)
+
+func metal_progress(r:Rect2,ratio:float)->void:
+    var k:=r.size.y/28.0
+    _cut_rect(r,6*k,Color("#100d0b"))
+    _cut_rect(r.grow(-k),6*k,Color("#c6baa9"))
+    _cut_rect(r.grow(-k).grow_individual(0,-2*k,0,0),5*k,Color("#63574d"))
+    _cut_rect(r.grow(-3*k),4*k,Color("#080808"))
+    var bed:=r.grow(-5*k)
+    _cut_rect(bed,3*k,Color("#292a2b"))
+    var fill:=bed
+    fill.size.x*=clampf(ratio,0,1)
+    if fill.size.x>0:
+        _cut_rect(fill,3*k,Color("#608b04"))
+        _cut_rect(Rect2(fill.position,Vector2(fill.size.x,8*k)),3*k,Color("#8cb90c"))
+        if fill.size.x>5*k:draw_rect(Rect2(fill.position+Vector2(2*k,0),Vector2(fill.size.x-4*k,2*k)),Color("#d2eb49"))
+    for j in range(1,10):
+        draw_rect(Rect2(bed.position+Vector2(bed.size.x*j/10.0-k,0),Vector2(2*k,bed.size.y)),Color("#100f0e"))
+
+func _draw_end(safe:Rect2)->void:
+    var r:=results_layout(safe)
+    var panel:Rect2=r.panel
+    var v:Vector2=r.scale
+    var fit:=minf(v.x,v.y)
+    draw_rect(Layout.LOGICAL,Color8(4,6,8,106))
+    _paint_skin(_result_panel_style,panel)
+    var center:=panel.get_center().x
+    var max_width:=panel.size.x-32
+    _result_text(result_title(),Vector2(center,panel.position.y+36*v.y),maxi(1,floori(30*fit)),max_width)
+    var record:=result_record_lines()
+    var number:="%s м"%Layout.group_integer(result_depth_m())
+    var fs:=_fitting_size(HEALTH_FONT,number,floori(64*fit),max_width)
+    _result_text(number,Vector2(center,panel.position.y+100*v.y),fs,max_width)
+    if record.size()==2:
+        _record_sparks(r,number,fs)
+        _result_text(record[0],Vector2(center,panel.position.y+154*v.y),floori(27*fit),max_width,RESULT_GOLD)
+        if r.rule_y>184:_result_text(record[1],Vector2(center,panel.position.y+183*v.y),floori(16*fit),max_width,Color("#d4cabc"))
+    elif record.size()==1:
+        _result_text(record[0],Vector2(center,panel.position.y+150*v.y),floori(19*fit),max_width,Color("#d4cabc"))
+    _modal_rule(panel,panel.position.y+r.rule_y*v.y,fit)
+    if r.badge_h>0:_result_badge(r,fit)
+    _result_text("Добыча",Vector2(center,panel.position.y+(r.rule_y+r.badge_h+25)*v.y),floori(25*fit),max_width)
+    if r.pending or r.overflow:
+        _result_text("Добыча не сохранена" if r.pending else "Часть добычи не зачислена: предел",Vector2(center,panel.position.y+(r.header-16)*v.y),floori(15*fit),max_width,Color("#e8a08f"))
+    var loot:Dictionary=_loot()
+    var items:Array[String]=_loot_items()
+    loot_page=clampi(loot_page,0,loot_page_count()-1)
+    var page_items:Array[String]=items.slice(loot_page*LOOT_PAGE_SIZE,mini(items.size(),(loot_page+1)*LOOT_PAGE_SIZE))
+    for i in page_items.size():
+        var id:String=page_items[i]
+        var slot:=_loot_cell(r,i)
+        _paint_skin(_result_slot_style,slot)
+        var icon_size:=Vector2.ONE*(59 if r.rows==1 else 44)*fit
+        var tex:Texture2D=_result_glyphs.get(id)
+        if tex:draw_texture_rect(tex,Rect2(Vector2(slot.get_center().x,slot.position.y+(34 if r.rows==1 else 26)*v.y)-icon_size*.5,icon_size),false)
+        _result_text(Layout.group_integer(int(loot[id])),Vector2(slot.get_center().x,slot.position.y+(r.row_h-15)*v.y),maxi(1,floori(18*fit)),slot.size.x-12)
+    if items.is_empty():
+        _result_text("Нет добытых блоков",Vector2(center,float(r.grid_y)+35*v.y),maxi(1,floori(18*fit)),max_width,Color("#b7b4af"))
+    if r.pager:
+        _result_pager(-1,safe)
+        _result_pager(1,safe)
+        _result_text("%d / %d"%[loot_page+1,loot_page_count()],Vector2(center,panel.position.y+(r.pager_y+36)*v.y),maxi(1,floori(18*fit)),80*fit)
+    if not r.base_goal.is_empty():
+        _draw_base_goal(r,fit)
+    elif not r.progress.is_empty():
+        _progress_goal(r,fit)
+    elif r.has_goal:
+        var goal:=result_goal_lines()
+        _modal_rule(panel,panel.position.y+r.goal_y*v.y,fit)
+        _result_text("Следующая цель",Vector2(center,panel.position.y+(r.goal_y+16)*v.y),maxi(1,floori(15*fit)),max_width,Color("#c5beb1"))
+        _result_text(goal[0],Vector2(center,panel.position.y+(r.goal_y+43)*v.y),maxi(1,floori(19*fit)),max_width)
+        if goal.size()>1:_result_text(goal[1],Vector2(center,panel.position.y+(r.goal_y+67)*v.y),maxi(1,floori(16*fit)),max_width)
+    if r.pending:
+        var note:Rect2=r.save_notice
+        if note.has_area():
+            _modal_rule(panel,note.position.y+2*v.y,fit)
+            for i in r.save_notice_lines.size():
+                _result_text(String(r.save_notice_lines[i]),Vector2(note.get_center().x,note.position.y+(17+i*22)*v.y),maxi(1,floori(17*fit)),note.size.x-8,Color("#efbaa8"))
+        if r.retryable:_result_footer_button("retry",safe)
+    else:
+        _result_footer_button(String(r.guidance.get("primary","restart")),safe)
+        for kind:String in r.guidance.get("secondary",["menu"] if String(game.progression.latest_run.get("world",""))=="endless" else ["workshop","menu"]):
+            _result_footer_button(kind,safe)

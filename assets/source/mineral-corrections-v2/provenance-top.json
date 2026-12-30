@@ -1,0 +1,38 @@
+{
+  "source": "Original ImageGen texture atlas; no external material assets incorporated. Source recovered top two complete quadrants of generated original.",
+  "source_sha256": "b945c56b5a5604515104af16bdedeebd8544e8b43ee28bb40d8c04597838affa",
+  "files": [
+    {
+      "file": "amethyst_ore.png",
+      "sha256": "c75d8592a05f404f7f64b3bb62abbac28e4a533ab7af960885d25c54b90e16a5",
+      "source": "source-top.png",
+      "source_box": [
+        0,
+        0,
+        627,
+        627
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "BOX 24x24, nearest to 64x64"
+    },
+    {
+      "file": "obsidian.png",
+      "sha256": "870f4d54f2fceb8db705e358e262f852724c42ffd41ac3fd4673db831cd7c2e0",
+      "source": "source-top.png",
+      "source_box": [
+        627,
+        0,
+        1254,
+        627
+      ],
+      "size": [
+        64,
+        64
+      ],
+      "method": "BOX 24x24, nearest to 64x64"
+    }
+  ]
+}

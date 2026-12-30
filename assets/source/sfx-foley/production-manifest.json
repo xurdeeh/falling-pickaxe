@@ -1,0 +1,639 @@
+{
+  "format": "44,100 Hz mono signed PCM16 WAV",
+  "sources": {
+    "default_dig_cracky.1.ogg": {
+      "author": "Benboncan",
+      "origin": "https://freesound.org/people/Benboncan/sounds/71823/",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_dig_cracky.1.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "0f25d27cfd5a5a3ad30420bb6e3057ed77a4a310e78ff56c916a94091431b375"
+    },
+    "default_dig_cracky.2.ogg": {
+      "author": "Benboncan",
+      "origin": "https://freesound.org/people/Benboncan/sounds/71823/",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_dig_cracky.2.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "35565ad3555ebc76e82d64d01f795a9866273ad9abe3d395dff8498933977e8b"
+    },
+    "default_dig_cracky.3.ogg": {
+      "author": "Benboncan",
+      "origin": "https://freesound.org/people/Benboncan/sounds/71823/",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_dig_cracky.3.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "079c4dddf4a86041a8f1371fcca149b009562de2b84005497ed0330ce461a083"
+    },
+    "default_gravel_dug.1.ogg": {
+      "author": "lolamadeus",
+      "origin": "https://freesound.org/people/lolamadeus/sounds/179341/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_gravel_dug.1.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "d50b10a339d57d0572855c23ea2bac417d8ebf4203da3a3052064461e791a0d6"
+    },
+    "default_gravel_dug.2.ogg": {
+      "author": "lolamadeus",
+      "origin": "https://freesound.org/people/lolamadeus/sounds/179341/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_gravel_dug.2.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "871c2efd0ccf8d8a946c32f673fda987d331acb5ae66929d4faec1101738d094"
+    },
+    "default_dig_crumbly.ogg": {
+      "author": "Mito551",
+      "origin": "https://github.com/minetest-game/default/blob/master/sounds/default_dig_crumbly.ogg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_dig_crumbly.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "76297cdeb2fddf7b35507a1041ba52febfd8f2d789c044cb0df7f8399740214b"
+    },
+    "default_dirt_footstep.1.ogg": {
+      "author": "Mito551",
+      "origin": "https://github.com/minetest-game/default/blob/master/sounds/default_dirt_footstep.1.ogg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_dirt_footstep.1.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "93487ddc7cb1649974d84de92d41201c68371986f79c5fc7c982c2edf511f28e"
+    },
+    "default_hard_footstep.1.ogg": {
+      "author": "Erdie",
+      "origin": "https://freesound.org/people/Erdie/sounds/41579/",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_hard_footstep.1.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "sha256": "6603ea5f4382610b95f3947d3b79b945cc7b7fe2875cbbdafe0089ee3ed12a36"
+    },
+    "pickaxe.mp3": {
+      "author": "Sadiquecat",
+      "title": "Garden pickaxe hitting rock",
+      "origin": "https://freesound.org/people/Sadiquecat/sounds/855629/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "preview": "https://cdn.freesound.org/previews/855/855629_5287430-hq.mp3",
+      "sha256": "e0bc14bd06a82b0b1c509108ce05aa9dd49a5904f96cd0232fe6649ab8be649a"
+    },
+    "default_tool_breaks.2.ogg": {
+      "author": "HerbertBoland",
+      "title": "CrackingDryWood.wav",
+      "origin": "https://freesound.org/people/HerbertBoland/sounds/33206/",
+      "repo": "https://github.com/minetest-game/default/blob/master/sounds/default_tool_breaks.2.ogg",
+      "credits": "https://github.com/minetest-game/default#sounds",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "license_note": "Repository derivative credited as CC BY 3.0; the original Freesound page currently displays CC BY 4.0.",
+      "sha256": "28974734c394c6d3fac5abae88d39e8a7278a8e949e604992a0a64d7a4b86ebd"
+    }
+  },
+  "archive_sha256": "3018228fe9b1fb458dd273d03d458f6154018a3c03c7adf0a8acc803ba539a90",
+  "effects": [
+    {
+      "path": "assets/sfx/drop.wav",
+      "sha256": "bcc3065b64fe903d108cf68e455e2f059ba810e0beb8ebf8a38ebc36a02cfcd3",
+      "bytes": 10188,
+      "duration_sec": 0.11501133786848072,
+      "peak_dbfs": -18.0,
+      "rms_dbfs": -35.61,
+      "dc_mean": -1.75e-06,
+      "sources": [
+        "default_dirt_footstep.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "operations": {
+        "type": "truncate to 115ms, band-limit, 12ms fade-in and 31ms fade-out, peak -18dBFS",
+        "approved_stem_operations": [
+          {
+            "filter_input": {
+              "source": "default_dirt_footstep.1.ogg",
+              "trim_seconds": [
+                0.0,
+                0.4
+              ],
+              "highpass_hz": 55,
+              "lowpass_hz": 4200,
+              "fade_out_seconds": 0.025,
+              "peak_dbfs": -9
+            },
+            "highpass_hz": 200,
+            "lowpass_hz": 5300,
+            "cut_duration": 0.14,
+            "fade_out_seconds": 0.021,
+            "peak_dbfs": -11
+          }
+        ]
+      },
+      "approved_stem_references": [
+        "stems/D/dirt_2.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/stone_1.wav",
+      "sha256": "ecbeb295b52990e7bbc85a8bbccf27a9d5711033ac80f52b25b3505f5e959a56",
+      "bytes": 13010,
+      "duration_sec": 0.14700680272108843,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -31.96,
+      "dc_mean": 1.45e-06,
+      "sources": [
+        "default_dig_cracky.1.ogg",
+        "default_gravel_dug.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "operations": {
+        "type": "bit-exact approved stem copied; no resampling, gain or processing",
+        "original_operations": {
+          "main": {
+            "source": "default_dig_cracky.1.ogg",
+            "trim_seconds": [
+              0.0,
+              0.06768707482993197
+            ],
+            "highpass_hz": 190,
+            "lowpass_hz": 8500,
+            "fade_out_seconds": 0.012,
+            "peak_dbfs": -9
+          },
+          "layer": {
+            "source": "default_gravel_dug.1.ogg",
+            "trim_seconds": [
+              0.0,
+              0.1350113378684807
+            ],
+            "highpass_hz": 210,
+            "lowpass_hz": 7300,
+            "fade_out_seconds": 0.02,
+            "peak_dbfs": -9
+          },
+          "delay_seconds": 0.012,
+          "layer_gain_db": -11,
+          "peak_dbfs": -8.5
+        }
+      },
+      "approved_stem_references": [
+        "stems/D/stone_1.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/stone_2.wav",
+      "sha256": "c080b696408e5dd9dcbabf349499fe1e60f53e38a06ce6c498045e01e325a0d8",
+      "bytes": 12744,
+      "duration_sec": 0.14399092970521543,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -29.83,
+      "dc_mean": 2.13e-06,
+      "sources": [
+        "default_dig_cracky.2.ogg",
+        "default_gravel_dug.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "operations": {
+        "type": "bit-exact approved stem copied; no resampling, gain or processing",
+        "original_operations": {
+          "main": {
+            "source": "default_dig_cracky.2.ogg",
+            "trim_seconds": [
+              0.0,
+              0.09501133786848072
+            ],
+            "highpass_hz": 220,
+            "lowpass_hz": 9100,
+            "fade_out_seconds": 0.014,
+            "peak_dbfs": -9
+          },
+          "layer": {
+            "source": "default_gravel_dug.2.ogg",
+            "trim_seconds": [
+              0.0,
+              0.13
+            ],
+            "highpass_hz": 220,
+            "lowpass_hz": 7700,
+            "fade_out_seconds": 0.02,
+            "peak_dbfs": -9
+          },
+          "delay_seconds": 0.014,
+          "layer_gain_db": -10,
+          "peak_dbfs": -8.5
+        }
+      },
+      "approved_stem_references": [
+        "stems/D/stone_2.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/stone_3.wav",
+      "sha256": "f96336efce43f0d6c8c163a7939c71a40c681f84a0a6e2c12ab04b5f4d7279ec",
+      "bytes": 12746,
+      "duration_sec": 0.14401360544217687,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -28.41,
+      "dc_mean": 3.09e-06,
+      "sources": [
+        "default_dig_cracky.3.ogg",
+        "default_gravel_dug.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "operations": {
+        "type": "bit-exact approved stem copied; no resampling, gain or processing",
+        "original_operations": {
+          "main": {
+            "source": "default_dig_cracky.3.ogg",
+            "trim_seconds": [
+              0.0,
+              0.07501133786848073
+            ],
+            "highpass_hz": 210,
+            "lowpass_hz": 8200,
+            "fade_out_seconds": 0.012,
+            "peak_dbfs": -9
+          },
+          "layer": {
+            "source": "default_gravel_dug.1.ogg",
+            "trim_seconds": [
+              0.0,
+              0.1350113378684807
+            ],
+            "highpass_hz": 210,
+            "lowpass_hz": 7300,
+            "fade_out_seconds": 0.02,
+            "peak_dbfs": -9
+          },
+          "delay_seconds": 0.009,
+          "layer_gain_db": -11,
+          "peak_dbfs": -8.5
+        }
+      },
+      "approved_stem_references": [
+        "stems/D/stone_3.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/dirt_1.wav",
+      "sha256": "7f916dc7c7019038a8a650874b94b46eeaa3b912f80b8f1f945750416b354ead",
+      "bytes": 10628,
+      "duration_sec": 0.12,
+      "peak_dbfs": -11.0,
+      "rms_dbfs": -30.09,
+      "dc_mean": -5.239e-05,
+      "sources": [
+        "default_dig_crumbly.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "operations": {
+        "type": "bit-exact approved stem copied; no resampling, gain or processing",
+        "original_operations": {
+          "filter_input": {
+            "source": "default_dig_crumbly.ogg",
+            "trim_seconds": [
+              0.0,
+              0.31709750566893424
+            ],
+            "highpass_hz": 55,
+            "lowpass_hz": 4300,
+            "fade_out_seconds": 0.025,
+            "peak_dbfs": -9
+          },
+          "highpass_hz": 180,
+          "lowpass_hz": 5000,
+          "cut_duration": 0.12,
+          "fade_out_seconds": 0.02,
+          "peak_dbfs": -11
+        }
+      },
+      "approved_stem_references": [
+        "stems/D/dirt_1.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/dirt_2.wav",
+      "sha256": "23a4f69ef6a7603ac8212b6926ff246bd51bc9550ab002ac4dc149180cb5891e",
+      "bytes": 12392,
+      "duration_sec": 0.14,
+      "peak_dbfs": -11.0,
+      "rms_dbfs": -30.21,
+      "dc_mean": 3.771e-05,
+      "sources": [
+        "default_dirt_footstep.1.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "operations": {
+        "type": "bit-exact approved stem copied; no resampling, gain or processing",
+        "original_operations": {
+          "filter_input": {
+            "source": "default_dirt_footstep.1.ogg",
+            "trim_seconds": [
+              0.0,
+              0.4
+            ],
+            "highpass_hz": 55,
+            "lowpass_hz": 4200,
+            "fade_out_seconds": 0.025,
+            "peak_dbfs": -9
+          },
+          "highpass_hz": 200,
+          "lowpass_hz": 5300,
+          "cut_duration": 0.14,
+          "fade_out_seconds": 0.021,
+          "peak_dbfs": -11
+        }
+      },
+      "approved_stem_references": [
+        "stems/D/dirt_2.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/ore.wav",
+      "sha256": "380147bb99ea0e39a5afdce13f986f19c0726ce538de564c2f62b47be8b1e4d8",
+      "bytes": 12568,
+      "duration_sec": 0.14199546485260772,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -29.38,
+      "dc_mean": -4.4e-07,
+      "sources": [
+        "pickaxe.mp3",
+        "default_gravel_dug.2.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "operations": {
+        "type": "bit-exact approved stem copied; no resampling, gain or processing",
+        "original_operations": {
+          "main": {
+            "source": "pickaxe.mp3",
+            "trim_seconds": [
+              8.289002267573697,
+              8.371995464852608
+            ],
+            "highpass_hz": 200,
+            "lowpass_hz": 8200,
+            "fade_out_seconds": 0.03,
+            "peak_dbfs": -9
+          },
+          "layer": {
+            "source": "default_gravel_dug.2.ogg",
+            "trim_seconds": [
+              0.0,
+              0.13
+            ],
+            "highpass_hz": 220,
+            "lowpass_hz": 7700,
+            "fade_out_seconds": 0.02,
+            "peak_dbfs": -9
+          },
+          "delay_seconds": 0.012,
+          "layer_gain_db": -12,
+          "peak_dbfs": -8.5
+        }
+      },
+      "approved_stem_references": [
+        "stems/D/hard.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/hard.wav",
+      "sha256": "06868e9c6f1dee8f0916e70bd598303a7690e3d9b075266679da68a84c97f908",
+      "bytes": 23858,
+      "duration_sec": 0.27,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -28.56,
+      "dc_mean": 4.48e-06,
+      "sources": [
+        "pickaxe.mp3",
+        "default_hard_footstep.1.ogg",
+        "default_gravel_dug.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "operations": {
+        "type": "bit-exact approved stem copied; no resampling, gain or processing",
+        "original_operations": {
+          "main": {
+            "main": {
+              "source": "pickaxe.mp3",
+              "trim_seconds": [
+                62.43299319727891,
+                62.65
+              ],
+              "highpass_hz": 115,
+              "lowpass_hz": 2200,
+              "fade_out_seconds": 0.03,
+              "peak_dbfs": -9
+            },
+            "layer": {
+              "source": "default_hard_footstep.1.ogg",
+              "trim_seconds": [
+                0.0,
+                0.24
+              ],
+              "highpass_hz": 115,
+              "lowpass_hz": 1550,
+              "fade_out_seconds": 0.025,
+              "peak_dbfs": -10
+            },
+            "delay_seconds": 0.008,
+            "layer_gain_db": -4,
+            "peak_dbfs": -8.5
+          },
+          "layer": {
+            "source": "default_gravel_dug.2.ogg",
+            "trim_seconds": [
+              0.0,
+              0.25
+            ],
+            "highpass_hz": 120,
+            "lowpass_hz": 1700,
+            "fade_out_seconds": 0.025,
+            "peak_dbfs": -11
+          },
+          "delay_seconds": 0.02,
+          "layer_gain_db": -9,
+          "peak_dbfs": -8.5
+        }
+      },
+      "approved_stem_references": [
+        "stems/E/hard.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/tnt.wav",
+      "sha256": "4b426aa585b9a3eb98abe986c54c9d8a244e4db5fc6cee3953cede30c2977616",
+      "bytes": 25182,
+      "duration_sec": 0.2850113378684807,
+      "peak_dbfs": -10.5,
+      "rms_dbfs": -29.45,
+      "dc_mean": 4.13e-06,
+      "sources": [
+        "pickaxe.mp3",
+        "default_gravel_dug.1.ogg",
+        "default_gravel_dug.2.ogg"
+      ],
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "operations": {
+        "type": "compact rubble mix, E dense stone at 0ms -1dB; E gravel at 27ms -2.5dB; brief gravel tail 125ms -11.5dB; fade 2/36ms, peak -10.5dBFS",
+        "approved_stem_operations": [
+          {
+            "main": {
+              "source": "pickaxe.mp3",
+              "trim_seconds": [
+                62.43299319727891,
+                62.65
+              ],
+              "highpass_hz": 115,
+              "lowpass_hz": 2200,
+              "fade_out_seconds": 0.03,
+              "peak_dbfs": -9
+            },
+            "layer": {
+              "source": "default_gravel_dug.1.ogg",
+              "trim_seconds": [
+                0.0,
+                0.23
+              ],
+              "highpass_hz": 120,
+              "lowpass_hz": 1650,
+              "fade_out_seconds": 0.025,
+              "peak_dbfs": -11
+            },
+            "delay_seconds": 0.018,
+            "layer_gain_db": -8,
+            "peak_dbfs": -8.5
+          },
+          {
+            "main": {
+              "source": "default_gravel_dug.2.ogg",
+              "trim_seconds": [
+                0.0,
+                0.25
+              ],
+              "highpass_hz": 120,
+              "lowpass_hz": 1700,
+              "fade_out_seconds": 0.025,
+              "peak_dbfs": -11
+            },
+            "layer": {
+              "source": "default_gravel_dug.1.ogg",
+              "trim_seconds": [
+                0.0,
+                0.23
+              ],
+              "highpass_hz": 120,
+              "lowpass_hz": 1650,
+              "fade_out_seconds": 0.025,
+              "peak_dbfs": -11
+            },
+            "delay_seconds": 0.028,
+            "layer_gain_db": -10,
+            "peak_dbfs": -10
+          }
+        ]
+      },
+      "approved_stem_references": [
+        "stems/E/stone_2.wav",
+        "stems/E/gravel.wav"
+      ]
+    },
+    {
+      "path": "assets/sfx/break.wav",
+      "sha256": "3c971b0bf47bc77bcdeacf69d9d357fb07f3f91ceaa7d57111c2ea78ebdc59ee",
+      "bytes": 27386,
+      "duration_sec": 0.31,
+      "peak_dbfs": -8.5,
+      "rms_dbfs": -31.44,
+      "dc_mean": -1.92e-06,
+      "sources": [
+        "default_tool_breaks.2.ogg",
+        "pickaxe.mp3",
+        "default_gravel_dug.2.ogg"
+      ],
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "operations": {
+        "type": "actual dry wood crack + quiet D tool/stone grit",
+        "wood_trim_seconds": [
+          0.00925170068027211,
+          0.3192517006802721
+        ],
+        "wood_highpass_hz": 100,
+        "wood_lowpass_hz": 6500,
+        "layer_delay_seconds": 0.048,
+        "layer_gain_db": -10,
+        "peak_dbfs": -8.5,
+        "approved_stem_operations": [
+          {
+            "main": {
+              "source": "pickaxe.mp3",
+              "trim_seconds": [
+                8.289002267573697,
+                8.371995464852608
+              ],
+              "highpass_hz": 200,
+              "lowpass_hz": 8200,
+              "fade_out_seconds": 0.03,
+              "peak_dbfs": -9
+            },
+            "layer": {
+              "source": "default_gravel_dug.2.ogg",
+              "trim_seconds": [
+                0.0,
+                0.13
+              ],
+              "highpass_hz": 220,
+              "lowpass_hz": 7700,
+              "fade_out_seconds": 0.02,
+              "peak_dbfs": -9
+            },
+            "delay_seconds": 0.012,
+            "layer_gain_db": -12,
+            "peak_dbfs": -8.5
+          }
+        ]
+      },
+      "approved_stem_references": [
+        "stems/D/hard.wav"
+      ]
+    }
+  ],
+  "sum_bytes": 160702,
+  "worst_case_4_voice_linear_peak_bound": 0.8453956159346586,
+  "preview": {
+    "duration_sec": 7.0,
+    "cues": [
+      {
+        "at": 0.15,
+        "event": "drop.wav"
+      },
+      {
+        "at": 0.81,
+        "event": "stone_1.wav"
+      },
+      {
+        "at": 1.47,
+        "event": "stone_2.wav"
+      },
+      {
+        "at": 2.13,
+        "event": "stone_3.wav"
+      },
+      {
+        "at": 2.79,
+        "event": "dirt_1.wav"
+      },
+      {
+        "at": 3.45,
+        "event": "dirt_2.wav"
+      },
+      {
+        "at": 4.11,
+        "event": "ore.wav"
+      },
+      {
+        "at": 4.77,
+        "event": "hard.wav"
+      },
+      {
+        "at": 5.43,
+        "event": "tnt.wav"
+      },
+      {
+        "at": 6.09,
+        "event": "break.wav"
+      }
+    ]
+  }
+}

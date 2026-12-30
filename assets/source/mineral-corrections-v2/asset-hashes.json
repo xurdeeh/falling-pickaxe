@@ -1,0 +1,58 @@
+[
+  {
+    "file": "amethyst_ore.png",
+    "sha256": "c75d8592a05f404f7f64b3bb62abbac28e4a533ab7af960885d25c54b90e16a5",
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "file": "obsidian.png",
+    "sha256": "870f4d54f2fceb8db705e358e262f852724c42ffd41ac3fd4673db831cd7c2e0",
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "file": "dark_stone.png",
+    "sha256": "6ef21dceb6e3009ef501a0e2c619297184b8a38a2f8f0896182073b2c6fd6208",
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "file": "dark_stone_1.png",
+    "sha256": "ba6965379ba7d02f158bae4225b05e63be73841fd316563468098f22619d4264",
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "file": "dark_stone_2.png",
+    "sha256": "f6ed485f69f3067ba7cce3cae6de5045526cd5c8b256f5f7a378db59ad4f8bab",
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "file": "dark_stone_3.png",
+    "sha256": "f2222f8648035778a9b7c8530240af8b636c5c4b85fce060ebe14dca55ca1281",
+    "dimensions": [
+      64,
+      64
+    ]
+  },
+  {
+    "file": "dark_stone_4.png",
+    "sha256": "797bfb69b7e7893cf46a8b4e12aed811435b2c88f164f963f0c321b891c3da98",
+    "dimensions": [
+      64,
+      64
+    ]
+  }
+]

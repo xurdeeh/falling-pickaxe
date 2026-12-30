@@ -1,0 +1,52 @@
+{
+  "title": "Stage 5 new original reference-guided bedrock A",
+  "origin": "OpenAI ImageGen generated new two-tile atlas with visual reference, separate new original pattern; no source texture pixels copied into runtime or package.",
+  "visual_reference_url": "https://blocklab.tools/blocks/bedrock",
+  "visual_reference_image_url": "https://blocklab.tools/block-textures/bedrock.png",
+  "processing": "Generated atlas square half crop; nearest-neighbor sampling of 18x18 actual generated grid, then nearest 64x64.",
+  "files": {
+    "assets/bedrock.png": {
+      "sha256": "f091bf90dc8bb642f3bd55315eaa0ac2383aaa45fc1eec2d1b89a9e1b5554a3d",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/generated-bedrock-atlas.png",
+      "crop": [
+        0,
+        0,
+        887,
+        887
+      ]
+    },
+    "assets/end_portal_frame.png": {
+      "sha256": "e8c1655b4f84a6e3c91c284d800fa7f6e1d1d330d80e9d22311effd96144bdc6",
+      "dimensions": [
+        64,
+        64
+      ],
+      "source": "source/parity.png",
+      "crop": [
+        901,
+        15,
+        1759,
+        872
+      ],
+      "origin": "unchanged approved original ImageGen portal frame"
+    },
+    "source/generated-bedrock-atlas.png": {
+      "sha256": "c07c0b8cf9e1d4805b566af335ac634ccd646f4faa6ac2eca54df968303eff4b",
+      "dimensions": [
+        1774,
+        887
+      ]
+    },
+    "source/parity.png": {
+      "sha256": "c473e0f720995f52d462e937558192ab8800d6b66e2a2ae2405861fca266502a",
+      "dimensions": [
+        1774,
+        887
+      ]
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "design_only": true,
+  "baseline_sha256": "6dd60162cb8f2a639237046851fdbe95071660d757d3f232fff4e94417202165",
+  "notes": "Candidate HD nav art only. Original display rectangles, positions, state, labels, and touch targets unchanged. All three original nav footprints/aspect preserved. Grass exact accepted B inventory source with prior approved green top and textured dirt sides. Craft artwork reference-derived 3D high-detail material projected onto original silhouette.",
+  "files": {
+    "assets/workshop_ui_glyphs/craft.png": {
+      "sha256": "fd4dc8105e6d103d28908185a3d2b1cf4615df454dfd64f682e055d742378324",
+      "size": [
+        232,
+        232
+      ],
+      "previous_sha256": "8b6eba43170dd50b30bae026a3e64c7bde5dfb6a13e7f975a44eef18ad0b2a9f",
+      "original_alpha_footprint_4x": true,
+      "source_sha256": "453414972ec31002c1b1e047a5d4d1b3e71527b48f368871e23967f34b892ce3",
+      "source_quads": [
+        [
+          [
+            627.0,
+            42.0
+          ],
+          [
+            1142.0,
+            357.0
+          ],
+          [
+            626.0,
+            663.0
+          ],
+          [
+            108.0,
+            357.0
+          ]
+        ],
+        [
+          [
+            108.0,
+            357.0
+          ],
+          [
+            626.0,
+            663.0
+          ],
+          [
+            626.0,
+            1217.0
+          ],
+          [
+            108.0,
+            905.0
+          ]
+        ],
+        [
+          [
+            626.0,
+            663.0
+          ],
+          [
+            1142.0,
+            357.0
+          ],
+          [
+            1142.0,
+            905.0
+          ],
+          [
+            626.0,
+            1217.0
+          ]
+        ]
+      ],
+      "target_original_quads": [
+        [
+          [
+            29.0,
+            2.1
+          ],
+          [
+            55.0,
+            15.0
+          ],
+          [
+            29.0,
+            29.0
+          ],
+          [
+            3.0,
+            15.0
+          ]
+        ],
+        [
+          [
+            3.0,
+            15.0
+          ],
+          [
+            29.0,
+            29.0
+          ],
+          [
+            29.0,
+            55.0
+          ],
+          [
+            3.0,
+            42.4
+          ]
+        ],
+        [
+          [
+            29.0,
+            29.0
+          ],
+          [
+            55.0,
+            15.0
+          ],
+          [
+            55.0,
+            42.4
+          ],
+          [
+            29.0,
+            55.0
+          ]
+        ]
+      ],
+      "aspect_retained": true
+    },
+    "assets/workshop_ui_glyphs/worlds.png": {
+      "sha256": "6e8d963a0742bb09d2f3786bb9c4d9e85eb9afe9d6aeba59aa8d63987faf29e0",
+      "size": [
+        212,
+        220
+      ],
+      "previous_sha256": "053472ead456f2d422ea09da819f50b2eba3364d4575c5183041e3d3aa313817",
+      "original_alpha_footprint_4x": true,
+      "source_sha256": "00bbfce558a6c01114fbcd9a529cf32e566359ec12ff52c2865adc4b4d762830",
+      "source_quads": [
+        [
+          [
+            58.0,
+            0.5
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            0.5,
+            29.0
+          ]
+        ],
+        [
+          [
+            0.5,
+            29.0
+          ],
+          [
+            58.0,
+            58.0
+          ],
+          [
+            58.0,
+            115.5
+          ],
+          [
+            0.5,
+            87.0
+          ]
+        ],
+        [
+          [
+            58.0,
+            58.0
+          ],
+          [
+            115.5,
+            29.0
+          ],
+          [
+            115.5,
+            87.0
+          ],
+          [
+            58.0,
+            115.5
+          ]
+        ]
+      ],
+      "target_original_quads": [
+        [
+          [
+            26.5,
+            2.4
+          ],
+          [
+            49.8,
+            14.4
+          ],
+          [
+            26.5,
+            25.1
+          ],
+          [
+            3.3,
+            14.4
+          ]
+        ],
+        [
+          [
+            3.3,
+            14.4
+          ],
+          [
+            26.5,
+            25.1
+          ],
+          [
+            26.5,
+            50.4
+          ],
+          [
+            3.3,
+            39.6
+          ]
+        ],
+        [
+          [
+            26.5,
+            25.1
+          ],
+          [
+            49.8,
+            14.4
+          ],
+          [
+            49.8,
+            39.6
+          ],
+          [
+            26.5,
+            50.4
+          ]
+        ]
+      ],
+      "aspect_retained": true,
+      "top_all_green_dominant": true,
+      "previous_staged_sha256": "04cfd6068904986676ed9cd265ed92f45f4f969b36be7506f91d93f784a8ad1c"
+    },
+    "assets/workshop_ui_glyphs/upgrades.png": {
+      "sha256": "0733442edb20bb9319a1df93042a99f2cc0ae696648ccf1cbd8e4560fce8653d",
+      "size": [
+        212,
+        168
+      ],
+      "previous_sha256": "d923302b9307611bf2d9140a9d8d9155383d3d7f150d0c0ddc5dbe91c98ce89c",
+      "source_sha256": "0733442edb20bb9319a1df93042a99f2cc0ae696648ccf1cbd8e4560fce8653d",
+      "aspect_retained": true,
+      "generated_source_sha256": "1c0431e53a003c93fd712e16998cd7150fcb08fcc617dff6748abe11d09487f2",
+      "method": "Exact generated hornless brushed-steel anvil RGB within manually verified clean object outline, aspect-preserved fit to previous visible alpha bbox 49×38 ×4, no mismatched old alpha clipping."
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Preserve exact asset, source and fixture bytes across platforms. Git still detects text diffs.
+* -text

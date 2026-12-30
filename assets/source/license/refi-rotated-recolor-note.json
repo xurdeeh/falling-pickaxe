@@ -1,0 +1,97 @@
+{
+  "source_manifest": "license-manifest.json",
+  "license": "CC BY-SA 4.0",
+  "changes": "exact 90-degree counterclockwise rotation of independently drawn REFI sprite to align pose; variant 2 exact palette substitution only (alpha byte-identical); nearest scaling; no screenshot pixels",
+  "palette": {
+    "(47, 47, 47)": [
+      18,
+      61,
+      62
+    ],
+    "(171, 227, 217)": [
+      73,
+      224,
+      206
+    ],
+    "(145, 218, 206)": [
+      39,
+      199,
+      181
+    ],
+    "(89, 200, 181)": [
+      29,
+      162,
+      149
+    ],
+    "(104, 87, 42)": [
+      145,
+      96,
+      44
+    ],
+    "(41, 34, 15)": [
+      61,
+      37,
+      20
+    ],
+    "(66, 55, 24)": [
+      103,
+      65,
+      29
+    ],
+    "(59, 49, 22)": [
+      91,
+      56,
+      27
+    ]
+  },
+  "results": [
+    {
+      "src": "refi_diamondpick_alt.png",
+      "file": "refi_final_variant_1.png",
+      "rotation_degrees_ccw": 90,
+      "bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "visible": [
+        0,
+        0,
+        69,
+        69
+      ],
+      "changed_scene_rect": [
+        240,
+        484,
+        309,
+        553
+      ],
+      "modified_palette": false
+    },
+    {
+      "src": "refi_diamondpick_alt.png",
+      "file": "refi_final_variant_2.png",
+      "rotation_degrees_ccw": 90,
+      "bbox": [
+        10,
+        10,
+        118,
+        118
+      ],
+      "visible": [
+        0,
+        0,
+        69,
+        69
+      ],
+      "changed_scene_rect": [
+        240,
+        484,
+        309,
+        553
+      ],
+      "modified_palette": true
+    }
+  ]
+}

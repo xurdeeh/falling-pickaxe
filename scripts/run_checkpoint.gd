@@ -1,0 +1,149 @@
+extends RefCounted
+# Optional sidecar. A terminal receipt always wins. The bank is never loaded
+# from this file. Only a matching durable reservation can reopen its pause.
+const MAX_BYTES:=524288
+const VERSION:=1
+const Layout=preload("res://scripts/run_layout.gd")
+
+static func save(g)->bool:
+    var p=g.progression
+    if p._path.is_empty() or not p.active() or p.pending_save() or p.profile_blocked() or g._health_units()<=0:return false
+    var pending:Dictionary=p._pending_values(p._state,g.active_world,g.active_tool,g.depth_m(),"manual",roundi(g.active_run_seconds*1000))
+    pending.blocks=g.destroyed_count
+    pending.tnt=g.tnt_count
+    pending.burst=g.trial_burst
+    pending.healthy=g.trial_healthy
+    pending.artifacts=p._artifact_changes.duplicate(true)
+    var receipt:Dictionary=p._make_settlement_receipt()
+    receipt.pending=pending
+    # Keep packed damage and destruction entries, including unloaded chunks.
+    var changes:=[]
+    for index in g.journal.chunks:
+        var cells:PackedInt32Array=g.journal.chunks[index]
+        for slot in cells.size():
+            if cells[slot]!=0:changes.append([index,slot,cells[slot]])
+    var body:=g.pick as RigidBody2D
+    var pose:=[body.position.x,body.position.y,body.rotation,body.linear_velocity.x,body.linear_velocity.y,body.angular_velocity,g.deepest_y,g.camera_y,g.previous_speed]
+    var counters:=[g.row_offset,g._health_units(),g.wear_percent_remainder,g.bench_count,g.anvil_count,g.special_removed,g.mining_tick,g.next_strike_tick]
+    var data:=JSON.stringify({"version":VERSION,"receipt":receipt,"seed":g.layout_seed,"pose":pose,"counts":counters,"cells":changes,"rng":str(g.rng.state)},"",true,true)
+    if data.to_utf8_buffer().size()+65>MAX_BYTES or not p._enter_write():return false
+    var ok:=_store(p,data)
+    p._leave_write()
+    return ok
+
+static func _store(p,data:String)->bool:
+    var path:String=p._path+".checkpoint"
+    var temp:=path+".tmp"
+    var f:=FileAccess.open(temp,FileAccess.WRITE)
+    if f==null:return false
+    var text:=data.sha256_text()+"\n"+data
+    f.store_string(text)
+    f.flush()
+    var ok:=f.get_error()==OK
+    f.close()
+    if not ok or p._file_revision(temp,MAX_BYTES)!=text.sha256_text() or not p._verify_revision():return false
+    if not p._rename(temp,path):return false
+    p._durable_revision.checkpoint=text.sha256_text()
+    return true
+
+static func read(p)->Dictionary:
+    if p._path.is_empty() or p.profile_blocked() or p.active() or p._deferred_load or not p.latest_run.is_empty():return {}
+    if p._durable_revision.receipt!=p.REVISION_MISSING:return {}
+    var path:String=p._path+".checkpoint"
+    if not FileAccess.file_exists(path):return {}
+    var f:=FileAccess.open(path,FileAccess.READ)
+    if not f or f.get_length()>MAX_BYTES:return {}
+    var raw:=f.get_as_text()
+    if raw.length()<66 or raw.sha256_text()!=p._durable_revision.checkpoint or raw.left(64)!=raw.substr(65).sha256_text():return {}
+    var json:=JSON.new()
+    if json.parse(raw.substr(65))!=OK:return {}
+    var d:Variant=json.data
+    if not d is Dictionary or d.get("version")!=VERSION or not d.get("seed") is String or not d.get("rng") is String or not d.rng.is_valid_int():return {}
+    var r:Dictionary=p._canonical_receipt(d.get("receipt"))
+    if r.is_empty() or r.before!=p._state or r.pending.finish_reason!="manual":return {}
+    var history:Array=p._state.recent_layouts[r.run.world]
+    if history.is_empty() or d.seed.length()!=64 or Layout.new(d.seed,r.run.world).fingerprint()!=history.back():return {}
+    if not d.get("pose") is Array or d.pose.size()!=9 or not d.get("counts") is Array or d.counts.size()!=8 or not d.get("cells") is Array:return {}
+    for value in d.pose:
+        if typeof(value) not in [TYPE_FLOAT,TYPE_INT] or not is_finite(value) or absf(value)>1e8:return {}
+    for value in d.counts:
+        if not p._int(value,0,100000000):return {}
+    var c:Array=d.counts
+    if c[1]<=0 or c[1]>4000000 or c[2]>=10000000 or c[3]>3 or c[4]>3 or c[5]>r.pending.blocks:return {}
+    var chunks:={}
+    var removed:=0
+    for row in d.cells:
+        if not row is Array or row.size()!=3 or not p._int(row[0],-1,1000000) or not p._int(row[1],0,127) or not p._int(row[2],-1,1000000000):return {}
+        var entry:=int(row[2])
+        if entry==-1:removed+=1
+        elif (entry&255)<1 or (entry&255)>20 or ((entry>>8)&255)<4 or ((entry>>8)&255)>26 or (entry>>16)>13000:return {}
+        var index:=int(row[0])
+        if not chunks.has(index):
+            var packed:=PackedInt32Array()
+            packed.resize(128)
+            chunks[index]=packed
+        if chunks[index][int(row[1])]!=0:return {}
+        chunks[index][int(row[1])]=entry
+    var credit:=0
+    for value in r.tally.values():credit+=int(value)
+    if removed!=r.pending.blocks or credit+int(c[5])!=removed:return {}
+    if int(c[5])<int(r.pending.tnt) or int(c[3])+int(c[4])>int(c[5])-int(r.pending.tnt):return {}
+    d.chunks=chunks
+    d.receipt=r
+    return d
+
+static func restore(g,d:Dictionary)->void:
+    var p=g.progression
+    var r:Dictionary=d.receipt
+    var v:Array=d.pose
+    var c:Array=d.counts
+    p._token_seq+=1
+    p._run=r.run.duplicate(true)
+    p._run.token=p._token_seq
+    p._run.seed=d.seed
+    p._tally=r.tally
+    p._artifact_changes=r.pending.artifacts
+    p._total=0
+    for amount in r.tally.values():p._total+=amount
+    g._run_world_override="endless" if r.run.world=="endless" else ""
+    g.menu_open=false
+    g._build_ready_preview(d.seed)
+    g.run_token=p.active_token()
+    g.run_best_m=int(r.pending.previous_best_depth)
+    g.active_run_seconds=r.pending.duration_ms/1000.0
+    g.row_offset=int(c[0])
+    g.journal.chunks=d.chunks
+    for index in g.loaded_chunks.keys():g._unload_chunk(index)
+    g.pick.position=Vector2(v[0],v[1])
+    g.pick.rotation=v[2]
+    g.pick.freeze=false
+    g.pick.sleeping=false
+    g.pick.linear_velocity=Vector2(v[3],v[4])
+    g.pick.angular_velocity=v[5]
+    g.deepest_y=v[6]
+    g.camera_y=v[7]
+    g.previous_speed=v[8]
+    g.render_camera_abs=g.absolute_camera_y()
+    g.camera.position.y=g.visual_camera_y()
+    g._sync_window()
+    for i in int(c[3]):g._activate_buff(g.WORKBENCH)
+    g._set_health_units(int(c[1]))
+    g.wear_percent_remainder=int(c[2])
+    g.anvil_count=int(c[4])
+    g.special_removed=int(c[5])
+    g.mining_tick=int(c[6])
+    g.next_strike_tick=int(c[7])
+    g.destroyed_count=int(r.pending.blocks)
+    g.tnt_count=int(r.pending.tnt)
+    g.trial_burst=r.pending.burst
+    g.trial_healthy=r.pending.healthy
+    g._start_trial_notices(p.snapshot())
+    g.rng.state=int(d.rng)
+    g._pressure_notice_band=g._endless_pressure_band()
+    g.speed_limit=2 if p._state.tools.diamond.owned else (1 if p._state.tools.iron.owned else 0)
+    g.speed_index=mini(g.speed_limit,g.speed_index)
+    g.mode=g.FALLING
+    g.mobile.refresh_safe_area()
+    g.restored_pause=true
+    g.pause_run()
+    g.front.queue_redraw()

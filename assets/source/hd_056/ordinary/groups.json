@@ -1,0 +1,59 @@
+{
+  "rock": [
+    [
+      "stone_1",
+      "stone_2",
+      "stone_3",
+      "stone_4"
+    ],
+    [
+      "stone_5",
+      "dark_stone",
+      "dark_stone_1",
+      "dark_stone_2"
+    ],
+    [
+      "dark_stone_3",
+      "dark_stone_4",
+      "gravel",
+      "bedrock"
+    ]
+  ],
+  "ore": [
+    [
+      "gold_ore_1",
+      "gold_ore_2",
+      "gold_ore_3",
+      "red_ore"
+    ],
+    [
+      "coal_ore",
+      "coal_ore_1",
+      "iron_ore",
+      "copper_ore"
+    ],
+    [
+      "lapis_ore",
+      "emerald_ore",
+      "diamond_ore_1",
+      "amethyst_ore"
+    ]
+  ],
+  "soil": [
+    [
+      "dirt",
+      "dirt_1",
+      "dirt_2"
+    ],
+    [
+      "grass",
+      "grass_1",
+      "grass_2"
+    ],
+    [
+      "tnt",
+      "dirt",
+      "grass"
+    ]
+  ]
+}

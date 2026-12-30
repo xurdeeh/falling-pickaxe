@@ -1,0 +1,23 @@
+{
+  "asset": "assets/workshop_background.png",
+  "sha256": "6bd8f673e757910250ba4336cd055e6e88f2518c2bc4585fbbf8cc230bd5a0d0",
+  "size_bytes": 577541,
+  "dimensions": [
+    480,
+    1040
+  ],
+  "mode": "RGB",
+  "source": "assets/source/stage5-art/workshop-background-imagegen-source.png",
+  "source_sha256": "a34921f4211cca8db66a83fb9c22fa8353bb2d786bebe1116a828da4d5ef57a4",
+  "source_dimensions": [
+    852,
+    1846
+  ],
+  "method": "Original ImageGen scene generation from previously approved E1 refined generated reference. Text-free scenery, empty bench; no baked UI, no pickaxe, no text. RGB resize using Pillow Lanczos to native viewport, full image with no cropping.",
+  "reference": {
+    "library_file_id": "archived-design-reference",
+    "sha256": "10d8f2d959496b19019495258014e888475cd25e2a29f39110fceff6d651fe26"
+  },
+  "prompt_summary": "Natural dark voxel cave workshop; warm left lantern/furnace, blue mountain opening, empty wooden bench and right anvil in upper third; quiet dark slate lower screen. Explicit no text, UI, inventory, pickaxe or people.",
+  "license_note": "Original generated scenery; no external texture files, no copied official Minecraft art. No REFI license on background."
+}

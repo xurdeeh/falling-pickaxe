@@ -1,0 +1,10 @@
+Pickaxe artwork: REFI Textures by MysticTempest
+https://github.com/MysticTempest/REFI_Textures
+Commit: ab86c832875212f3aff151687a8ccf5d63e67166
+Original source: alternate_textures/texture_alts/diamonds/default_tool_diamondpick_alt.png
+Adapted with 90-degree counterclockwise rotation, palette-only recolor and nearest-neighbor scaling/centering. No changes to original geometry.
+Original and adapted sprite: CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+The adapted artwork is distributed under CC BY-SA 4.0; this attribution does not license unrelated artwork/code.
+Full license follows.
+

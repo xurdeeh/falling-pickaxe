@@ -1,0 +1,37 @@
+{
+  "endless": {
+    "blocks": 10,
+    "real_contacts": 1,
+    "sha256": "8f95528fd6ec056857d23560d6f53ce955981e0aba11834285c2a6f21ab4e2dd",
+    "ticks": 24,
+    "tnt": 4
+  },
+  "fire": {
+    "blocks": 10,
+    "real_contacts": 1,
+    "sha256": "b1c4b7a0756e58bc01a8b85bc703cadd2409eb90a4271ee0072ad65796aabcc3",
+    "ticks": 24,
+    "tnt": 4
+  },
+  "ordinary": {
+    "blocks": 10,
+    "real_contacts": 1,
+    "sha256": "721e3200d630241e2547330ad8a63e64bc04a1eafc48f61bb7afc9e7be29b6d5",
+    "ticks": 24,
+    "tnt": 4
+  },
+  "temple": {
+    "blocks": 10,
+    "real_contacts": 1,
+    "sha256": "7a6647011b779aa0025a1c5f4c44d1fea7a30792d2100bc87cb359faf99f314c",
+    "ticks": 24,
+    "tnt": 4
+  },
+  "void": {
+    "blocks": 10,
+    "real_contacts": 1,
+    "sha256": "7765a79200acc03f5ad10abdc5bf7f9c92b5fc1cda215c3666cc56aee142d2d2",
+    "ticks": 24,
+    "tnt": 4
+  }
+}

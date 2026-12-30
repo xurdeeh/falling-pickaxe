@@ -1,0 +1,27 @@
+{
+  "scope": "Stage 5.5 runtime art only; new sign and door produced from authored pixel grids and the actual HD wood luminance facets; exact original gameplay gold sprite reused via its exact visible workshop crop.",
+  "donor": "assets/tools/pickaxe_gold.png",
+  "donor_sha256": "2eadccfd42feb8f615486892d1858410bd2a4c358198eb896e4580ddbd58eb29",
+  "donor_patch_count": 90,
+  "dimensions": [
+    128,
+    128
+  ],
+  "files": {
+    "wooden-sign.png": "0f2c1d2af199ad835736f4c3262288d14abc948445fecb68cdc128dd6181382c",
+    "acacia-door.png": "c753e3a8fe0bf74354072abb48185d903c76418751a78504295a4c9fc79d1b9a"
+  },
+  "approval": "O-unified",
+  "attribution": {
+    "author": "MysticTempest",
+    "source": "https://github.com/MysticTempest/REFI_Textures",
+    "commit": "ab86c832875212f3aff151687a8ccf5d63e67166",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "generator": "build_icons.py",
+  "runtime": {
+    "assets/menu_button_icons/wooden-sign.png": "0f2c1d2af199ad835736f4c3262288d14abc948445fecb68cdc128dd6181382c",
+    "assets/menu_button_icons/acacia-door.png": "c753e3a8fe0bf74354072abb48185d903c76418751a78504295a4c9fc79d1b9a"
+  }
+}
