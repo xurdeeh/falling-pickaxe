@@ -142,13 +142,29 @@ func _cluster(world:String)->void:
     trace(h,g)
     g._finish(false,"manual")
     var old_schema:Dictionary=g.progression.snapshot()
+    # The historical digest projects the profile back to its exact v12
+    # shape. v17 added independent mastery fields; these are not TNT state.
+    var project_mastery:bool=old_schema.version>=17
+    if project_mastery:
+        ck(old_schema.tools.legendary.mastery_rank==0,"legacy TNT fixture remains base ability threshold")
+        old_schema.erase("mastery_legacy_owned")
+        old_schema.erase("mastery_legacy_maxed")
+        for id in old_schema.tools:old_schema.tools[id].erase("mastery_rank")
     if old_schema.version>=13:
         old_schema.erase("tool_records")
         old_schema.collection.challenges.erase("records");old_schema.erase("unread_achievements")
         var rank:=10 if world!="endless" and "--max-base" in OS.get_cmdline_user_args() else 0
         ck(old_schema.base_levels=={"forge":rank,"storage":rank,"lift":rank,"repair":rank},"unchanged base ranks during historical 0.5.18 trace")
         old_schema.erase("base_levels");old_schema.version=12
-    h.update(var_to_bytes([g.result_summary(),old_schema]))
+    var summary:Dictionary=g.result_summary()
+    if project_mastery:
+        # Keep the new third rank in the actual game result, while projecting
+        # only this one newly approved label back for the frozen v12 trace.
+        var legacy_detail:="Прочность 0/6 · Эффективность 0/6"
+        var next:Dictionary=summary.next_goal
+        ck(next.kind=="upgrade" and next.tool=="legendary" and next.detail==legacy_detail+" · Мастерство 0/6","actual result adds exact mastery rank")
+        next.detail=legacy_detail
+    h.update(var_to_bytes([summary,old_schema]))
     results[world]={"sha256":h.finish().hex_encode(),"ticks":ticks,"tnt":g.tnt_count,"blocks":g.destroyed_count,"real_contacts":g.real_tnt_contacts}
     if not baseline:ck(fx(g).is_empty(),"terminal result clears TNT bursts: "+world)
     # Restart drops prior visual and gameplay state. Ordinary direct removal

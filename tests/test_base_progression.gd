@@ -26,14 +26,14 @@ func armed(p:Variant,rich:=true)->Dictionary:
         for id in D.NAMES:v.resources[id]=0 if id=="tnt" else 100000
     return v
 func older(v:Dictionary)->Dictionary:
-    var d:=v.duplicate(true);d.version=12;d.erase("base_levels");d.erase("tool_records");d.collection.challenges.erase("records");d.erase("unread_achievements");return d
+    var d:=v.duplicate(true);d.version=12;preload("res://tests/stage54b_legacy_fixtures.gd").strip_mastery(d);d.erase("base_levels");d.erase("tool_records");d.collection.challenges.erase("records");d.erase("unread_achievements");return d
 func run()->void:
     var p:Variant=P.new("")
     if not p.has_method("base_upgrade"):
         ck(false,"v13 base API absent in 0.5.19")
         print("Base RED ",checks-failures,"/",checks)
         quit(1);return
-    ck(p.VERSION==16 and p.base_levels()==ZERO and not p.base_unlocked(),"fresh v16 locked")
+    ck(p.VERSION==17 and p.base_levels()==ZERO and not p.base_unlocked(),"fresh v17 locked")
     var z:Dictionary=p.snapshot()
     ck(not p.base_can_upgrade("forge") and not p.base_upgrade("forge") and p.base_exchange_rate()==0 and p.base_exchange_options().is_empty(),"locked mutation and exchange")
     ck(not p.base_exchange("stone","dark_stone",1) and p.snapshot()==z,"locked bank immutable")
@@ -133,7 +133,7 @@ func verify_transactions(v:Dictionary)->void:
     ck(not p.base_upgrade("forge") and not p.base_exchange("stone","dark_stone",1),"pending result blocks base")
     var profile:Variant=P.new(path)
     ck(not profile.profile_blocked() and profile.snapshot().base_levels==reserved.base_levels and profile.snapshot().resources.stone==reserved.resources.stone+1 and not FileAccess.file_exists(path+".settlement"),"receipt restores exact rank + one loot")
-    var future:Dictionary=profile.snapshot();future.version=17
+    var future:Dictionary=profile.snapshot();future.version=18
     put(path,future)
     var blocked:Variant=P.new(path)
     ck(blocked.profile_blocked() and not blocked.base_upgrade("lift") and not blocked.base_exchange("stone","dark_stone",1),"future profile immutable")
@@ -159,7 +159,7 @@ func verify_v12_receipt(v:Dictionary)->void:
         var broken:=FileAccess.open(path,FileAccess.WRITE);broken.store_string("{");broken.close()
         var saved:Variant=P.new(path)
         var s:Dictionary=saved.snapshot()
-        ck(not saved.profile_blocked() and s.version==16 and s.base_levels==ZERO and s.resources.stone==before.resources.stone+1 and s.last_run_id==before.last_run_id+1,"v12 to v16 exact "+world+" pre-reservation fallback")
+        ck(not saved.profile_blocked() and s.version==17 and s.base_levels==ZERO and s.resources.stone==before.resources.stone+1 and s.last_run_id==before.last_run_id+1,"v12 to v17 exact "+world+" pre-reservation fallback")
         ck(s.completed_runs[world]==before.completed_runs[world]+1 and saved.result_summary().world==world and not FileAccess.file_exists(path+".settlement"),"historical receipt settled to intended "+world)
         put(path+".settlement",rec)
         ck(P.new(path).snapshot()==s and not FileAccess.file_exists(path+".settlement"),"old committed receipt not duplicated")

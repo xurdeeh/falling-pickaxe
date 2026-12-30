@@ -34,7 +34,7 @@ func _main()->void:
     var b:=ui.get_control("craft_action") as Button
     var cap:=words(b)
     check(b.disabled and is_instance_valid(ui.get_control("craft_lock")),"Funded successor remains visibly locked at 5/6 + 6/6")
-    check(cap=="Прокачайте деревянную кирку\nПрочность 5/6 · Эффективность 6/6","Lock gives a plain instruction and both ranks")
+    check(cap=="Прокачайте деревянную кирку\nПрочность 5/6 · Мастерство 0/6","Lock gives a plain instruction and missing ranks")
     # All predecessor names remain grammatical, including the long final
     # compound adjective, and both forms fit the original button plate.
     var names:=["деревянная","каменная","медная","железная","золотая","алмазная","незеритовая","огненно-обсидиановая","пустотная"]
@@ -85,11 +85,12 @@ func _main()->void:
         var chip:Control=ui.get_control("upgrade_cost_chip_durability_"+mat)
         check(is_instance_valid(chip) and not chip.get_global_rect().intersects(ui.get_control("upgrade_durability").get_global_rect()),"Cost chip clear of button: "+mat)
     model._state.tools.wood.durability_rank=6
+    model._state.tools.wood.mastery_rank=6
     ui.refresh()
     ui._select_tab("craft")
     ui._select_tool("stone")
     b=ui.get_control("craft_action")
-    check(not b.disabled and words(b)=="Создать" and not is_instance_valid(ui.get_control("craft_lock")),"Exactly 6/6 + 6/6 opens funded recipe")
+    check(not b.disabled and words(b)=="Создать" and not is_instance_valid(ui.get_control("craft_lock")),"Exactly 6/6 + 6/6 + 6/6 opens funded recipe")
     b.pressed.emit()
     check(intents.size()==1 and intents[0][0]=="craft","Eligible action works")
     for k in model.get_resource_defs(): model._state.resources[k]=0
@@ -149,7 +150,7 @@ func _main()->void:
     check(ui.get_node("SafeCanvas").size==Vector2(480,1040) and is_instance_valid(ui.get_control("craft_lock")) and "Нужна огненно-обсидиановая кирка" in words(ui.get_control("craft_action")),"Fallback: named predecessor lock")
     ui._select_tool("wood")
     ui._select_tab("upgrades")
-    check(not is_instance_valid(ui.get_control("upgrade_durability")) and not is_instance_valid(ui.get_control("upgrade_efficiency")) and words(ui.get_control("upgrade_rank_durability"))=="6/6" and words(ui.get_control("upgrade_rank_efficiency"))=="6/6" and words(ui.get_control("max_upgrade_status"))=="Следующая кирка уже создана","Fallback: completed gauges and owned successor status")
+    check(words(ui.get_control("upgrade_durability"))=="Максимум" and words(ui.get_control("upgrade_efficiency"))=="Максимум" and words(ui.get_control("upgrade_mastery"))=="Максимум" and words(ui.get_control("upgrade_rank_durability"))=="6/6" and words(ui.get_control("upgrade_rank_efficiency"))=="6/6" and words(ui.get_control("max_upgrade_status"))=="Следующая кирка уже создана","Fallback: completed gauges and owned successor status")
     model._state.tools.wood.efficiency_rank=3
     ui.refresh()
     check(words(ui.get_control("upgrade_stat_efficiency"))=="Экономия: 3%","Fallback: same localized percentage")

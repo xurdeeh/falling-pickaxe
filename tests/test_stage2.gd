@@ -79,10 +79,10 @@ func run() -> void:
     if scene.has_method("active_decorations"):
         for d in scene.active_decorations():
             check(scene.tiles[Vector2i(d.x,d.y)]==scene.GRASS, "decoration supported by live grass")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.33", "version 0.5.33")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.35", "version 0.5.35")
     var cfg := ConfigFile.new()
-    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==41 and cfg.get_value("preset.0.options","version/name")=="0.5.33","Android upgrade version code 41")
-    check(cfg.get_value("preset.0","export_path")=="artifacts/Falling-Pickaxe-0.5.33-debug.apk","Android export goes to the current release artifact path")
+    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==43 and cfg.get_value("preset.0.options","version/name")=="0.5.35","Android upgrade version code 43")
+    check(cfg.get_value("preset.0","export_path")=="artifacts/Falling-Pickaxe-0.5.35-debug.apk","Android export goes to the current release artifact path")
     check(scene.progression.get_tool_defs().diamond.texture=="res://assets/tools/pickaxe_diamond.png" and FileAccess.file_exists("res://assets/licenses/REFI-pickaxe.txt") and FileAccess.file_exists("res://assets/licenses/REFI-pickaxe-tiers.txt"), "selected licensed sprite and distribution notice")
     var first_grid: int = scene.tiles.hash()
     var first_seed:String=scene.layout_seed

@@ -18,13 +18,16 @@ static func list(p:Dictionary)->Array:
     # Legacy completion achievements stay earned after adding a new tier. New
     # paid upgrades still count for the existing cumulative-upgrades goal.
     const LEGACY_TOOLS=preload("res://scripts/progression_defs.gd").LEGACY_TOOL_IDS
+    var legacy_maxed:Dictionary=p.get("mastery_legacy_maxed",{})
     for id in p.tools:
         var t:Dictionary=p.tools[id]
         if id in LEGACY_TOOLS:
             if t.owned:tools+=1
-            if t.durability_rank+t.efficiency_rank==12:masters+=1
-        upgrades+=t.durability_rank+t.efficiency_rank
+            if t.durability_rank+t.efficiency_rank==12 and (int(t.get("mastery_rank",0))==6 or bool(legacy_maxed.get(id,false))):masters+=1
+        upgrades+=t.durability_rank+t.efficiency_rank+int(t.get("mastery_rank",0))
     var echo:Dictionary=p.tools.legendary
+    var echo_ranks:int=int(echo.durability_rank)+int(echo.efficiency_rank)+int(echo.get("mastery_rank",0))
+    if bool(legacy_maxed.get("legendary",false)):echo_ranks=18
     var restored:=0
     for rank in p.base_levels.values():restored+=int(rank)
     return [
@@ -77,7 +80,7 @@ static func list(p:Dictionary)->Array:
 
         ["Полная коллекция","Найди все 50 видов блоков",n,50,"collector50"],
         ["Эхо глубин","Создай кирку «Эхо глубин»",int(echo.owned),1,"echo_craft"],
-        ["Легендарный мастер","Прокачай «Эхо глубин» до конца",int(echo.durability_rank)+int(echo.efficiency_rank),12,"echo_max"],
+        ["Легендарный мастер","Прокачай «Эхо глубин» до конца",echo_ranks,18,"echo_max"],
         ["За пределами","Пройди 280 м в Бездонной шахте",d.endless,280,"endless280"],
         ["Возрождение шахты","Восстанови базу полностью",restored,40,"restoration40"]
     ]

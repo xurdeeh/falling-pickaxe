@@ -75,4 +75,5 @@ func run()->void:
             check(lo>=150.0 and hi<=850.0,"synthetic fast descent/rebound keeps actual camera view safe "+str(fps)+" "+kind)
     g.mode=g.READY;g.reset_run();check(g.render_camera_abs==-315.0 and g.render_camera_v==0.0 and g.render_camera_a==0.0 and g.absolute_pick_y()==80.0,"reset clears presentation state")
     print("STAGE53_SMOOTH_CAMERA ",passed,"/",total)
-    g.sfx.stop_all();g.queue_free();await process_frame;await process_frame;quit(0 if passed==total else 1)
+    # Fixed-FPS headless frames outrun the real audio playback worker.
+    g.sfx.stop_all();g.feedback.set_active(false);g.queue_free();await process_frame;OS.delay_msec(150);await process_frame;quit(0 if passed==total else 1)

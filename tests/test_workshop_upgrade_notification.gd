@@ -39,6 +39,7 @@ func _test()->void:
         ck(not has_dot(w),"last affordable upgrade spent")
         p._state.tools.wood.durability_rank=Progress.MAX_RANK
         p._state.tools.wood.efficiency_rank=Progress.MAX_RANK
+        p._state.tools.wood.mastery_rank=Progress.MAX_RANK
         give_exact(p,p.get_upgrade_cost("stone","efficiency"))
         w.refresh()
         ck(not has_dot(w),"locked stone and maxed wood do not count")

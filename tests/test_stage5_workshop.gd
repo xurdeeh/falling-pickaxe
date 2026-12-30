@@ -15,17 +15,18 @@ class Model:
     var defs := {}
     func _init():
         for id in ["wood","stone","copper","iron","gold","diamond","netherite","fire","void"]:
-            state.tools[id]={"owned":id=="wood","durability_rank":0,"efficiency_rank":0}
+            state.tools[id]={"owned":id=="wood","durability_rank":0,"efficiency_rank":0,"mastery_rank":0}
             defs[id]={"name":"Кирка "+id,"hp":400,"resistance":0,"recipe":{} if id=="wood" else {"stone":155},"requires":"" if id in ["wood","stone"] else "stone","world":"","texture":"res://assets/pickaxe.png"}
     func snapshot(): return state.duplicate(true)
     func get_tool_defs(): return defs
     func get_resource_defs(): return {"stone":{"name":"Камень","texture":"res://assets/stone.png"},"iron_ore":{"name":"Железо","texture":"res://assets/iron_ore.png"},"coal_ore":{"name":"Уголь","texture":"res://assets/coal_ore.png"}}
-    func get_tool_stats(id): return {"power":2,"hp":400+40*int(state.tools[id].durability_rank),"resistance":state.tools[id].efficiency_rank,"durability_rank":state.tools[id].durability_rank,"efficiency_rank":state.tools[id].efficiency_rank}
+    func get_tool_stats(id): return {"power":2,"hp":400+40*int(state.tools[id].durability_rank),"resistance":state.tools[id].efficiency_rank,"durability_rank":state.tools[id].durability_rank,"efficiency_rank":state.tools[id].efficiency_rank,"mastery_rank":state.tools[id].mastery_rank}
+    func get_ability_charge_required(id,rank: int=-1): return preload("res://scripts/tool_ability.gd").required_for(id,int(state.tools[id].mastery_rank) if rank<0 else rank)
     func get_upgrade_cost(id,kind): return {} if int(state.tools[id][kind+"_rank"])>=6 else {"stone":60}
     func get_world_defs(): return {"ordinary":{"name":"Обычный","requires_tool":"","requires_world":"","texture":"res://assets/background.png","description":"Шахта"},"fire":{"name":"Огненный","requires_tool":"diamond","requires_world":"ordinary","depth_required":96,"texture":"res://assets/background.png","description":"Лава"},"void":{"name":"Край","requires_tool":"fire","requires_world":"fire","depth_required":128,"texture":"res://assets/background.png","description":"Пустота"}}
     func get_craft_requirements(id):
         var pre:String=defs[id].requires
-        return {"predecessor":pre,"owned":pre=="" or state.tools[pre].owned,"max_rank":6,"durability_rank":6 if pre=="" else state.tools[pre].durability_rank,"efficiency_rank":6 if pre=="" else state.tools[pre].efficiency_rank,"world_open":true}
+        return {"predecessor":pre,"owned":pre=="" or state.tools[pre].owned,"max_rank":6,"durability_rank":6 if pre=="" else state.tools[pre].durability_rank,"efficiency_rank":6 if pre=="" else state.tools[pre].efficiency_rank,"mastery_rank":6 if pre=="" else state.tools[pre].mastery_rank,"world_open":true}
     func can_craft(id):return not blocked and not state.tools[id].owned and id=="stone" and state.resources.stone>=155
     func can_equip(id):return not blocked and state.tools[id].owned
     func can_upgrade(id,kind):return not blocked and state.tools[id].owned and int(state.tools[id][kind+"_rank"])<6 and state.resources.stone>=60

@@ -656,9 +656,10 @@ func _owned(id: String) -> bool:
 
 # Unlock information only when both permanent Legendary access gates are met.
 func _legendary_access(profile:Dictionary)->bool:
+    if bool(profile.get("tools",{}).get("legendary",{}).get("owned",false)):return true
     var rank:Dictionary=profile.get("tools",{}).get("void",{})
     var artifacts:Dictionary=profile.get("collection",{}).get("artifacts",{})
-    return bool(profile.get("worlds",{}).get("temple",false)) and Artifacts.complete(artifacts) and bool(rank.get("owned",false)) and int(rank.get("durability_rank",0))==Progression.MAX_RANK and int(rank.get("efficiency_rank",0))==Progression.MAX_RANK
+    return bool(profile.get("worlds",{}).get("temple",false)) and Artifacts.complete(artifacts) and bool(rank.get("owned",false)) and int(rank.get("durability_rank",0))==Progression.MAX_RANK and int(rank.get("efficiency_rank",0))==Progression.MAX_RANK and int(rank.get("mastery_rank",0))==Progression.MAX_RANK
 
 func _secret_locked(id:String)->bool:
     return id=="legendary" and not _legendary_access(_state)
@@ -951,19 +952,21 @@ func _r20_arrow(id:String,rect:Rect2,enabled:bool=true,mirrored:bool=false)->Tex
     return icon
 
 const UPGRADE_LIFT:=110
+const LEGACY_UPGRADE_LIFT:=107
+const UPGRADE_KINDS:=["durability","efficiency","mastery"]
 
 func _ability_card(wide:bool)->void:
     var id:=highlighted_tool
     var kit=preload("res://scripts/tool_ability.gd")
     if not kit.INFO.has(id):return
     var info:Array=kit.INFO[id]
-    var box:=_r20_panel("inventory_header",Rect2(20,589-(UPGRADE_LIFT if active_tab=="upgrades" else 0),842,104)) if wide else _panel(Rect2(24,264,432,58))
+    var box:=_r20_panel("inventory_header",Rect2(20,589-(UPGRADE_LIFT if active_tab=="upgrades" else 0),842,104)) if wide else _panel(Rect2(24,264-(LEGACY_UPGRADE_LIFT if active_tab=="upgrades" else 0),432,58))
     box.mouse_filter=Control.MOUSE_FILTER_IGNORE
     if _secret_locked(id):
         _label("Способность скрыта",Rect2(Vector2.ZERO,box.size),34 if wide else 19,CREAM,HORIZONTAL_ALIGNMENT_CENTER,box)
         return
     var k:=1.0 if wide else 0.56
-    var line:="%s  ·  %d блоков"%[info[0],kit.COSTS[id]]
+    var line:="%s  ·  %s"%[info[0],_charge_blocks(model.get_ability_charge_required(id))]
     _controls["ability_name"]=_label(line,Rect2(Vector2(52 if wide else 15,9)*k,Vector2(738,40)*k),roundi(35*k),Color("#ffcf58"),HORIZONTAL_ALIGNMENT_CENTER,box)
     _controls["ability_description"]=_label(info[1],Rect2(Vector2(52 if wide else 15,49)*k,Vector2(738,40)*k),roundi(32*k),CREAM,HORIZONTAL_ALIGNMENT_CENTER,box)
 
@@ -1162,11 +1165,12 @@ func _secret_card(panel:Control,upgrade_tab:bool,reference:bool)->void:
     var owned:=bool(void_rank.get("owned",false))
     var durability:=int(void_rank.get("durability_rank",0))
     var efficiency:=int(void_rank.get("efficiency_rank",0))
-    var branch_ready:=owned and durability==Progression.MAX_RANK and efficiency==Progression.MAX_RANK
+    var mastery:=int(void_rank.get("mastery_rank",0))
+    var branch_ready:=owned and durability==Progression.MAX_RANK and efficiency==Progression.MAX_RANK and mastery==Progression.MAX_RANK
     _controls["secret_temple"]=_label("Затерянный храм",Rect2(223,91,582,37),35,GREEN if artifact_ready else CREAM,HORIZONTAL_ALIGNMENT_LEFT,card)
     _controls["secret_artifacts"]=_label("Артефакты: %d/%d"%[found,Artifacts.ITEMS.size()],Rect2(223,134,582,36),30,GREEN if artifact_ready else MUTED,HORIZONTAL_ALIGNMENT_LEFT,card)
     _controls["secret_void"]=_label("Пустотная кирка"+("" if owned else " · не создана"),Rect2(223,182,582,37),35,GREEN if branch_ready else CREAM,HORIZONTAL_ALIGNMENT_LEFT,card)
-    _controls["secret_ranks"]=_label("Прочность %d/6 · Эффективность %d/6"%[durability,efficiency],Rect2(223,227,582,37),28,GREEN if branch_ready else MUTED,HORIZONTAL_ALIGNMENT_LEFT,card)
+    _controls["secret_ranks"]=_label("Прочность %d/6 · Эфф. %d/6 · Мастерство %d/6"%[durability,efficiency,mastery],Rect2(223,227,582,37),28,GREEN if branch_ready else MUTED,HORIZONTAL_ALIGNMENT_LEFT,card)
     var key:="secret_action" if upgrade_tab else "craft_action"
     var btn:=_button(key,"Закрыто",Rect2(94,276,654,102),func():pass,true,true,false,card,46)
     if reference:
@@ -1283,11 +1287,67 @@ func _build_r20_recipe(single_row:bool)->void:
 func _efficiency_caption(resistance:float)->String:
     return "Экономия: %d%%"%int(resistance)
 
+func _charge_blocks(n:int)->String:
+    if n%100 in [11,12,13,14]:return "%d блоков"%n
+    if n%10==1:return "%d блок"%n
+    if n%10 in [2,3,4]:return "%d блока"%n
+    return "%d блоков"%n
+
+func _upgrade_title(kind:String)->String:
+    return {"durability":"Прочность","efficiency":"Эффективность","mastery":"Мастерство"}[kind]
+
+func _upgrade_value(id:String,kind:String,stats:Dictionary,owned:bool)->String:
+    if kind=="durability":return "Запас: %d"%int(stats.hp)
+    if kind=="efficiency":return _efficiency_caption(float(stats.resistance))
+    var rank:=int(stats.mastery_rank)
+    var current:int=model.get_ability_charge_required(id)
+    var value:="Заряд: "+_charge_blocks(current)
+    if owned and rank<Progression.MAX_RANK:
+        value="Заряд: %d → %d"%[current,model.get_ability_charge_required(id,rank+1)]
+    return value
+
+# Three rows fit the approved common card. All component counts are read
+# from the model; the view never computes progression prices or thresholds.
+func _upgrade_row(panel:Control,id:String,kind:String,stats:Dictionary,y:float,h:float,reference:bool)->void:
+    var rank:=int(stats[kind+"_rank"])
+    var title:=_upgrade_title(kind)
+    var k:=1.0 if reference else 0.53
+    var x:=40.0 if reference else 21.0
+    var title_font:=34 if reference else 19
+    var title_width:=ceilf(FONT.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,title_font).x)+8*k
+    var max_width:=480.0 if reference else 244.0
+    _controls["upgrade_title_"+kind]=_label(title,Rect2(x,y,title_width,38*k),title_font,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+    _controls["upgrade_rank_"+kind]=_label("%d/%d"%[rank,Progression.MAX_RANK],Rect2(x+title_width+12*k,y,88*k,38*k),title_font,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+    _controls["upgrade_stat_"+kind]=_label(_upgrade_value(id,kind,stats,true),Rect2(x,y+41*k,max_width,35*k),30 if reference else 17,Color("#b7b4af"),HORIZONTAL_ALIGNMENT_LEFT,panel)
+    var cost:Dictionary=model.get_upgrade_cost(id,kind)
+    var i:=0
+    for key in cost:
+        var mat:=String(key)
+        var needed:=int(cost[key])
+        var have:=_have(mat)
+        var width:=238.0*k if reference else 118.0
+        var group:=Control.new()
+        group.mouse_filter=Control.MOUSE_FILTER_IGNORE
+        _put(group,Rect2(x+width*i,y+82*k,width-8*k,48*k),panel)
+        _controls["upgrade_cost_chip_"+kind+"_"+mat]=group
+        _controls["upgrade_glyph_"+kind+"_"+mat]=_material_icon(_resource_path(mat),Rect2(1*k,1*k,46*k,46*k),group,"r20_inventory")
+        var count_rect:=Rect2(54*k,0,width-64*k,46*k)
+        _controls["upgrade_cost_"+kind+"_"+mat]=_label(MobileLayout.group_integer(have)+"/"+MobileLayout.group_integer(needed),count_rect,32 if reference else 18,Color("#b0e65f") if have>=needed else RECIPE_SHORTAGE,HORIZONTAL_ALIGNMENT_LEFT,group)
+        i+=1
+    var enabled:bool=model.can_upgrade(id,kind)
+    var caption:="Максимум" if rank>=Progression.MAX_RANK else "Улучшить"
+    var bx:=526.0 if reference else 279.0
+    var bw:=284.0 if reference else 156.0
+    var vh:=76.0 if reference and h>=125 else (66.0 if reference else 58.0)
+    var hit:=Rect2(panel.position+Vector2(bx,y+1),Vector2(bw,h-2))
+    var visual:=Rect2(panel.position+Vector2(bx,y+(h-vh)*.5),Vector2(bw,vh))
+    _r20_button("upgrade_"+kind,caption,hit,visual,"upgrade_enabled",func():_emit_intent("upgrade",{"tool_id":id,"kind":kind}),not enabled,34 if reference else 19,visual.get_center(),false,"upgrade_disabled")
+
 # The completed appearance is view-only. A successor follows the actual
 # recipe predecessor and world gates, not visual toolbar order or funds.
 func _max_upgrade_route(id:String,profile:Dictionary)->Dictionary:
     var ranks:Dictionary=profile.get("tools",{}).get(id,{})
-    if not bool(ranks.get("owned",false)) or int(ranks.get("durability_rank",0))!=Progression.MAX_RANK or int(ranks.get("efficiency_rank",0))!=Progression.MAX_RANK:
+    if not bool(ranks.get("owned",false)) or int(ranks.get("durability_rank",0))!=Progression.MAX_RANK or int(ranks.get("efficiency_rank",0))!=Progression.MAX_RANK or int(ranks.get("mastery_rank",0))!=Progression.MAX_RANK:
         return {}
     for next in _ordered_tool_ids():
         if String(_tool_defs[next].get("requires",""))!=id:continue
@@ -1319,33 +1379,24 @@ func _navigate_max_upgrade(current:String,next:String)->void:
     _max_upgrade_guard_tool=next
     _max_upgrade_guard_until=Time.get_ticks_msec()+300
 
-func _max_upgrade_card(panel:Control,id:String,stats:Dictionary,route:Dictionary)->void:
-    for row in range(2):
-        var kind:="durability" if row==0 else "efficiency"
-        var y:=103+row*120
-        var caption:="Прочность" if row==0 else "Эффективность"
-        var value:="Запас: %d"%int(stats.hp) if row==0 else "Экономия %d%%"%int(stats.resistance)
-        _controls["upgrade_title_"+kind]=_label(caption,Rect2(52,y,430,48),38,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
-        _controls["upgrade_stat_"+kind]=_label(value,Rect2(473,y,317,48),35,Color("#b7b4af"),HORIZONTAL_ALIGNMENT_RIGHT,panel)
-        var gauge:=ForgeGauge.new()
-        gauge.rank=Progression.MAX_RANK
-        gauge.mouse_filter=Control.MOUSE_FILTER_IGNORE
-        _put(gauge,Rect2(52,y+53,600,52),panel)
-        _controls["upgrade_gauge_"+kind]=gauge
-        _controls["upgrade_rank_"+kind]=_label("%d/%d"%[gauge.rank,Progression.MAX_RANK],Rect2(668,y+53,122,50),38,Color("#b0e65f"),HORIZONTAL_ALIGNMENT_RIGHT,panel)
+func _max_upgrade_card(panel:Control,id:String,stats:Dictionary,route:Dictionary,reference:bool=true)->void:
+    var row_h:=96.0 if reference else 54.0
+    for i in UPGRADE_KINDS.size():
+        var y:=(76.0 if reference else 40.0)+i*row_h
+        if i>0:_controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(38 if reference else 18,y-4,766 if reference else 416,2),Color("#58595b"))
+        _upgrade_row(panel,id,UPGRADE_KINDS[i],stats,y,row_h,reference)
     var next:=String(route.get("next",""))
+    var visual:=Rect2(52,404,738,78) if reference else Rect2(24,250,404,54)
+    var hit:=Rect2(52,368,738,134) if reference else Rect2(24,203,404,126)
     if next.is_empty():
-        _controls["max_upgrade_status"]=_label(String(route.get("status","")),Rect2(52,381,738,91),36,MUTED,HORIZONTAL_ALIGNMENT_CENTER,panel)
+        _controls["max_upgrade_status"]=_label(String(route.get("status","")),visual,36 if reference else 20,MUTED,HORIZONTAL_ALIGNMENT_CENTER,panel)
         return
-    var cta:=_button("max_upgrade_next","",Rect2(52,381,738,91),func():_navigate_max_upgrade(id,next),false,false,false,panel)
-    for state in ["normal","hover","pressed","disabled"]:
-        cta.add_theme_stylebox_override(state,_r20_style("nav_inactive"))
+    var absolute_hit:=Rect2(panel.position+hit.position,hit.size)
+    var absolute_visual:=Rect2(panel.position+visual.position,visual.size)
     var caption:=_max_upgrade_caption(next)
+    var cta:=_r20_button("max_upgrade_next","",absolute_hit,absolute_visual,"nav_inactive",func():_navigate_max_upgrade(id,next),false,36 if reference else 20,absolute_visual.get_center())
     cta.tooltip_text=caption
-    _controls["max_upgrade_next_icon"]=_r20_tool_texture(next,Rect2(27,15,61,61),cta)
-    _controls["max_upgrade_next_caption"]=_label(caption,Rect2(106,0,550,91),36,CREAM,HORIZONTAL_ALIGNMENT_CENTER,cta)
-    _image("res://assets/workshop_r20/glyphs/tool_next.png",Rect2(670,24,36,43),cta,true,true)
-
+    _controls["max_upgrade_next_caption"]=_label(caption,Rect2(visual.position-hit.position,visual.size),36 if reference else 20,CREAM,HORIZONTAL_ALIGNMENT_CENTER,cta)
 
 # An unowned, visible tool has base stats, not purchaseable upgrade rows.
 # The same toolbar preview opens its real recipe without issuing model intent.
@@ -1361,33 +1412,25 @@ func _navigate_locked_upgrade(id:String)->void:
 
 func _locked_upgrade_card(panel:Control,id:String,stats:Dictionary,reference:bool)->void:
     var muted:=Color("#b7b4af")
-    var durability:="Запас: %d"%int(stats.get("hp",0))
-    var efficiency:=_efficiency_caption(float(stats.get("resistance",0.0)))
-    if reference:
-        _controls["upgrade_title_durability"]=_label("Прочность",Rect2(41,104,400,58),39,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
-        _controls["upgrade_stat_durability"]=_label(durability,Rect2(460,104,340,58),36,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
-        _controls["upgrade_title_efficiency"]=_label("Эффективность",Rect2(41,178,430,58),39,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
-        _controls["upgrade_stat_efficiency"]=_label(efficiency,Rect2(460,178,340,58),36,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
-        _stat_rect(panel,Rect2(38,255,766,3),Color("#58595b"))
-    else:
-        _controls["upgrade_title_durability"]=_label("Прочность",Rect2(20,46,224,28),21,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
-        _controls["upgrade_stat_durability"]=_label(durability,Rect2(246,46,186,28),19,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
-        _controls["upgrade_title_efficiency"]=_label("Эффективность",Rect2(20,77,224,28),21,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
-        _controls["upgrade_stat_efficiency"]=_label(efficiency,Rect2(246,77,186,28),19,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
-        _stat_rect(panel,Rect2(18,111,416,2),Color("#58595b"))
-    var lock:=RecipeLock.new()
-    lock.mouse_filter=Control.MOUSE_FILTER_IGNORE
-    _put(lock,Rect2(192,285,32,36) if reference else Rect2(95,119,32,36),panel)
-    lock.scale=Vector2.ONE*(1.05 if reference else .63)
+    for i in UPGRADE_KINDS.size():
+        var kind:String=UPGRADE_KINDS[i]
+        var y:=(84.0 if reference else 45.0)+i*(63.0 if reference else 39.0)
+        _controls["upgrade_title_"+kind]=_label(_upgrade_title(kind),Rect2(40 if reference else 21,y,430 if reference else 236,54 if reference else 33),36 if reference else 21,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+        _controls["upgrade_stat_"+kind]=_label(_upgrade_value(id,kind,stats,false),Rect2(474 if reference else 255,y,326 if reference else 175,54 if reference else 33),32 if reference else 19,muted,HORIZONTAL_ALIGNMENT_RIGHT,panel)
+    var rule_y:=278.0 if reference else 161.0
+    _stat_rect(panel,Rect2(38 if reference else 18,rule_y,766 if reference else 416,3),Color("#58595b"))
+    var lock:=RecipeLock.new();lock.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    _put(lock,Rect2(204,rule_y+15,32,36) if reference else Rect2(108,rule_y+12,32,36),panel)
+    lock.scale=Vector2.ONE*(1.0 if reference else .63)
     _controls["locked_upgrade_lock"]=lock
-    _controls["locked_upgrade_status"]=_label("Кирка не создана",Rect2(239,271,430,64) if reference else Rect2(123,113,300,33),35 if reference else 19,muted,HORIZONTAL_ALIGNMENT_LEFT,panel)
-    var cta:=_button("locked_upgrade_craft","",Rect2(52,368,738,98) if reference else Rect2(18,146,416,69),func():_navigate_locked_upgrade(id),false,false,false,panel)
-    for state in ["normal","hover","pressed","disabled"]:
-        cta.add_theme_stylebox_override(state,_r20_style("upgrade_enabled"))
+    _controls["locked_upgrade_status"]=_label("Кирка не создана",Rect2(249,rule_y+8,430,50) if reference else Rect2(135,rule_y+6,280,29),34 if reference else 19,muted,HORIZONTAL_ALIGNMENT_LEFT,panel)
+    var visual:=Rect2(52,390,738,78) if reference else Rect2(24,250,404,54)
+    var hit:=Rect2(52,368,738,134) if reference else Rect2(24,218,404,111)
+    var absolute_hit:=Rect2(panel.position+hit.position,hit.size)
+    var absolute_visual:=Rect2(panel.position+visual.position,visual.size)
+    var cta:=_r20_button("locked_upgrade_craft","",absolute_hit,absolute_visual,"upgrade_enabled",func():_navigate_locked_upgrade(id),false,36 if reference else 20,absolute_visual.get_center())
     cta.tooltip_text="Перейти к крафту"
-    _controls["locked_upgrade_caption"]=_label(cta.tooltip_text,Rect2(92,0,554,98) if reference else Rect2(48,0,320,69),42 if reference else 22,CREAM,HORIZONTAL_ALIGNMENT_CENTER,cta)
-    _controls["locked_upgrade_arrow"]=_image("res://assets/workshop_r20/glyphs/tool_next.png",Rect2(662,27,36,43) if reference else Rect2(373,22,22,26),cta,true,true)
-
+    _controls["locked_upgrade_caption"]=_label(cta.tooltip_text,Rect2(visual.position-hit.position,visual.size),36 if reference else 20,CREAM,HORIZONTAL_ALIGNMENT_CENTER,cta)
 
 func _build_r21_upgrades()->void:
     var id:=highlighted_tool
@@ -1397,8 +1440,8 @@ func _build_r21_upgrades()->void:
     if _secret_locked(id):
         _secret_card(panel,true,true)
         return
-    _label(_tool_name(id),Rect2(34,17,774,58),46,CREAM,HORIZONTAL_ALIGNMENT_CENTER,panel)
-    _stat_rect(panel,Rect2(38,88,766,3),Color("#58595b"))
+    _label(_tool_name(id),Rect2(34,12,774,48),42,CREAM,HORIZONTAL_ALIGNMENT_CENTER,panel)
+    _stat_rect(panel,Rect2(38,69,766,3),Color("#58595b"))
     var stats:Dictionary=model.get_tool_stats(id)
     if not _owned(id):
         _locked_upgrade_card(panel,id,stats,true)
@@ -1407,35 +1450,10 @@ func _build_r21_upgrades()->void:
     if not route.is_empty():
         _max_upgrade_card(panel,id,stats,route)
         return
-    _controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(38,287,766,3),Color("#58595b"))
-    for row in range(2):
-        var kind:="durability" if row==0 else "efficiency"
-        var y:=top+104+row*195
-        var rank:=int(stats.get(kind+"_rank",0))
-        var label:="Прочность" if row==0 else "Эффективность"
-        var width:=minf(367,FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,38).x+8)
-        _controls["upgrade_title_"+kind]=_label(label,Rect2(60,y,width,48),38,CREAM,HORIZONTAL_ALIGNMENT_LEFT)
-        _controls["upgrade_rank_"+kind]=_label("%d/%d"%[rank,Progression.MAX_RANK],Rect2(74+width,y,86,48),38,CREAM)
-        var value:="Запас: %d"%int(stats.get("hp",0)) if row==0 else _efficiency_caption(float(stats.get("resistance",0.0)))
-        _controls["upgrade_stat_"+kind]=_label(value,Rect2(60,y+49,450,43),33,Color("#b7b4af"),HORIZONTAL_ALIGNMENT_LEFT)
-        var cost:Dictionary=model.get_upgrade_cost(id,kind)
-        var ix:=0
-        for key in cost:
-            var mat:=String(key)
-            var group:=Control.new()
-            group.mouse_filter=Control.MOUSE_FILTER_IGNORE
-            _put(group,Rect2(58+230*ix,y+99,228,68))
-            _controls["upgrade_cost_chip_"+kind+"_"+mat]=group
-            _controls["upgrade_glyph_"+kind+"_"+mat]=_material_icon(_resource_path(mat),Rect2(2,2,64,64),group,"r20_inventory")
-            var needed:=int(cost[key])
-            var amount:=_have(mat)
-            var tint:=Color("#b0e65f") if amount>=needed else RECIPE_SHORTAGE
-            _controls["upgrade_cost_"+kind+"_"+mat]=_label(MobileLayout.group_integer(amount)+"/"+MobileLayout.group_integer(needed),Rect2(76,2,150,64),42,tint,HORIZONTAL_ALIGNMENT_LEFT,group)
-            ix+=1
-        var enabled:bool=model.can_upgrade(id,kind)
-        var visual:=Rect2(530,y+34,304,100)
-        var hit:=Rect2(530,y+9,304,150)
-        _r20_button("upgrade_"+kind,"Максимум" if rank>=Progression.MAX_RANK else "Улучшить",hit,visual,"upgrade_enabled",func():_emit_intent("upgrade",{"tool_id":id,"kind":kind}),not enabled,39,visual.get_center(),false,"upgrade_disabled")
+    for i in UPGRADE_KINDS.size():
+        var y:=76.0+i*136.0
+        if i>0:_controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(38,y-4,766,2),Color("#58595b"))
+        _upgrade_row(panel,id,UPGRADE_KINDS[i],stats,y,136,true)
 
 # Use the actual gameplay background; only its vertical viewport is anchored
 # to the approved scenic upper region instead of the foggy image center.
@@ -1638,7 +1656,8 @@ func _has_available_upgrade()->bool:
     if model.pending_save() or _profile_blocked():return false
     for id:String in _tool_defs:
         if _owned(id) and not _secret_locked(id):
-            if model.can_upgrade(id,"durability") or model.can_upgrade(id,"efficiency"):return true
+            for kind in UPGRADE_KINDS:
+                if model.can_upgrade(id,kind):return true
     return false
 
 func _nav_dot(id:String,center:Vector2,radius:float)->void:
@@ -1688,7 +1707,7 @@ func _build_hero()->void:
     if is_instance_valid(_controls.get("hero_material")):
         hero.material_texture=_controls["hero_material"].texture
         hero.material_rect=Rect2(WorkshopMaterial.PATCH_RECT)
-    _put(hero,Rect2(0,0,480,300))
+    _put(hero,Rect2(0,0,480,300-(LEGACY_UPGRADE_LIFT if active_tab=="upgrades" else 0)))
     _controls["hero"]=hero
 
 func _ordered_tool_ids()->Array[String]:
@@ -1707,7 +1726,7 @@ func _build_tool_grid()->void:
     const W:=74.0
     const GAP:=4.0
     const X:=8.0
-    const Y:=326.0
+    var Y:=326.0-(LEGACY_UPGRADE_LIFT if active_tab=="upgrades" else 0)
     for i in range(TOOL_PAGE_SIZE):
         var index:=tool_page*TOOL_PAGE_SIZE+i
         var pos:=Vector2(X+i*(W+GAP),Y)
@@ -1776,11 +1795,16 @@ func _craft_lock_reason(id:String)->String:
     var limit:=int(gate.max_rank)
     var durability:=int(gate.durability_rank)
     var efficiency:=int(gate.efficiency_rank)
-    if not predecessor.is_empty() and (not bool(gate.owned) or durability<limit or efficiency<limit):
+    var mastery:=int(gate.mastery_rank)
+    if not predecessor.is_empty() and (not bool(gate.owned) or durability<limit or efficiency<limit or mastery<limit):
         var name_:=_tool_name(predecessor).to_lower().trim_suffix(" кирка")
         var accusative:=name_.trim_suffix("ая")+"ую" if name_.ends_with("ая") else name_
         var headline:="Прокачайте "+accusative+" кирку" if bool(gate.owned) else "Нужна "+name_+" кирка"
-        return "%s\nПрочность %d/%d · Эффективность %d/%d"%[headline,durability,limit,efficiency,limit]
+        var missing:Array[String]=[]
+        if durability<limit:missing.append("Прочность %d/%d"%[durability,limit])
+        if efficiency<limit:missing.append(("Эфф." if durability<limit and mastery<limit else "Эффективность")+" %d/%d"%[efficiency,limit])
+        if mastery<limit:missing.append("Мастерство %d/%d"%[mastery,limit])
+        return headline if missing.is_empty() else headline+"\n"+" · ".join(missing)
     if not bool(gate.world_open):
         var world:=String(_tool_defs[id].world)
         return "Нужен мир: "+String(_world_defs[world].name)
@@ -1850,53 +1874,26 @@ func _build_craft()->void:
         _controls["craft_lock"]=lock_icon
 
 func _build_upgrades()->void:
-    var tool_id:=highlighted_tool
-    var panel:=_panel(Rect2(14,409,452,223),Color("#1d1d1f"),Color("#91847b"),4,4)
-    if _secret_locked(tool_id):
-        _controls["upgrade_panel"]=panel
+    var id:=highlighted_tool
+    var panel:=_panel(Rect2(14,409-LEGACY_UPGRADE_LIFT,452,223+LEGACY_UPGRADE_LIFT),Color("#1d1d1f"),Color("#91847b"),4,4)
+    _controls["upgrade_panel"]=panel
+    if _secret_locked(id):
         _secret_card(panel,true,false)
         return
-    var stats:Dictionary=model.get_tool_stats(tool_id)
-    if not _owned(tool_id):
-        _controls["upgrade_panel"]=panel
-        _label(_tool_name(tool_id),Rect2(28,6,396,36),29,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel).add_theme_font_override("font",_title_font())
-        _locked_upgrade_card(panel,tool_id,stats,false)
+    _label(_tool_name(id),Rect2(18,6,416,30),25,CREAM,HORIZONTAL_ALIGNMENT_CENTER,panel).add_theme_font_override("font",_title_font())
+    _stat_rect(panel,Rect2(18,37,416,2),Color("#58595b"))
+    var stats:Dictionary=model.get_tool_stats(id)
+    if not _owned(id):
+        _locked_upgrade_card(panel,id,stats,false)
         return
-    var route:=_max_upgrade_route(tool_id,_state)
+    var route:=_max_upgrade_route(id,_state)
     if not route.is_empty():
-        _controls["upgrade_panel"]=panel
-        var card:=Control.new()
-        card.mouse_filter=Control.MOUSE_FILTER_IGNORE
-        card.size=Vector2(842,502)
-        var fit:=minf(panel.size.x/card.size.x,panel.size.y/card.size.y)
-        _put(card,Rect2((panel.size-card.size*fit)*.5,card.size),panel)
-        card.scale=Vector2.ONE*fit
-        _label(_tool_name(tool_id),Rect2(34,17,774,58),46,CREAM,HORIZONTAL_ALIGNMENT_CENTER,card)
-        _stat_rect(card,Rect2(38,88,766,3),Color("#58595b"))
-        _max_upgrade_card(card,tool_id,stats,route)
+        _max_upgrade_card(panel,id,stats,route,false)
         return
-    _label(_tool_name(tool_id),Rect2(28,6,396,36),29,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel).add_theme_font_override("font",_title_font())
-    var yy:=45
-    for kind in ["durability","efficiency"]:
-        var rank:=int(stats.get(kind+"_rank",0))
-        var title:="Прочность" if kind=="durability" else "Эффективность"
-        _label("%s  %d/%d"%[title,rank,Progression.MAX_RANK],Rect2(22,yy,242,23),21,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
-        var value:="Запас: %d"%int(stats.get("hp",0)) if kind=="durability" else _efficiency_caption(float(stats.get("resistance",0.0)))
-        _controls["upgrade_stat_"+kind]=_label(value,Rect2(22,yy+22,242,19),17,MUTED,HORIZONTAL_ALIGNMENT_LEFT,panel)
-        var cost:Dictionary=model.get_upgrade_cost(tool_id,kind)
-        var ix:=0
-        var cost_w:=floorf(242.0/maxi(1,cost.size()))
-        for id in cost:
-            var x:=22+ix*cost_w
-            _material_icon(_resource_path(String(id)),Rect2(x,yy+43,27,27),panel)
-            var cost_label:=_label("%d/%d"%[_have(String(id)),int(cost[id])],Rect2(x+29,yy+42,cost_w-32,26),18,RECIPE_ENOUGH if _have(String(id))>=int(cost[id]) else RECIPE_SHORTAGE,HORIZONTAL_ALIGNMENT_LEFT,panel)
-            _controls["upgrade_cost_"+kind+"_"+String(id)]=cost_label
-            ix+=1
-        var allowed:bool=model.can_upgrade(tool_id,kind)
-        _button("upgrade_"+kind,"Максимум" if rank>=Progression.MAX_RANK else "Улучшить",Rect2(270,yy,165,72),func():
-            _emit_intent("upgrade",{"tool_id":tool_id,"kind":kind})
-        ,true,not allowed,false,panel,19)
-        yy+=85
+    for i in UPGRADE_KINDS.size():
+        var y:=40.0+i*96.0
+        if i>0:_controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(18,y-4,416,2),Color("#58595b"))
+        _upgrade_row(panel,id,UPGRADE_KINDS[i],stats,y,96,false)
 
 func _world_summary(id:String)->String:
     if id=="temple" and _state.best_depth.temple==0:return "Артефакты: 9 / 9"

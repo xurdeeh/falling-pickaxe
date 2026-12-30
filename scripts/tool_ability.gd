@@ -26,6 +26,7 @@ const PULL_STEP:=90.0/PULL_TICKS
 const LIMIT:=preload("res://scripts/challenges.gd").BANK_LIMIT
 const KEYS:=["tool","charge","spent","phase","hits","window","ticks","x","row","power","iron_rem"]
 var tool:="wood"
+var mastery_rank:=0
 var charge:=0
 var spent:=0
 var phase:=IDLE
@@ -36,15 +37,20 @@ var anchor:=NO_CELL
 var power:=0
 var iron_rem:=0
 
-func reset(start_tool:String)->void:
-    assert(COSTS.has(start_tool))
-    tool=start_tool;charge=0;spent=0;iron_rem=0
+func reset(start_tool:String,start_mastery_rank:int=0)->void:
+    assert(required_for(start_tool,start_mastery_rank)>0)
+    tool=start_tool;mastery_rank=start_mastery_rank;charge=0;spent=0;iron_rem=0
     clear_effect()
 
 func clear_effect()->void:
     phase=IDLE;hits=0;window=0;ticks=0;anchor=NO_CELL;power=0
 
-func required()->int:return int(COSTS[tool])
+# Exact ceiling: integer blocks, never a float-rounded or early activation.
+static func required_for(id:String,rank:int=0)->int:
+    if not COSTS.has(id) or rank<0 or rank>6:return 0
+    return (int(COSTS[id])*(100-3*rank)+99)/100
+
+func required()->int:return required_for(tool,mastery_rank)
 func active()->bool:return phase!=IDLE
 func ready()->bool:return phase==IDLE and charge==required()
 
@@ -104,14 +110,15 @@ static func _integer(v:Variant,lo:int,hi:int)->bool:
     if typeof(v)==TYPE_INT:return v>=lo and v<=hi
     return typeof(v)==TYPE_FLOAT and is_finite(v) and v>=lo and v<=hi and v==floor(v)
 
-static func canonical_snapshot(raw:Variant,expected_tool:String)->Dictionary:
-    if not COSTS.has(expected_tool) or not raw is Dictionary or raw.size()!=KEYS.size() or raw.get("tool")!=expected_tool:return {}
+static func canonical_snapshot(raw:Variant,expected_tool:String,expected_mastery_rank:int=0)->Dictionary:
+    var threshold:=required_for(expected_tool,expected_mastery_rank)
+    if threshold==0 or not raw is Dictionary or raw.size()!=KEYS.size() or raw.get("tool")!=expected_tool:return {}
     var s:={"tool":expected_tool}
     for key:String in KEYS:
         if key=="tool":continue
         if not raw.has(key) or not _integer(raw[key],-11,LIMIT):return {}
         s[key]=int(raw[key])
-    if not _integer(s.charge,0,COSTS[expected_tool]) or not _integer(s.spent,0,LIMIT/int(COSTS[expected_tool])):return {}
+    if not _integer(s.charge,0,threshold) or not _integer(s.spent,0,LIMIT/threshold):return {}
     if not _integer(s.iron_rem,0,9 if expected_tool=="iron" and s.spent>0 else 0):return {}
     if s.phase!=IDLE and (s.charge!=0 or s.spent==0):return {}
     if s.phase==TIMED:
@@ -129,9 +136,9 @@ static func canonical_snapshot(raw:Variant,expected_tool:String)->Dictionary:
     elif s.window!=0:return {}
     return s
 
-func restore(raw:Variant,expected_tool:String)->bool:
-    var s:=canonical_snapshot(raw,expected_tool)
+func restore(raw:Variant,expected_tool:String,expected_mastery_rank:int=0)->bool:
+    var s:=canonical_snapshot(raw,expected_tool,expected_mastery_rank)
     if s.is_empty():return false
-    tool=s.tool;charge=s.charge;spent=s.spent;phase=s.phase;hits=s.hits;window=s.window
+    tool=s.tool;mastery_rank=expected_mastery_rank;charge=s.charge;spent=s.spent;phase=s.phase;hits=s.hits;window=s.window
     ticks=s.ticks;anchor=Vector2i(s.x,s.row);power=s.power;iron_rem=s.iron_rem
     return true

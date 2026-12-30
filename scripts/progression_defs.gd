@@ -44,6 +44,20 @@ const UPGRADES:Dictionary={
     "void":{"durability":[{"end_stone":260,"end_stone_bricks":235},{"end_stone":305,"purpur_pillar":220},{"purpur":320,"purple_shulker":110},{"end_stone":400,"crying_obsidian":75},{"end_stone":440,"bedrock":70},{"end_stone":505,"end_portal_frame":95}],"efficiency":[{"end_stone":245,"chorus_plant":180},{"purpur":255,"chorus_flower":195},{"purpur":320,"magenta_glass":145},{"end_stone":335,"amethyst_ore":240},{"purpur":350,"void_crystal":175},{"end_stone":465,"void_crystal":215}]},
     "legendary":{"durability":[{"temple_stone":120,"moss_stone":50},{"temple_brick":140,"abyss_stone":90},{"temple_stone":180,"gilded_brick":50},{"temple_brick":190,"moss_stone":85},{"temple_stone":250,"abyss_stone":145},{"temple_brick":265,"rune":24}],"efficiency":[{"moss_stone":80,"sun_ore":45},{"abyss_stone":115,"tide_crystal":27},{"gilded_brick":50,"sun_ore":60},{"abyss_stone":130,"tide_crystal":45},{"moss_stone":110,"sun_ore":90},{"gilded_brick":70,"tide_crystal":55}]}
 }
+# Ability mastery is deliberately a separate price table: the established 120
+# durability/efficiency rows and nine crafts keep their exact costs.
+const MASTERY_UPGRADES:Dictionary={
+    "wood":[{"stone":23,"dark_stone":10},{"coal_ore":23,"iron_ore":10},{"dark_stone":24,"copper_ore":13},{"dirt":16,"dark_stone":27},{"dirt":26,"coal_ore":21},{"coal_ore":9,"stone":39}],
+    "stone":[{"dark_stone":45,"gravel":10},{"stone":35,"copper_ore":25},{"red_ore":26,"stone":39},{"dark_stone":34,"red_ore":22},{"stone":40,"dark_stone":35},{"coal_ore":41,"stone":48}],
+    "copper":[{"coal_ore":23,"dark_stone":53},{"amethyst_ore":14,"stone":59},{"iron_ore":51,"gravel":42},{"stone":59,"gravel":30},{"coal_ore":45,"iron_ore":54},{"lapis_ore":55,"iron_ore":50}],
+    "iron":[{"stone":55,"iron_ore":55},{"amethyst_ore":66,"stone":57},{"copper_ore":24,"dark_stone":106},{"stone":79,"coal_ore":54},{"dark_stone":120,"obsidian":53},{"red_ore":40,"stone":133}],
+    "gold":[{"dark_stone":137,"lapis_ore":31},{"stone":139,"diamond_ore":140},{"gold_ore":119,"lapis_ore":70},{"coal_ore":87,"gravel":219},{"amethyst_ore":163,"diamond_ore":68},{"stone":180,"coal_ore":144}],
+    "diamond":[{"amethyst_ore":109,"gravel":101},{"obsidian":106,"gold_ore":202},{"stone":98,"red_ore":125},{"amethyst_ore":275,"iron_ore":85},{"obsidian":129,"red_ore":92},{"stone":149,"dark_stone":132}],
+    "netherite":[{"soul_sand":50,"quartz_ore":69},{"blackstone":100,"soul_sand":40},{"red_nether_bricks":115,"fire_ore":55},{"crimson_nylium":101,"warped_nylium":55},{"fire_stone":125,"warped_nylium":74},{"basalt":120,"crimson_nylium":76}],
+    "fire":[{"fire_stone":128,"red_nether_bricks":58},{"glowstone":92,"bone_block":123},{"nether_bricks":121,"quartz_ore":130},{"fire_ore":45,"soul_soil":200},{"bone_block":141,"glowstone":118},{"basalt":95,"red_nether_bricks":149}],
+    "void":[{"end_stone":144,"void_crystal":86},{"end_stone":140,"purpur_pillar":104},{"end_stone":108,"end_stone_bricks":116},{"end_stone":165,"magenta_glass":98},{"purpur":180,"void_crystal":79},{"end_stone":239,"purpur_pillar":81}],
+    "legendary":[{"temple_brick":25,"temple_stone":49},{"moss_stone":69,"tide_crystal":24},{"temple_brick":24,"abyss_stone":61},{"moss_stone":21,"temple_brick":92},{"gilded_brick":65,"temple_stone":84},{"temple_brick":70,"rune":34}]
+}
 static func is_collectible(id:String)->bool:
     return id!="tnt" and NAMES.has(id)
 

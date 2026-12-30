@@ -93,7 +93,7 @@ func _runtime()->void:
         data.collection.artifacts[id]={"attempts":1,"depth":art.min}
     data.collection.blocks=100
     data.worlds.temple=true
-    data.tools.void.durability_rank=6;data.tools.void.efficiency_rank=6
+    data.tools.void.durability_rank=6;data.tools.void.efficiency_rank=6;data.tools.void.mastery_rank=6
     for id in p.Defs.TOOLS.legendary.recipe:data.resources[id]=p.Defs.TOOLS.legendary.recipe[id]
     p._state=data
     check(p.craft("legendary") and p.equip("legendary") and p.select_world("temple"),"legitimate prerequisite crafted")

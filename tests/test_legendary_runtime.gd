@@ -32,6 +32,7 @@ func run()->void:
     data.worlds.temple=true
     data.tools.void.durability_rank=6
     data.tools.void.efficiency_rank=6
+    data.tools.void.mastery_rank=6
     for id in P.Defs.TOOLS.legendary.recipe:data.resources[id]=P.Defs.TOOLS.legendary.recipe[id]
     p._state=data
     check(p.equip("void"),"equip existing void")

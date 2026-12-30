@@ -71,7 +71,7 @@ func echo_fixture(p)->bool:
     for id in p.Artifacts.ITEMS:
         var a:Dictionary=p.Artifacts.ITEMS[id]
         d.collection.seen[a.block]=true;d.collection.artifacts[id]={"attempts":1,"depth":a.min}
-    d.collection.blocks=100;d.worlds.temple=true;d.tools.void.durability_rank=6;d.tools.void.efficiency_rank=6
+    d.collection.blocks=100;d.worlds.temple=true;d.tools.void.durability_rank=6;d.tools.void.efficiency_rank=6;d.tools.void.mastery_rank=6
     for id in p.Defs.TOOLS.legendary.recipe:d.resources[id]=p.Defs.TOOLS.legendary.recipe[id]
     p._state=d
     return p.craft("legendary") and p.equip("legendary")

@@ -53,8 +53,8 @@ func _run()->void:
             else:check(_cost_ok(d.recipe,local,3) and d.recipe.size()>=2,"craft costs from reachable world "+id)
             for k in d.recipe:used[k]=true
         else:check(d.recipe.is_empty(),"wood starts owned and free")
-        for kind in ["durability","efficiency"]:
-            var levels:Variant=Defs.UPGRADES[id][kind]
+        for kind in ["durability","efficiency","mastery"]:
+            var levels:Variant=Defs.MASTERY_UPGRADES[id] if kind=="mastery" else Defs.UPGRADES[id][kind]
             check(levels is Array and levels.size()==6,"six fixed "+kind+" costs "+id)
             if not levels is Array:continue
             for level in range(levels.size()):

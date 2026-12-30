@@ -15,7 +15,7 @@ func main()->void:
     for id in d.resources:d.resources[id]=p.LIMIT
     for id in d.tools:
         if d.tools[id].owned:
-            d.tools[id].durability_rank=6;d.tools[id].efficiency_rank=6
+            d.tools[id].durability_rank=6;d.tools[id].efficiency_rank=6;d.tools[id].mastery_rank=6
     d.last_run_id=5*p.RECENT_LIMIT
     d.attempt_serial=d.last_run_id
     d.endless_last_attempt=d.attempt_serial

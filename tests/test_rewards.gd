@@ -65,6 +65,7 @@ func run()->void:
         t.owned=true
         t.durability_rank=6
         t.efficiency_rank=6
+        t.mastery_rank=6
     var legacy_complete:=true
     for b in Badges.list(data).slice(0,40):legacy_complete=legacy_complete and b[2]>=b[3]
     check(legacy_complete and Badges.earned(data)==42,"all original 40 goals still earned plus Echo craft/max")

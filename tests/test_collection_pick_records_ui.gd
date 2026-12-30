@@ -79,7 +79,7 @@ func _run()->void:
         book.profile.tools.stone.owned=true
         ck(book.pick_record_rows()[1].value=="91 м","permanent Stone record independent of equipped")
         book.profile.tools.void.owned=true
-        book.profile.tools.void.durability_rank=6;book.profile.tools.void.efficiency_rank=6
+        book.profile.tools.void.durability_rank=6;book.profile.tools.void.efficiency_rank=6;book.profile.tools.void.mastery_rank=6
         book.profile.worlds.temple=true
         for id:String in g.progression.Artifacts.ITEMS:book.profile.collection.artifacts[id]={"attempts":1,"depth":g.progression.Artifacts.ITEMS[id].min}
         rows=book.pick_record_rows()

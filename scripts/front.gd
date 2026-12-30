@@ -953,7 +953,7 @@ func _ability_intro(safe:Rect2)->void:
     _paint_skin(_result_panel_style,r)
     _result_text(Kit.INFO[id][0],center-Vector2(0,26),22,r.size.x-30,DEPTH_GOLD)
     _result_text(Kit.INFO[id][1],center,19,r.size.x-28)
-    _result_text("Разбей киркой %d блоков для заряда"%Kit.COSTS[id],center+Vector2(0,25),17,r.size.x-25,Color("#c6e7a5"))
+    _result_text("Разбей киркой %d блоков для заряда"%game.progression.get_ability_charge_required(id),center+Vector2(0,25),17,r.size.x-25,Color("#c6e7a5"))
 
 func _ready_hint(safe:Rect2)->void:
     var region:=_ready_hint_rect(safe)

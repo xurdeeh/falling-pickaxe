@@ -37,6 +37,7 @@ func _main()->void:
     var reveal_profile:Dictionary=model.snapshot()
     reveal_profile.tools.void.durability_rank=6
     reveal_profile.tools.void.efficiency_rank=6
+    reveal_profile.tools.void.mastery_rank=6
     for artifact_id in model.Artifacts.ITEMS:
         var artifact:Dictionary=model.Artifacts.ITEMS[artifact_id]
         reveal_profile.collection.seen[artifact.block]=true

@@ -30,8 +30,8 @@ func show_tool(p,id:String)->void:
 func check_card(p,id:String,reference:bool=true)->void:
     var stats:Dictionary=p.get_tool_stats(id)
     var cta:Button=ui.get_control("locked_upgrade_craft")
-    check(not is_instance_valid(ui.get_control("upgrade_durability")) and not is_instance_valid(ui.get_control("upgrade_efficiency")),"remove duplicate disabled upgrade actions: "+id)
-    for branch in ["durability","efficiency"]:
+    check(not is_instance_valid(ui.get_control("upgrade_durability")) and not is_instance_valid(ui.get_control("upgrade_efficiency")) and not is_instance_valid(ui.get_control("upgrade_mastery")),"remove duplicate disabled upgrade actions: "+id)
+    for branch in ["durability","efficiency","mastery"]:
         check(not is_instance_valid(ui.get_control("upgrade_rank_"+branch)) and not is_instance_valid(ui.get_control("upgrade_gauge_"+branch)),"unowned has no fake rank/progress: "+id+branch)
     check(label("upgrade_stat_durability")=="Запас: %d"%stats.hp and label("upgrade_stat_efficiency")=="Экономия: %d%%"%stats.resistance,"actual base stats: "+id)
     check(label("locked_upgrade_status")=="Кирка не создана" and is_instance_valid(ui.get_control("locked_upgrade_lock")),"one truthful lock and status: "+id)
@@ -41,8 +41,8 @@ func check_card(p,id:String,reference:bool=true)->void:
         check(is_instance_valid(panel) and panel.get_global_rect().grow(.5).encloses(cta.get_global_rect()),"CTA contained in card: "+id)
         check(cta.get_theme_stylebox("normal").texture.resource_path.ends_with("/upgrade_enabled.png"),"approved native green CTA")
         if reference:
-            check(cta.position.is_equal_approx(Vector2(52,368)) and cta.size.is_equal_approx(Vector2(738,98)),"approved exact source CTA geometry")
-            check(ui.get_control("upgrade_stat_durability").position.is_equal_approx(Vector2(460,104)) and ui.get_control("upgrade_stat_efficiency").position.is_equal_approx(Vector2(460,178)),"approved stat rows")
+            check((cta.get_global_rect().position-panel.get_global_rect().position).is_equal_approx(Vector2(52,368)) and cta.size.is_equal_approx(Vector2(738,134)),"approved exact source CTA geometry")
+            check(ui.get_control("upgrade_stat_durability").position.is_equal_approx(Vector2(474,84)) and ui.get_control("upgrade_stat_efficiency").position.is_equal_approx(Vector2(474,147)) and ui.get_control("upgrade_stat_mastery").position.is_equal_approx(Vector2(474,210)),"approved stat rows")
 func _initialize()->void:_run.call_deferred()
 func _run()->void:
     root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
@@ -111,7 +111,7 @@ func _run()->void:
     check(is_instance_valid(ui.get_control("upgrade_durability")) and is_instance_valid(ui.get_control("upgrade_efficiency")) and not is_instance_valid(ui.get_control("locked_upgrade_craft")),"partial card unchanged")
     Fixtures.max_existing(p,"copper")
     show_tool(p,"copper")
-    check(is_instance_valid(ui.get_control("upgrade_gauge_durability")) and is_instance_valid(ui.get_control("max_upgrade_next")) and not is_instance_valid(ui.get_control("locked_upgrade_craft")),"approved max card unchanged")
+    check(label("upgrade_rank_mastery")=="6/6" and label("upgrade_mastery")=="Максимум" and is_instance_valid(ui.get_control("max_upgrade_next")) and not is_instance_valid(ui.get_control("locked_upgrade_craft")),"approved max card unchanged")
     # Concealed legendary route remains unchanged; only after both historical
     # access gates does the ordinary unowned helper become applicable.
     p=Model.new("")

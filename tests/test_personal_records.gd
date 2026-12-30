@@ -27,11 +27,11 @@ func zero()->Dictionary:
     for id in D.TOOLS:out[id]=0
     return out
 func old13(v:Dictionary)->Dictionary:
-    var out:=v.duplicate(true);out.version=13;out.erase("tool_records");out.collection.challenges.erase("records");out.erase("unread_achievements");return out
+    var out:=v.duplicate(true);out.version=13;F.strip_mastery(out);out.erase("tool_records");out.collection.challenges.erase("records");out.erase("unread_achievements");return out
 func _run()->void:
     var p=P.new("")
     var d:=p.snapshot()
-    ck(P.VERSION==16 and d.get("tool_records",{})==zero(),"fresh exact 10-tool record schema v16")
+    ck(P.VERSION==17 and d.get("tool_records",{})==zero(),"fresh exact 10-tool record schema v17")
     var badges:Array=B.list(d)
     ck(badges.size()==45,"five new derived achievements")
     if bad:
@@ -56,7 +56,7 @@ func _run()->void:
     ck(p.finish_run(40,false,r.token,"manual") and p.snapshot().tool_records.wood==50,"lower manual record stays max")
     var old:=old13(p.snapshot())
     var migrated:=p._normalize(old)
-    ck(migrated.tool_records==zero() and migrated.best_depth.ordinary==50 and migrated.resources==old.resources and migrated.tools==old.tools,"no fabricated legacy backfill")
+    ck(migrated.tool_records==zero() and migrated.best_depth.ordinary==50 and migrated.resources==old.resources and migrated.tools==p.snapshot().tools,"no fabricated legacy backfill")
     var earned:=p.snapshot()
     x=earned.duplicate(true);x.tool_records.stone=1;ck(p._normalize(x).is_empty(),"unowned tool record rejected")
     # Use real sequential craft/upgrade mutations; test-only funding is isolated.
@@ -109,17 +109,17 @@ func _run()->void:
     ck(P.new(curpath).snapshot()==final and not FileAccess.file_exists(curpath+".settlement"),"current receipt no duplicate or regression")
     var ids:Dictionary={}
     for b in B.list(P.new("").snapshot()):ck(not ids.has(b[4]),"unique badge ID "+b[4]);ids[b[4]]=b
-    ck(ids.has("collector50") and ids.has("endless280") and ids.endless280[3]==280 and ids.collector50[3]==50 and ids.echo_craft[3]==1 and ids.echo_max[3]==12 and ids.restoration40[3]==40,"four approved derived thresholds")
+    ck(ids.has("collector50") and ids.has("endless280") and ids.endless280[3]==280 and ids.collector50[3]==50 and ids.echo_craft[3]==1 and ids.echo_max[3]==18 and ids.restoration40[3]==40,"four approved derived thresholds")
     ck(ids.collector50[2]==0 and ids.echo_craft[2]==0 and ids.echo_max[2]==0 and ids.restoration40[2]==0,"no premature badge credit")
     var late=P.new("")
     late._state=late._normalize(read("res://tests/bottomless-v11-crafted.json"))
     ck(late.snapshot().tools.legendary.owned,"legitimate historical crafted fixture")
     for id in D.resources():late._state.collection.seen[id]=true
-    late._state.tools.legendary.durability_rank=6;late._state.tools.legendary.efficiency_rank=6
+    late._state.tools.legendary.durability_rank=6;late._state.tools.legendary.efficiency_rank=6;late._state.tools.legendary.mastery_rank=6
     late._state.base_levels={"forge":10,"storage":10,"lift":10,"repair":10}
     var bmap:Dictionary={}
     for b in B.list(late.snapshot()):bmap[b[4]]=b
-    ck(bmap.collector50[2]==50 and bmap.echo_craft[2]==1 and bmap.echo_max[2]==12 and bmap.restoration40[2]==40,"badges derive exact current fields")
+    ck(bmap.collector50[2]==50 and bmap.echo_craft[2]==1 and bmap.echo_max[2]==18 and bmap.restoration40[2]==40,"badges derive exact current fields")
     # Late record with independent Endless world and starting Void, not Echo.
     ck(late.equip("void"),"equip permanent Void")
     var run:=late.begin_run("endless");var goal:int=bmap.endless280[3]

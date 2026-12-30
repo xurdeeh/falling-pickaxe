@@ -33,7 +33,7 @@ func receipt()->void:
     var old_receipt:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(OLD_RECEIPT))
     ck(raw.version==12 and not raw.has("base_levels") and raw==old_receipt.before and old_receipt.run.world=="endless","source receipt identity and prior schema")
     var p=P.new(path);var now:Dictionary=p.snapshot()
-    ck(not p.profile_blocked() and not p.pending_save() and p.base_unlocked() and p.base_levels()==ZERO and now.version==16,"v12 recovery unlocks base with exactly zero levels")
+    ck(not p.profile_blocked() and not p.pending_save() and p.base_unlocked() and p.base_levels()==ZERO and now.version==17,"v12 recovery unlocks base with exactly zero levels")
     ck(now.best_depth.endless==106 and now.completed_runs.endless==1 and now.last_run_id==int(raw.last_run_id)+1 and now.attempt_serial==int(raw.attempt_serial) and now.endless_last_attempt==int(raw.endless_last_attempt),"historical record settles in exact same run")
     for mat in raw.resources:
         ck(now.resources[mat]==int(raw.resources[mat])+int(old_receipt.tally.get(mat,0)),"exact recovered bank "+mat)
@@ -171,7 +171,7 @@ func runtime()->void:
         g._finish(false,"manual");g.open_main_menu()
     g.sfx.stop_all();g.feedback.set_active(false);g.queue_free();await process_frame;OS.delay_msec(100);await process_frame
 func main()->void:
-    if P.VERSION!=16:
+    if P.VERSION!=17:
         ck(false,"new schema is absent");quit(1);return
     receipt();economy();await runtime()
     print("Independent base checks ",checks-failures,"/",checks)

@@ -47,7 +47,7 @@ func legacy_v2(p,advanced:bool)->Dictionary:
 func run()->void:
     var p=P.new("")
     var d:Dictionary=p.snapshot()
-    ck(d.version==16,"fresh v16")
+    ck(d.version==17,"fresh v17")
     ck(d.has("grandfathered") and d.has("gate_depths"),"explicit migration/gate records")
     fund(p)
     var initial:Dictionary=p.snapshot()
@@ -63,10 +63,11 @@ func run()->void:
     ck(not p.can_craft("stone"),"5/6 never enough")
     ck(upgrade_to(p,"wood","efficiency",6),"last efficiency rank")
     ck(not p.can_upgrade("wood","efficiency"),"rank cap six")
-    ck(p.can_craft("stone") and p.craft("stone"),"maxed wood crafts stone")
+    ck(not p.can_craft("stone") and upgrade_to(p,"wood","mastery",5) and not p.can_craft("stone"),"third branch mandatory through rank five")
+    ck(upgrade_to(p,"wood","mastery",6) and p.can_craft("stone") and p.craft("stone"),"maxed wood crafts stone")
     if p.has_method("get_craft_requirements"):
         var req:Dictionary=p.get_craft_requirements("copper")
-        ck(req.predecessor=="stone" and req.owned and req.durability_rank==0 and req.efficiency_rank==0 and req.max_rank==6 and req.world_open,"UI craft requirements exact")
+        ck(req.predecessor=="stone" and req.owned and req.durability_rank==0 and req.efficiency_rank==0 and req.mastery_rank==0 and req.max_rank==6 and req.world_open,"UI craft requirements exact")
     else:ck(false,"UI craft requirements method")
     ck(not p.can_craft("copper"),"next predecessor rank gate")
     for i in range(1,ORDER.size()-1):
@@ -74,7 +75,7 @@ func run()->void:
         var next:String=ORDER[i+1]
         if not p.snapshot().tools[id].owned:
             ck(false,"route cannot reach "+id);break
-        ck(upgrade_to(p,id,"durability",6) and upgrade_to(p,id,"efficiency",6),"12 upgrades "+id)
+        ck(upgrade_to(p,id,"durability",6) and upgrade_to(p,id,"efficiency",6) and upgrade_to(p,id,"mastery",6),"18 upgrades "+id)
         if id=="iron":ck(not p.can_craft("diamond"),"gold cannot be bypassed")
         if id=="diamond":
             ck(finish(p,200) and not p.snapshot().worlds.fire,"deep run with wrong permanent pick does not unlock fire")
@@ -91,7 +92,7 @@ func run()->void:
         ck(finish(p,160) and p.snapshot().world_completed.void,"optional void gate earned")
         var valid:Dictionary=p.snapshot()
         ck(p._normalize(valid)==valid,"v3 roundtrip exact")
-        var broken:Dictionary=valid.duplicate(true);broken.tools.gold.owned=false;broken.tools.gold.durability_rank=0;broken.tools.gold.efficiency_rank=0
+        var broken:Dictionary=valid.duplicate(true);broken.tools.gold.owned=false;broken.tools.gold.durability_rank=0;broken.tools.gold.efficiency_rank=0;broken.tools.gold.mastery_rank=0
         ck(p._normalize(broken).is_empty(),"invalid fresh diamond ownership without gold rejected")
         broken=valid.duplicate(true);broken.tools.wood.efficiency_rank=5
         ck(p._normalize(broken).is_empty(),"fresh child with non-max predecessor rejected")
@@ -107,7 +108,7 @@ func run()->void:
     expected.recent_layouts.endless=[]
     for id in P.Defs.TEMPLE_IDS:expected.resources[id]=0
     var migrated:Dictionary=p._normalize(old)
-    ck(not migrated.is_empty() and migrated.version==16,"v2 grandfather migration accepted")
+    ck(not migrated.is_empty() and migrated.version==17,"v2 grandfather migration accepted")
     if not migrated.is_empty() and migrated.has("grandfathered"):
         ck(migrated.tools.wood.durability_rank==2 and migrated.tools.wood.efficiency_rank==4,"rank migration doubles")
         ck(migrated.tools.diamond.durability_rank==4 and migrated.tools.diamond.efficiency_rank==2,"advanced old rank migration doubles")
@@ -124,7 +125,7 @@ func run()->void:
         ck(p.can_equip("diamond") and p.equip("diamond"),"can still equip legacy diamond even missing gold")
         ck(not p.can_craft("gold"),"new craft in migrated profile still needs max predecessor")
         fund(p)
-        ck(upgrade_to(p,"iron","durability",6) and upgrade_to(p,"iron","efficiency",6) and p.craft("gold"),"can fill missing grandfathered gold via normal gate")
+        ck(upgrade_to(p,"iron","durability",6) and upgrade_to(p,"iron","efficiency",6) and upgrade_to(p,"iron","mastery",6) and p.craft("gold"),"can fill missing grandfathered gold via normal gate")
         ck(p.snapshot().tools.void.owned and p.snapshot().worlds==expected.worlds,"filling gap never revokes former access")
     else:ck(false,"actual grandfather metadata present")
     var low:Dictionary=p._normalize(legacy_v2(P.new(""),false))
@@ -134,24 +135,24 @@ func run()->void:
     var v1:Dictionary=old.duplicate(true);v1.version=1
     for key in ["seed_salt","attempt_serial","recent_layouts"]:v1.erase(key)
     var v1_new:Dictionary=p._normalize(v1)
-    ck(not v1_new.is_empty() and v1_new.version==16 and v1_new.tools.void.owned and v1_new.attempt_serial==4,"legacy v1 migration with old shape and retained access")
+    ck(not v1_new.is_empty() and v1_new.version==17 and v1_new.tools.void.owned and v1_new.attempt_serial==4,"legacy v1 migration with old shape and retained access")
     # Exercise actual on-disk read/migration/atomic replacement. No player
     # profile is used: a unique fixture inside the test user's user://.
     var path:="user://54b-migration-%d.json"%Time.get_ticks_usec()
     ck(write_profile(path,old),"legacy fixture write")
     var loaded=P.new(path)
-    ck(not loaded.profile_blocked() and loaded.snapshot().version==16 and loaded.snapshot().selected_tool=="void","v2 on-disk load accepted and exposes migrated v16")
+    ck(not loaded.profile_blocked() and loaded.snapshot().version==17 and loaded.snapshot().selected_tool=="void","v2 on-disk load accepted and exposes migrated v17")
     ck(loaded.equip("diamond"),"migrated profile first regular transaction atomically saves")
     var persisted:Dictionary=loaded.snapshot()
-    ck(loaded._read_raw(path).version==16 and loaded._read_raw(path+".bak").version==16,"primary and historical backup canonical v16")
+    ck(loaded._read_raw(path).version==17 and loaded._read_raw(path+".bak").version==17,"primary and historical backup canonical v17")
     ck(P.new(path).snapshot()==persisted,"post-migration primary reload byte-equivalent model")
     ck(P.new(path+".bak").snapshot().selected_tool=="void","pre-transaction backup retains prior permanent tool")
-    var future:Dictionary=persisted.duplicate(true);future.version=17
+    var future:Dictionary=persisted.duplicate(true);future.version=18
     var future_path:=path+".future"
     ck(write_profile(future_path,persisted) and write_profile(future_path+".bak",future),"future backup fixture")
     var blocked=P.new(future_path)
     ck(blocked.profile_blocked() and not blocked.equip("wood") and blocked.begin_run().is_empty(),"future-version backup no-overwrite guard remains")
-    ck(blocked._read_raw(future_path+".bak").version==17,"unsupported file preserved")
+    ck(blocked._read_raw(future_path+".bak").version==18,"unsupported file preserved")
     var forged:Dictionary=persisted.duplicate(true)
     forged.gate_depths.ordinary=int(forged.best_depth.ordinary)+1
     ck(p._normalize(forged).is_empty(),"qualifying depth may not exceed real best depth")

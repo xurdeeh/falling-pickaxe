@@ -220,11 +220,16 @@ func recipe(ui:Control,m:RefCounted,id:String,tag:String)->void:
     var locked:=false
     if not owned:
         var required:=String(d.get("requires",""));var world:=String(d.get("world",""))
-        if not required.is_empty() and (not state.tools[required].owned or state.tools[required].durability_rank<6 or state.tools[required].efficiency_rank<6):
+        if not required.is_empty() and (not state.tools[required].owned or state.tools[required].durability_rank<6 or state.tools[required].efficiency_rank<6 or state.tools[required].mastery_rank<6):
             var required_name:=String(m.get_tool_defs()[required].name)
             var names:Dictionary={"wood":"деревянную","stone":"каменную","copper":"медную","iron":"железную","gold":"золотую","diamond":"алмазную","netherite":"незеритовую","fire":"огненно-обсидиановую"}
             var headline:="Прокачайте %s кирку"%names[required] if state.tools[required].owned else "Нужна %s кирка"%required_name.to_lower().trim_suffix(" кирка")
-            expected_caption=headline+"\nПрочность %d/6 · Эффективность %d/6"%[state.tools[required].durability_rank,state.tools[required].efficiency_rank]
+            var ranks:Dictionary=state.tools[required]
+            var missing:Array[String]=[]
+            if ranks.durability_rank<6:missing.append("Прочность %d/6"%ranks.durability_rank)
+            if ranks.efficiency_rank<6:missing.append(("Эфф." if ranks.durability_rank<6 and ranks.mastery_rank<6 else "Эффективность")+" %d/6"%ranks.efficiency_rank)
+            if ranks.mastery_rank<6:missing.append("Мастерство %d/6"%ranks.mastery_rank)
+            expected_caption=headline if missing.is_empty() else headline+"\n"+" · ".join(missing)
             locked=true
         elif not world.is_empty() and not state.worlds[world]:
             expected_caption="Нужен мир: "+String(m.get_world_defs()[world].name)
@@ -257,7 +262,7 @@ func recipe(ui:Control,m:RefCounted,id:String,tag:String)->void:
             check(inside(raw(ui,slot),raw(ui,n),5) and not raw(ui,n).intersects(ink(ui,l)),"recipe cube separate from actual numeric ink "+String(mat)+" "+tag)
 func upgrade(ui:Control,m:RefCounted,id:String,tag:String)->void:
     var owned:bool=m.snapshot().tools[id].owned;var stats:Dictionary=m.get_tool_stats(id)
-    for k in ["durability","efficiency"]:
+    for k in ["durability","efficiency","mastery"]:
         var b:=c(ui,"upgrade_"+k) as Button;var rank:=int(stats[k+"_rank"])
         if owned and stats.durability_rank==6 and stats.efficiency_rank==6 and not valid(b):
             var rank_label:=c(ui,"upgrade_rank_"+k) as Label
@@ -273,7 +278,7 @@ func upgrade(ui:Control,m:RefCounted,id:String,tag:String)->void:
             var chip:=c(ui,"upgrade_cost_chip_"+k+"_"+String(mat))
             quantity(l,m,String(mat),int(cost[mat]),tag);resource(ui,m,String(mat),n,tag)
             if valid(n) and valid(chip) and valid(l):
-                check(raw(ui,n).size.distance_to(Vector2(64,64))<.05,"upgrade glyph64 "+id+" "+k+" "+String(mat)+" "+tag)
+                check(raw(ui,n).size.distance_to(Vector2(46,46))<.05,"upgrade glyph46 "+id+" "+k+" "+String(mat)+" "+tag)
                 check(inside(raw(ui,chip),raw(ui,n),1) and not raw(ui,n).intersects(ink(ui,l)),"upgrade glyph/count ink disjoint "+id+" "+k+" "+String(mat)+" "+tag)
 func world_crop(node:TextureRect,source_path:String,id:String,banner:bool)->bool:
     if not valid(node):return false
@@ -474,7 +479,7 @@ func full()->void:
         recipe(ui,m,id,tag+" equipped")
         tap(ui,"tab_upgrades");await process_frame
         hero(ui,m,id,tag+" upgrades");upgrade(ui,m,id,tag)
-        for k in ["durability","efficiency"]:
+        for k in ["durability","efficiency","mastery"]:
             for rank_step in range(1 if id=="void" else 6):
                 check(budget(m,m.get_upgrade_cost(id,k)),"fund current upgrade, no synthetic purchase");ui.refresh()
                 before=m.snapshot();var cost:Dictionary=m.get_upgrade_cost(id,k)

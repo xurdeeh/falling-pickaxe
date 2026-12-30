@@ -110,7 +110,7 @@ func _pending_run_flow()->void:
         state.collection.artifacts[id]={"attempts":1,"depth":item.min}
     state.collection.blocks=100
     state.worlds.temple=true
-    state.tools.void.durability_rank=6;state.tools.void.efficiency_rank=6
+    state.tools.void.durability_rank=6;state.tools.void.efficiency_rank=6;state.tools.void.mastery_rank=6
     for id in p.Defs.TOOLS.legendary.recipe:state.resources[id]=p.Defs.TOOLS.legendary.recipe[id]
     p._state=state
     check(p.craft("legendary") and p.equip("legendary") and g.menu_endless(),"legitimate unlock can enter mode")

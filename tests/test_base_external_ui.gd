@@ -47,7 +47,7 @@ func main()->void:
     root.content_scale_size=Vector2i(480,1040);root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_KEEP;root.size=Vector2i(480,1040)
     root.add_child(g);await process_frame;await physics_frame
     var p=g.progression
-    if not ck(P.VERSION==16 and g.front.get("base_view")!=null,"native stage6 base available"):await close_scene(g);quit(1);return
+    if not ck(P.VERSION==17 and g.front.get("base_view")!=null,"native stage6 base available"):await close_scene(g);quit(1);return
     ck(not g.open_base() and not g.front.menu_action_rect("base",g.mobile.safe_area).has_area(),"fresh player cannot open or tap base")
     var data:Dictionary=p._normalize(JSON.parse_string(FileAccess.get_file_as_string("res://tests/base-v12-before.json")))
     # Not a real starting balance: fund the late fixture to exercise a paid

@@ -37,7 +37,7 @@ func run()->void:
         for field in ["durability_rank","efficiency_rank"]:expected.tools[id][field]*=2
     preload("res://tests/stage54b_legacy_fixtures.gd").strip_temple(earned)
     earned.version=1
-    check(migrated.version==16 and earned==expected and migrated.attempt_serial==checkpoint_run and s.active_world=="void" and s.active_tool=="fire","exact previously earned v1 progression migrated")
+    check(migrated.version==17 and earned==expected and migrated.attempt_serial==checkpoint_run and s.active_world=="void" and s.active_tool=="fire","exact previously earned v1 progression migrated")
     s.progression._state.seed_salt="53b01a5edb625f4931c348e0cf09d341"
     var fingerprints:Dictionary={}
     var samples:Array=[];var seconds:float=0;var runs:=0

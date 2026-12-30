@@ -75,6 +75,7 @@ func walk(p,seed:Dictionary,path:Array,is_receipt:bool,tag:String)->void:
 func profile_version(p,version:int)->Dictionary:
     var d:Dictionary=p.snapshot()
     d.version=version
+    if version<17:F.strip_mastery(d)
     if version<16:d.collection.challenges.erase("records")
     if version<15:d.erase("unread_achievements")
     if version<14:F.strip_records(d)
@@ -132,7 +133,7 @@ func on_disk(p)->void:
         match variant:
             "unknown_world":invalid.run.world="fire"
             "bad_tally":invalid.tally.tnt=1
-            "future_before":invalid.before.version=17
+            "future_before":invalid.before.version=18
             "foreign_seed":invalid.before.seed_salt="a".repeat(32)
             "bad_depth":invalid.pending.previous_best_depth=10
             "invalid_pending":invalid.pending=null
@@ -143,11 +144,11 @@ func on_disk(p)->void:
         ck(model.snapshot()==expected and FileAccess.get_file_as_string(path+".settlement")==bytes,"malformed receipt no credit/delete "+variant)
 func main()->void:
     var p=P.new("")
-    if not ck(p.VERSION==16,"target strict current save schema"):quit(1);return
-    for ver in range(1,17):
+    if not ck(p.VERSION==17,"target strict current save schema"):quit(1);return
+    for ver in range(1,18):
         var raw:=profile_version(p,ver)
         var canon:Dictionary=p._normalize(raw)
-        if not ck(not canon.is_empty() and canon.version==16,"valid exact prior profile shape "+str(ver)):continue
+        if not ck(not canon.is_empty() and canon.version==17,"valid exact prior profile shape "+str(ver)):continue
         var start:=mutations;var old_bad:=bad
         walk(p,raw,[],false,"v"+str(ver))
         report["v"+str(ver)]={"mutations":mutations-start,"bad":bad-old_bad}
@@ -155,13 +156,13 @@ func main()->void:
     rich.base_levels={"forge":10,"storage":7,"lift":3,"repair":1}
     rich.unread_achievements={"echo_craft":true}
     ck(p._normalize(rich)==rich,"actual migrated late bank and nonzero levels valid")
-    var start:=mutations;walk(p,rich,[],false,"late-v16");report["late-v16"]={"mutations":mutations-start}
+    var start:=mutations;walk(p,rich,[],false,"late-v17");report["late-v17"]={"mutations":mutations-start}
     var old_receipt:Dictionary=read_json("res://tests/base-v12-receipt.json")
     ck(not p._canonical_receipt(old_receipt).is_empty(),"real v12 interrupted receipt accepted")
     start=mutations;walk(p,old_receipt,[],true,"real-v12-receipt");report["receipt-v12"]={"mutations":mutations-start}
     var modern:Dictionary=old_receipt.duplicate(true);modern.pending.burst=0;modern.pending.healthy=0;modern.before=p._normalize(old_receipt.before);modern.before.base_levels={"forge":1,"storage":1,"lift":1,"repair":1}
     ck(not p._canonical_receipt(modern).is_empty(),"equivalent current receipt with purchased base levels valid")
-    start=mutations;walk(p,modern,[],true,"v16-receipt");report["receipt-v16"]={"mutations":mutations-start}
+    start=mutations;walk(p,modern,[],true,"v17-receipt");report["receipt-v17"]={"mutations":mutations-start}
     on_disk(p)
     print("FUZZ_REPORT ",JSON.stringify(report))
     print("Stage8 strict save fuzz ",checks-bad,"/",checks,"; ",mutations," malformed variants")

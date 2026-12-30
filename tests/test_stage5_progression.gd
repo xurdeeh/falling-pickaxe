@@ -23,7 +23,7 @@ func run()->void:
     if script==null:quit(1);return
     var p=script.new("")
     var initial:Dictionary=p.snapshot()
-    check(initial.version==16 and initial.selected_tool=="wood" and initial.selected_world=="ordinary", "fresh versioned profile")
+    check(initial.version==17 and initial.selected_tool=="wood" and initial.selected_world=="ordinary", "fresh versioned profile")
     check(initial.tools.size()==10 and initial.tools.wood.owned and initial.worlds=={"ordinary":true,"fire":false,"void":false,"temple":false,"endless":false},"wood and ordinary only")
     check(initial.resources.size()==51 and initial.resources.values().all(func(n):return n==0),"all typed resource counts initially zero")
     check(p.get_tool_stats("wood").hp==400 and p.get_tool_stats("gold").hp==977 and p.get_tool_stats("gold").resistance==4,"baseline and gold stats")
@@ -44,7 +44,7 @@ func run()->void:
     check(not p.can_craft("stone") and not p.can_craft("iron"),"ownership alone cannot bypass predecessor ranks")
     for tool in ["stone","copper","iron","gold","diamond","netherite","fire","void"]:
         var predecessor:String=p.get_tool_defs()[tool].requires
-        for kind in ["durability","efficiency"]:
+        for kind in ["durability","efficiency","mastery"]:
             for level in range(6):
                 var before:Dictionary=p.snapshot()
                 var cost:Dictionary=p.get_upgrade_cost(predecessor,kind)
@@ -62,7 +62,7 @@ func run()->void:
         for k in recipe:check(p.snapshot().resources[k]==before.resources[k]-recipe[k],"exact debit "+tool+"/"+k)
         var owned:Dictionary=p.snapshot();check(not p.craft(tool) and p.snapshot()==owned,"duplicate craft not charged")
     check(p.equip("void"),"equip permanent final pick")
-    for kind in ["durability","efficiency"]:
+    for kind in ["durability","efficiency","mastery"]:
         for i in range(6):check(p.upgrade("void",kind),"buy optional endgame rank")
         check(not p.can_upgrade("void",kind) and not p.upgrade("void",kind),"endgame rank cap "+kind)
     var base_void:Dictionary=p.get_tool_defs().void
@@ -96,7 +96,7 @@ func run()->void:
     var cap_path="user://cap.json";save_fixture(cap_path,cap_state)
     var cap=script.new(cap_path);cap.begin_run();cap.record_block("stone",cap.active_token())
     check(cap.finish_run(1,false,cap.active_token()) and cap.snapshot().resources.stone==1000000000 and not cap.active(),"resource cap saturates without terminal deadlock")
-    var future:Dictionary=initial.duplicate(true);future.version=17
+    var future:Dictionary=initial.duplicate(true);future.version=18
     var future_path="user://future-backup.json";save_fixture(future_path+".bak",future)
     var no_overwrite=script.new(future_path)
     check(no_overwrite.profile_blocked() and no_overwrite.begin_run().is_empty() and not no_overwrite.can_equip("wood"),"future schema backup fails closed")

@@ -560,7 +560,7 @@ func _build_ready_preview(recovered_seed:String="")->void:
     var profile:Dictionary=progression.snapshot()
     active_world=String(profile.selected_world) if _run_world_override.is_empty() else _run_world_override
     active_tool=profile.selected_tool
-    ability.reset(active_tool)
+    ability.reset(active_tool,int(profile.tools[active_tool].mastery_rank))
     _announced_charge=false
     ability_ready_at=-1.0
     section=progression.current_section() if _run_world_override.is_empty() else int(profile.completed_runs[active_world])%4
@@ -1304,7 +1304,7 @@ func drop() -> void:
     original_max_hp=max_durability;original_resistance=run_resistance;original_power=run_power
     original_durability_rank=int(run.durability_rank);original_efficiency_rank=int(run.efficiency_rank)
     run_token=int(run.token)
-    ability.reset(active_tool)
+    ability.reset(active_tool,int(run.mastery_rank))
     var profile:Dictionary=progression.snapshot()
     run_best_m=int(profile.best_depth[run.world])
     _start_trial_notices(profile)
@@ -1959,7 +1959,7 @@ func _finish(_floor_reached:bool=false,reason:String="natural") -> void:
         feedback.queue_game("snap")
     ended_at_floor=false
     mode = ENDED
-    ability.reset(active_tool)
+    ability.reset(active_tool,ability.mastery_rank)
     _clear_buff_feedback()
     _clear_pressure_notice()
     _clear_trial_notices()

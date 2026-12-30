@@ -14,6 +14,14 @@ func put(file:String,blob:Dictionary)->void:
     var data=JSON.stringify(blob,"",true,true)
     var f=FileAccess.open(file+".checkpoint",FileAccess.WRITE)
     f.store_string(data.sha256_text()+"\n"+data);f.close()
+# Reconstruct the genuine pre-mastery profile bytes for old checkpoint tests.
+func downgrade_profile(file:String,blob:Dictionary)->void:
+    blob.receipt.before.version=16;F.strip_mastery(blob.receipt.before)
+    for suffix in ["",".bak"]:
+        if not FileAccess.file_exists(file+suffix):continue
+        var raw:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(file+suffix))
+        raw.version=16;F.strip_mastery(raw)
+        var f=FileAccess.open(file+suffix,FileAccess.WRITE);f.store_string(JSON.stringify(raw));f.close()
 func game(file:String):
     var g=load("res://game.tscn").instantiate()
     g.progress_path=file;g.feedback_path="";g.start_in_menu=false
@@ -55,7 +63,7 @@ func _run()->void:
     var blob=read_blob(file)
     ck(blob.has("ability"),"checkpoint ability payload present")
     if not blob.has("ability"):quit(1);return
-    ck(blob.version==3 and blob.receipt.version==2 and blob.ability.spent==1,"checkpoint v3 and receipt v2")
+    ck(blob.version==4 and blob.receipt.version==2 and blob.ability.spent==1,"checkpoint v4 and receipt v2")
     ck(P.Checkpoint.read(P.new(file)).ability==active,"canonical active snapshot")
     g.free();await process_frame
     for change in ["charge","spent","tool","hit","extra","bonus"]:
@@ -85,9 +93,9 @@ func _run()->void:
     g.free();await process_frame
     var legacy=path("legacy");prep(legacy,"wood")
     g=await game(legacy);g.drop();gather(g,12);g.save_checkpoint();blob=read_blob(legacy)
-    ck(blob.version==3 and blob.receipt.version==1,"unmodified physical receipt v1")
+    ck(blob.version==4 and blob.receipt.version==1,"unmodified physical receipt v1")
     blob.version=1;blob.erase("ability");g.free();await process_frame
-    put(legacy,blob);g=await game(legacy)
+    downgrade_profile(legacy,blob);put(legacy,blob);g=await game(legacy)
     var blank=A.new();blank.reset("wood")
     ck(g.manual_paused and g.ability.snapshot()==blank.snapshot(),"old checkpoint resumes with empty charge")
     g.free();await process_frame
@@ -95,7 +103,7 @@ func _run()->void:
     g=await game(echo_path);g.drop();gather(g,175);g.save_checkpoint()
     blob=read_blob(echo_path);blob.version=2;blob.ability.charge=175
     g.free();await process_frame
-    put(echo_path,blob);g=await game(echo_path)
+    downgrade_profile(echo_path,blob);put(echo_path,blob);g=await game(echo_path)
     ck(g.manual_paused and g.ability.ready() and g.ability.charge==A.COSTS.legendary and g.destroyed_count==175,"legacy Echo keeps charged run")
     g.free();await process_frame
     var distance=A.new();distance.reset("void")

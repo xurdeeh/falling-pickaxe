@@ -18,6 +18,7 @@ func init_game(id:String="wood"):
         if id=="legendary":
             for k in d.tools:
                 if k!="legendary":d.tools[k].durability_rank=6;d.tools[k].efficiency_rank=6
+            d.tools.void.mastery_rank=6
             for key in p.Artifacts.ITEMS:
                 var a:Dictionary=p.Artifacts.ITEMS[key]
                 d.collection.seen[a.block]=true;d.collection.artifacts[key]={"attempts":1,"depth":a.min}

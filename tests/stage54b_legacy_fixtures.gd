@@ -5,6 +5,7 @@ static func max_existing(p,id:String)->void:
     assert(p._state.tools[id].owned)
     p._state.tools[id].durability_rank=6
     p._state.tools[id].efficiency_rank=6
+    p._state.tools[id].mastery_rank=6
 
 static func through(p,last:String,max_last:=false)->void:
     for id in ["wood","stone","copper","iron","gold","diamond","netherite","fire","void"]:
@@ -25,7 +26,24 @@ static func stats_caption(p,id:String)->String:
 
 # Remove only post-v11 bookkeeping, reconstructing the exact v11 shape.
 # Remove v15 notifications and v14 personal records for exact older shapes.
+# Expected additive fields for a previously valid v3-v16 profile, useful
+# when testing exact migration without normalizing the expected result.
+static func expect_migrated_mastery(d:Dictionary)->void:
+    d.mastery_legacy_owned={}
+    d.mastery_legacy_maxed={}
+    for id in d.tools:
+        var t:Dictionary=d.tools[id]
+        d.mastery_legacy_owned[id]=id!="wood" and t.owned
+        d.mastery_legacy_maxed[id]=t.owned and t.durability_rank==6 and t.efficiency_rank==6
+        t.mastery_rank=0
+
+static func strip_mastery(d:Dictionary)->void:
+    d.erase("mastery_legacy_owned")
+    d.erase("mastery_legacy_maxed")
+    for id in d.tools:d.tools[id].erase("mastery_rank")
+
 static func strip_records(d:Dictionary)->void:
+    strip_mastery(d)
     if d.get("collection",{}).has("challenges"):d.collection.challenges.erase("records")
     d.erase("unread_achievements")
     d.erase("tool_records")

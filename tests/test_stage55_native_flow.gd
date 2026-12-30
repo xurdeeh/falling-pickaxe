@@ -106,7 +106,7 @@ func result_assertions(g,previous:Dictionary,depth:int,loot:Dictionary,mode:Stri
     check(summary.get("saved",false) and summary.get("id",-1)==after.last_run_id and summary.get("depth",-1)==depth and summary.get("previous_best_depth",-1)==previous.best_depth.ordinary and summary.get("new_record",false)==(depth>previous.best_depth.ordinary),"record/previous depth reflect actual ended run")
     check(summary.get("finish_reason","")==mode and summary.get("earned",{})==loot and summary.get("world","")=="ordinary" and summary.get("tool","")=="wood", "result summary is actual earned tally and ran permanent tool/world, exact reason")
     var goal:Dictionary=summary.get("next_goal",{})
-    check(goal.get("kind","")=="upgrade" and goal.get("tool","")=="wood" and goal.get("detail","")=="Прочность 0/6 · Эффективность 0/6" and f.result_goal_lines()==[goal.text,goal.detail],"current Wood ranks and exact successor gate yield truthful next-goal text")
+    check(goal.get("kind","")=="upgrade" and goal.get("tool","")=="wood" and goal.get("detail","")=="Прочность 0/6 · Эффективность 0/6 · Мастерство 0/6" and f.result_goal_lines()==[goal.text,goal.detail],"current Wood ranks and exact successor gate yield truthful next-goal text")
     var expected_record:Array=["Новый рекорд!","Предыдущий: %d м"%previous.best_depth.ordinary] if depth>previous.best_depth.ordinary else ["Рекорд: %d м"%maxi(depth,previous.best_depth.ordinary)]
     check(f.result_record_lines()==expected_record,"rendered record/previous depth text equals measured actual values")
     check(absf(float(summary.get("duration",-1.0))-g.active_run_seconds)<=0.0011,"settled duration is the physical active clock only, exact millisecond rounding")
@@ -228,11 +228,12 @@ func wide_ledger_and_migration()->void:
     var g=await add_scene(path,"user://migrated-feedback.json");var f=g.front
     if not await api_or_red(g):await clean(g);return
     check(expected.version==3,"source fixture v3")
-    expected.version=16
+    expected.version=17
     expected.unread_achievements={}
     expected.endless_last_attempt=0
     expected.base_levels={"forge":0,"storage":0,"lift":0,"repair":0}
     expected.tools.legendary={"owned":false,"durability_rank":0,"efficiency_rank":0}
+    preload("res://tests/stage54b_legacy_fixtures.gd").expect_migrated_mastery(expected)
     expected.tool_records={}
     for id in expected.tools:expected.tool_records[id]=0
     expected.grandfathered.tools.legendary=false
@@ -248,7 +249,7 @@ func wide_ledger_and_migration()->void:
     expected.collection={"artifacts":{},"challenges":{"blocks":0,"tnt":0,"gold_ore":0,"diamond_ore":0,"claimed":{},"records":{"burst":0,"variety":0,"runes":0,"crystals":0,"legacy_blocks":0,"healthy":0}},"depth":0,"blocks":0,"tnt":0,"legacy_runs":expected.last_run_id,"seen":{}}
     for id in expected.resources:
         if id!="tnt" and expected.resources[id]>0:expected.collection.seen[id]=true
-    check(expected.version==16 and expected.last_run_id>0 and expected.worlds.void and expected.selected_tool=="fire" and g.progression.snapshot()==expected and FileAccess.get_file_as_bytes(path)==bytes and g.progression.get_profile_notice().is_empty(),"launch loads prior actual v3 save byte-preservingly, retains owned tools/worlds/ranks/history/resources, no recovery")
+    check(expected.version==17 and expected.last_run_id>0 and expected.worlds.void and expected.selected_tool=="fire" and g.progression.snapshot()==expected and FileAccess.get_file_as_bytes(path)==bytes and g.progression.get_profile_notice().is_empty(),"launch loads prior actual v3 save byte-preservingly, retains owned tools/worlds/ranks/history/resources, no recovery")
     check(g.menu_open and not g.progression.active(),"existing players also open main menu without run reservation")
     await tap_rect(f.menu_action_rect("play",safe));check(g.mode==g.READY and not g.tutorial_visible and not g.progression.active(),"existing 0.5.13 players never see first-run tutorial")
     await tap(Vector2(240,480))
@@ -263,7 +264,7 @@ func wide_ledger_and_migration()->void:
     var summary:Dictionary=g.result_summary();var old_record:int=expected.best_depth.void
     check(summary.get("previous_best_depth",-1)==old_record and int(summary.get("depth",-1))<old_record and not summary.get("new_record",true) and f.result_record_lines()==["Рекорд: %d м"%old_record],"migrated earlier 79m record retained and not falsely announced as new record")
     var next:Dictionary=summary.get("next_goal",{})
-    check(next.get("kind","")=="upgrade" and next.get("tool","")=="iron" and next.get("detail","")=="Прочность 0/6 · Эффективность 0/6" and f.result_goal_lines()==[next.text,next.detail],"migrated missing mandatory Gold uses actual Iron upgrade prerequisite")
+    check(next.get("kind","")=="upgrade" and next.get("tool","")=="iron" and next.get("detail","")=="Прочность 0/6 · Эффективность 0/6 · Мастерство 0/6" and f.result_goal_lines()==[next.text,next.detail],"migrated missing mandatory Gold uses actual Iron upgrade prerequisite")
     if check(f.loot_page_count()==7,"actual full seven pages to exercise"):
         action_group([f.loot_page_button(-1,safe),f.loot_page_button(1,safe)],"results pager")
         for i in range(1,7):

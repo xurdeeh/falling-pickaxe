@@ -413,9 +413,10 @@ func achievements()->Array:return Badges.list(profile)
 # Keep the same secret reveal gates as the Workshop. Old secret badges
 # still conceal their requirements until earned.
 func _legendary_visible()->bool:
+    if bool(profile.get("tools",{}).get("legendary",{}).get("owned",false)):return true
     var rank:Dictionary=profile.get("tools",{}).get("void",{})
     var artifacts:Dictionary=profile.get("collection",{}).get("artifacts",{})
-    return bool(profile.get("worlds",{}).get("temple",false)) and Artifacts.complete(artifacts) and bool(rank.get("owned",false)) and int(rank.get("durability_rank",0))==Progression.MAX_RANK and int(rank.get("efficiency_rank",0))==Progression.MAX_RANK
+    return bool(profile.get("worlds",{}).get("temple",false)) and Artifacts.complete(artifacts) and bool(rank.get("owned",false)) and int(rank.get("durability_rank",0))==Progression.MAX_RANK and int(rank.get("efficiency_rank",0))==Progression.MAX_RANK and int(rank.get("mastery_rank",0))==Progression.MAX_RANK
 
 func badge_is_secret(b:Array)->bool:
     return b[2]<b[3] and (b.size()>5 or (b[4] in ["echo_craft","echo_max"] and not _legendary_visible()))

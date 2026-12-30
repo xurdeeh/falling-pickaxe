@@ -59,7 +59,7 @@ func run():
     for id:String in ["wood","stone"]:
         if id=="stone":ck(p.craft(id) and p.equip(id),"buy/equip stone")
         for rank in 6:
-            ck(p.upgrade(id,"durability") and p.upgrade(id,"efficiency"),id+" upgrade "+str(rank))
+            ck(p.upgrade(id,"durability") and p.upgrade(id,"efficiency") and p.upgrade(id,"mastery"),id+" upgrade "+str(rank))
     for id in p._state.resources:p._state.resources[id]=300
     ck(p.can_craft("copper"),"genuine craftable copper")
     g.reset_run();g.menu_open=true

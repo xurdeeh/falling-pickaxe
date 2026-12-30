@@ -5,7 +5,9 @@ const Badges:=preload("res://scripts/achievements.gd")
 const Challenges:=preload("res://scripts/challenges.gd")
 const Artifacts:=preload("res://scripts/artifacts.gd")
 const BaseDefs:=preload("res://scripts/base_defs.gd")
-const VERSION:=16
+const VERSION:=17
+const Ability=preload("res://scripts/tool_ability.gd")
+const UPGRADE_KINDS:=["durability","efficiency","mastery"]
 const Checkpoint=preload("res://scripts/run_checkpoint.gd")
 const ProfileWriteLock:=preload("res://scripts/profile_write_lock.gd")
 const SAVE_CONFLICT:="Профиль изменён другим экземпляром. Перезапустите игру. Прогресс не изменён"
@@ -56,7 +58,6 @@ var _run:Dictionary={}
 var _tally:Dictionary={}
 # Physical blocks remain separate from bonus bank credits. The last record is
 # a single-use ticket, never an additional block or artifact/trial event.
-const GOLD_CHARGE:=105
 const GOLD_BONUS_HITS:=6
 var _ability_bonus:Dictionary={}
 var _ability_bonus_count:=0
@@ -170,7 +171,9 @@ func _collection(resources:Dictionary,legacy_runs:int)->Dictionary:
 func _defaults()->Dictionary:
     var data:Dictionary={"unread_achievements":{},"tool_records":_fresh_tool_records(),"base_levels":BaseDefs.fresh_levels(),"endless_last_attempt":0,"collection":_collection({},0),"version":VERSION,"resources":{},"tools":{},"selected_tool":"wood","selected_world":"ordinary","worlds":{},"best_depth":{},"world_completed":{},"completed_runs":{},"last_run_id":0,"seed_salt":_migration_salt,"attempt_serial":0,"recent_layouts":{}}
     for id in Defs.NAMES:data.resources[id]=0
-    for id in Defs.TOOLS:data.tools[id]={"owned":id=="wood","durability_rank":0,"efficiency_rank":0}
+    for id in Defs.TOOLS:data.tools[id]={"owned":id=="wood","durability_rank":0,"efficiency_rank":0,"mastery_rank":0}
+    data.mastery_legacy_owned=_empty_mastery_flags()
+    data.mastery_legacy_maxed=_empty_mastery_flags()
     data.grandfathered=_empty_grandfathered()
     data.gate_depths={}
     for id in Defs.WORLDS:
@@ -188,6 +191,11 @@ func _fresh_tool_records()->Dictionary:
     var records:Dictionary={}
     for id in Defs.TOOLS:records[id]=0
     return records
+
+func _empty_mastery_flags()->Dictionary:
+    var flags:Dictionary={}
+    for id in Defs.TOOLS:flags[id]=false
+    return flags
 
 func _empty_grandfathered()->Dictionary:
     var g:Dictionary={"tools":{},"worlds":{},"void_completed":false}
@@ -207,11 +215,12 @@ func _reset_ability_bonus(bonus:Dictionary={})->void:
     _ability_bonus_count=0
     for qty in _ability_bonus.values():_ability_bonus_count+=int(qty)
     _bonus_candidate_id=""
-func _ability_bonus_limit(total:int)->int:
-    return (maxi(0,total-1)/GOLD_CHARGE)*GOLD_BONUS_HITS
+func _ability_bonus_limit(total:int,threshold:int)->int:
+    if threshold<=0:return 0
+    return (maxi(0,total-1)/threshold)*GOLD_BONUS_HITS
 func record_ability_bonus(id:String,token:int)->bool:
     if not active() or token!=active_token() or pending_save() or _run.tool!="gold" or id.is_empty() or id!=_bonus_candidate_id:return false
-    if _ability_bonus_count>=_ability_bonus_limit(_total) or int(_ability_bonus.get(id,0))>=int(_tally.get(id,0)):return false
+    if _ability_bonus_count>=_ability_bonus_limit(_total,int(_run.ability_required)) or int(_ability_bonus.get(id,0))>=int(_tally.get(id,0)):return false
     _ability_bonus[id]=int(_ability_bonus.get(id,0))+1
     _ability_bonus_count+=1
     _bonus_candidate_id=""
@@ -250,20 +259,24 @@ func preview_run(world_override:String="")->Dictionary:
 func get_tool_stats(id:String)->Dictionary:
     if not Defs.TOOLS.has(id):return {}
     var rank:Dictionary=_state.tools[id]
-    return ranked_stats(id,rank.durability_rank,rank.efficiency_rank)
+    return ranked_stats(id,rank.durability_rank,rank.efficiency_rank,rank.mastery_rank)
+
+func get_ability_charge_required(id:String,rank:int=-1)->int:
+    if not Defs.TOOLS.has(id):return 0
+    return Ability.required_for(id,int(_state.tools[id].mastery_rank) if rank==-1 else rank)
 
 # Resistance is expressed in percentage points of wear saved per strike.
-static func ranked_stats(id:String,durability_rank:int,efficiency_rank:int)->Dictionary:
+static func ranked_stats(id:String,durability_rank:int,efficiency_rank:int,mastery_rank:int=0)->Dictionary:
     var t:Dictionary=Defs.TOOLS[id]
     return {"hp":floori(float(int(t.hp)*(100+durability_rank))/100.0),
         "resistance":int(t.resistance)+efficiency_rank,"power":int(t.power),
-        "durability_rank":durability_rank,"efficiency_rank":efficiency_rank}
+        "durability_rank":durability_rank,"efficiency_rank":efficiency_rank,"mastery_rank":mastery_rank}
 
 func get_upgrade_cost(id:String,kind:String)->Dictionary:
-    if not Defs.UPGRADES.has(id) or kind not in ["durability","efficiency"]:return {}
+    if not Defs.UPGRADES.has(id) or kind not in UPGRADE_KINDS:return {}
     var level:int=int(_state.tools[id][kind+"_rank"])+1
     if level>MAX_RANK:return {}
-    var levels:Array=Defs.UPGRADES[id][kind]
+    var levels:Array=Defs.MASTERY_UPGRADES[id] if kind=="mastery" else Defs.UPGRADES[id][kind]
     return levels[level-1].duplicate(true) if level<=levels.size() else {}
 
 func _available()->bool:return not active() and not profile_blocked()
@@ -369,11 +382,11 @@ func get_craft_requirements(id:String)->Dictionary:
     var d:Dictionary=Defs.TOOLS[id]
     var pred:String=d.requires
     var previous:Dictionary=_state.tools.get(pred,{})
-    return {"predecessor":pred,"owned":bool(previous.get("owned",false)),"durability_rank":int(previous.get("durability_rank",0)),"efficiency_rank":int(previous.get("efficiency_rank",0)),"max_rank":MAX_RANK,"world_open":bool(_state.worlds[d.world])}
+    return {"predecessor":pred,"owned":bool(previous.get("owned",false)),"durability_rank":int(previous.get("durability_rank",0)),"efficiency_rank":int(previous.get("efficiency_rank",0)),"mastery_rank":int(previous.get("mastery_rank",0)),"max_rank":MAX_RANK,"world_open":bool(_state.worlds[d.world])}
 
 func is_craft_gate_open(id:String)->bool:
     var r:Dictionary=get_craft_requirements(id)
-    return not r.is_empty() and not String(r.predecessor).is_empty() and r.owned and r.durability_rank==MAX_RANK and r.efficiency_rank==MAX_RANK and r.world_open
+    return not r.is_empty() and not String(r.predecessor).is_empty() and r.owned and r.durability_rank==MAX_RANK and r.efficiency_rank==MAX_RANK and r.mastery_rank==MAX_RANK and r.world_open
 
 func can_craft(id:String)->bool:
     if not _available() or not Defs.TOOLS.has(id) or _state.tools[id].owned:return false
@@ -434,7 +447,7 @@ func begin_run(world_override:String="")->Dictionary:
     if not _commit(next):return {}
     var stats:Dictionary=get_tool_stats(_state.selected_tool)
     _token_seq+=1
-    _run={"token":_token_seq,"id":int(_state.last_run_id)+1,"world":preview.world,"tool":_state.selected_tool,"section":int(_state.completed_runs[preview.world])%4,"hp":stats.hp,"resistance":stats.resistance,"power":stats.power,"durability_rank":stats.durability_rank,"efficiency_rank":stats.efficiency_rank,"seed":preview.seed,"fingerprint":preview.fingerprint,"attempt":preview.attempt}
+    _run={"token":_token_seq,"id":int(_state.last_run_id)+1,"world":preview.world,"tool":_state.selected_tool,"section":int(_state.completed_runs[preview.world])%4,"hp":stats.hp,"resistance":stats.resistance,"power":stats.power,"durability_rank":stats.durability_rank,"efficiency_rank":stats.efficiency_rank,"mastery_rank":stats.mastery_rank,"ability_required":get_ability_charge_required(_state.selected_tool),"seed":preview.seed,"fingerprint":preview.fingerprint,"attempt":preview.attempt}
     result_badges.clear()
     new_artifacts.clear()
     _artifact_changes={}
@@ -544,7 +557,7 @@ func goal_progress()->Dictionary:
     if goal.kind not in ["craft","upgrade"]:return {}
     var tool:String=goal.tool
     var best:=-1.0
-    var options:=["craft"] if goal.kind=="craft" else ["durability","efficiency"]
+    var options:=["craft"] if goal.kind=="craft" else UPGRADE_KINDS
     for kind in options:
         var cost:Dictionary=Defs.TOOLS[tool].recipe if kind=="craft" else get_upgrade_cost(tool,kind)
         if cost.is_empty():continue
@@ -561,6 +574,7 @@ func goal_progress()->Dictionary:
         var title:String=goal.text
         if kind=="durability":title="Улучшение прочности"
         elif kind=="efficiency":title="Улучшение эффективности"
+        elif kind=="mastery":title="Мастерство способности"
         _goal_progress={"title":title,"kind":kind,"tool":tool,"rows":rows}
     return _goal_progress
 
@@ -623,14 +637,20 @@ func result_guidance()->Dictionary:
     _result_guidance=guide
     return _result_guidance
 
+func _ranks_maxed(rank:Dictionary)->bool:
+    return int(rank.durability_rank)==MAX_RANK and int(rank.efficiency_rank)==MAX_RANK and int(rank.mastery_rank)==MAX_RANK
+
+func _rank_detail(rank:Dictionary)->String:
+    return "Прочность %d/%d · Эффективность %d/%d · Мастерство %d/%d"%[int(rank.durability_rank),MAX_RANK,int(rank.efficiency_rank),MAX_RANK,int(rank.mastery_rank),MAX_RANK]
+
 func next_goal()->Dictionary:
     for target in Defs.TOOLS:
         if _state.tools[target].owned:continue
         var def:Dictionary=Defs.TOOLS[target]
         var predecessor:String=def.requires
         var rank:Dictionary=_state.tools[predecessor]
-        if not rank.owned or int(rank.durability_rank)<MAX_RANK or int(rank.efficiency_rank)<MAX_RANK:
-            return {"kind":"upgrade","tool":predecessor,"text":("Прокачайте " if rank.owned else "Создайте ")+_tool_accusative(predecessor)+" кирку","detail":"Прочность %d/%d · Эффективность %d/%d"%[int(rank.durability_rank),MAX_RANK,int(rank.efficiency_rank),MAX_RANK]}
+        if not rank.owned or not _ranks_maxed(rank):
+            return {"kind":"upgrade","tool":predecessor,"text":("Прокачайте " if rank.owned else "Создайте ")+_tool_accusative(predecessor)+" кирку","detail":_rank_detail(rank)}
         var world:String=def.world
         if not _state.worlds[world]:
             if world=="temple":
@@ -645,11 +665,16 @@ func next_goal()->Dictionary:
             var mat:String=missing.keys()[0]
             detail="%s · %d/%d"%[String(Defs.NAMES[mat]),int(_state.resources[mat]),int(def.recipe[mat])]
         return {"kind":"craft","tool":target,"missing":missing,"text":"Создайте "+_tool_goal_object(target),"detail":detail}
-    if not _state.world_completed.void and not (can_upgrade("legendary","durability") or can_upgrade("legendary","efficiency")):
+    if not _state.world_completed.void and not (can_upgrade("legendary","durability") or can_upgrade("legendary","efficiency") or can_upgrade("legendary","mastery")):
         return {"kind":"world","world":"void","tool":"void","text":"Рубеж Пустоты","detail":"Пустотная · %d/%d м"%[int(_state.gate_depths.void),VOID_GOAL_DEPTH]}
-    var rank:Dictionary=_state.tools.legendary
-    if int(rank.durability_rank)<MAX_RANK or int(rank.efficiency_rank)<MAX_RANK:
-        return {"kind":"upgrade","tool":"legendary","text":"Прокачайте "+_tool_goal_object("legendary"),"detail":"Прочность %d/%d · Эффективность %d/%d"%[int(rank.durability_rank),MAX_RANK,int(rank.efficiency_rank),MAX_RANK]}
+    # A legacy already-owned chain may have unbought mastery on earlier tiers.
+    # Complete the current ultimate tool first, then guide to the remaining ranks.
+    var order:Array=["legendary"]
+    order.append_array(Defs.LEGACY_TOOL_IDS)
+    for id:String in order:
+        var rank:Dictionary=_state.tools[id]
+        if rank.owned and not _ranks_maxed(rank):
+            return {"kind":"upgrade","tool":id,"text":"Прокачайте "+_tool_goal_object(id),"detail":_rank_detail(rank)}
     var world:String=_state.selected_world
     return {"kind":"record","world":world,"text":"Новый рекорд","detail":"%s · %d м"%[String(Defs.WORLDS[world].name),int(_state.best_depth[world])]}
 
@@ -714,7 +739,7 @@ func _canonical_receipt(raw:Variant)->Dictionary:
         for id in raw.bonus:
             if typeof(id)!=TYPE_STRING or not tally.has(id) or not _int(raw.bonus[id],1,int(tally[id])):return {}
             bonus[id]=int(raw.bonus[id]);extra+=int(bonus[id])
-            if extra>_ability_bonus_limit(total):return {}
+            if extra>_ability_bonus_limit(total,Ability.required_for(run.tool,int(before.tools[run.tool].mastery_rank))):return {}
         receipt.bonus=bonus
     return receipt
 
@@ -978,6 +1003,7 @@ func _normalize(raw:Variant)->Dictionary:
     if source_version>=13:expected.append("base_levels")
     if source_version>=14:expected.append("tool_records")
     if source_version>=15:expected.append("unread_achievements")
+    if source_version>=17:expected.append_array(["mastery_legacy_owned","mastery_legacy_maxed"])
     if source_version in [5,6]:expected.append("cosmetics")
     if not _keys(raw,expected):return {}
     var data:Dictionary=raw.duplicate(true)
@@ -997,12 +1023,30 @@ func _normalize(raw:Variant)->Dictionary:
     for id in Defs.NAMES:
         if not _int(data.resources[id],0,LIMIT):return {}
         data.resources[id]=int(data.resources[id])
+    var tool_fields:=["owned","durability_rank","efficiency_rank"]
+    if source_version>=17:tool_fields.append("mastery_rank")
+    else:
+        data.mastery_legacy_owned=_empty_mastery_flags()
+        data.mastery_legacy_maxed=_empty_mastery_flags()
     for id in Defs.TOOLS:
         var t:Variant=data.tools[id]
-        if not _keys(t,["owned","durability_rank","efficiency_rank"]) or typeof(t.owned)!=TYPE_BOOL:return {}
-        for rank in ["durability_rank","efficiency_rank"]:
+        if not _keys(t,tool_fields) or typeof(t.owned)!=TYPE_BOOL:return {}
+        for rank in tool_fields:
+            if rank=="owned":continue
             if not _int(t[rank],0,2 if old_schema else MAX_RANK) or (not t.owned and t[rank]!=0):return {}
             t[rank]=int(t[rank])
+        if source_version<17:
+            # Never grant a new rank. Retain only ownership and already earned
+            # completion badges, not future craft eligibility.
+            t.mastery_rank=0
+            data.mastery_legacy_owned[id]=id!="wood" and t.owned
+            data.mastery_legacy_maxed[id]=t.owned and t.durability_rank==MAX_RANK and t.efficiency_rank==MAX_RANK
+    if not _keys(data.mastery_legacy_owned,Defs.TOOLS) or not _keys(data.mastery_legacy_maxed,Defs.TOOLS):return {}
+    for id in Defs.TOOLS:
+        var t:Dictionary=data.tools[id]
+        if typeof(data.mastery_legacy_owned[id])!=TYPE_BOOL or typeof(data.mastery_legacy_maxed[id])!=TYPE_BOOL:return {}
+        if data.mastery_legacy_owned[id] and (id=="wood" or not t.owned):return {}
+        if data.mastery_legacy_maxed[id] and (not t.owned or t.durability_rank!=MAX_RANK or t.efficiency_rank!=MAX_RANK):return {}
     if not data.tools.wood.owned:return {}
     if source_version<13:data.base_levels=BaseDefs.fresh_levels()
     if source_version<14:data.tool_records=_fresh_tool_records()
@@ -1111,6 +1155,7 @@ func _normalize(raw:Variant)->Dictionary:
         if id=="wood" or not data.tools[id].owned or data.grandfathered.tools[id]:continue
         var pred:Dictionary=data.tools[Defs.TOOLS[id].requires]
         if not pred.owned or pred.durability_rank!=MAX_RANK or pred.efficiency_rank!=MAX_RANK:return {}
+        if not data.mastery_legacy_owned[id] and pred.mastery_rank!=MAX_RANK:return {}
     if source_version<4:
         data.collection=_collection(data.resources,data.last_run_id)
     else:

@@ -29,11 +29,10 @@ func show_tool(p,id:String)->void:
     ui.configure(p,{},{"tab":"upgrades","tool":id})
 func check_card(p,id:String)->void:
     var stats:Dictionary=p.get_tool_stats(id)
-    check(not is_instance_valid(ui.get_control("upgrade_durability")) and not is_instance_valid(ui.get_control("upgrade_efficiency")),"both maximum buttons removed: "+id)
-    for kind in ["durability","efficiency"]:
-        var gauge:Control=ui.get_control("upgrade_gauge_"+kind)
-        check(is_instance_valid(gauge) and gauge.rank==6 and gauge.filled(5) and label("upgrade_rank_"+kind)=="6/6","full rank gauge: "+id+"/"+kind)
-    check(label("upgrade_stat_durability")=="Запас: %d"%stats.hp and label("upgrade_stat_efficiency")=="Экономия %d%%"%stats.resistance,"actual ranked stats: "+id)
+    for kind in ["durability","efficiency","mastery"]:
+        var b:Button=ui.get_control("upgrade_"+kind)
+        check(is_instance_valid(b) and b.disabled and b.text=="Максимум" and label("upgrade_rank_"+kind)=="6/6","approved completed row: "+id+"/"+kind)
+    check(label("upgrade_stat_durability")=="Запас: %d"%stats.hp and label("upgrade_stat_efficiency")=="Экономия: %d%%"%stats.resistance and ("Заряд: "+ui._charge_blocks(p.get_ability_charge_required(id)))==label("upgrade_stat_mastery"),"actual ranked stats: "+id)
 func _initialize()->void:_run.call_deferred()
 func _run()->void:
     root.content_scale_mode=Window.CONTENT_SCALE_MODE_DISABLED
@@ -63,7 +62,7 @@ func _run()->void:
     check(is_instance_valid(cta) and not cta.disabled,"insufficient ingredients still permits navigation")
     if is_instance_valid(cta):
         var bounds:Rect2=ui.get_control("upgrade_panel").get_global_rect()
-        check(bounds.encloses(cta.get_global_rect()) and ui.get_control("max_upgrade_next_icon").texture.resource_path.ends_with("/stone.png"),"CTA/glyph inside approved card")
+        check(bounds.grow(.5).encloses(cta.get_global_rect()) and not is_instance_valid(ui.get_control("max_upgrade_next_icon")) and cta.get_global_rect().encloses(ui.get_control("max_upgrade_next_caption").get_global_rect()),"approved simpler CTA and caption inside card")
         tap("max_upgrade_next")
         check(ui.active_tab=="craft" and ui.highlighted_tool=="stone" and is_instance_valid(ui.get_control("tool_stone")),"touch navigates, next preview selected")
         check(is_instance_valid(ui.get_control("craft_action")) and ui.get_control("craft_action").disabled,"still no automatic craft")

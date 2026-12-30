@@ -12,12 +12,13 @@ func check(ok:bool,what:String)->void:
         failed+=1
         push_error(what)
 func _initialize()->void:call_deferred("_main")
-func _profile(model,artifacts:int,durability:int,efficiency:int,void_owned:=true)->void:
+func _profile(model,artifacts:int,durability:int,efficiency:int,void_owned:=true,mastery:=6)->void:
     Fixtures.through(model,"void",true)
     var rank:Dictionary=model._state.tools.void
     rank.owned=void_owned
     rank.durability_rank=durability if void_owned else 0
     rank.efficiency_rank=efficiency if void_owned else 0
+    rank.mastery_rank=mastery if void_owned else 0
     model._state.selected_tool="fire"
     for id in ["ordinary","fire","void"]:model._state.worlds[id]=true
     model._state.collection.artifacts={}
@@ -57,7 +58,7 @@ func _concealed(ui:Control,model,artifact_count:int,durability:int,efficiency:in
     check("Пустотная" in text and "%d/6"%durability in text and "%d/6"%efficiency in text,"both Void branch progress "+tag)
     for id in COST:
         check(not is_instance_valid(ui.get_control("ingredient_"+id)) and not is_instance_valid(ui.get_control("ingredient_count_"+id)),"secret cost withheld "+id+" "+tag)
-    for key in ["recipe_result","recipe_result_icon","craft_durability","craft_power","craft_efficiency","upgrade_stat_durability","upgrade_stat_efficiency","upgrade_durability","upgrade_efficiency"]:
+    for key in ["recipe_result","recipe_result_icon","craft_durability","craft_power","craft_efficiency","upgrade_stat_durability","upgrade_stat_efficiency","upgrade_stat_mastery","upgrade_durability","upgrade_efficiency","upgrade_mastery"]:
         check(not is_instance_valid(ui.get_control(key)),"no hidden data control "+key+" "+tag)
     var blocked:Button=ui.get_control("craft_action" if ui.active_tab=="craft" else "secret_action")
     check(is_instance_valid(blocked) and blocked.disabled,"secret action disabled "+tag)
@@ -100,8 +101,8 @@ func _main()->void:
             root.size=Vector2i(width,roundi(width*1040.0/480))
             await process_frame
             ui.set_safe_area(Rect2(3,8,width-6,root.size.y-16))
-            for scenario in [[8,6,6,true],[9,5,6,true],[9,6,5,true],[9,0,0,false]]:
-                _profile(model,scenario[0],scenario[1],scenario[2],scenario[3])
+            for scenario in [[8,6,6,true],[9,5,6,true],[9,6,5,true],[9,0,0,false],[9,6,6,true,5]]:
+                _profile(model,scenario[0],scenario[1],scenario[2],scenario[3],scenario[4] if scenario.size()>4 else 6)
                 ui.refresh()
                 for tab in ["craft","upgrades"]:
                     ui._select_tab(tab)

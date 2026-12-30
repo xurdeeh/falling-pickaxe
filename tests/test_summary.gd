@@ -39,8 +39,9 @@ func _initialize()->void:
     p=Progression.new("")
     p._state.tools.wood.durability_rank=6
     p._state.tools.wood.efficiency_rank=6
+    p._state.tools.wood.mastery_rank=6
     bank(p,{"stone":80,"gravel":8},32)
-    check(p.goal_progress().kind=="craft" and p.goal_progress().tool=="stone","craft after both branches")
+    check(p.goal_progress().kind=="craft" and p.goal_progress().tool=="stone","craft after all branches")
     var expected_craft_bank:Dictionary=p.snapshot().resources
     expected_craft_bank.stone-=70
     expected_craft_bank.gravel-=8

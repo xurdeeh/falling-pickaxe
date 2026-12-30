@@ -20,7 +20,7 @@ func put(path:String,v:Dictionary)->void:
     var f:=FileAccess.open(path,FileAccess.WRITE);assert(f);f.store_string(JSON.stringify(v));f.close()
 func read(path:String)->Dictionary:return JSON.parse_string(FileAccess.get_file_as_string(path))
 func old14(d:Dictionary)->Dictionary:
-    var v:=d.duplicate(true);v.version=14;v.collection.challenges.erase("records");v.erase("unread_achievements");return v
+    var v:=d.duplicate(true);v.version=14;F.strip_mastery(v);v.collection.challenges.erase("records");v.erase("unread_achievements");return v
 func notes(p)->Dictionary:return p.call("collection_notifications")
 func mark(p,ids:Array)->bool:return p.call("mark_achievements_seen",ids)
 func earn(p,depth:int)->bool:
@@ -28,7 +28,7 @@ func earn(p,depth:int)->bool:
     return not r.is_empty() and p.record_block("stone",r.token) and p.finish_run(depth,false,r.token)
 func _run()->void:
     var fresh=P.new("")
-    ck(P.VERSION==16,"strict new schema")
+    ck(P.VERSION==17,"strict new schema")
     ck(fresh.has_method("collection_notifications") and fresh.has_method("mark_achievements_seen"),"public notification read/mark APIs")
     if bad:
         print("Collection notifications RED ",checks-bad,"/",checks);quit(1);return
@@ -67,7 +67,7 @@ func _run()->void:
     var legacy_path:="user://notify-v14-%d.json"%Time.get_ticks_usec()
     var legacy:=old14(a.snapshot());put(legacy_path,legacy)
     var legacy_bytes:=FileAccess.get_file_as_bytes(legacy_path)
-    var migrated=P.new(legacy_path);var expected:=legacy.duplicate(true);expected.version=16;expected.collection.challenges.records=a.snapshot().collection.challenges.records.duplicate();expected.collection.challenges.records.legacy_blocks=expected.collection.challenges.blocks;expected.unread_achievements={}
+    var migrated=P.new(legacy_path);var expected:=legacy.duplicate(true);expected.version=17;F.expect_migrated_mastery(expected);expected.collection.challenges.records=a.snapshot().collection.challenges.records.duplicate();expected.collection.challenges.records.legacy_blocks=expected.collection.challenges.blocks;expected.unread_achievements={}
     ck(migrated.snapshot()==expected and notes(migrated).achievements.is_empty() and FileAccess.get_file_as_bytes(legacy_path)==legacy_bytes,"v14 migration preserves bank/ranks/records/raw bytes, no retroactive marks")
     for invalid in [null,true,[],{"fake":true},{"collector50":true},{"start":false},{"start":1}]:
         var malformed:=expected.duplicate(true);malformed.unread_achievements=invalid
@@ -121,6 +121,8 @@ func _run()->void:
     ck(mark(shop,["upgrade"]),"read first upgrade")
     for i in range(5):assert(shop.upgrade("wood","durability"))
     for i in range(6):assert(shop.upgrade("wood","efficiency"))
+    ck(notes(shop).achievements.is_empty(),"new full-tool badge requires mastery too")
+    for i in range(6):assert(shop.upgrade("wood","mastery"))
     ck(notes(shop).achievements==["master"] and shop.craft("stone") and notes(shop).achievements==["master","stone"],"max previous and craft mark independently, no duplicate read")
     var late=P.new("");late._state=late._normalize(read("res://tests/bottomless-v11-crafted.json"))
     for id in D.resources():late._state.resources[id]=100000

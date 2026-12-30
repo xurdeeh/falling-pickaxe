@@ -11,7 +11,7 @@ func _initialize()->void:
     call_deferred("run")
 func run()->void:
     var p=P.new("")
-    check(p.snapshot().version==16,"strict version16")
+    check(p.snapshot().version==17,"strict version17")
     check(p.has_method("preview_run"),"stable attempt preview")
     if p.has_method("preview_run"):
         var a:Dictionary=p.preview_run(); var b:Dictionary=p.preview_run()

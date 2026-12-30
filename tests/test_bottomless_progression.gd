@@ -3,6 +3,7 @@ extends SceneTree
 # under test; the seeded model represents a bank immediately before legendary craft.
 const Model=preload("res://scripts/progression.gd")
 const Defs=preload("res://scripts/progression_defs.gd")
+const Fixtures=preload("res://tests/stage54b_legacy_fixtures.gd")
 const MODE:="endless"
 const OLD_WORLDS:=["ordinary","fire","void","temple"]
 const WORLD_FIELDS:=["worlds","best_depth","completed_runs","world_completed","recent_layouts","gate_depths"]
@@ -27,7 +28,7 @@ func ready(p)->Dictionary:
     d.selected_world="fire"
     d.selected_tool="void"
     for t in d.tools:
-        if t!="legendary":d.tools[t]={"owned":true,"durability_rank":6,"efficiency_rank":6}
+        if t!="legendary":d.tools[t]={"owned":true,"durability_rank":6,"efficiency_rank":6,"mastery_rank":6}
     for w in ["ordinary","fire"]:
         d.world_completed[w]=true
         d.gate_depths[w]=96 if w=="ordinary" else 128
@@ -43,7 +44,7 @@ func ready(p)->Dictionary:
     for id in Defs.TOOLS.legendary.recipe:d.resources[id]=Defs.TOOLS.legendary.recipe[id]
     return d
 func v11(d:Dictionary)->Dictionary:
-    var result:=d.duplicate(true);result.version=11
+    var result:=d.duplicate(true);result.version=11;Fixtures.strip_mastery(result)
     result.erase("endless_last_attempt")
     result.erase("base_levels")
     result.erase("tool_records")
@@ -65,21 +66,25 @@ func run()->void:
         old.record_block("stone",rr.token)
         old.interrupt=true
         ck(not old.finish_run(27,false,rr.token,"manual",2.5),"old genuine cut")
-    ck(p.VERSION==16 and p.has_method("can_enter_endless"),"v16 retains separate endgame API")
+    ck(p.VERSION==17 and p.has_method("can_enter_endless"),"v17 retains separate endgame API")
     if not p.has_method("can_enter_endless"):
         print("Bottomless progression RED ",checks-failures,"/",checks)
         quit(1);return
     var fresh:Dictionary=p.snapshot()
-    ck(fresh.version==16 and not p.can_enter_endless() and not p.select_world(MODE),"fresh mode locked")
+    ck(fresh.version==17 and not p.can_enter_endless() and not p.select_world(MODE),"fresh mode locked")
     ck(p.preview_run(MODE).is_empty() and p.begin_run(MODE).is_empty() and p.snapshot()==fresh,"locked preview/begin do not consume attempt")
     ck(p.preview_run("unknown").is_empty() and p.begin_run("fire").is_empty() and p.snapshot()==fresh,"bad override rejected")
     p._state=ready(p)
     var pre:Dictionary=p.snapshot()
-    ck(p._normalize(v11(pre))==pre and not p.can_enter_endless(),"eligible for craft but no free unlock on v11 migration")
+    var legacy_pre:Dictionary=pre.duplicate(true);Fixtures.expect_migrated_mastery(legacy_pre)
+    var loaded_pre:Dictionary=p._normalize(v11(pre))
+    ck(loaded_pre==legacy_pre and not p.can_enter_endless(),"v11 preserves old ranks but grants no mastery or free unlock")
+    var migrated=Model.new("");migrated._state=loaded_pre
+    ck(not migrated.can_craft("legendary") and not migrated.can_enter_endless(),"future legacy craft still requires mastery")
     ck(p.craft("legendary") and p.can_enter_endless(),"craft unlocks before any upgrade/equip")
     var unlocked:Dictionary=p.snapshot()
     ck(unlocked.selected_tool=="void" and unlocked.selected_world=="fire" and unlocked.tools.legendary.durability_rank==0 and unlocked.worlds.endless,"no forced equip/world/upgrade")
-    var expected_legacy:=unlocked.duplicate(true);expected_legacy.unread_achievements={}
+    var expected_legacy:=unlocked.duplicate(true);expected_legacy.unread_achievements={};Fixtures.expect_migrated_mastery(expected_legacy)
     ck(unlocked.unread_achievements=={"echo_craft":true} and p._normalize(v11(unlocked))==expected_legacy,"already crafted v11 enters without retroactive notifications")
     ck(not p.can_select_world(MODE) and not p.select_world(MODE),"not a Workshop world")
     var foreign:=unlocked.duplicate(true);foreign.selected_world=MODE
@@ -179,7 +184,7 @@ func verify_legacy(fresh:Dictionary)->void:
         if version<3:old.erase("grandfathered");old.erase("gate_depths")
         if version<2:old.erase("attempt_serial");old.erase("seed_salt");old.erase("recent_layouts")
         var canonical:Dictionary=p._normalize(old)
-        ck(not canonical.is_empty() and canonical.version==16 and canonical.base_levels=={"forge":0,"storage":0,"lift":0,"repair":0} and not canonical.worlds.endless and canonical.best_depth.endless==0 and canonical.endless_last_attempt==0 and canonical.recent_layouts.endless.is_empty(),"exact pre-stage-5 shape v"+str(version))
+        ck(not canonical.is_empty() and canonical.version==17 and canonical.base_levels=={"forge":0,"storage":0,"lift":0,"repair":0} and not canonical.worlds.endless and canonical.best_depth.endless==0 and canonical.endless_last_attempt==0 and canonical.recent_layouts.endless.is_empty(),"exact pre-stage-5 shape v"+str(version))
         old.endless_last_attempt=0
         ck(p._normalize(old).is_empty(),"reject new fields stamped v"+str(version))
     # Shipped, independently obtained historical saves with actual earnings.

@@ -85,13 +85,16 @@ func _main()->void:
     # In-memory wording fixtures only; actual craft/upgrade legality is
     # covered by historical model regressions and full natural-route tests.
     grammar._state.tools.wood.durability_rank=6;grammar._state.tools.wood.efficiency_rank=6
+    ck(grammar.next_goal().kind=="upgrade" and grammar.goal_progress().kind=="mastery","two old ranks still require mastery")
+    grammar._state.tools.wood.mastery_rank=6
+    grammar._goal_progress={}
     ck(grammar.next_goal().kind=="craft" and grammar.next_goal().text=="Создайте каменную кирку","eligible predecessor exposes approved craft goal wording")
     for id in ["stone","copper","iron","gold","diamond"]:
-        grammar._state.tools[id].owned=true;grammar._state.tools[id].durability_rank=6;grammar._state.tools[id].efficiency_rank=6
+        grammar._state.tools[id].owned=true;grammar._state.tools[id].durability_rank=6;grammar._state.tools[id].efficiency_rank=6;grammar._state.tools[id].mastery_rank=6
     ck(grammar.next_goal().kind=="world" and grammar.next_goal().text=="Откройте Огненный мир","actual gated world goal uses natural grammar")
     grammar._state.worlds.fire=true
     for id in ["netherite","fire"]:
-        grammar._state.tools[id].owned=true;grammar._state.tools[id].durability_rank=6;grammar._state.tools[id].efficiency_rank=6
+        grammar._state.tools[id].owned=true;grammar._state.tools[id].durability_rank=6;grammar._state.tools[id].efficiency_rank=6;grammar._state.tools[id].mastery_rank=6
     ck(grammar.next_goal().kind=="world" and grammar.next_goal().text=="Откройте Пустоту","actual Void goal uses accurate accusative")
     grammar=null
     var old_seed:String=g.layout_seed

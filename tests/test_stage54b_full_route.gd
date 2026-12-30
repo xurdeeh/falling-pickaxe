@@ -9,7 +9,7 @@ extends SceneTree
 const P = preload("res://scripts/progression.gd")
 const ORDER: Array[String] = ["wood", "stone", "copper", "iron", "gold", "diamond", "netherite", "fire", "void"]
 const RANK_CAP := 6
-const KINDS: Array[String] = ["durability", "efficiency"]
+const KINDS: Array[String] = ["durability", "efficiency", "mastery"]
 const GATES: Dictionary = {"fire": {"world":"ordinary", "tool":"diamond", "depth":96}, "void": {"world":"fire", "tool":"fire", "depth":128}}
 const TARGET_MIN_S := 8 * 3600
 const TARGET_MAX_S := 12 * 3600
@@ -93,7 +93,7 @@ func fast_contract() -> bool:
     p._state.seed_salt = "stage54b-contract".sha256_text().substr(0,32)
     var defs: Dictionary = p.get_tool_defs()
     var worlds: Dictionary = p.get_world_defs()
-    check(int(P.MAX_RANK)==RANK_CAP,"six levels in BOTH branches")
+    check(int(P.MAX_RANK)==RANK_CAP,"six levels in all three branches")
     check(defs.keys().slice(0,9)==ORDER and defs.keys().slice(9)==["legendary"] and defs.legendary.requires=="void","original nine permanent picks and distinct post-Void legendary tier")
     for i in range(1,ORDER.size()):
         check(defs.has(ORDER[i]) and defs[ORDER[i]].requires==ORDER[i-1],"strict predecessor: "+ORDER[i])
@@ -120,12 +120,12 @@ func fast_contract() -> bool:
             if not check(p.upgrade("wood",kind),"one real purchase "+kind+"/"+str(level)): return false
             var after: Dictionary = p.snapshot()
             check(int(after.tools.wood[kind+"_rank"])==level and same_debit(before.resources,after.resources,cost),"exact one rank + exact debit")
-            if after.tools.wood.durability_rank<RANK_CAP or after.tools.wood.efficiency_rank<RANK_CAP:
+            if after.tools.wood.durability_rank<RANK_CAP or after.tools.wood.efficiency_rank<RANK_CAP or after.tools.wood.mastery_rank<RANK_CAP:
                 check(not p.can_craft("stone"),"one maxed branch is insufficient")
         check(p.get_upgrade_cost("wood",kind).is_empty() and not p.can_upgrade("wood",kind),"rank seven unreachable")
     var pre: Dictionary = p.snapshot()
     check(not pre.worlds.fire and not pre.worlds.void,"deep wood record does NOT qualify later worlds")
-    check(p.can_craft("stone") and p.craft("stone"),"affordable stone succeeds only after wood 6/6")
+    check(p.can_craft("stone") and p.craft("stone"),"affordable stone succeeds only after wood 6+6+6")
     var post: Dictionary = p.snapshot()
     check(post.tools.stone.owned and same_debit(pre.resources,post.resources,stone_price),"exact craft debit and permanent ownership")
     return failures.size()==start
@@ -143,10 +143,11 @@ func open_gates_still_same(before: Dictionary, after: Dictionary) -> bool:
 
 func ordered_kinds(tool: String) -> Array[String]:
     var rank: Dictionary = profile.snapshot().tools[tool]
-    if upgrade_order == "durability_first": return ["durability","efficiency"]
-    if upgrade_order == "efficiency_first": return ["efficiency","durability"]
-    if int(rank.efficiency_rank)<=int(rank.durability_rank): return ["efficiency","durability"]
-    return ["durability","efficiency"]
+    if upgrade_order == "durability_first": return ["durability","efficiency","mastery"]
+    if upgrade_order == "efficiency_first": return ["efficiency","durability","mastery"]
+    var result:Array[String]=["efficiency","durability","mastery"]
+    result.sort_custom(func(a:String,b:String):return int(rank[a+"_rank"])<int(rank[b+"_rank"]))
+    return result
 
 func buy_upgrades(tool: String, successor: String) -> bool:
     var defs: Dictionary = profile.get_tool_defs()
@@ -169,8 +170,8 @@ func buy_upgrades(tool: String, successor: String) -> bool:
             found = true
             break
         var cur: Dictionary = profile.snapshot()
-        if str(defs[successor].requires)==tool and (int(cur.tools[tool].durability_rank)<RANK_CAP or int(cur.tools[tool].efficiency_rank)<RANK_CAP):
-            if not check(not profile.can_craft(successor),"successor locked before both 6/6: "+successor): return false
+        if str(defs[successor].requires)==tool and (int(cur.tools[tool].durability_rank)<RANK_CAP or int(cur.tools[tool].efficiency_rank)<RANK_CAP or int(cur.tools[tool].mastery_rank)<RANK_CAP):
+            if not check(not profile.can_craft(successor),"successor locked before all 6+6+6: "+successor): return false
     return true
 
 # Useful means actual newly credited blocks that reduce a current deficit.
@@ -261,7 +262,7 @@ func attempt(tool: String, world: String, needed: Dictionary, gate_goal: String 
         if not post.worlds[gate] and tool==g.tool and world==g.world and depth>=g.depth:
             check(false,"eligible qualifying run failed to open "+gate);return false
     var gate_progress: bool = not gate_goal.is_empty() and (gate_goal in opened or int(post.get("gate_depths",{}).get(world,0))>int(pre.get("gate_depths",{}).get(world,0)))
-    var sample: Dictionary = {"attempt":attempt_index,"tool":tool,"world":world,"durability_rank":pre.tools[tool].durability_rank,"efficiency_rank":pre.tools[tool].efficiency_rank,"depth":depth,"ticks":ticks,"seconds":ticks/60.0,"cumulative_seconds":route_seconds,"loot":loot,"useful_loot":useful,"deficits_before":needed,"gate_goal":gate_goal,"gate_progress":gate_progress,"opened":opened,"layout_seed":seed,"peak_chunks":game.peak_chunks,"benches":game.bench_count,"anvils":game.anvil_count,"tnt":game.tnt_count,"permanent_tool":tool,"terminal_effective":game.terminal_effective.duplicate(true)}
+    var sample: Dictionary = {"attempt":attempt_index,"tool":tool,"world":world,"durability_rank":pre.tools[tool].durability_rank,"efficiency_rank":pre.tools[tool].efficiency_rank,"mastery_rank":pre.tools[tool].mastery_rank,"depth":depth,"ticks":ticks,"seconds":ticks/60.0,"cumulative_seconds":route_seconds,"loot":loot,"useful_loot":useful,"deficits_before":needed,"gate_goal":gate_goal,"gate_progress":gate_progress,"opened":opened,"layout_seed":seed,"peak_chunks":game.peak_chunks,"benches":game.bench_count,"anvils":game.anvil_count,"tnt":game.tnt_count,"permanent_tool":tool,"terminal_effective":game.terminal_effective.duplicate(true)}
     if measure:
         if useful>0 or gate_progress:
             stage_useful_runs+=1;stage_no_useful_streak=0
@@ -294,7 +295,7 @@ func stage(tool: String, successor: String) -> bool:
     while true:
         if not buy_upgrades(tool,successor): return false
         var current: Dictionary = profile.snapshot()
-        if current.tools[tool].durability_rank==RANK_CAP and current.tools[tool].efficiency_rank==RANK_CAP: break
+        if current.tools[tool].durability_rank==RANK_CAP and current.tools[tool].efficiency_rank==RANK_CAP and current.tools[tool].mastery_rank==RANK_CAP: break
         if not await attempt(tool,from_world,deficits(tool,successor,from_world==target_world)): return false
     if target_world!=from_world:
         if not await qualify_gate(target_world,tool): return false
@@ -303,10 +304,10 @@ func stage(tool: String, successor: String) -> bool:
     while not profile.can_craft(successor):
         if not await attempt(tool,target_world,deficits(tool,successor,true)): return false
     var before: Dictionary = profile.snapshot()
-    if not check(before.tools[tool].owned and before.tools[tool].durability_rank==RANK_CAP and before.tools[tool].efficiency_rank==RANK_CAP,"exact preceding tool 6/6 before craft "+successor): return false
+    if not check(before.tools[tool].owned and before.tools[tool].durability_rank==RANK_CAP and before.tools[tool].efficiency_rank==RANK_CAP and before.tools[tool].mastery_rank==RANK_CAP,"exact preceding tool 6+6+6 before craft "+successor): return false
     if not check(profile.craft(successor),"actually craft "+successor+" from earned inventory"): return false
     var after: Dictionary = profile.snapshot()
-    if not check(after.tools[successor].owned and same_debit(before.resources,after.resources,cost) and open_gates_still_same(before,after) and int(after.tools[successor].durability_rank)==0 and int(after.tools[successor].efficiency_rank)==0,"exact next-tier ownership/debit without unlocking worlds or ranks"): return false
+    if not check(after.tools[successor].owned and same_debit(before.resources,after.resources,cost) and open_gates_still_same(before,after) and int(after.tools[successor].durability_rank)==0 and int(after.tools[successor].efficiency_rank)==0 and int(after.tools[successor].mastery_rank)==0,"exact next-tier ownership/debit without unlocking worlds or ranks"): return false
     if not check(profile.equip(successor),"equip newly crafted tool "+successor): return false
     action_log.append({"type":"craft","tool":successor,"predecessor":tool,"cost":cost,"at_attempt":attempts,"at_seconds":route_seconds,"world":target_world})
     var span := attempts-initial_attempts
@@ -354,7 +355,7 @@ func run_seed(label: String) -> bool:
     report={"seed":label,"salt":profile.snapshot().seed_salt,"seconds":0.0,"attempts":0,"samples":samples,"actions":action_log,"stages":stages,"complete":false,"target_met":false,"initial_inventory":initial.resources}
     var okay := check(initial.last_run_id==0 and initial.attempt_serial==0 and initial.selected_tool=="wood" and initial.selected_world=="ordinary" and initial.worlds.ordinary and not initial.worlds.fire and not initial.worlds.void,"fresh unassisted profile")
     for id in initial.resources: okay=check(int(initial.resources[id])==0,"starts with zero "+id) and okay
-    for id in ORDER: okay=check(initial.tools[id].owned==(id=="wood") and initial.tools[id].durability_rank==0 and initial.tools[id].efficiency_rank==0,"unassisted initial ownership/ranks: "+id) and okay
+    for id in ORDER: okay=check(initial.tools[id].owned==(id=="wood") and initial.tools[id].durability_rank==0 and initial.tools[id].efficiency_rank==0 and initial.tools[id].mastery_rank==0,"unassisted initial ownership/ranks: "+id) and okay
     if okay:
         for i in range(1,ORDER.size()):
             if not await stage(ORDER[i-1],ORDER[i]): okay=false;break

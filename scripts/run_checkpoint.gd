@@ -2,7 +2,7 @@ extends RefCounted
 # Optional sidecar. A terminal receipt always wins. The bank is never loaded
 # from this file. Only a matching durable reservation can reopen its pause.
 const MAX_BYTES:=524288
-const VERSION:=3
+const VERSION:=4
 const ToolAbility=preload("res://scripts/tool_ability.gd")
 const Layout=preload("res://scripts/run_layout.gd")
 
@@ -26,8 +26,10 @@ static func save(g)->bool:
     var body:=g.pick as RigidBody2D
     var pose:=[body.position.x,body.position.y,body.rotation,body.linear_velocity.x,body.linear_velocity.y,body.angular_velocity,g.deepest_y,g.camera_y,g.previous_speed]
     var counters:=[g.row_offset,g._health_units(),g.wear_percent_remainder,g.bench_count,g.anvil_count,g.special_removed,g.mining_tick,g.next_strike_tick]
-    var ability:Dictionary=ToolAbility.canonical_snapshot(g.ability.snapshot(),g.active_tool)
-    if ability.is_empty() or not _ability_coherent(ability,receipt,p._total,pose,counters):return false
+    var rank:int=p._run.mastery_rank
+    var threshold:int=ToolAbility.required_for(g.active_tool,rank)
+    var ability:Dictionary=ToolAbility.canonical_snapshot(g.ability.snapshot(),g.active_tool,rank)
+    if g.ability.required()!=threshold or g.active_tool!=receipt.run.tool or ability.is_empty() or not _ability_coherent(ability,receipt,p._total,pose,counters,threshold):return false
     var data:=JSON.stringify({"version":VERSION,"receipt":receipt,"seed":g.layout_seed,"pose":pose,"counts":counters,"cells":changes,"rng":str(g.rng.state),"ability":ability},"",true,true)
     if data.to_utf8_buffer().size()+65>MAX_BYTES or not p._enter_write():return false
     var ok:=_store(p,data)
@@ -94,6 +96,9 @@ static func read(p)->Dictionary:
     for value in r.tally.values():credit+=int(value)
     if removed!=r.pending.blocks or credit+int(c[5])!=removed:return {}
     if int(c[5])<int(r.pending.tnt) or int(c[3])+int(c[4])>int(c[5])-int(r.pending.tnt):return {}
+    var rank:int=r.before.tools[r.run.tool].mastery_rank
+    var threshold:int=ToolAbility.required_for(r.run.tool,rank)
+    if d.version<4 and rank!=0:return {}
     if d.version==1:
         # An old snapshot cannot contain a bonus receipt or pre-earned charge.
         if r.version!=1:return {}
@@ -106,8 +111,8 @@ static func read(p)->Dictionary:
             if not d.ability is Dictionary or not p._int(d.ability.get("charge"),0,225) or not p._int(d.ability.get("spent"),0,ToolAbility.LIMIT/225):return {}
             if int(d.ability.spent)*225+int(d.ability.charge)>credit:return {}
             d.ability.charge=mini(d.ability.charge,ToolAbility.COSTS.legendary)
-        var ability:Dictionary=ToolAbility.canonical_snapshot(d.ability,r.run.tool)
-        if ability.is_empty() or not _ability_coherent(ability,r,credit,d.pose,c):return {}
+        var ability:Dictionary=ToolAbility.canonical_snapshot(d.ability,r.run.tool,rank)
+        if ability.is_empty() or not _ability_coherent(ability,r,credit,d.pose,c,threshold):return {}
         d.ability=ability
     d.chunks=chunks
     d.receipt=r
@@ -116,8 +121,9 @@ static func read(p)->Dictionary:
 # Cross-check the primitive ability state against the remaining physical
 # ledger, reserved tool and actual position. A distant timed target cannot
 # resurrect an unloaded mine cell or trigger a delayed effect in a new run.
-static func _ability_coherent(a:Dictionary,r:Dictionary,credit:int,pose:Array,counts:Array)->bool:
-    if int(a.spent)*int(ToolAbility.COSTS[a.tool])+int(a.charge)>credit:return false
+static func _ability_coherent(a:Dictionary,r:Dictionary,credit:int,pose:Array,counts:Array,threshold:int=0)->bool:
+    var required:int=threshold if threshold>0 else ToolAbility.required_for(a.tool)
+    if required<=0 or int(a.spent)*required+int(a.charge)>credit:return false
     var bonus_count:=0
     for qty in r.get("bonus",{}).values():bonus_count+=int(qty)
     if a.tool=="gold":
@@ -139,6 +145,8 @@ static func restore(g,d:Dictionary)->void:
     p._run=r.run.duplicate(true)
     p._run.token=p._token_seq
     p._run.seed=d.seed
+    p._run.mastery_rank=int(r.before.tools[r.run.tool].mastery_rank)
+    p._run.ability_required=ToolAbility.required_for(r.run.tool,p._run.mastery_rank)
     p._tally=r.tally
     p._artifact_changes=r.pending.artifacts
     p._reset_ability_bonus(r.get("bonus",{}))
@@ -177,7 +185,7 @@ static func restore(g,d:Dictionary)->void:
     g.trial_burst=r.pending.burst
     g.trial_healthy=r.pending.healthy
     g._start_trial_notices(p.snapshot())
-    g.ability.restore(d.ability,r.run.tool)
+    g.ability.restore(d.ability,r.run.tool,p._run.mastery_rank)
     g.rng.state=int(d.rng)
     g._pressure_notice_band=g._endless_pressure_band()
     g.speed_limit=2 if p._state.tools.diamond.owned else (1 if p._state.tools.iron.owned else 0)

@@ -42,19 +42,28 @@ func _run()->void:
     p._state.worlds.void=true
     for tool in D.LEGACY_TOOL_IDS:
         if tool=="void":break
-        p._state.tools[tool]={"owned":true,"durability_rank":6,"efficiency_rank":6}
+        p._state.tools[tool]={"owned":true,"durability_rank":6,"efficiency_rank":6,"mastery_rank":6}
     for id in total:p._state.resources[id]=total[id]
     check(not p._normalize(p.snapshot()).is_empty(),"valid isolated pre-void state")
     p._state.tools.fire.efficiency_rank=5
     check(not p.can_craft("void"),"predecessor 6/5 gate unchanged")
     p._state.tools.fire.efficiency_rank=6
+    p._state.tools.fire.mastery_rank=5
+    check(not p.can_craft("void"),"third branch also gates Void")
+    p._state.tools.fire.mastery_rank=6
     check(p.craft("void"),"actual Void craft succeeds")
     for branch:String in ["durability","efficiency"]:
         for rank in range(1,7):
             check(not p.can_craft("legendary"),"legendary remains locked before both 6/6 and Temple")
             check(p.upgrade("void",branch),"paid actual Void upgrade")
             check(p.snapshot().tools.void[branch+"_rank"]==rank,"one rank per atomic payment")
-    check(total.keys().all(func(id):return p.snapshot().resources[id]==0),"all exact revised recipe and rank prices consumed through max Void")
+    check(total.keys().all(func(id):return p.snapshot().resources[id]==0),"all exact revised craft and established rank prices consumed")
+    # The newly approved third branch is additional, never silently free.
+    for rank in range(6):
+        var bill:Dictionary=p.get_upgrade_cost("void","mastery")
+        check(bill==D.MASTERY_UPGRADES.void[rank] and not p.can_upgrade("void","mastery"),"mastery has independent exact price")
+        for id in bill:p._state.resources[id]=bill[id]
+        check(p.upgrade("void","mastery") and p.snapshot().tools.void.mastery_rank==rank+1 and bill.keys().all(func(id):return p.snapshot().resources[id]==0),"mastery debit one rank")
     # Old ownership and paid ranks survive normalization unchanged. Prices
     # for unpurchased ranks are intentionally changed in this development build.
     var legacy=P.new("")
@@ -72,9 +81,11 @@ func _run()->void:
     legacy._state.tools.void.efficiency_rank=4
     legacy._state.resources.end_stone=570
     legacy._state.resources.purpur=200
-    var normalized:Dictionary=legacy._normalize(legacy.snapshot())
+    var raw:Dictionary=legacy.snapshot();raw.version=16
+    preload("res://tests/stage54b_legacy_fixtures.gd").strip_mastery(raw)
+    var normalized:Dictionary=legacy._normalize(raw)
     check(not normalized.is_empty(),"old-owned profile still normalizes")
-    check(normalized.tools.void==legacy.snapshot().tools.void,"ownership and paid ranks preserved unchanged")
+    check(normalized.tools.void=={"owned":true,"durability_rank":3,"efficiency_rank":4,"mastery_rank":0},"ownership and paid ranks preserved unchanged")
     check(normalized.resources==legacy.snapshot().resources,"old bank preserved unchanged")
     var sink:Dictionary={}
     for id in D.TOOLS:

@@ -275,7 +275,7 @@ func _main()->void:
     check(is_instance_valid(enough_recipe) and enough_recipe.text=="%d/%d"%[copper_price[first_mat],copper_price[first_mat]] and enough_recipe.get_theme_color("font_color")==Color("#b0e65f"),"mixed recipe sufficient resource independent of other shortage")
     check(is_instance_valid(insufficient_recipe) and insufficient_recipe.text=="0/%d"%copper_price[second_mat] and insufficient_recipe.get_theme_color("font_color")==Color("#f07878"),"mixed recipe shortage independent per-resource")
     check(ui.get_control("craft_action").disabled,"real mixed recipe and missing prerequisite cannot craft")
-    check(ui.get_control("craft_action").text=="Нужна каменная кирка\nПрочность 0/6 · Эффективность 0/6" and is_instance_valid(ui.get_control("craft_lock")),"actual unmet predecessor shown inside disabled CTA")
+    check(ui.get_control("craft_action").text=="Нужна каменная кирка\nПрочность 0/6 · Эфф. 0/6 · Мастерство 0/6" and is_instance_valid(ui.get_control("craft_lock")),"actual unmet predecessor shown inside disabled CTA")
     check(is_instance_valid(ui.get_control("craft_title")) and ui.get_control("craft_title").horizontal_alignment==HORIZONTAL_ALIGNMENT_CENTER and ui.get_control("craft_durability").text==Fixtures.stats_caption(mixed,"copper"),"centered title and truthful durability")
     ui.configure(model,model.latest_loot)
 

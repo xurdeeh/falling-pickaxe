@@ -31,7 +31,7 @@ func check_gold()->void:
         ck(bytes.finish().hex_encode()==GOLD[world],"0.5.17 original layout bytes, including rare/bonus blocks: "+world)
 func main()->void:
     check_gold()
-    if not ck(P.VERSION==16,"v16 available"):quit(1);return
+    if not ck(P.VERSION==17,"v17 available"):quit(1);return
     ck(FileAccess.get_sha256(FILE)=="fd7b98bc12044711eac61cdfb6c84a172ec59c52f5a4fe798a91032cc4115281","true v11 pre-unlocked fixture pinned")
     var path:="user://bottomless-real-v11-%d.json"%Time.get_ticks_usec()
     var bytes:=FileAccess.get_file_as_bytes(FILE)

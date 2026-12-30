@@ -32,7 +32,7 @@ func near_ready(p,complete:=true)->Dictionary:
     var d:Dictionary=F.historical_all(p)
     for id in d.tools:
         if id=="legendary":continue
-        d.tools[id]={"owned":true,"durability_rank":6,"efficiency_rank":6}
+        d.tools[id]={"owned":true,"durability_rank":6,"efficiency_rank":6,"mastery_rank":6}
     d.worlds.temple=complete
     var items:Dictionary=p.Artifacts.ITEMS
     for id in items:
@@ -81,7 +81,7 @@ func verify_receipt()->void:
     check(r.before.version==10 and r.tally=={"stone":1.0,"coal_ore":1.0},"old real receipt version and ledger")
     var candidate:=P.new(path)
     var s:=candidate.snapshot()
-    check(not candidate.profile_blocked() and not candidate.pending_save() and s.version==16 and s.resources.stone==1 and s.resources.coal_ore==1 and s.last_run_id==1 and s.completed_runs.ordinary==1 and s.best_depth.ordinary==25,"migrated old receipt settles")
+    check(not candidate.profile_blocked() and not candidate.pending_save() and s.version==17 and s.resources.stone==1 and s.resources.coal_ore==1 and s.last_run_id==1 and s.completed_runs.ordinary==1 and s.best_depth.ordinary==25,"migrated old receipt settles")
     check(not FileAccess.file_exists(path+".settlement") and P.new(path).snapshot()==s,"old receipt retired, same reopen")
     var f=FileAccess.open(path+".settlement",FileAccess.WRITE)
     f.store_buffer(bytes);f.close()
@@ -90,7 +90,7 @@ func run()->void:
     if P.VERSION==10:
         make_baseline_receipt()
     var fresh=P.new("")
-    check(P.VERSION==16 and fresh.snapshot().tools.size()==10 and fresh.snapshot().tools.has("legendary"),"version 16 tenth tool")
+    check(P.VERSION==17 and fresh.snapshot().tools.size()==10 and fresh.snapshot().tools.has("legendary"),"version 17 tenth tool")
     check(D.TOOLS.has("legendary"),"legendary definition")
     if not D.TOOLS.has("legendary"):
         print("Legendary progression RED ",checks-failures,"/",checks)
@@ -98,7 +98,7 @@ func run()->void:
     var def:Dictionary=D.TOOLS.legendary
     check(def.name=="Эхо глубин","approved revealed name")
     check(def.hp==2980 and def.resistance==9 and def.power==5 and def.requires=="void" and def.world=="temple" and def.recipe==RECIPE,"exact definition")
-    check(D.UPGRADES.legendary==RANKS,"twelve exact ranks")
+    check(D.UPGRADES.legendary.durability==RANKS.durability and D.UPGRADES.legendary.efficiency==RANKS.efficiency and D.MASTERY_UPGRADES.legendary.size()==6,"twelve existing exact ranks plus six mastery ranks")
     verify_receipt()
     var p=P.new("")
     var closed:Dictionary=near_ready(p,false)
@@ -110,7 +110,8 @@ func run()->void:
     p._state=ready.duplicate(true)
     check(p._normalize(ready)==ready and p.can_craft("legendary"),"open temple 9/9 and previous full")
     var old:=old_shape(ready)
-    check(p._normalize(old)==ready and not p._normalize(old).grandfathered.tools.legendary,"v10 migration exact")
+    var migrated:Dictionary=p._normalize(old)
+    check(not migrated.is_empty() and old_shape(migrated)==old and not migrated.grandfathered.tools.legendary and migrated.tools.void.mastery_rank==0 and migrated.mastery_legacy_owned.void and migrated.mastery_legacy_maxed.void,"v10 migration preserves old ownership/earned max, starts new mastery0")
     var malformed:=old.duplicate(true);malformed.tools.erase("void")
     check(p._normalize(malformed).is_empty(),"reject incomplete v10")
     malformed=old.duplicate(true);malformed.tools.legendary=ready.tools.legendary
@@ -119,9 +120,9 @@ func run()->void:
     check(p._normalize(malformed).is_empty(),"reject injected new mark in prior profile")
     malformed=ready.duplicate(true);malformed.grandfathered.tools.legendary=true
     check(p._normalize(malformed).is_empty(),"reject legendary legacy mark")
-    malformed=ready.duplicate(true);malformed.version=17
+    malformed=ready.duplicate(true);malformed.version=18
     check(p._normalize(malformed).is_empty(),"reject future")
-    for kind in ["durability","efficiency"]:
+    for kind in ["durability","efficiency","mastery"]:
         p._state=ready.duplicate(true);p._state.tools.void[kind+"_rank"]=5
         check(not p.can_craft("legendary") and not p.craft("legendary"),"previous "+kind+" 5/6 lock")
         check("эхо глубин" not in String(p.next_goal().text).to_lower() and "легендар" not in String(p.next_goal().text).to_lower(),"name concealed before Void rank "+kind)
@@ -159,15 +160,25 @@ func run()->void:
             check(p.upgrade("legendary",kind),"paid "+kind+str(i))
             for id in cost:before.resources[id]-=cost[id]
             before.tools.legendary[kind+"_rank"]+=1
-            if kind=="efficiency" and i==5:before.unread_achievements.echo_max=true
             check(before==p.snapshot(),"debit exact "+kind+str(i))
         check(p.get_upgrade_cost("legendary",kind).is_empty() and not p.upgrade("legendary",kind),"cap "+kind)
-    check(spent.size()==8 and spent.keys().all(func(id):return id in D.TEMPLE_IDS),"all temple materials used")
+    check(spent.size()==8 and spent.keys().all(func(id):return id in D.TEMPLE_IDS),"all existing temple materials used")
+    check(not p.snapshot().unread_achievements.has("echo_max"),"two old branches alone do not max a freshly crafted Echo")
+    for i in 6:
+        var cost:Dictionary=D.MASTERY_UPGRADES.legendary[i]
+        check(p.get_upgrade_cost("legendary","mastery")==cost and not cost.is_empty(),"mastery cost "+str(i))
+        var before:Dictionary=p.snapshot()
+        check(p.upgrade("legendary","mastery"),"paid mastery "+str(i))
+        for id in cost:before.resources[id]-=cost[id]
+        before.tools.legendary.mastery_rank+=1
+        if i==5:before.unread_achievements.echo_max=true
+        check(before==p.snapshot(),"exact mastery debit and new max badge "+str(i))
+    check(p.get_upgrade_cost("legendary","mastery").is_empty() and not p.upgrade("legendary","mastery"),"mastery cap")
     for d in 7:
         for e in 7:
             var s:=P.ranked_stats("legendary",d,e)
             check(s.hp==floori(2980*(100+d)/100.0) and s.resistance==9+e and s.power==5,"rank stats "+str(d)+":"+str(e))
-    check(p.get_tool_stats("legendary").hp==3158 and p.get_tool_stats("legendary").resistance==15 and p.equip("legendary") and p.select_world("temple"),"max and equip")
+    check(p.get_tool_stats("legendary").hp==3158 and p.get_tool_stats("legendary").resistance==15 and p.get_tool_stats("legendary").mastery_rank==6 and p.equip("legendary") and p.select_world("temple"),"max and equip")
     check(p.next_goal().kind=="record","next record after old and new progression")
     var path:="user://legendary-profile-%d.json"%Time.get_ticks_usec()
     put(path,p.snapshot())

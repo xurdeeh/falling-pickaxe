@@ -20,6 +20,7 @@ func check_v15_journal(blocks:int)->void:
     for i in blocks:old.record_block("stone",run.token)
     var receipt:Dictionary=old._make_settlement_receipt()
     receipt.before.version=15
+    Fixtures.strip_mastery(receipt.before)
     receipt.before.collection.challenges.erase("records")
     receipt.pending=old._pending_values(old.snapshot(),"ordinary","wood",40,"natural",30000)
     receipt.pending.merge({"blocks":blocks,"tnt":0,"artifacts":{}})
@@ -38,8 +39,8 @@ func check_v15_journal(blocks:int)->void:
     if blocks==249:
         var later:Dictionary=recovered.begin_run()
         for i in 500:recovered.record_block("stone",later.token)
-        check(recovered.finish_run(50,false,later.token),"fresh v16 run settles after recovery")
-        check(not recovered.claim_challenge("mine") and not recovered.claim_challenge("master"),"v16 run cannot unlock retired block goals")
+        check(recovered.finish_run(50,false,later.token),"fresh v17 run settles after recovery")
+        check(not recovered.claim_challenge("mine") and not recovered.claim_challenge("master"),"v17 run cannot unlock retired block goals")
 
 func run()->void:
     for threshold in [249,250,499,500]:check_v15_journal(threshold)
@@ -137,6 +138,7 @@ func run()->void:
     check(late._normalize(late.snapshot())==late.snapshot(),"late records round trip")
     var legacy=model.snapshot()
     legacy.version=15
+    Fixtures.strip_mastery(legacy)
     legacy.collection.challenges.erase("records")
     legacy.collection.challenges.claimed.erase("master")
     legacy.collection.challenges.claimed.erase("sturdy")

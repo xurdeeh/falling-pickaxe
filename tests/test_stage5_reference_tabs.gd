@@ -47,17 +47,17 @@ func _main()->void:
     check(ui.get_control("hero").tool_id=="iron" and ui.get_control("hero_scene").texture==scene,"Upgrades preserves actual equipped iron scene")
     check(not is_instance_valid(ui.get_control("header_panel")) and not is_instance_valid(ui.get_control("back")),"Upgrades header removed")
     for key in shared_keys:check(ui.get_control(key).get_global_rect()==initial[key],"Upgrades shared source geometry "+key)
-    for kind in ["durability","efficiency"]:
+    for kind in ["durability","efficiency","mastery"]:
         var price:Dictionary=model.get_upgrade_cost("iron",kind)
         for k in price:check(ui.get_control("upgrade_cost_"+kind+"_"+k).text=="%d/%d"%[model._state.resources[k],price[k]],"exact current "+kind+" cost "+k)
     check(not ui.get_control("upgrade_durability").disabled and ui.get_control("upgrade_efficiency").disabled,"actual enabled and disabled upgrades")
-    for kind in ["durability","efficiency"]:
+    for kind in ["durability","efficiency","mastery"]:
         var heading:Label=ui.get_control("upgrade_title_"+kind)
         var rank:Label=ui.get_control("upgrade_rank_"+kind)
         var stat:Label=ui.get_control("upgrade_stat_"+kind)
-        check(is_instance_valid(heading) and heading.text==("Прочность" if kind=="durability" else "Эффективность") and is_instance_valid(rank) and rank.text==("0/6" if kind=="durability" else "1/6") and rank.get_theme_font_size("font_size")>=36,"distinct upgrade heading and actual rank "+kind)
+        check(is_instance_valid(heading) and heading.text=={"durability":"Прочность","efficiency":"Эффективность","mastery":"Мастерство"}[kind] and is_instance_valid(rank) and rank.text==("1/6" if kind=="efficiency" else "0/6") and rank.get_theme_font_size("font_size")>=33,"distinct upgrade heading and actual rank "+kind)
         if is_instance_valid(heading) and is_instance_valid(rank):
-            check(not heading.get_global_rect().intersects(rank.get_global_rect()) and stat.get_global_rect().position.y>heading.get_global_rect().position.y and stat.get_theme_font_size("font_size")>=32 and stat.get_theme_font_size("font_size")<heading.get_theme_font_size("font_size"),"R21.1 clear primary/secondary hierarchy "+kind)
+            check(not heading.get_global_rect().intersects(rank.get_global_rect()) and stat.get_global_rect().position.y>heading.get_global_rect().position.y and stat.get_theme_font_size("font_size")>=28 and stat.get_theme_font_size("font_size")<heading.get_theme_font_size("font_size"),"R21.1 clear primary/secondary hierarchy "+kind)
         var price:Dictionary=model.get_upgrade_cost("iron",kind)
         var rects:Array[Rect2]=[]
         for mat in price:
@@ -68,7 +68,7 @@ func _main()->void:
             rects.append(chip.get_global_rect())
             var glyph:Control=ui.get_control("upgrade_glyph_"+kind+"_"+mat)
             var amount:Label=ui.get_control("upgrade_cost_"+kind+"_"+mat)
-            check(glyph.size==Vector2(64,64) and not glyph.get_global_rect().intersects(amount.get_global_rect()),"R21.2 larger resource glyph without overlap "+kind+mat)
+            check(glyph.size==Vector2(46,46) and not glyph.get_global_rect().intersects(amount.get_global_rect()),"R21.2 larger resource glyph without overlap "+kind+mat)
             check(chip.get_global_rect().position.y>=stat.get_global_rect().end.y and not chip.get_global_rect().intersects(ui.get_control("upgrade_"+kind).get_global_rect()),"R21.1 no stat/cost/button overlap "+kind)
     check(is_instance_valid(ui.get_control("upgrade_section_divider")),"R21.1 distinct rows via subtle divider")
 

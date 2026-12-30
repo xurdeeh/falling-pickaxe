@@ -138,9 +138,9 @@ func run()->void:
     check(scene.mode==scene.FALLING and scene.depth_m()==44 and int(sfx.requests.get("break",0))==0,"old floor depth is still falling without pickaxe snap")
     scene.reset_run()
     check(scene.chips.is_empty(),"final reset leaves clean staged feedback")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.33","version 0.5.33")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.35","version 0.5.35")
     var cfg:=ConfigFile.new()
-    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==41 and cfg.get_value("preset.0.options","version/name")=="0.5.33","Android upgrade code 41")
+    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==43 and cfg.get_value("preset.0.options","version/name")=="0.5.35","Android upgrade code 43")
     scene.sfx.stop_all()
     scene.queue_free()
     await process_frame

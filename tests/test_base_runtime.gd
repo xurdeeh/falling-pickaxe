@@ -35,7 +35,7 @@ func _run()->void:
         data.collection.artifacts[id]={"attempts":1,"depth":art.min}
     data.collection.blocks=100
     data.worlds.temple=true
-    data.tools.void.durability_rank=6;data.tools.void.efficiency_rank=6
+    data.tools.void.durability_rank=6;data.tools.void.efficiency_rank=6;data.tools.void.mastery_rank=6
     for id in p.Defs.TOOLS.legendary.recipe:data.resources[id]=p.Defs.TOOLS.legendary.recipe[id]
     p._state=data
     ck(p.craft("legendary") and p.equip("wood") and p.select_world("fire"),"legitimate prerequisite crafts and existing world")

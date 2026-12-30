@@ -79,7 +79,7 @@ func economy()->void:
             if gate!=world:
                 for k in D.TOOLS[succ].recipe:p._state.resources[k]=D.TOOLS[succ].recipe[k]
                 var locked:Dictionary=p.snapshot()
-                p._state.tools[tool].durability_rank=6;p._state.tools[tool].efficiency_rank=6
+                p._state.tools[tool].durability_rank=6;p._state.tools[tool].efficiency_rank=6;p._state.tools[tool].mastery_rank=6
                 check(not p.can_craft(succ) and not p.is_craft_gate_open(succ),succ+" maxed previous tool still needs world")
                 p._state=locked
                 var r:Dictionary=p.begin_run()
@@ -90,17 +90,19 @@ func economy()->void:
             for k in D.TOOLS[succ].recipe:p._state.resources[k]=D.TOOLS[succ].recipe[k]
             for dur in 7:
                 for eff in 7:
-                    p._state.tools[tool].durability_rank=dur;p._state.tools[tool].efficiency_rank=eff
-                    var ready:bool=dur==6 and eff==6
-                    check(p.can_craft(succ)==ready and p.is_craft_gate_open(succ)==ready,succ+" gate "+str(dur)+"/"+str(eff))
-                    if not ready:
-                        var before:Dictionary=p.snapshot()
-                        check(not p.craft(succ) and before==p.snapshot(),succ+" locked debit unchanged")
+                    for mastery in 7:
+                        p._state.tools[tool].durability_rank=dur;p._state.tools[tool].efficiency_rank=eff;p._state.tools[tool].mastery_rank=mastery
+                        var ready:bool=dur==6 and eff==6 and mastery==6
+                        check(p.can_craft(succ)==ready and p.is_craft_gate_open(succ)==ready,succ+" gate "+str(dur)+"/"+str(eff)+"/"+str(mastery))
+                        if not ready:
+                            var before:Dictionary=p.snapshot()
+                            check(not p.craft(succ) and before==p.snapshot(),succ+" locked debit unchanged")
             p._state=cp
-        for branch in ["efficiency","durability"] if i%2 else ["durability","efficiency"]:
+        for branch in ["mastery","efficiency","durability"] if i%2 else ["durability","efficiency","mastery"]:
             for rank in 6:
                 var price:Dictionary=p.get_upgrade_cost(tool,branch)
-                check(price==D.UPGRADES[tool][branch][rank],tool+"/"+branch+" quoted cost")
+                var expected_price:Dictionary=D.MASTERY_UPGRADES[tool][rank] if branch=="mastery" else D.UPGRADES[tool][branch][rank]
+                check(price==expected_price,tool+"/"+branch+" quoted cost")
                 attempt(p,tool,branch,price)
             var maxed:Dictionary=p.snapshot()
             check(p.get_upgrade_cost(tool,branch).is_empty() and not p.can_upgrade(tool,branch) and not p.upgrade(tool,branch) and p.snapshot()==maxed,tool+"/"+branch+" no rank seven")
@@ -113,8 +115,8 @@ func economy()->void:
             attempt(p,succ,"",D.TOOLS[succ].recipe)
     var all:Dictionary=D.resources()
     for id in D.TEMPLE_IDS:all.erase(id)
-    check(receipts==108+8 and consumed.size()==42 and all.keys().all(func(k):return consumed.has(k) and consumed[k]>0) and consumed.keys().all(func(k):return all.has(k)),"all 42 resources debited by actual transactions; no specials")
-    print("ACTIVE_PURCHASE_CONTRACT ",JSON.stringify({"receipts":receipts,"resources":consumed,"pickaxes":9,"rank_purchases":108,"crafts":8,"rank_gate_combinations":8*49}))
+    check(receipts==162+8 and consumed.size()==42 and all.keys().all(func(k):return consumed.has(k) and consumed[k]>0) and consumed.keys().all(func(k):return all.has(k)),"all 42 resources debited by actual transactions; no specials")
+    print("ACTIVE_PURCHASE_CONTRACT ",JSON.stringify({"receipts":receipts,"resources":consumed,"pickaxes":9,"rank_purchases":162,"crafts":8,"rank_gate_combinations":8*343}))
 
 func crack_oracle(hp:int,left:int)->int:
     if left<=0 or left>=hp:return -1
