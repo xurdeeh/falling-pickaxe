@@ -137,6 +137,7 @@ func _run()->void:
                 for i in 6:
                     put(g,C,g.DIRT)
                     while g.tiles.has(C):hit(g,C,2.0)
+                check(g.ability_message=="Бонус за забег +6","HUD shows actual extra yield")
                 check(not a.active() and a.charge==0 and g.destroyed_count==111,"gold never inflates physical counters or charges")
                 if g.progression.has_method("get_run_ability_bonus"):
                     check(g.progression.get_run_ability_bonus().get("dirt",0)==6 and g.progression.get_run_loot().dirt==111,"six bonus, separate physical tally")

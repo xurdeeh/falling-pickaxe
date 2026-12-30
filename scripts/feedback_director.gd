@@ -1,4 +1,5 @@
 extends Node
+signal audio_suspended
 ## One reusable approved UI audio voice, independent of the four gameplay
 ## voices. Haptic requests are separate from game/audio simulation and merged
 ## on the actual physics step. Backend abstraction is also usable on desktop.
@@ -60,6 +61,7 @@ func _ready()->void:
 
 func set_preferences(sound:bool,vibration:bool)->void:
     sound_enabled=sound
+    if not sound:audio_suspended.emit()
     if not sound and is_instance_valid(player):
         player.stop();_ui_until=0.0
     var disable:=vibration_enabled and not vibration
@@ -70,6 +72,7 @@ func set_active(value:bool)->void:
     if active==value:return
     active=value
     if not active:
+        audio_suspended.emit()
         if is_instance_valid(player):player.stop()
         _ui_until=0.0
         cancel_gameplay()
@@ -79,6 +82,7 @@ func set_active(value:bool)->void:
 func set_manual_paused(value:bool)->void:
     if manual_paused==value:return
     manual_paused=value
+    if value:audio_suspended.emit()
     if is_instance_valid(player):player.stop()
     _ui_until=0.0
     cancel_gameplay()
@@ -88,13 +92,13 @@ func cancel_gameplay()->void:
     if backend!=null:backend.cancel()
     # Do NOT clear cooldown/budget: rapid resets must not bypass limits.
 
-func ui(kind:String)->bool:
+func ui(kind:String,play_sound:bool=true)->bool:
     if not active or not UI_CLIPS.has(kind) or (not sound_enabled and not vibration_enabled):return false
     if is_inside_tree() and get_tree().paused and not manual_paused:return false
     var rank:=1 if kind in ["craft","upgrade","equip","world"] else 0
     if _ui_clock-last_ui_time<UI_GAP and rank<=last_ui_priority:return false
     var sent:=false
-    if sound_enabled and is_instance_valid(player):
+    if play_sound and sound_enabled and is_instance_valid(player):
         var clip:AudioStream=streams.get(UI_CLIPS[kind])
         if clip!=null:
             player.stop()

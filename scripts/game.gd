@@ -69,6 +69,10 @@ const DECORATIONS := [
 ]
 const ToolAbility:=preload("res://scripts/tool_ability.gd")
 var ability:=ToolAbility.new()
+var mine_audio:=preload("res://scripts/mine_audio.gd").new()
+var ability_ready_at:=-1.0
+var ability_message:=""
+var _announced_charge:=false
 const BlockDurability := preload("res://scripts/block_durability.gd")
 const BLOCK_HP := BlockDurability.HP
 const STRIKE_TICKS := 9
@@ -392,6 +396,7 @@ func _ready() -> void:
     feedback.name="FeedbackDirector"
     if feedback_backend!=null:feedback.backend=feedback_backend
     add_child(feedback)
+    add_child(mine_audio)
     _apply_feedback_preferences()
     if not recovered_result.is_empty():
         # Whether recovery committed now or a write still failed, show the
@@ -555,6 +560,8 @@ func _build_ready_preview(recovered_seed:String="")->void:
     active_world=String(profile.selected_world) if _run_world_override.is_empty() else _run_world_override
     active_tool=profile.selected_tool
     ability.reset(active_tool)
+    _announced_charge=false
+    ability_ready_at=-1.0
     section=progression.current_section() if _run_world_override.is_empty() else int(profile.completed_runs[active_world])%4
     var stats:Dictionary=progression.get_tool_stats(active_tool)
     _capture_base_run_levels()
@@ -1439,6 +1446,21 @@ func ability_status()->Dictionary:
     return {"tool":ability.tool,"charge":ability.charge,"required":ability.required(),"ready":ready,
         "active":ability.active(),"usable":ready and _ability_context() and _ability_condition()}
 
+func ability_detail()->String:
+    if ability.tool=="iron":return "Износ −30% · %d"%ability.hits
+    if ability.tool=="gold":return "Осталось: %d/6"%ability.hits
+    if ability.tool=="diamond":return "Усилений: %d"%ability.hits
+    if ability.tool=="netherite":return "Сила +2 · %d"%ability.hits
+    if ability.phase==ToolAbility.ARMED:return "До удара"
+    if ability.tool=="legendary":return "Повтор удара"
+    return ToolAbility.INFO[ability.tool][0]
+
+func _announce_charge()->void:
+    if _announced_charge or not ability.ready() or not _ability_context() or not _ability_condition():return
+    _announced_charge=true
+    ability_ready_at=active_run_seconds
+    mine_audio.play_event("charged")
+
 func activate_ability()->bool:
     if not ability.ready() or not _ability_context():return false
     var target:=ToolAbility.NO_CELL
@@ -1447,6 +1469,10 @@ func activate_ability()->bool:
         if target==ToolAbility.NO_CELL:return false
     elif not _ability_condition():return false
     if not ability.begin(target):return false
+    _announced_charge=false
+    ability_ready_at=-1.0
+    var before_hp:=durability
+    var before_blocks:=destroyed_count
     match ability.tool:
         "wood":_set_health_units(_health_units()+max_durability*BlockDurability.WEAR_SCALE*8/100)
         "fire":
@@ -1457,6 +1483,10 @@ func activate_ability()->bool:
                 if _weak_ability_cell(c) and _ability_damage(c,block_hp_remaining(c)):
                     left-=1
                     if left==0:break
+    ability_message=ToolAbility.INFO[ability.tool][2]
+    if ability.tool=="wood":ability_message="+%d прочности"%(durability-before_hp)
+    if ability.tool=="fire":ability_message="Разрушено блоков: %d"%(destroyed_count-before_blocks)
+    mine_audio.play_event(ability.tool)
     front.queue_redraw()
     return true
 
@@ -1510,8 +1540,11 @@ func _step_ability()->void:
 
 func _on_primary_collected(id:String)->void:
     if ability.phase==ToolAbility.ARMED and ability.tool=="gold":
-        progression.record_ability_bonus(id,run_token)
+        var credited:bool=progression.record_ability_bonus(id,run_token)
         ability.use_hit()
+        if credited:
+            ability_message="Бонус за забег +%d"%progression.run_bonus_count()
+            front.show_ability_use("gold",false)
     else:ability.earn_block()
 
 func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,allow_chain:bool=true) -> int:
@@ -1875,6 +1908,7 @@ func _physics_process(dt: float) -> void:
         deepest_y=maxf(deepest_y,absolute_pick_y())
         _advance_pressure_notice(dt)
         _advance_trial_notices(real_dt)
+        _announce_charge()
         if record_crossed_at<0.0 and run_best_m>0 and depth_m()>run_best_m:
             record_crossed_at=active_run_seconds
         var target:=maxf(0,absolute_pick_y()-568)-row_offset*CELL

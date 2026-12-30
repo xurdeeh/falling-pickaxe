@@ -26,6 +26,7 @@ var _ability_charge_text:=""
 var _ability_fx_tool:=""
 var _ability_fx_token:=-1
 var _ability_fx_at:=-1.0
+const Kit=preload("res://scripts/tool_ability.gd")
 const GEAR_SKIN:=preload("res://assets/workshop_r20/skins/tool_0.png")
 const WORKSHOP_SKIN:=preload("res://assets/workshop_r20/skins/inventory_header.png")
 const GEAR_ICON:=preload("res://assets/workshop_ui_glyphs/settings_metal.png")
@@ -390,6 +391,8 @@ func _draw() -> void:
     draw_string_outline(HEALTH_FONT,start+Vector2(30,0),health,HORIZONTAL_ALIGNMENT_LEFT,-1,hs,6,Color("#120f10"))
     draw_string(HEALTH_FONT,start+Vector2(30,0),health,HORIZONTAL_ALIGNMENT_LEFT,-1,hs,CREAM.lerp(Color("#b9ec91"),heal*.75))
     if game.mode==game.READY:
+        if ready_start_error().is_empty() and not game.progression.profile_blocked():
+            _ability_intro(safe)
         if not ready_start_error().is_empty():_draw_ready_start_error(safe)
         elif game.progression.profile_blocked():_prompt("Сохранение несовместимо",safe)
         elif game.get("tutorial_visible")==true:_draw_tutorial(safe)
@@ -594,6 +597,7 @@ func ability_icon(tool:String)->Texture2D:
     return _ability_icons[tool]
 
 func _ability_text(rect:Rect2,label:String,size:int,color:Color=CREAM)->void:
+    size=_fitting_size(HEALTH_FONT,label,size,rect.size.x)
     var p:=Vector2(rect.position.x,rect.get_center().y+(HEALTH_FONT.get_ascent(size)-HEALTH_FONT.get_descent(size))*.5)
     draw_string_outline(HEALTH_FONT,p,label,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,size,3,Color("#151311"))
     draw_string(HEALTH_FONT,p,label,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,size,color)
@@ -616,7 +620,7 @@ func _draw_ability_entry(safe:Rect2)->void:
     if n!=_ability_last_charge or total!=_ability_last_total:
         _ability_last_charge=n;_ability_last_total=total
         _ability_count_text="%d/%d"%[n,total]
-        _ability_charge_text="Заряд "+_ability_count_text
+        _ability_charge_text=_ability_count_text
     # Match the approved native mock even on high DPI: half-source nine-slice,
     # 40×40 heart and full-size nonsqueezed glyphs in the same 230×64 box.
     var scale_v:=Vector2.ONE*(visual.size.x/230.0)
@@ -625,34 +629,50 @@ func _draw_ability_entry(safe:Rect2)->void:
     draw_set_transform_matrix(Transform2D(0,scale_v,0,visual.position))
     draw_texture_rect(icon,Rect2(14,12,40,40),false)
     if can_use:
-        _ability_text(Rect2(59,10,158,24),"Активировать",19)
-        _ability_text(Rect2(59,36,158,16),_ability_count_text,14,Color("#c6e7a5"))
+        _ability_text(Rect2(59,6,158,24),"Активировать",19)
+        _ability_text(Rect2(59,31,158,24),_ability_count_text,21,Color("#c6e7a5"))
     elif active:
-        _ability_text(Rect2(59,10,158,24),"Действует",19)
-        _ability_text(Rect2(59,36,158,16),"Заряд после эффекта",12,Color("#c6d9ce"))
+        _ability_text(Rect2(59,10,158,24),Kit.INFO[tool][0],19)
+        _ability_text(Rect2(59,32,158,21),game.ability_detail(),16,Color("#c6d9ce"))
     elif ready:
         # Do not advertise action on full HP or when there is no proper target.
         var why: String=ABILITY_WAIT.get(tool,"Нет цели")
-        _ability_text(Rect2(59,10,158,23),_ability_charge_text,19)
+        _ability_text(Rect2(59,7,158,26),_ability_charge_text,23)
         _ability_text(Rect2(59,36,158,16),why,13,Color("#efcf95"))
     else:
-        _ability_text(Rect2(59,10,158,23),_ability_charge_text,19)
-        metal_progress(Rect2(64,39,148,12),float(n)/float(total))
+        _ability_text(Rect2(57,4,162,20),Kit.INFO[tool][0],17,DEPTH_GOLD)
+        _ability_text(Rect2(57,22,162,23),_ability_charge_text,22)
+        metal_progress(Rect2(62,46,152,10),float(n)/float(total))
     draw_set_transform_matrix(Transform2D.IDENTITY)
 
 # This cue is issued only after simulation accepted a real tap. A tiny copy
 # of the matching icon (not large text or a new dialog) appears beside the
 # tool. No engine RNG, simulation counters, body transform or HP are touched.
-func show_ability_use(tool:String)->void:
+var _ability_particles:=true
+func show_ability_use(tool:String,particles:bool=true)->void:
+    _ability_particles=particles
     _ability_fx_tool=tool
     _ability_fx_token=game.run_token
     _ability_fx_at=game.active_run_seconds
     queue_redraw()
 
 func _draw_ability_cue(safe:Rect2,pos:Vector2,hp:Rect2,top:Rect2)->void:
+    if not _ability_visible():return
+    var ready_age:float=game.active_run_seconds-game.ability_ready_at
+    if game.ability_ready_at>=0 and ready_age<1.6 and game.ability.ready():
+        var tag:=Rect2(clampf(pos.x-84,safe.position.x+4,safe.end.x-172),hp.position.y-43,168,36)
+        if tag.position.y>top.end.y and safe.encloses(tag):
+            _paint_skin(_gear_style,tag)
+            _result_text("Заряд готов!",tag.get_center(),18,148,DEPTH_GOLD)
     if _ability_fx_token!=game.run_token or _ability_fx_at<0.0:return
     var age:float=game.active_run_seconds-_ability_fx_at
-    if age<0.0 or age>=.46 or not _ability_visible():return
+    if age<0.0 or age>=1.55:return
+    var strip:=ability_visual_rect(safe)
+    var tag:=Rect2(strip.get_center().x-137,strip.position.y-48,274,42)
+    if _ability_fx_tool!="legendary" and safe.encloses(tag) and not hp.intersects(tag) and not tag.intersects(Rect2(pos-Vector2(52,52),Vector2(104,104))):
+        _paint_skin(_gear_style,tag)
+        _result_text(game.ability_message,tag.get_center(),18,250,DEPTH_GOLD)
+    if age>=.46 or not _ability_particles:return
     var fade:float=1.0-smoothstep(.22,.46,age)
     var progress:=age/.46
     var dir:=1 if pos.x<safe.get_center().x else -1
@@ -889,6 +909,17 @@ func _draw_ready_start_error(safe:Rect2)->void:
     _result_text(ready_hint_caption(),panel.position+Vector2(200,h-20)*v,maxi(1,floori(19*fit)),panel.size.x-24)
 
 
+func _ability_intro(safe:Rect2)->void:
+    var id:String=game.active_tool
+    if not Kit.INFO.has(id):return
+    var limit:=tutorial_action_rect("ack",safe).position.y if game.get("tutorial_visible")==true else workshop_rect(safe).position.y
+    var r:=Layout.fit_panel(Rect2(30,limit-110,420,98),safe)
+    var center:=r.get_center()
+    _paint_skin(_result_panel_style,r)
+    _result_text(Kit.INFO[id][0],center-Vector2(0,26),22,r.size.x-30,DEPTH_GOLD)
+    _result_text(Kit.INFO[id][1],center,19,r.size.x-28)
+    _result_text("Разбей киркой %d блоков для заряда"%Kit.COSTS[id],center+Vector2(0,25),17,r.size.x-25,Color("#c6e7a5"))
+
 func _ready_hint(safe:Rect2)->void:
     var region:=_ready_hint_rect(safe)
     var fit:=minf(region.size.x/306.0,region.size.y/57.0)
@@ -951,6 +982,12 @@ func result_goal_lines(summary:Dictionary={})->Array[String]:
     if not text.is_empty():lines.append(text)
     if not detail.is_empty():lines.append(detail)
     return lines
+
+func loot_heading(run:Dictionary)->String:
+    var bonus:=0
+    if run.get("saved",false):
+        for count in run.get("ability_bonus",{}).values():bonus+=int(count)
+    return "Добыча · бонус кирки +%d"%bonus if bonus>0 else "Добыча"
 
 func _loot()->Dictionary:
     if game.progression.pending_save():return game.progression.get_run_loot()
@@ -1234,7 +1271,7 @@ func _draw_end(safe:Rect2)->void:
         _result_text(record[0],Vector2(center,panel.position.y+150*v.y),floori(19*fit),max_width,Color("#d4cabc"))
     _modal_rule(panel,panel.position.y+r.rule_y*v.y,fit)
     if r.badge_h>0:_result_badge(r,fit)
-    _result_text("Добыча",Vector2(center,panel.position.y+(r.rule_y+r.badge_h+25)*v.y),floori(25*fit),max_width)
+    _result_text(loot_heading(game.progression.latest_run) if not r.pending else "Добыча",Vector2(center,panel.position.y+(r.rule_y+r.badge_h+25)*v.y),floori(25*fit),max_width)
     if r.pending or r.overflow:
         _result_text("Добыча не сохранена" if r.pending else "Часть добычи не зачислена: предел",Vector2(center,panel.position.y+(r.header-16)*v.y),floori(15*fit),max_width,Color("#e8a08f"))
     var loot:Dictionary=_loot()

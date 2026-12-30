@@ -34,8 +34,8 @@ func run()->void:
     check(request_and_check(sfx,"drop","special","drop.wav",-4.0),"retained release actual file and gain")
     for group in ["stone","dirt","gravel","ore","amethyst","hard"]:
         for i in [1,2]:
-            check(request_and_check(sfx,group,"hit",group+"_hit_%d.wav"%i,-5.0),"material hit imported actual gain "+group+str(i))
-        check(request_and_check(sfx,group,"break",group+"_break.wav",-5.0),"material break actual gain "+group)
+            check(request_and_check(sfx,group,"hit",group+"_hit_%d.wav"%i,-8.0),"material hit imported actual gain "+group+str(i))
+        check(request_and_check(sfx,group,"break",group+"_break.wav",-6.0),"material break actual gain "+group)
     check(not sfx.request_hit("tnt"),"no rejected 07 TNT tap")
     check(request_and_check(sfx,"tnt","break","tnt_break.wav",-5.0),"TNT C exact runtime file and gain")
     check(request_and_check(sfx,"break","special","break.wav",-5.0),"retained tool snap actual file and gain")
@@ -48,9 +48,9 @@ func run()->void:
     check(paused and sfx.active_voices()==0 and not sfx.request_break("ore"),"audio stopped and no replay/request on focus loss")
     scene.mobile.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
     check(not paused and sfx.active_voices()==0,"READY recovery leaves silence")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.29","0.5.29 project version")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.30","0.5.30 project version")
     var cfg:=ConfigFile.new()
-    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==37 and cfg.get_value("preset.0.options","version/name")=="0.5.29","Android upgrade code 37")
+    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==38 and cfg.get_value("preset.0.options","version/name")=="0.5.30","Android upgrade code 38")
     check(cfg.get_value("preset.0.options","permissions/internet") and not cfg.get_value("preset.0.options","permissions/access_network_state") and cfg.get_value("preset.0.options","permissions/custom_permissions")==PackedStringArray(["android.permission.REQUEST_INSTALL_PACKAGES"]),"network permission confined to release updater, no network state")
     check(ProjectSettings.get_setting("application/run/max_fps")==60 and ProjectSettings.get_setting("physics/common/physics_ticks_per_second")==60,"60 FPS cap and physics unchanged")
     check(FileAccess.file_exists("res://assets/licenses/Material-audio.txt"),"audio-specific distributed CC provenance credit")

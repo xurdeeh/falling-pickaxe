@@ -1,6 +1,6 @@
 extends SceneTree
 # TDD: exact bounded model plus independently checked gameplay hooks.
-const COSTS:={"wood":45,"stone":55,"copper":65,"iron":85,"gold":105,"diamond":125,"netherite":145,"fire":180,"void":195,"legendary":225}
+const COSTS:={"wood":45,"stone":55,"copper":65,"iron":85,"gold":105,"diamond":125,"netherite":145,"fire":180,"void":195,"legendary":140}
 var n:=0
 var bad:=0
 func check(ok:bool,what:String)->void:

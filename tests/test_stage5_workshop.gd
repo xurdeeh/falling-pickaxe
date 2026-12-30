@@ -5,6 +5,9 @@ var failures: Array[String] = []
 var count := 0
 class Model:
     extends RefCounted
+    func pending_save():return false
+    func active():return false
+    func collection_notifications():return {"achievements":[],"trials":[]}
     var state := {"selected_tool":"wood","selected_world":"ordinary","resources":{"stone":180,"iron_ore":72,"coal_ore":20},"tools":{},"worlds":{"ordinary":true,"fire":false,"void":false},"gate_depths":{"ordinary":0,"fire":0,"void":0},"best_depth":{"ordinary":10,"fire":0,"void":0},"world_completed":{"ordinary":false}}
     var last_error := ""
     var blocked := false
@@ -72,7 +75,9 @@ func _run()->void:
                 else:
                     check(is_equal_approx(first_x,rect.position.x) and is_equal_approx(first_y,rect.position.y),"tool pages share one fixed row")
             check(is_equal_approx(rect.position.y,first_y),"tool "+id+" aligned with single E1 strip")
-            check(rect.position.y==557.0 and rect.end.y==689.0,"tool strip below hero, within E1 band")
+            var ability_box:Rect2=ui.get_control("ability_name").get_parent().get_global_rect()
+            check(rect.position.y==ui.get_control("hero").get_global_rect().end.y and rect.end.y<=ability_box.position.y,"strip between hero and ability")
+            check(ability_box.end.y<=ui.get_control("craft_panel").get_global_rect().position.y,"ability above stats")
             var icon:Control=ui.get_control("tool_icon_"+id)
             check(is_instance_valid(icon) and icon is TextureRect and icon.stretch_mode==TextureRect.STRETCH_KEEP_ASPECT_CENTERED and icon.size.x<=90 and icon.size.y<=90 and Rect2(Vector2(10,10),slot.size-Vector2(20,20)).encloses(Rect2(icon.position,icon.size)),"fitted full tool icon padded "+id)
             if id in ["wood","stone","copper","iron","gold"]:
@@ -142,8 +147,11 @@ func _run()->void:
         check(rim.texture.resource_path=="res://assets/workshop_r20/skins/inventory_00.png" and rim.get_texture_margin(SIDE_LEFT)==16,"R18 exact reference-derived slot skin")
     var prev:Control=ui.get_control("inventory_prev")
     check(not is_instance_valid(prev) or not prev.visible,"irrelevant one-page pagination hidden")
-    for nav in ["craft","upgrades","worlds"]:
-        check(is_instance_valid(ui.get_control("nav_icon_"+nav)) and ui.get_control("nav_icon_"+nav).get_global_rect()=={"craft":Rect2(144,1450,58,58),"upgrades":Rect2(416,1456,53,42),"worlds":Rect2(682,1451,53,55)}[nav],"native game navigation icon "+nav)
+    for nav in ["craft","upgrades","worlds","collection"]:
+        var glyph=ui.get_control("nav_icon_"+nav)
+        var button=ui.get_control("tab_"+nav)
+        var expected={"craft":Vector2(58,58),"upgrades":Vector2(53,42),"worlds":Vector2(53,55),"collection":Vector2(65,55)}
+        check(is_instance_valid(glyph) and glyph.size==expected[nav] and button.get_global_rect().encloses(glyph.get_global_rect()) and absf(button.get_global_rect().get_center().x-glyph.get_global_rect().get_center().x)<1,"native game navigation icon "+nav)
     var mine:Button=ui.get_control("play")
     var mine_group:Control=ui.get_control("mine_content_group")
     var mine_label:Label=ui.get_control("mine_label")

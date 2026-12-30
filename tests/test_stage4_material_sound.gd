@@ -30,7 +30,7 @@ func run()->void:
     for k in mapping.size():
         check(scene._impact_kind(k)==mapping[k],"actual material id %d routed to %s"%[k,mapping[k]])
     check(sfx.streams.size()==21,"new 21 approved runtime stems")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.29","new version 0.5.29")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.30","new version 0.5.30")
     check(sfx.has_method("request_hit") and sfx.has_method("request_break"),"distinct material hit and break API")
     if not sfx.has_method("request_hit"):
         scene.sfx.stop_all()
@@ -41,15 +41,22 @@ func run()->void:
     var groups:Array[String]=["stone","dirt","gravel","ore","amethyst","hard"]
     for group in groups:
         sfx.reset()
-        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_1.wav",-5.0),"hit 1 actual selected stem "+group)
+        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_1.wav",-8.0),"hit 1 actual selected stem "+group)
         sfx.advance(0.5)
-        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_2.wav",-5.0),"hit 2 actual alternate "+group)
+        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_2.wav",-8.0),"hit 2 actual alternate "+group)
         sfx.advance(0.5)
-        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_1.wav",-5.0),"hit alternates bounded "+group)
+        check(sfx.request_hit(group) and active_file(sfx,group+"_hit_1.wav",-8.0),"hit alternates bounded "+group)
         sfx.advance(0.5)
-        check(sfx.request_break(group) and active_file(sfx,group+"_break.wav",-5.0),"actual distinct destruction stem "+group)
+        check(sfx.request_break(group) and active_file(sfx,group+"_break.wav",-6.0),"actual distinct destruction stem "+group)
         sfx.reset()
-        check(sfx.request_hit(group) and sfx.request_break(group) and sfx.active_voices()==1 and active_file(sfx,group+"_break.wav",-5.0),"immediate fatal break replaces held hit "+group)
+        check(sfx.request_hit(group) and sfx.request_break(group) and sfx.active_voices()==1 and active_file(sfx,group+"_break.wav",-6.0),"immediate fatal break replaces held hit "+group)
+    sfx.reset()
+    var pitches:=[1.0,1.045,0.97,1.025,0.985]
+    for i in pitches.size():
+        check(sfx.request_hit("stone"),"pitched ordinary hit dispatch "+str(i))
+        var voice:AudioStreamPlayer=sfx.voices[sfx.last_slot]
+        check(is_equal_approx(voice.pitch_scale,pitches[i]) and absf(sfx.busy_until[sfx.last_slot]-sfx.clock-voice.stream.get_length()/voice.pitch_scale)<0.00001,"pitch-adjusted voice lease "+str(i))
+        sfx.advance(0.5)
     sfx.reset()
     check(not sfx.request_hit("tnt") and sfx.requests.is_empty() and sfx.active_voices()==0,"TNT hit silent: no rejected original palette taps")
     check(sfx.request_break("tnt") and active_file(sfx,"tnt_break.wav",-5.0),"TNT approved C only")
@@ -72,7 +79,7 @@ func run()->void:
         if not scene.tiles.has(cell):continue
         var n:int=scene.break_cluster(cell)
         var group:=mapping[k]
-        check(n>0 and sfx.requests.size()==1 and sfx.requests.get(group+"_break",0)==1 and sfx.play_count==1 and active_file(sfx,group+"_break.wav",-5.0),"real block destroys with one corresponding break, no fabricated hit "+str(k))
+        check(n>0 and sfx.requests.size()==1 and sfx.requests.get(group+"_break",0)==1 and sfx.play_count==1 and active_file(sfx,group+"_break.wav",-5.0 if group=="tnt" else -6.0),"real block destroys with one corresponding break, no fabricated hit "+str(k))
         scene.break_cluster(cell)
         check(sfx.play_count==1 and sfx.requests.size()==1,"duplicate removed contact silent "+str(k))
     scene.reset_run()

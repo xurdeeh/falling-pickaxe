@@ -59,7 +59,15 @@ func run()->void:
     p=InputEventScreenTouch.new()
     p.index=0;p.position=Vector2(240,480);p.pressed=false
     scene.mobile.handle_event(p,1050)
-    check(not paused and sfx.play_count==played,"resume tap does not emit drop or replay sound")
+    check(paused and sfx.play_count==played,"background resume requires explicit native Continue, arbitrary tap stays paused")
+    var continue_pos:Vector2=scene.front.pause_action_rect("continue",scene.mobile.safe_area).get_center()
+    p=InputEventScreenTouch.new()
+    p.index=0;p.position=continue_pos;p.pressed=true
+    scene.mobile.handle_event(p,1200)
+    p=InputEventScreenTouch.new()
+    p.index=0;p.position=continue_pos;p.pressed=false
+    scene.mobile.handle_event(p,1250)
+    check(not paused and sfx.play_count==played,"native Continue does not emit drop or replay sound")
     scene.reset_run()
     check(scene.chips.is_empty(),"restart clears all FX")
     check(sfx.active_voices()==0 and sfx.play_count==0 and sfx.clock==0.0,"restart clears voices, counters and audio clock")
@@ -130,9 +138,9 @@ func run()->void:
     check(scene.mode==scene.FALLING and scene.depth_m()==44 and int(sfx.requests.get("break",0))==0,"old floor depth is still falling without pickaxe snap")
     scene.reset_run()
     check(scene.chips.is_empty(),"final reset leaves clean staged feedback")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.29","version 0.5.29")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.30","version 0.5.30")
     var cfg:=ConfigFile.new()
-    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==37 and cfg.get_value("preset.0.options","version/name")=="0.5.29","Android upgrade code 37")
+    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==38 and cfg.get_value("preset.0.options","version/name")=="0.5.30","Android upgrade code 38")
     scene.sfx.stop_all()
     scene.queue_free()
     await process_frame

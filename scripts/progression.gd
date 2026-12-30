@@ -200,6 +200,7 @@ func get_tool_defs()->Dictionary:return Defs.TOOLS.duplicate(true)
 func get_world_defs()->Dictionary:return Defs.WORLDS.duplicate(true)
 func get_resource_defs()->Dictionary:return Defs.resources()
 func get_run_loot()->Dictionary:return _tally.duplicate(true)
+func run_bonus_count()->int:return _ability_bonus_count
 func get_run_ability_bonus()->Dictionary:return _ability_bonus.duplicate(true)
 func _reset_ability_bonus(bonus:Dictionary={})->void:
     _ability_bonus=bonus.duplicate(true)

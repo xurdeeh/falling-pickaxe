@@ -859,6 +859,7 @@ func _build() -> void:
         _build_worlds()
     else:
         _build_hero()
+        _ability_card(false)
         _build_tool_grid()
         if active_tab=="craft":
             _build_craft()
@@ -961,12 +962,27 @@ func _r20_arrow(id:String,rect:Rect2,enabled:bool=true,mirrored:bool=false)->Tex
 
 const UPGRADE_LIFT:=110
 
+func _ability_card(wide:bool)->void:
+    var id:=highlighted_tool
+    var kit=preload("res://scripts/tool_ability.gd")
+    if not kit.INFO.has(id):return
+    var info:Array=kit.INFO[id]
+    var box:=_r20_panel("inventory_header",Rect2(20,589-(UPGRADE_LIFT if active_tab=="upgrades" else 0),842,104)) if wide else _panel(Rect2(24,264,432,58))
+    box.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    if _secret_locked(id):
+        _label("Способность скрыта",Rect2(Vector2.ZERO,box.size),34 if wide else 19,CREAM,HORIZONTAL_ALIGNMENT_CENTER,box)
+        return
+    var k:=1.0 if wide else 0.56
+    var line:="%s  ·  %d блоков"%[info[0],kit.COSTS[id]]
+    _controls["ability_name"]=_label(line,Rect2(Vector2(52 if wide else 15,9)*k,Vector2(738,40)*k),roundi(35*k),Color("#ffcf58"),HORIZONTAL_ALIGNMENT_CENTER,box)
+    _controls["ability_description"]=_label(info[1],Rect2(Vector2(52 if wide else 15,49)*k,Vector2(738,40)*k),roundi(32*k),CREAM,HORIZONTAL_ALIGNMENT_CENTER,box)
+
 func _build_reference_craft()->void:
     var worlds_tab:=active_tab=="worlds"
     _begin_page(R21_WORLDS_SCENE if worlds_tab else R20_SCENE,REFERENCE_CRAFT,1432)
     var scene:=_image(R21_WORLDS_SCENE if worlds_tab else R20_SCENE,REFERENCE_CRAFT,null,true,false)
     scene.stretch_mode=TextureRect.STRETCH_SCALE
-    var lift:=UPGRADE_LIFT if active_tab=="upgrades" else 0
+    var lift:=(UPGRADE_LIFT if active_tab=="upgrades" else 0)+(0 if worlds_tab else 110)
     if lift:
         # Crop the ceiling, keeping the tabletop at native scale and the lower cave fixed.
         var lower:=_image(R20_SCENE,REFERENCE_CRAFT,null,true,false)
@@ -1002,6 +1018,7 @@ func _build_reference_craft()->void:
     if worlds_tab:
         _build_r21_worlds()
     else:
+        _ability_card(true)
         _build_r20_tools(lift)
         var keys:=_inventory_keys()
         var single_row:bool=active_tab=="craft" and highlighted_tool==_state.selected_tool and keys.size()<=7 and not _uses_wide_inventory(keys)

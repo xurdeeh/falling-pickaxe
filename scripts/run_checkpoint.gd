@@ -2,7 +2,7 @@ extends RefCounted
 # Optional sidecar. A terminal receipt always wins. The bank is never loaded
 # from this file. Only a matching durable reservation can reopen its pause.
 const MAX_BYTES:=524288
-const VERSION:=2
+const VERSION:=3
 const ToolAbility=preload("res://scripts/tool_ability.gd")
 const Layout=preload("res://scripts/run_layout.gd")
 
@@ -63,7 +63,7 @@ static func read(p)->Dictionary:
     var d:Variant=json.data
     if not d is Dictionary or not p._int(d.get("version"),1,VERSION) or not d.get("seed") is String or not d.get("rng") is String or not d.rng.is_valid_int():return {}
     var fields:=["version","receipt","seed","pose","counts","cells","rng"]
-    if d.version==VERSION:fields.append("ability")
+    if d.version>=2:fields.append("ability")
     if not p._keys(d,fields):return {}
     var r:Dictionary=p._canonical_receipt(d.get("receipt"))
     if r.is_empty() or r.before!=p._state or r.pending.finish_reason!="manual":return {}
@@ -101,6 +101,11 @@ static func read(p)->Dictionary:
         empty.reset(r.run.tool)
         d.ability=empty.snapshot()
     else:
+        # Legacy Echo used 225 blocks. Validate against that ledger before capping.
+        if d.version==2 and r.run.tool=="legendary":
+            if not d.ability is Dictionary or not p._int(d.ability.get("charge"),0,225) or not p._int(d.ability.get("spent"),0,ToolAbility.LIMIT/225):return {}
+            if int(d.ability.spent)*225+int(d.ability.charge)>credit:return {}
+            d.ability.charge=mini(d.ability.charge,ToolAbility.COSTS.legendary)
         var ability:Dictionary=ToolAbility.canonical_snapshot(d.ability,r.run.tool)
         if ability.is_empty() or not _ability_coherent(ability,r,credit,d.pose,c):return {}
         d.ability=ability

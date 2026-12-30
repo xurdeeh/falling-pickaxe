@@ -241,7 +241,7 @@ func run() -> void:
     check(ProjectSettings.get_setting("display/window/stretch/aspect")=="keep" and ProjectSettings.get_setting("display/window/size/viewport_width")==480 and ProjectSettings.get_setting("display/window/size/viewport_height")==1040,"exact logical render ratio preserved")
     check(ProjectSettings.get_setting("application/run/max_fps")==60 and ProjectSettings.get_setting("physics/common/physics_ticks_per_second")==60,"60 FPS and physical step remain unchanged")
     var cfg:=ConfigFile.new()
-    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==37 and cfg.get_value("preset.0.options","version/name")=="0.5.29" and cfg.get_value("preset.0.options","package/unique_name")=="com.hurdeeh.fallingpickaxe.prototype","Android compatible upgrade code 37")
+    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==38 and cfg.get_value("preset.0.options","version/name")=="0.5.30" and cfg.get_value("preset.0.options","package/unique_name")=="com.hurdeeh.fallingpickaxe.prototype","Android compatible upgrade code 38")
     check(cfg.get_value("preset.0.options","permissions/internet") and not cfg.get_value("preset.0.options","permissions/access_network_state") and cfg.get_value("preset.0.options","permissions/custom_permissions")==PackedStringArray(["android.permission.REQUEST_INSTALL_PACKAGES"]),"network permission confined to release updater, no network state")
     check(not ProjectSettings.get_setting("input_devices/pointing/emulate_mouse_from_touch") and not ProjectSettings.get_setting("input_devices/pointing/emulate_touch_from_mouse"),"both engine emulation directions explicitly disabled")
     var samples:Array=[]

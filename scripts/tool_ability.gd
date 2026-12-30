@@ -1,7 +1,20 @@
 extends RefCounted
 ## One manual slot, bound to the permanent tool at the start of this run.
 ## Simulation owns all transitions. The HUD only reads status; previews never arm it.
-const COSTS:={"wood":45,"stone":55,"copper":65,"iron":85,"gold":105,"diamond":125,"netherite":145,"fire":180,"void":195,"legendary":225}
+const COSTS:={"wood":45,"stone":55,"copper":65,"iron":85,"gold":105,"diamond":125,"netherite":145,"fire":180,"void":195,"legendary":140}
+# Label, explanation, in-run feedback after activation.
+const INFO:={
+    "wood":["Ремонт","Верни до 8% прочности","Ремонт"],
+    "stone":["Сильный удар","+4 к силе следующего удара","Следующий удар +4"],
+    "copper":["Волна","Удар заденет до 2 соседних блоков","Волна при ударе"],
+    "iron":["Защита","На 30% меньше износа на 12 ударов","Износ −30%"],
+    "gold":["Двойная добыча","+1 ресурс за каждый из 6 блоков","Добыча ×2"],
+    "diamond":["Пробой","+4 к силе на 2 крепких блока за 12 ударов","+4 по крепким блокам"],
+    "netherite":["Напор","+2 к силе на 6 ударов","Сила +2"],
+    "fire":["Вспышка","Разбей до 3 ослабленных блоков рядом","Вспышка"],
+    "void":["Притяжение","Притяни кирку к редкой руде внизу","Кирку тянет к руде"],
+    "legendary":["Эхо","Эхо удара заденет до 4 соседних блоков","Эхо следующего удара"]
+}
 const COUNTS:={"stone":1,"copper":1,"iron":12,"gold":6,"diamond":2,"netherite":6,"legendary":1}
 const IDLE:=0
 const ARMED:=1

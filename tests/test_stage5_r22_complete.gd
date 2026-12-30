@@ -259,7 +259,11 @@ func upgrade(ui:Control,m:RefCounted,id:String,tag:String)->void:
     var owned:bool=m.snapshot().tools[id].owned;var stats:Dictionary=m.get_tool_stats(id)
     for k in ["durability","efficiency"]:
         var b:=c(ui,"upgrade_"+k) as Button;var rank:=int(stats[k+"_rank"])
-        check(valid(b) and b.disabled!=m.can_upgrade(id,k) and b.text==("Максимум" if rank>=6 else "Улучшить"),"real upgrade action/rank gate "+id+" "+k+" "+tag)
+        if owned and stats.durability_rank==6 and stats.efficiency_rank==6 and not valid(b):
+            var rank_label:=c(ui,"upgrade_rank_"+k) as Label
+            check(not m.can_upgrade(id,k) and valid(rank_label) and rank_label.text=="6/6" and (valid(c(ui,"max_upgrade_next")) or valid(c(ui,"max_upgrade_status"))),"completed upgrade card "+id+" "+k+" "+tag)
+        else:
+            check(valid(b) and b.disabled!=m.can_upgrade(id,k) and b.text==("Максимум" if rank>=6 else "Улучшить"),"real upgrade action/rank gate "+id+" "+k+" "+tag)
         var r:=c(ui,"upgrade_rank_"+k) as Label
         check(valid(r) and r.text=="%d/6"%rank and fit(r),"separate actual rank "+id+" "+k+" "+tag)
         var cost:Dictionary=m.get_upgrade_cost(id,k) if owned else {}

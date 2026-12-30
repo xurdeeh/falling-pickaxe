@@ -219,7 +219,7 @@ func handle_event(event:InputEvent,now:int) -> void:
                 # simulation rechecks world/HP/state before spending anything.
                 if game.activate_ability():
                     game.front.show_ability_use(game.ability_status().tool)
-                    game.feedback.ui("tap")
+                    game.feedback.ui("tap",false)
             "workshop":game.open_workshop()
             "settings","main_settings":game.open_settings()
             "main_play":game.menu_play()
