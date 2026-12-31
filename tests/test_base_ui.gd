@@ -26,13 +26,13 @@ func art()->void:
         var path:="res://assets/base_restore/%s.png"%id
         var raw:=Image.new()
         check(raw.load_png_from_buffer(FileAccess.get_file_as_bytes(path))==OK,id+" exact source readable")
-        check(raw.get_size()==Vector2i(1248,1017),id+" 4×3 atlas")
+        check(raw.get_size()==Vector2i(Scene.atlas_size(id)),id+" tight native HD 4×3 atlas")
         var imported:Texture2D=load(path)
-        check(imported.get_size()==Vector2(1248,1017),id+" imported native dimensions")
+        check(imported.get_size()==Scene.atlas_size(id),id+" imported native dimensions")
         var seen:Dictionary={}
         var prior:Image
         for rank in range(11):
-            var source:=Scene.sprite_source(rank)
+            var source:=Scene.sprite_source(id,rank)
             var img:=raw.get_region(Rect2i(source))
             var bytes:=img.get_data()
             var digest:=bytes.hex_encode().sha256_text()
@@ -47,7 +47,7 @@ func art()->void:
                     check(diff>1000,id+" major restoration visibly changes >1000 physical pixels "+str(rank))
                 prior=img
     var cave:Texture2D=load("res://assets/base_restore/cavern.png")
-    check(cave.get_size()==Vector2(470,514),"literal A cavern dimensions/native aspect")
+    check(cave.get_size()==Vector2(940,1028),"literal A cavern dimensions/native aspect")
     var markers:Texture2D=load("res://assets/base_restore/markers.png")
     check(markers.get_size()==Vector2(288,88),"four independently drawn original wrench sprites")
     var thumbnails:Texture2D=load("res://assets/base_restore/thumbnails.png")

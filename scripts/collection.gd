@@ -287,7 +287,9 @@ func _collection_block_glyph(f,id:String,side:float)->Texture2D:
 func _block(f,id:String,center:Vector2,side:float)->void:
     var known:bool=profile.collection.seen.has(id)
     var size:=Vector2.ONE*side
-    var glyph:Texture2D=_collection_block_glyph(f,id if known else "stone",side)
+    var glyph:Texture2D=null
+    if known and side>=120 and f.has_method("collection_hero_texture"):glyph=f.collection_hero_texture(id)
+    if glyph==null:glyph=_collection_block_glyph(f,id if known else "stone",side)
     f.draw_texture_rect(glyph,Rect2(center-size/2,size),false,Color.WHITE if known else Color(.36,.37,.42))
     if not known:_text(f,"?",center.x,center.y+side*.06,int(side*.48),side,DIM)
 

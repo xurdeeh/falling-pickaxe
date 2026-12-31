@@ -31,6 +31,7 @@ var choosing_from:=true
 var status:=""
 var status_ok:=false
 var _scene:=Scene.new()
+var _exchange_body:Texture2D
 var _exchange_header_style:=ExchangeCollection.new()
 var _ref:WeakRef
 var _defs:Dictionary={}
@@ -287,7 +288,8 @@ func action(game,id:String)->bool:
     if not opened or game!=_game():return false
     if id=="base_back":
         if not confirmation.is_empty():confirmation.clear()
-        elif exchange_open:exchange_open=false
+        elif exchange_open:
+            exchange_open=false;_exchange_body=null
         else:
             _clear_upgrade_pulse()
             _clear_completion()
@@ -356,6 +358,7 @@ func action(game,id:String)->bool:
     if id=="base_exchange" and _exchange_available():
         _clear_upgrade_pulse()
         _clear_completion()
+        _exchange_body=load("res://assets/base_restore/exchange_background_hd.png") as Texture2D
         exchange_open=true;world_index=0;from_index=0;to_index=1;quantity=1;choosing_from=true;status=""
         return true
     return false
@@ -611,11 +614,7 @@ func _draw_exchange_screen(c,game,safe:Rect2)->void:
     c.draw_rect(Rect2(-480,-1040,1440,3120),Color("#0c0d12"))
     var tex:Texture2D=ExchangeCollection.PLINTH
     var body:=Rect2(0,140,480,900)
-    var region:=Rect2(0,120,630,904)
-    var cover:=maxf(body.size.x/region.size.x,body.size.y/region.size.y)
-    var visible:=body.size/cover
-    var crop:=Rect2(region.get_center()-visible*.5,visible)
-    c.draw_texture_rect_region(tex,body,crop,Color(.46,.40,.34))
+    c.draw_texture_rect(_exchange_body,body,false,Color(.46,.40,.34))
     c.draw_rect(body,Color(.02,.025,.035,.27))
     for j in 28:
         c.draw_rect(Rect2(0,160+j*3,480,3),Color(.047,.051,.071,1.0-(j+1)/28.0))

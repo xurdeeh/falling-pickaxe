@@ -4,6 +4,7 @@ var collection:=preload("res://scripts/collection.gd").new()
 var base_view:=preload("res://scripts/base_view.gd").new()
 var update_dialog:=preload("res://scripts/update_dialog.gd").new()
 var menu_transform:=Transform2D.IDENTITY
+var resource_3d:=preload("res://scripts/collection_block_preview.gd").new()
 var loot_page:int=0
 const LOOT_PAGE_SIZE:=8
 const MenuView:=preload("res://scripts/main_menu_ui.gd")
@@ -100,6 +101,8 @@ func _process(delta:float)->void:
     if collection.advance_tabs(delta):queue_redraw()
 
 func _ready()->void:
+    resource_3d.attach(self)
+    add_child(resource_3d)
     texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
     _pressure_label_width=HEALTH_FONT.get_string_size(PRESSURE_LABEL,HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_LABEL_FS).x
     _pressure_amount_widths.resize(PRESSURE_AMOUNTS.size())
@@ -118,6 +121,9 @@ func _ready()->void:
     _menu_disabled_style=_skin(DISABLED_SKIN,24)
     for id in game.progression.get_resource_defs():
         _result_glyphs[id]=null
+
+func collection_hero_texture(id:String)->Texture2D:
+    return resource_3d.texture_for(id)
 
 func _safe() -> Rect2:
     return game.mobile.safe_area if is_instance_valid(game.mobile) else Layout.LOGICAL

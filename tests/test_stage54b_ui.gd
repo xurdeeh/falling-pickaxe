@@ -68,7 +68,7 @@ func _main()->void:
     check(intents.is_empty(),"Locked action cannot dispatch")
     ui._select_tool("wood")
     var stats:Dictionary=model.get_tool_stats("wood")
-    check(words(ui.get_control("craft_durability"))==str(stats.hp),"Equipped durability")
+    check(words(ui.get_control("craft_durability"))=="Прочность" and words(ui.get_control("craft_mastery"))=="Мастерство","Compact equipped rank names")
     ui._select_tab("upgrades")
     check(words(ui.get_control("upgrade_rank_durability"))=="5/6" and words(ui.get_control("upgrade_rank_efficiency"))=="6/6","Both ranks render out of six")
     check(words(ui.get_control("upgrade_durability"))=="Улучшить" and not ui.get_control("upgrade_durability").disabled,"5/6 can upgrade")
@@ -80,7 +80,7 @@ func _main()->void:
         ui.refresh()
         var efficiency_label:=ui.get_control("upgrade_stat_efficiency") as Label
         check(words(efficiency_label)=="Экономия: %s%%"%efficiency_captions[rank],"Truthful percentage efficiency at rank "+str(rank))
-        check(efficiency_label.get_global_rect()==stat_rect and efficiency_label.get_theme_font("font").get_string_size(efficiency_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,efficiency_label.get_theme_font_size("font_size")).x<=efficiency_label.size.x,"Efficiency caption preserves approved geometry at rank "+str(rank))
+        check(ui.get_control("upgrade_panel").get_global_rect().encloses(efficiency_label.get_global_rect()) and efficiency_label.get_theme_font("font").get_string_size(efficiency_label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,efficiency_label.get_theme_font_size("font_size")).x<=efficiency_label.size.x,"Efficiency caption fits dynamic row at rank "+str(rank))
     for mat in model.get_upgrade_cost("wood","durability"):
         var chip:Control=ui.get_control("upgrade_cost_chip_durability_"+mat)
         check(is_instance_valid(chip) and not chip.get_global_rect().intersects(ui.get_control("upgrade_durability").get_global_rect()),"Cost chip clear of button: "+mat)

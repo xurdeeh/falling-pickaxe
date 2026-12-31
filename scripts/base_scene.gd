@@ -1,10 +1,11 @@
 extends RefCounted
-## Pixel-exact reference A cavern. Only the four tiny wrench badges were
-## extracted as independent textures. Each module has an independent set of
-## 11 painted ruin/restoration patch frames from the approved A/C artwork,
+## Registered 2x HD reference A cavern and independent physical stages.
+## Four tiny original wrench badges remain independent; each module has
+## 11 image-derived ruin/restoration patch frames from the registered HD art,
 ## so the actual selected profile levels compose one continuous mine.
 const ORDER:=["forge","lift","storage","repair"]
-const CELL_SOURCE:=Vector2(312,339)
+const PATCH_SCALE:=2.0
+const PATCH_GUTTER:=2.0
 const SCENE_SIZE:=Vector2(470,514)
 const PATCHES:={
     "forge":Rect2(7,78,237,143),
@@ -55,12 +56,24 @@ func release()->void:
     _completion_glow=null
     _modules.clear()
 
-static func sprite_source(rank:int)->Rect2:
+static func cell_size(id:String)->Vector2:
+    return (PATCHES[id] as Rect2).size*PATCH_SCALE+Vector2.ONE*(PATCH_GUTTER*2.0)
+
+static func atlas_size(id:String)->Vector2:
+    return cell_size(id)*Vector2(4,3)
+
+static func sprite_source(id:String,rank:int)->Rect2:
     var n:=clampi(rank,0,10)
-    return Rect2(Vector2(n%4,floori(float(n)/4))*CELL_SOURCE,CELL_SOURCE)
+    var cell:=cell_size(id)
+    return Rect2(Vector2(n%4,floori(float(n)/4))*cell,cell)
 
 static func patch_source(id:String,rank:int)->Rect2:
-    return Rect2(sprite_source(rank).position,(PATCHES[id] as Rect2).size)
+    var cell:=sprite_source(id,rank)
+    return Rect2(cell.position+Vector2.ONE*PATCH_GUTTER,(PATCHES[id] as Rect2).size*PATCH_SCALE)
+
+static func cavern_patch_source(id:String)->Rect2:
+    var r:Rect2=PATCHES[id]
+    return Rect2(r.position*PATCH_SCALE,r.size*PATCH_SCALE)
 
 static func _map(r:Rect2,scene_rect:Rect2)->Rect2:
     # Preserve the approved source aspect ratio, never stretch a separate
@@ -93,7 +106,7 @@ func draw(canvas,scene_rect:Rect2,levels:Dictionary,selected:String,pulse:float=
         elif glow>0.0:
             # Rank10 is already in the exact reference cavern. Draw just its
             # own patch with the same bounded tint; all other pixels stay put.
-            canvas.draw_texture_rect_region(_cavern,_map(PATCHES[id],scene_rect),PATCHES[id],local_tint)
+            canvas.draw_texture_rect_region(_cavern,_map(PATCHES[id],scene_rect),cavern_patch_source(id),local_tint)
     for index in ORDER.size():
         var id:String=ORDER[index]
         var marker:Rect2=MARKERS[id]

@@ -577,7 +577,10 @@ func _build_ready_preview(recovered_seed:String="")->void:
     _clear_buff_feedback()
     _clear_pressure_notice()
     pick_tex=_load_texture(progression.get_tool_defs()[active_tool].texture)
-    bg_tex=_load_texture(progression.get_world_defs()[active_world].texture)
+    # The Temple gameplay surface is a dedicated portrait. Keep the shared
+    # panorama entirely unchanged for Collection and world-preview routing.
+    var background_path:String="res://assets/background_temple_surface_hd.png" if active_world=="temple" else progression.get_world_defs()[active_world].texture
+    bg_tex=_load_texture(background_path)
     if is_instance_valid(pick):
         remove_child(pick)
         pick.queue_free()

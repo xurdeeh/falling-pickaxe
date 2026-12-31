@@ -39,7 +39,11 @@ func run()->void:
                 p._state.worlds.temple=true
                 p._state.tools.void.durability_rank=6
                 p._state.tools.void.efficiency_rank=6
-                if id=="legendary":p._state.tools.legendary.owned=true
+                p._state.tools.void.mastery_rank=6
+                if id=="legendary":
+                    # Use the real craft so mastery and derived Endless access stay valid.
+                    for mat in defs.legendary.recipe:p._state.resources[mat]=defs.legendary.recipe[mat]
+                    if not p.craft("legendary"):failures+=1
             p._state.seed_salt=("balance-v%d"%(sample if first_only else 1)).sha256_text().substr(0,32)
             p._state.selected_tool=id
             p._state.selected_world=defs[next].world

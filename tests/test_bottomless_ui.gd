@@ -74,7 +74,7 @@ func _run()->void:
     if ResourceLoader.exists("res://assets/background_endless.png") and g.back.has_method("endless_source"):
         g.bg_tex=load("res://assets/background_endless.png")
         var tex:Vector2=g.bg_tex.get_size()
-        check(tex==Vector2(541,1102),"left concept portrait only: no UI or borders burned in")
+        check(tex==Vector2(887,1774),"approved native HD portrait; no UI or borders burned in")
         for camera_y in [-315.0,0.0,1000.0,15000.0,100000000.0]:
             var src:Rect2=g.back.endless_source(tex,camera_y)
             check(Rect2(Vector2.ZERO,tex).encloses(src) and is_equal_approx(src.size.aspect(),480.0/1040.0),"distortion-free bounded parallax")

@@ -4,7 +4,9 @@ const Fixtures=preload("res://tests/stage54b_legacy_fixtures.gd")
 # memory. Synthetic ledger fixtures are not claims of gameplay balance.
 const TOOLS=["wood","stone","copper","iron","gold","diamond","netherite","fire","void"]
 const TABS=["craft","upgrades","worlds"]
-const ALPHA="e3b65efa3b69e01193802399b538bda897ebbc52d0cb1b3430d568525932fb8d"
+# Historical 0.5.35 generated UI alpha: e3b65efa3b69e01193802399b538bda897ebbc52d0cb1b3430d568525932fb8d
+# Current approved L bake: actual mesh, same alpha for every resource.
+const ALPHA="141dc3c8b3330eabea32d57b9b4ffc236f3ffa8cc94bd96da017796b47c009fe"
 const BASE="res://assets/workshop_r20/craft_iron_backdrop.png"
 const MASK="res://assets/workshop_r21/hero_material_mask.png"
 const PATCH=Rect2i(300,255,307,210)
@@ -127,7 +129,8 @@ func resource(ui:Control,m:RefCounted,id:String,n:Control,tag:String,recipe:bool
         if resources.has(id):check(resources[id]==h,"same material pixels wherever displayed "+id+" "+tag)
         else:resources[id]=h
         if id=="grass":
-            var inv:=Transform2D(Vector2(115,57.5),Vector2(-115,57.5),Vector2(116,1)).affine_inverse()
+            # Approved ortho camera projects top UV onto these subpixel corners.
+            var inv:=Transform2D(Vector2(115.5,42.2),Vector2(-97.3,50.1),Vector2(106.9,2.0)).affine_inverse()
             var tested:=0;var bad:=0
             for y in range(116):
                 for x in range(232):
@@ -204,15 +207,15 @@ func recipe(ui:Control,m:RefCounted,id:String,tag:String)->void:
     if selected:
         var stats:Dictionary=m.get_tool_stats(id)
         check(not valid(b) and not valid(c(ui,"recipe_result")),"no duplicate or disabled action "+tag)
-        for key in ["craft_title","craft_durability","craft_efficiency","craft_rank_durability","craft_rank_efficiency","craft_power"]:
+        for key in ["craft_title","craft_durability","craft_efficiency","craft_mastery","craft_rank_durability","craft_rank_efficiency","craft_rank_mastery","craft_power"]:
             var label:=c(ui,key) as Label
             check(valid(label) and fit(label),"equipped stats fit "+key+" "+tag)
-        check(c(ui,"craft_power").get("text")==str(stats.power) and c(ui,"craft_durability").get("text")==str(stats.hp) and c(ui,"craft_efficiency").get("text")=="Экономия %d%%"%stats.resistance,"equipped stats "+tag)
-        for kind in ["durability","efficiency"]:
+        check(c(ui,"craft_power").get("text")==str(stats.power) and c(ui,"craft_durability").get("text")=="Прочность" and c(ui,"craft_efficiency").get("text")=="Эффективность" and c(ui,"craft_mastery").get("text")=="Мастерство","equipped stats "+tag)
+        for kind in ["durability","efficiency","mastery"]:
             var rank:int=stats[kind+"_rank"]
             check(c(ui,"craft_rank_"+kind).get("text")=="%d/6"%rank,"live rank "+tag)
             var gauge:=c(ui,"craft_gauge_"+kind)
-            check(valid(gauge) and gauge.size==Vector2(600,52) and not gauge.get_global_rect().intersects(c(ui,"craft_rank_"+kind).get_global_rect()),"gauge clear of rank "+tag)
+            check(valid(gauge) and gauge.scale.is_equal_approx(Vector2(.505,1.0)) and not raw(ui,gauge).intersects(raw(ui,c(ui,"craft_rank_"+kind))),"gauge clear of rank "+tag)
             for i in 6:
                 check(valid(gauge) and gauge.filled(i)==(i<rank),"filled cells "+tag)
         return

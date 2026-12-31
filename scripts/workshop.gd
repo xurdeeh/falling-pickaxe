@@ -1071,18 +1071,46 @@ func _build_r20_tools(lift:int)->void:
         _r20_arrow("tool_next",Rect2(793,586-lift,21,33),true,tool_page>=count-1)
         _r20_text("%d/%d"%[tool_page+1,count],805.5,635-lift,100,34)
 
+# The old source has a much darker, thinner lower edge than its upper
+# edge. Reuse its actual upper bevel as a native mirrored bottom cap so
+# the metallic silhouette survives downscaling. This does not alter the
+# shared skin asset or any other workshop card.
+class EquippedBottomFrame extends Control:
+    var source:Texture2D
+    const CAP:=28.0
+    func _draw()->void:
+        if source==null or size.x<=CAP*2.0:return
+        var sw:=float(source.get_width())
+        draw_set_transform(Vector2(0,size.y),0.0,Vector2(1,-1))
+        draw_texture_rect_region(source,Rect2(0,0,CAP,size.y),Rect2(0,0,CAP,CAP))
+        draw_texture_rect_region(source,Rect2(CAP,0,size.x-2.0*CAP,size.y),Rect2(CAP,0,sw-2.0*CAP,CAP))
+        draw_texture_rect_region(source,Rect2(size.x-CAP,0,CAP,size.y),Rect2(sw-CAP,0,CAP,CAP))
+        draw_set_transform(Vector2.ZERO)
+
+func _equipped_bottom_frame(panel:Control)->void:
+    var style:=panel.get_theme_stylebox("panel") as StyleBoxTexture
+    if style==null or style.texture==null or style.texture.resource_path!="res://assets/workshop_r20/skins/panel.png":return
+    var cap:=EquippedBottomFrame.new()
+    cap.source=style.texture
+    cap.mouse_filter=Control.MOUSE_FILTER_IGNORE
+    cap.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+    _put(cap,Rect2(0,panel.size.y-EquippedBottomFrame.CAP,panel.size.x,EquippedBottomFrame.CAP),panel)
+    _controls["craft_bottom_trim"]=cap
+
+
 # Both workshop layouts use the same local coordinates for equipped stats.
 func _equipped_card(panel:Control,id:String,expanded:bool=false)->void:
+    _equipped_bottom_frame(panel)
     var legendary:=id=="legendary"
-    var heading_y:=31 if expanded else 14
-    var power_y:=103 if expanded else 76
+    var heading_y:=18 if expanded else 8
+    var power_y:=79 if expanded else 55
     var card:=Control.new()
     card.mouse_filter=Control.MOUSE_FILTER_IGNORE
     _put(card,Rect2(0,0,842,502 if expanded else 392),panel)
     card.scale=panel.size/card.size
     _controls["equipped_stats"]=card
     var stats:Dictionary=model.get_tool_stats(id)
-    var title:=_label(_tool_name(id),Rect2(34,heading_y,774,63),50,Color("#ffcf58") if legendary else CREAM,HORIZONTAL_ALIGNMENT_CENTER,card)
+    var title:=_label(_tool_name(id),Rect2(34,heading_y,774,58),46,Color("#ffcf58") if legendary else CREAM,HORIZONTAL_ALIGNMENT_CENTER,card)
     _controls["craft_title"]=title
     if legendary:
         for cx in [195,647]:
@@ -1091,27 +1119,29 @@ func _equipped_card(panel:Control,id:String,expanded:bool=false)->void:
             gem.rotation=PI/4
             _stat_rect(gem,Rect2(4,4,10,10),Color("#fff2ac"))
     var power:=str(stats.power)
-    var word_width:=FONT.get_string_size("Сила",HORIZONTAL_ALIGNMENT_LEFT,-1,42).x
-    var value_width:=FONT.get_string_size(power,HORIZONTAL_ALIGNMENT_LEFT,-1,42).x
+    var word_width:=FONT.get_string_size("Сила",HORIZONTAL_ALIGNMENT_LEFT,-1,38).x
+    var value_width:=FONT.get_string_size(power,HORIZONTAL_ALIGNMENT_LEFT,-1,38).x
     var x:=421-(word_width+value_width+18)*.5
-    _label("Сила",Rect2(x-5,power_y,word_width+10,55),42,CREAM,HORIZONTAL_ALIGNMENT_CENTER,card)
-    _controls["craft_power"]=_label(power,Rect2(x+word_width+13,power_y,value_width+10,55),42,Color("#ffc52c"),HORIZONTAL_ALIGNMENT_CENTER,card)
-    _stat_rect(card,Rect2(52,180 if expanded else 135,738,4),Color("#58595b"))
-    for kind in ["durability","efficiency"]:
-        var durability:bool=kind=="durability"
-        var y:=(202 if durability else 335) if expanded else (142 if durability else 250)
-        var bar_y:=y+(60 if expanded else 51)
-        var caption:="Прочность" if durability else "Эффективность"
-        var value:=str(stats.hp) if durability else "Экономия %d%%"%stats.resistance
+    _label("Сила",Rect2(x-5,power_y,word_width+10,48),38,CREAM,HORIZONTAL_ALIGNMENT_CENTER,card)
+    _controls["craft_power"]=_label(power,Rect2(x+word_width+13,power_y,value_width+10,48),38,Color("#ffc52c"),HORIZONTAL_ALIGNMENT_CENTER,card)
+    _stat_rect(card,Rect2(52,139 if expanded else 110,738,4),Color("#58595b"))
+    var row_h:=106.0 if expanded else 79.0
+    var first_y:=147.0 if expanded else 118.0
+    for i in UPGRADE_KINDS.size():
+        var kind:String=UPGRADE_KINDS[i]
+        var y:=first_y+i*row_h
+        var mid:=y+row_h*.5
         var rank:=int(stats[kind+"_rank"])
-        _label(caption,Rect2(52,y,430,54),38,CREAM,HORIZONTAL_ALIGNMENT_LEFT,card)
-        _controls["craft_"+kind]=_label(value,Rect2(476,y,314,54),38,CREAM,HORIZONTAL_ALIGNMENT_RIGHT,card)
-        _controls["craft_rank_"+kind]=_label("%d/6"%rank,Rect2(668,bar_y,122,50),38,CREAM,HORIZONTAL_ALIGNMENT_RIGHT,card)
+        _controls["craft_"+kind]=_label(_upgrade_title(kind),Rect2(38,mid-27,374,54),40,CREAM,HORIZONTAL_ALIGNMENT_LEFT,card)
+        _controls["craft_rank_"+kind]=_label("%d/6"%rank,Rect2(729,mid-21,61,42),34,CREAM,HORIZONTAL_ALIGNMENT_RIGHT,card)
         var gauge:=ForgeGauge.new()
         _controls["craft_gauge_"+kind]=gauge
         gauge.rank=rank
         gauge.mouse_filter=Control.MOUSE_FILTER_IGNORE
-        _put(gauge,Rect2(52,bar_y,600,52),card)
+        _put(gauge,Rect2(419,mid-26,600,52),card)
+        gauge.scale=Vector2(0.505,1.0)
+        if i<UPGRADE_KINDS.size()-1:
+            _stat_rect(card,Rect2(38,y+row_h-3,752,2),Color("#58595b"))
 
 class ForgeGauge extends Control:
     var rank:int
@@ -1316,6 +1346,27 @@ func _upgrade_row(panel:Control,id:String,kind:String,stats:Dictionary,y:float,h
     var title_font:=34 if reference else 19
     var title_width:=ceilf(FONT.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,title_font).x)+8*k
     var max_width:=480.0 if reference else 244.0
+    if rank>=Progression.MAX_RANK:
+        var status_y:=y+(h-67*k)*.5
+        _controls["upgrade_title_"+kind]=_label(title,Rect2(x,status_y,title_width,38*k),title_font,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+        _controls["upgrade_rank_"+kind]=_label("%d/%d"%[rank,Progression.MAX_RANK],Rect2(x+title_width+12*k,status_y,88*k,38*k),title_font,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
+        _controls["upgrade_stat_"+kind]=_label(_upgrade_value(id,kind,stats,true),Rect2(x,status_y+38*k,max_width,32*k),30 if reference else 17,Color("#b7b4af"),HORIZONTAL_ALIGNMENT_LEFT,panel)
+        # Completed rows look like a status, not a second purchase action.
+        # Keep the existing disabled Button contract for navigation/guards.
+        var status_rect:=Rect2(panel.position+Vector2(526 if reference else 279,y),Vector2(284 if reference else 156,h))
+        var complete:=_button("upgrade_"+kind,"Максимум",status_rect,func():pass,false,true,false,null,32 if reference else 18)
+        complete.focus_mode=Control.FOCUS_NONE
+        complete.mouse_filter=Control.MOUSE_FILTER_IGNORE
+        for state in ["normal","hover","pressed","disabled","focus"]:
+            var empty:=StyleBoxEmpty.new()
+            empty.set_content_margin(SIDE_LEFT,28*k)
+            complete.add_theme_stylebox_override(state,empty)
+        complete.add_theme_color_override("font_disabled_color",GREEN)
+        var checkmark:=_label("✓",Rect2(10*k,0,42*k,h),32 if reference else 18,GREEN,HORIZONTAL_ALIGNMENT_CENTER,complete)
+        checkmark.mouse_filter=Control.MOUSE_FILTER_IGNORE
+
+        return
+
     _controls["upgrade_title_"+kind]=_label(title,Rect2(x,y,title_width,38*k),title_font,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
     _controls["upgrade_rank_"+kind]=_label("%d/%d"%[rank,Progression.MAX_RANK],Rect2(x+title_width+12*k,y,88*k,38*k),title_font,CREAM,HORIZONTAL_ALIGNMENT_LEFT,panel)
     _controls["upgrade_stat_"+kind]=_label(_upgrade_value(id,kind,stats,true),Rect2(x,y+41*k,max_width,35*k),30 if reference else 17,Color("#b7b4af"),HORIZONTAL_ALIGNMENT_LEFT,panel)
@@ -1450,10 +1501,17 @@ func _build_r21_upgrades()->void:
     if not route.is_empty():
         _max_upgrade_card(panel,id,stats,route)
         return
+    var units:=0.0
+    for kind in UPGRADE_KINDS:
+        units+=0.65 if int(stats[kind+"_rank"])>=Progression.MAX_RANK else 1.0
+    var row_y:=76.0
     for i in UPGRADE_KINDS.size():
-        var y:=76.0+i*136.0
-        if i>0:_controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(38,y-4,766,2),Color("#58595b"))
-        _upgrade_row(panel,id,UPGRADE_KINDS[i],stats,y,136,true)
+        var kind:String=UPGRADE_KINDS[i]
+        var row_h:=408.0*(0.65 if int(stats[kind+"_rank"])>=Progression.MAX_RANK else 1.0)/units
+        if i>0:_controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(38,row_y-4,766,2),Color("#58595b"))
+        var shift:=0.0 if int(stats[kind+"_rank"])>=Progression.MAX_RANK else (row_h-136.0)*.5
+        _upgrade_row(panel,id,kind,stats,row_y+shift,row_h-2.0*shift,true)
+        row_y+=row_h
 
 # Use the actual gameplay background; only its vertical viewport is anchored
 # to the approved scenic upper region instead of the foggy image center.
@@ -1890,10 +1948,17 @@ func _build_upgrades()->void:
     if not route.is_empty():
         _max_upgrade_card(panel,id,stats,route,false)
         return
+    var units:=0.0
+    for kind in UPGRADE_KINDS:
+        units+=0.65 if int(stats[kind+"_rank"])>=Progression.MAX_RANK else 1.0
+    var row_y:=40.0
     for i in UPGRADE_KINDS.size():
-        var y:=40.0+i*96.0
-        if i>0:_controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(18,y-4,416,2),Color("#58595b"))
-        _upgrade_row(panel,id,UPGRADE_KINDS[i],stats,y,96,false)
+        var kind:String=UPGRADE_KINDS[i]
+        var row_h:=288.0*(0.65 if int(stats[kind+"_rank"])>=Progression.MAX_RANK else 1.0)/units
+        if i>0:_controls["upgrade_section_divider"]=_stat_rect(panel,Rect2(18,row_y-4,416,2),Color("#58595b"))
+        var shift:=0.0 if int(stats[kind+"_rank"])>=Progression.MAX_RANK else (row_h-96.0)*.5
+        _upgrade_row(panel,id,kind,stats,row_y+shift,row_h-2.0*shift,false)
+        row_y+=row_h
 
 func _world_summary(id:String)->String:
     if id=="temple" and _state.best_depth.temple==0:return "Артефакты: 9 / 9"

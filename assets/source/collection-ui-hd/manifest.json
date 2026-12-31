@@ -18,7 +18,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "aee1af61d1462af8971889b1ecff3ab7c4590e3a786cbb48ca709b4fbd0b8dd8",
-      "small_sha256": "42ff3cdf20acbf08368be3163bee1003b8efa21f76acbb2c401ff83ffef450fa",
+      "small_sha256": "bb1a462dececbc6a6fe67b7f15fcc893e1a3c26b05810f88133e7467fb020dd1",
       "large_dimensions": [
         464,
         464
@@ -26,7 +26,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "42ff3cdf20acbf08368be3163bee1003b8efa21f76acbb2c401ff83ffef450fa",
+      "small_source": "assets/abyss_stone.png",
+      "small_source_sha256": "f7ad10cebd2cddf37deb9ac234782b7ba55fcebbe0be8e14823fd52f26f5a25e"
     },
     {
       "id": "amethyst_ore",
@@ -43,7 +46,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "105a733d791137fb858cf57dc8ca8ef242f47b2d385237df1510a7c388b38c4d",
-      "small_sha256": "47a282d7ed5d20b26fc41f10ea430e10ca30afc05bae99f1018720818e9fedef",
+      "small_sha256": "892f2d0124c507b03bd8caf9d657a3cf09177dfc6b2249d0a598236b4abd5079",
       "large_dimensions": [
         464,
         464
@@ -51,7 +54,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "47a282d7ed5d20b26fc41f10ea430e10ca30afc05bae99f1018720818e9fedef",
+      "small_source": "assets/amethyst_ore.png",
+      "small_source_sha256": "7e709804e446aa03ebb2ef4f9bf7342c50d83cca6012062c6ea5800234f498ba"
     },
     {
       "id": "basalt",
@@ -68,7 +74,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "017603db585c9b85c91f0c8ce7b43282577b3566c929df3094b640864e290e5b",
-      "small_sha256": "598a1b37d6480abb65bb4291fae1654262e8db930c30aee4e596e6ccaee07613",
+      "small_sha256": "ea4e84fa4179476988bfe04af6612d35b59841a5307a380585aa30e4185e5585",
       "large_dimensions": [
         464,
         464
@@ -76,7 +82,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "598a1b37d6480abb65bb4291fae1654262e8db930c30aee4e596e6ccaee07613",
+      "small_source": "assets/basalt.png",
+      "small_source_sha256": "ff9556071a070264d39e47895fd279beb62acd4576b931610e225e056b287b3b"
     },
     {
       "id": "bedrock",
@@ -93,7 +102,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "8f98898345f7c4e36876b319bd67520222114033aac3c08351a1e40870b3806d",
-      "small_sha256": "571b64b725391d8502dc450ac927815d05c3b79ace0baec3302a654c71a132eb",
+      "small_sha256": "3d926cd69f9853a2f658f5cd74d676b95bfaa3fb672191392c7db9ce0bcbd9a2",
       "large_dimensions": [
         464,
         464
@@ -101,7 +110,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "571b64b725391d8502dc450ac927815d05c3b79ace0baec3302a654c71a132eb",
+      "small_source": "assets/bedrock.png",
+      "small_source_sha256": "e109b596a30f19fdadebc7042159b41493147cce9899aaab79a18575467a95a3"
     },
     {
       "id": "blackstone",
@@ -118,7 +130,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "c65279ee9b44f47ddda9c9db6dff8f128a83db44b86e8a86ec067578f453c2cc",
-      "small_sha256": "6c0e910ff66b2548bfdd0736828a4c1a67ac20eb54f9aae53bfa920108b40a2d",
+      "small_sha256": "cfbaa169b2dd136a793c28712b7ace51c639646f9799830cc8758505b828f342",
       "large_dimensions": [
         464,
         464
@@ -126,7 +138,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "6c0e910ff66b2548bfdd0736828a4c1a67ac20eb54f9aae53bfa920108b40a2d",
+      "small_source": "assets/blackstone.png",
+      "small_source_sha256": "b2c8b8663312928a314e2e3e38008f53233f9366f1fd457a78b6cb7120711145"
     },
     {
       "id": "bone_block",
@@ -143,7 +158,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "f9b9ef4308616c7d9988854ac790f0d33ed73afc1423545d6511929c744c3fe0",
-      "small_sha256": "85c7b9e11beae1df27190c9985607ba05d0388a0b079939e2fd2bdca06320c86",
+      "small_sha256": "52f4240eb63e7443879fd5c67600eae92314ea2e410394da9ff634004599e28a",
       "large_dimensions": [
         464,
         464
@@ -151,7 +166,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "85c7b9e11beae1df27190c9985607ba05d0388a0b079939e2fd2bdca06320c86",
+      "small_source": "assets/bone_block.png",
+      "small_source_sha256": "26dd8f1b4f245c17713e32f4d2d2f43eff36c310d49e77c3508d101a2dbe4c56"
     },
     {
       "id": "chorus_flower",
@@ -168,7 +186,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "97b60af9ee51979b9e8fc67651d8cf04287d4b5c5e812e59c3e23652e6ee4b74",
-      "small_sha256": "ef3e76a00c045836e4a58f7ff5e1e57c626869b41ec143c82848c9cfd2c4b419",
+      "small_sha256": "7b05ff2d7f886c877df15bc9e96b8c47bccb11e4eb584dabbd46777143bfaefe",
       "large_dimensions": [
         464,
         464
@@ -176,7 +194,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "ef3e76a00c045836e4a58f7ff5e1e57c626869b41ec143c82848c9cfd2c4b419",
+      "small_source": "assets/chorus_flower.png",
+      "small_source_sha256": "098a166c5e5cd8a1334724dacb13db26f3e246b3fb0327727ba11c07077056c1"
     },
     {
       "id": "chorus_plant",
@@ -193,7 +214,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "16d39c534bf85fd5e78dcb26c881d93c23ec68cba9574918fa484c1b1f4102b2",
-      "small_sha256": "960080246a318d1b0e89795eac406660978a92d528d686d7a9613f808edb647c",
+      "small_sha256": "0ac15c258423a41a940020bc0e3af318f2eaf5220d4e43f7cef23a536502a74f",
       "large_dimensions": [
         464,
         464
@@ -201,7 +222,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "960080246a318d1b0e89795eac406660978a92d528d686d7a9613f808edb647c",
+      "small_source": "assets/chorus_plant.png",
+      "small_source_sha256": "273e2b658684fa3226ca9ea9efac17b14ff71e70bffd4da474c94dcfa8be9d7a"
     },
     {
       "id": "coal_ore",
@@ -218,7 +242,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "6dcfc463a12a1b651df764ea3ee7fb544710cbd0ddf953a4b01876da1ff4e05a",
-      "small_sha256": "620623c9254217e1db18e17b85b5292d806501ef020a0eeb29b333c2d77f7f02",
+      "small_sha256": "42ced72b405ccaac6bdf39935bd0c14924f1bf1b790bbb01bdc94712c9198478",
       "large_dimensions": [
         464,
         464
@@ -226,7 +250,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "620623c9254217e1db18e17b85b5292d806501ef020a0eeb29b333c2d77f7f02",
+      "small_source": "assets/coal_ore.png",
+      "small_source_sha256": "7f3c7b7f8f1f65e757018be1ef95d541ba2b0c0518ce06abc5d27cb99b29b999"
     },
     {
       "id": "copper_ore",
@@ -243,7 +270,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "a5e39c2c5d762b115c5892cbba4a19ddb7ab2cf95558b96402eda97d839bdcdc",
-      "small_sha256": "9c77ac05350576a170c369aaa7f05f31c11c9d3178576f4dfdbbf15a1b990f07",
+      "small_sha256": "9c4797f69c43bfee995fe030e1f29057befef705249112babd980168ac0e6534",
       "large_dimensions": [
         464,
         464
@@ -251,7 +278,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "9c77ac05350576a170c369aaa7f05f31c11c9d3178576f4dfdbbf15a1b990f07",
+      "small_source": "assets/copper_ore.png",
+      "small_source_sha256": "aa990dd367099c3bd0769f6afae0ed75418047f0bc6900fd66fc9178440e8279"
     },
     {
       "id": "crimson_nylium",
@@ -268,7 +298,7 @@
       "preserved_top": true,
       "preserved_top_sha256": "851b3ebacdd0c403a548aa56d576577cf1f79d9a2065a30800b4a42830ae2024",
       "large_sha256": "f11c14482d2cd04f3bcb2ca8590c6928ce1c97f29197ab285a2d4506fd300b5b",
-      "small_sha256": "e18f74bcc147222414510c74cc91816853f2b735f65182432fcc397884ca4aec",
+      "small_sha256": "d0fd0e3995b7c59ed8f8311afffb03563095665fb2c6d10bcd34f224c2a2debc",
       "large_dimensions": [
         464,
         464
@@ -276,7 +306,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "e18f74bcc147222414510c74cc91816853f2b735f65182432fcc397884ca4aec",
+      "small_source": "assets/crimson_nylium.png",
+      "small_source_sha256": "78215ed43639a096ea3ca81a76be5da8f43d266acda939f6992fe2f5565e889b"
     },
     {
       "id": "crying_obsidian",
@@ -293,7 +326,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "06e2ccf86533aac266652c3aaf69491e1ca0b73d21aea002ce88f9eef3681cd7",
-      "small_sha256": "d104582e3dfab60aec055a35bbf05ee35d144ede4250244a376918288def2b40",
+      "small_sha256": "a1c246f6417ef866b8d093111975aa59642feb6acff0852df07332c942de0510",
       "large_dimensions": [
         464,
         464
@@ -301,7 +334,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "d104582e3dfab60aec055a35bbf05ee35d144ede4250244a376918288def2b40",
+      "small_source": "assets/crying_obsidian.png",
+      "small_source_sha256": "51bd0c21ffc921ad3260f4aa2e869ed58dc9e245f85b9b5b71f13eebddc66ea7"
     },
     {
       "id": "dark_stone",
@@ -318,7 +354,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "e9e208762693d8f752a0d1c694f091076c1f175067da557fa79f04bd3acc7673",
-      "small_sha256": "febe300a8bc81556aac8697733d1e4c489a14bf96003ba0af565a994ca8c345a",
+      "small_sha256": "6aafcc62dde0de1d99f426e86c68ab11279f0324b15aef7c00991530d224c022",
       "large_dimensions": [
         464,
         464
@@ -326,7 +362,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "febe300a8bc81556aac8697733d1e4c489a14bf96003ba0af565a994ca8c345a",
+      "small_source": "assets/dark_stone.png",
+      "small_source_sha256": "92dc2b7815a3d4635e80e08deec0614e9bdce1e10ed8bf14f083d36efe8388c6"
     },
     {
       "id": "diamond_ore",
@@ -343,7 +382,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "df8df5854f89198abd249603b671e898691cc2f9bfda6b35fc71e54279532cf7",
-      "small_sha256": "44eab47ce11d62c94fd37793b8b99e08b4aafd1db16ba715561c2679a17150d6",
+      "small_sha256": "83db5bdb2182a75b2d5da75ece2619e7fcb595cd919a5ebb16f4489f0875b339",
       "large_dimensions": [
         464,
         464
@@ -351,7 +390,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "44eab47ce11d62c94fd37793b8b99e08b4aafd1db16ba715561c2679a17150d6",
+      "small_source": "assets/diamond_ore.png",
+      "small_source_sha256": "28a965df775892f351c2190e6c5573c6dd4e4375352c1b80bb31853551b2a48f"
     },
     {
       "id": "dirt",
@@ -368,7 +410,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "19f8ea43754709ec30ad436a5e5d58571360505f2a790ac9cd43544cf9e179c4",
-      "small_sha256": "d5fe4678e2643d44f6590a99bed8487040722f6b42bd0fe9b262a6b95c45f1ef",
+      "small_sha256": "393a8ac2e94a7821c1f650403a5b1a46d2dda4181246e18c1041cafc761551bf",
       "large_dimensions": [
         464,
         464
@@ -376,7 +418,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "d5fe4678e2643d44f6590a99bed8487040722f6b42bd0fe9b262a6b95c45f1ef",
+      "small_source": "assets/dirt.png",
+      "small_source_sha256": "71274654c656c09ed2c87101e0d05ffde7126599de1b7327ca95fef11811225f"
     },
     {
       "id": "emerald_ore",
@@ -393,7 +438,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "e6dcf94c7b5053f5e30dac7fbf984888da4ff45653168496500932896558fc6d",
-      "small_sha256": "ab0b5e54419e9836d4b5cd431abaff690868a59d4e788129bbc77c4ea1f7903b",
+      "small_sha256": "57c2568fc712e914661d21896d40c06d261df0324ba87563b315b3297d926eba",
       "large_dimensions": [
         464,
         464
@@ -401,7 +446,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "ab0b5e54419e9836d4b5cd431abaff690868a59d4e788129bbc77c4ea1f7903b",
+      "small_source": "assets/emerald_ore.png",
+      "small_source_sha256": "9747df3c2589835149e66a38d171c0258743f1bf9f99ef0eb9ee96c50000aeec"
     },
     {
       "id": "end_portal_frame",
@@ -418,7 +466,7 @@
       "preserved_top": true,
       "preserved_top_sha256": "a150d0946b82ebd60e647f987622328c0b89853b20ec1a4e167c87b122b0fa87",
       "large_sha256": "004de836c5e94a2d9dc0822fc94bb5e25112007de50d531a9a4dca7b299deabd",
-      "small_sha256": "d022337deaa0a5fdd9d3780b4af2a12e00b8561722d37df840b28ceef2bc33d9",
+      "small_sha256": "0c10885468100c9b81495477265f22a51564676d23581a1a37ac7208a779a2f1",
       "large_dimensions": [
         464,
         464
@@ -426,7 +474,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "d022337deaa0a5fdd9d3780b4af2a12e00b8561722d37df840b28ceef2bc33d9",
+      "small_source": "assets/end_portal_frame.png",
+      "small_source_sha256": "13f82cbce39236de9897678b0f339edc7d8c256bf961289252d7ab0ebc428966"
     },
     {
       "id": "end_stone_bricks",
@@ -443,7 +494,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "b90ebea972d0b964c95bdb2a643aabd7e1f2d176ec8124aad2f2d16f7656b42b",
-      "small_sha256": "135ff228b178f20b80e9c38df4dc0b21552a637bd69ebf32599582cc00a1fec3",
+      "small_sha256": "5c14fea4cfd7d5b56634c8ada04f552f3af05b4675283b88c22fbde161f3abfd",
       "large_dimensions": [
         464,
         464
@@ -451,7 +502,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "135ff228b178f20b80e9c38df4dc0b21552a637bd69ebf32599582cc00a1fec3",
+      "small_source": "assets/end_stone_bricks.png",
+      "small_source_sha256": "7f0d78036022c7e05979c6a7b75ec52c1f4df433b586558b3d9e38322f89ce27"
     },
     {
       "id": "end_stone",
@@ -468,7 +522,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "8e548aaa96a93b157d87d36c9b22d2e5bbfacafb884cee4d77b913e50927a3bf",
-      "small_sha256": "554d3a97507f7e49f9df7bad871f1202877272371ef2673ab64f2b4caaec1207",
+      "small_sha256": "9e6739b500873d24dfe29d1fd035696f170d17813fb5cd0fa68a70c001db0c3c",
       "large_dimensions": [
         464,
         464
@@ -476,7 +530,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "554d3a97507f7e49f9df7bad871f1202877272371ef2673ab64f2b4caaec1207",
+      "small_source": "assets/end_stone.png",
+      "small_source_sha256": "a680bc4bbbf8fa31c926509b497665d7cb341e7f13b4166af39c2764f3c14c7c"
     },
     {
       "id": "fire_ore",
@@ -493,7 +550,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "ce9aebead0dbfbce406324357607e8d4f963afbc5afecaa19cd1f7e2b7116473",
-      "small_sha256": "908312f5f2a84679a10da042afcca2216a34e59d03e29f09f62a0d2f75fdb00b",
+      "small_sha256": "bc75ac28e7f057cfabeeb9fe5d46b078addc33794f3bd1f1a9fee4040b940867",
       "large_dimensions": [
         464,
         464
@@ -501,7 +558,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "908312f5f2a84679a10da042afcca2216a34e59d03e29f09f62a0d2f75fdb00b",
+      "small_source": "assets/fire_ore.png",
+      "small_source_sha256": "24a95cd3356a03b93144c3ed5e41de3d7246dad78b893b3f4630b9769664a470"
     },
     {
       "id": "fire_stone",
@@ -518,7 +578,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "9881ab9dabdd4f72d2d52b0271653f5bdd903c5005eb61d00fa12b0d75bb05e3",
-      "small_sha256": "9cdaded949e6ba5094f19ec313d7c7bdd24ec1a3f10ba0f9da58015b721b1d2d",
+      "small_sha256": "2ea2be4e757d8beb9d2589ee76373a8ef7fb49fab1d824f44a8a86dc4fec2a33",
       "large_dimensions": [
         464,
         464
@@ -526,7 +586,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "9cdaded949e6ba5094f19ec313d7c7bdd24ec1a3f10ba0f9da58015b721b1d2d",
+      "small_source": "assets/fire_stone.png",
+      "small_source_sha256": "d8c1b99f0e02dcfe2d3eea6c553f127f108f77b32ae2ac06339e660fa8c6cd34"
     },
     {
       "id": "gilded_brick",
@@ -543,7 +606,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "8a6a353bf238790cd574c0c4fb51dfe8e02d47b84fa09396ebf0b6e1d3042dbd",
-      "small_sha256": "9e1eb717d6be257771b69edbb8b7162b2070e185117ae2bfd8c716eb04b4270e",
+      "small_sha256": "e8684e06808302ed5cd144f886bcaa06a5c65934e43245d1b6a360ec2e89baa6",
       "large_dimensions": [
         464,
         464
@@ -551,7 +614,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "9e1eb717d6be257771b69edbb8b7162b2070e185117ae2bfd8c716eb04b4270e",
+      "small_source": "assets/gilded_brick.png",
+      "small_source_sha256": "25f207ca74c157adc0f18cf055009d4bd327f6eaa9a7679b945e1fcc681b5acb"
     },
     {
       "id": "glowstone",
@@ -568,7 +634,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "0b70c72c2b0318bb419741b61eb7a3203a06212fa1f184095a86d4cd4b1f2b74",
-      "small_sha256": "af2f3c6688539a7bceda15d52568c10bb51b915c17ac5dab6fffe3941f2a994e",
+      "small_sha256": "5a6ed4400cf1ebc22bed196193475209c16e69d7ebac7d13cfa24d79219796a3",
       "large_dimensions": [
         464,
         464
@@ -576,7 +642,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "af2f3c6688539a7bceda15d52568c10bb51b915c17ac5dab6fffe3941f2a994e",
+      "small_source": "assets/glowstone.png",
+      "small_source_sha256": "0cb6e4b70f6698ade6016262abc93cbe01a0fc43f5ffcaf73585d56dd790ca7e"
     },
     {
       "id": "gold_ore",
@@ -593,7 +662,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "b0731d97fbb5437aca88ae001a780dd5781ca050185748277be1090665c78a47",
-      "small_sha256": "7d15c3b4153679076e87df8407f6dcccf751b1827c43d9adae231525d20c166d",
+      "small_sha256": "b9a356bcadf2368626e2b5551d8378965f3cf02acef4f5e519f187751228cf24",
       "large_dimensions": [
         464,
         464
@@ -601,7 +670,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "7d15c3b4153679076e87df8407f6dcccf751b1827c43d9adae231525d20c166d",
+      "small_source": "assets/gold_ore.png",
+      "small_source_sha256": "1dd2b20411ae8d4ee9065b63a1966cb75987694f8df9c3147dafb2f341bdb75c"
     },
     {
       "id": "grass",
@@ -618,7 +690,7 @@
       "preserved_top": true,
       "preserved_top_sha256": "00bbfce558a6c01114fbcd9a529cf32e566359ec12ff52c2865adc4b4d762830",
       "large_sha256": "cf83cb3e47ad4444bb477cf0fb34c46cc9c0928ef3064e54b228a4133b066a55",
-      "small_sha256": "9ba5a64c0f98c21aa5f3eafb0c9230a45ef1cddc06153268b446a58c9419595e",
+      "small_sha256": "2e0b8f5d12ff32b225282ca0d0f94cc5878e3f31ab549e2497117513df068053",
       "large_dimensions": [
         464,
         464
@@ -626,7 +698,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "9ba5a64c0f98c21aa5f3eafb0c9230a45ef1cddc06153268b446a58c9419595e",
+      "small_source": "assets/grass.png",
+      "small_source_sha256": "380646cccec970ebf39e76a78b21e5da3183c91a3c8eb751eb2c7616be3a1a04"
     },
     {
       "id": "gravel",
@@ -643,7 +718,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "9a4b845df8f62a011d64cf8a1858821727d886d6fef6c2dc4a1f783feb3bddc4",
-      "small_sha256": "560e52a5494ac93699fcbc66f228ae22b5df5e9b037759a1a3dd641f79dca61a",
+      "small_sha256": "c9822b008135dd9d205a4f9aadf3a0499bdbfc3d1f54eb49c5205505b52500d1",
       "large_dimensions": [
         464,
         464
@@ -651,7 +726,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "560e52a5494ac93699fcbc66f228ae22b5df5e9b037759a1a3dd641f79dca61a",
+      "small_source": "assets/gravel.png",
+      "small_source_sha256": "0c49be675a519a4c72d19eba3cfc6cb1395171e42faef8239ca6cfa628c98a39"
     },
     {
       "id": "iron_ore",
@@ -668,7 +746,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "fec25d339b3dff0ecaf07192801f463d8b841a46d964b4d3213d059d028236a5",
-      "small_sha256": "e4548c047e0df1945584b451dbcb3a56edba5c1d34b2844048dde504e9ad807e",
+      "small_sha256": "5508db09c7ce01ef36b39d8faa753a19d3048923ecf2415512780500f5001859",
       "large_dimensions": [
         464,
         464
@@ -676,7 +754,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "e4548c047e0df1945584b451dbcb3a56edba5c1d34b2844048dde504e9ad807e",
+      "small_source": "assets/iron_ore.png",
+      "small_source_sha256": "fe668532c23fb0758be42ce5b2b55c8e2c7b0ae47ed8890c1d6635d284ee8e43"
     },
     {
       "id": "lapis_ore",
@@ -693,7 +774,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "933dfec0e4c2cbe4c4f7a3b2609c87fa8968d3b909edc3d8d8b35025761f1d86",
-      "small_sha256": "31e6b32349ba5d91815cc63f2f6008c9beb4bb9bdad2a50fec8a1bbc9baba853",
+      "small_sha256": "f43f3cab04b49f2308fd802a9d0f9f8822113e66942a0a68cd67fc07a0951a07",
       "large_dimensions": [
         464,
         464
@@ -701,7 +782,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "31e6b32349ba5d91815cc63f2f6008c9beb4bb9bdad2a50fec8a1bbc9baba853",
+      "small_source": "assets/lapis_ore.png",
+      "small_source_sha256": "dbae90ab0637c5b142cb8d0b3c8299e58036b1f49d7959987e2a54428531671b"
     },
     {
       "id": "magenta_glass",
@@ -718,7 +802,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "4c2533800b89726564206f71cb97060dfe1ba89f9dc0e0114837cc699401ea01",
-      "small_sha256": "405c7f96573832e029e911522f720e2039289fb27ea3e4ad7b81a9336aee046d",
+      "small_sha256": "667f94d39231342548c115b6d13ff55ede86a278e122d52a02854c0899d3a03a",
       "large_dimensions": [
         464,
         464
@@ -726,7 +810,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "405c7f96573832e029e911522f720e2039289fb27ea3e4ad7b81a9336aee046d",
+      "small_source": "assets/magenta_glass.png",
+      "small_source_sha256": "75687934c4b1c8c1032c64f7f37d4256e00032242b1a8c37b7b9db8bf45a05b5"
     },
     {
       "id": "magma",
@@ -743,7 +830,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "fe11fa592a9776e82e047ec1635661e9b0eea2ca019f6b2b941f4d69e8cc13bb",
-      "small_sha256": "99e669b8545d3d2a51d6f06c2feb85eb1a549ba047e8e296899d00b690ce1610",
+      "small_sha256": "a45030507fd0b096f87683829c0849de3a40a25eb84667e77bec4a7f24d431ff",
       "large_dimensions": [
         464,
         464
@@ -751,7 +838,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "99e669b8545d3d2a51d6f06c2feb85eb1a549ba047e8e296899d00b690ce1610",
+      "small_source": "assets/magma.png",
+      "small_source_sha256": "5c95b2fc92c4d6b6c448adfd2f01e3d05dfaed9cbd85cd774113c8ba9013f622"
     },
     {
       "id": "moss_stone",
@@ -768,7 +858,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "c6ca76d65b4356b63a66c29cf4531db6b4a69f350efe7d9281fd25085f642039",
-      "small_sha256": "1f8dedfc0d0a43211c42b542fb2664390b332dffad78d3aa458138d03976bb2a",
+      "small_sha256": "9885ee1922bdd657e7493ced81f4e7ed8903a765d63634fa5e1ced808addcc97",
       "large_dimensions": [
         464,
         464
@@ -776,7 +866,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "1f8dedfc0d0a43211c42b542fb2664390b332dffad78d3aa458138d03976bb2a",
+      "small_source": "assets/moss_stone.png",
+      "small_source_sha256": "57b77704f0e4bb51a0af1fd833e3314fe484eb5e0f2baa3a7375962f2c6c3900"
     },
     {
       "id": "nether_bricks",
@@ -793,7 +886,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "acd5fbedde34f9c0181c2a66d0c0595d498b5b4ba9f5230500d37cf08e75345c",
-      "small_sha256": "1d14772dffa2a755ce26274a9bb90eee6d2202bd1577126514fcacc7e4b88810",
+      "small_sha256": "1639f2b8afcbbfea05bc444b7433fcca1c6d6be4262bbe5b8e47ecd1a502f000",
       "large_dimensions": [
         464,
         464
@@ -801,7 +894,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "1d14772dffa2a755ce26274a9bb90eee6d2202bd1577126514fcacc7e4b88810",
+      "small_source": "assets/nether_bricks.png",
+      "small_source_sha256": "1d85f8edc1fc4e34e047120ab84b9a634a20a858edb0b02235e05cd45c5912f2"
     },
     {
       "id": "obsidian",
@@ -818,7 +914,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "6038d187acf9e4e9be02fae461bb25870ab7b4a47d8a5537ee118918f83161ca",
-      "small_sha256": "68a0a06bc5b42005e825370737c71760f9a0c5b8b9e5b3ae4bdb92728b2945e2",
+      "small_sha256": "6ad2484eb67a0778a51bb1a5097eb243b2bf12cbddbda93e3b429a1641677dd7",
       "large_dimensions": [
         464,
         464
@@ -826,7 +922,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "68a0a06bc5b42005e825370737c71760f9a0c5b8b9e5b3ae4bdb92728b2945e2",
+      "small_source": "assets/obsidian.png",
+      "small_source_sha256": "e94750ea72e3114e7a4d13b7a69245a40227f05f1316158d5c66ad67937210bc"
     },
     {
       "id": "purple_shulker",
@@ -843,7 +942,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "b75383d4a6f9bd746df4f9efaeacd857a21ce7ca27b66ec9d5be3e9f13b16e4c",
-      "small_sha256": "669fc7fe5c4621ecd1e99160263762932401ee62ab367a5ae087c22d62de9433",
+      "small_sha256": "ba14b016e58ab25890927ab8a8780675207b7b8e7bcdb7557e58e7766816dca6",
       "large_dimensions": [
         464,
         464
@@ -851,7 +950,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "669fc7fe5c4621ecd1e99160263762932401ee62ab367a5ae087c22d62de9433",
+      "small_source": "assets/purple_shulker.png",
+      "small_source_sha256": "797676ae7c8b9c408577694e863c2d104ba65836c04dd6150f786c993744387a"
     },
     {
       "id": "purpur_pillar",
@@ -868,7 +970,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "cdcf755b05c9ff6c60b3b234facf2933efd933a01c5feeca8ed1c1b6ef2f4760",
-      "small_sha256": "d745a5d32151c3c6b8f8c0c59185ea17b238a219091286df5a604b88064477cc",
+      "small_sha256": "5d3df1555272e510a23aaf9956824e7a46268bfa86b92a48bf508932628aaf12",
       "large_dimensions": [
         464,
         464
@@ -876,7 +978,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "d745a5d32151c3c6b8f8c0c59185ea17b238a219091286df5a604b88064477cc",
+      "small_source": "assets/purpur_pillar.png",
+      "small_source_sha256": "b7ffc0079af436c72b031fefbcd46e6419b9df8413c84cc7f9e78b0c5caf9659"
     },
     {
       "id": "purpur",
@@ -893,7 +998,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "f7d313313a5bc231674c1364ba230dd070f77d1f87d38b8ef7de3696b6a4e170",
-      "small_sha256": "86e34064dc3a75b965b04f645350041475c119a309534f9dae943e02af2b6856",
+      "small_sha256": "c838fff9a706924d0591da2de3f406563076b8a50c9cab81033eddbcee8c0421",
       "large_dimensions": [
         464,
         464
@@ -901,7 +1006,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "86e34064dc3a75b965b04f645350041475c119a309534f9dae943e02af2b6856",
+      "small_source": "assets/purpur.png",
+      "small_source_sha256": "e9693bd0dfbbabf0c6642340afd24e840fddc992c57820e69d410326651cd211"
     },
     {
       "id": "quartz_ore",
@@ -918,7 +1026,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "30b7abe9396cd2664398e300bb6cd16b25e7db5e1391eaca2621bc3d7dbc32fa",
-      "small_sha256": "24cbec04f872cffcf05ff217f159951f2e638aa1ecf542866e06476103b153f4",
+      "small_sha256": "c84878477534e388b56ed444d723682bfbae68f8ad5679aa5c5ac779673fc3aa",
       "large_dimensions": [
         464,
         464
@@ -926,7 +1034,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "24cbec04f872cffcf05ff217f159951f2e638aa1ecf542866e06476103b153f4",
+      "small_source": "assets/quartz_ore.png",
+      "small_source_sha256": "3938de47d931beb75112837c260b403e7bcf4f6c06f6bbbfdae8e3e9563e58b5"
     },
     {
       "id": "red_nether_bricks",
@@ -943,7 +1054,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "6600155dca89fd065aa91d65fc1c3d86bed0f5b4de2f47a948efe2c3e3651315",
-      "small_sha256": "3be9b7db2a6c053e51188cfc2db372d53a1b08db2a01230ee37a49a7b0e5f923",
+      "small_sha256": "4151f676259c0a5a2b890642706a131178da6ef8700f522779da5a7f86c541d9",
       "large_dimensions": [
         464,
         464
@@ -951,7 +1062,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "3be9b7db2a6c053e51188cfc2db372d53a1b08db2a01230ee37a49a7b0e5f923",
+      "small_source": "assets/red_nether_bricks.png",
+      "small_source_sha256": "5bbe05ca78200b2b3257062d2aca768d297667029b3626f318347fbac144cfa8"
     },
     {
       "id": "red_ore",
@@ -968,7 +1082,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "4927bebf03e2235d33d54a7a642fbe1505395d864baf4fa435584324a101dcf4",
-      "small_sha256": "663b2d805ced3987fdb49be75db81e2a4cb42ac5b6fd99124af3797f6cbfc9d5",
+      "small_sha256": "126f90411ad1f0a367eedc816c93aba43e7d53da3a91b8f10396472c7c67e570",
       "large_dimensions": [
         464,
         464
@@ -976,7 +1090,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "663b2d805ced3987fdb49be75db81e2a4cb42ac5b6fd99124af3797f6cbfc9d5",
+      "small_source": "assets/red_ore.png",
+      "small_source_sha256": "979f1f8b6cbe4a423fa297a66c28874f754cb54bcc480cbd038a04933409c3f6"
     },
     {
       "id": "rune",
@@ -993,7 +1110,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "7901061da0f588aabad100ee1fe85f751846fed20153072d5118ab626324bcaa",
-      "small_sha256": "ccf1de10f6c94a265bc0b79da956a385e45fb94197a734a5edbc8df83abeddb4",
+      "small_sha256": "444fec97d571a96d81db923a9aff026c7ed25b0eaf68c62537343d37ad2db15a",
       "large_dimensions": [
         464,
         464
@@ -1001,7 +1118,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "ccf1de10f6c94a265bc0b79da956a385e45fb94197a734a5edbc8df83abeddb4",
+      "small_source": "assets/rune.png",
+      "small_source_sha256": "cd519fab7fd0dbc5718665a83648d4864291cc5058375c1d94706b4e16a68492"
     },
     {
       "id": "shroomlight",
@@ -1018,7 +1138,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "5bb804768eb9d1e2c6b65d20cffbb83f15cecdeb1ad473b5c99d594b402bfd7f",
-      "small_sha256": "c2ee37ec562451079b2dae51b0471f7a989f590e93bc0e8580570d5c79968e8e",
+      "small_sha256": "a0000caf50329921ea3643f4a18b79dd644ea714c95f01c1a2085ad2df6ae40b",
       "large_dimensions": [
         464,
         464
@@ -1026,7 +1146,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "c2ee37ec562451079b2dae51b0471f7a989f590e93bc0e8580570d5c79968e8e",
+      "small_source": "assets/shroomlight.png",
+      "small_source_sha256": "91b6e1a5e492bcc2ed605345edfdece6fcdd5974fc9655325bf87a4d50c60ede"
     },
     {
       "id": "soul_sand",
@@ -1043,7 +1166,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "f3b91abf507a608bc8835b232fcccfdde97577b4fa8edf015113022fcde24a33",
-      "small_sha256": "a1b7d80246a0ff75544157589565ba57aa98b57beced8e75b4fd9cfdeec6a92b",
+      "small_sha256": "34343637249a034f422e6179314d97e85fcc006a1ee013c1ef6621b359cc01e0",
       "large_dimensions": [
         464,
         464
@@ -1051,7 +1174,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "a1b7d80246a0ff75544157589565ba57aa98b57beced8e75b4fd9cfdeec6a92b",
+      "small_source": "assets/soul_sand.png",
+      "small_source_sha256": "bfe6ac1534c0ad777ebd912e8cf3ce8a788e069e14703c02aa9402edf4ed462e"
     },
     {
       "id": "soul_soil",
@@ -1068,7 +1194,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "cd45ef9576c6d4b3a1b2098bd2c71287cccfac17f3a10dfe47e5c94e4ce7f5ba",
-      "small_sha256": "1d3b8f3de7875f957cd9616776bb43c2c60092413b3db63ae90b1842c9dc1c01",
+      "small_sha256": "4d4b2ff453d547dcc01868d9241b639ee84e1ee79560886d4e70736a34151391",
       "large_dimensions": [
         464,
         464
@@ -1076,7 +1202,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "1d3b8f3de7875f957cd9616776bb43c2c60092413b3db63ae90b1842c9dc1c01",
+      "small_source": "assets/soul_soil.png",
+      "small_source_sha256": "034b1215de8480423d6f543335a64f0d6fdf094aaed5b57178f11f3420f9d261"
     },
     {
       "id": "stone",
@@ -1093,7 +1222,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "f39706ae2c39e4ad4f16470f0cedcc7e5862c69a860d3619c8999915f7317b9e",
-      "small_sha256": "05680b46fc8eb59b707a7add0fd87dcf9ce3a11782c4201a33b0d702f0377630",
+      "small_sha256": "6206d4878405a68cba313ae4b714ca82f6ac91108bdc76cac3b3e2f14865ecbc",
       "large_dimensions": [
         464,
         464
@@ -1101,7 +1230,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "05680b46fc8eb59b707a7add0fd87dcf9ce3a11782c4201a33b0d702f0377630",
+      "small_source": "assets/stone.png",
+      "small_source_sha256": "ecaa1df66bb8921ce69da20b9785ac3005cdb4f8e3e93d84445b55e0481a9d78"
     },
     {
       "id": "sun_ore",
@@ -1118,7 +1250,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "a33e80d6a8c1034d1ccdb88b727a4b773b0a3e28243d76437eb328e0888d6125",
-      "small_sha256": "330e3f21168081b554b0809ec3ebb92b24e5bf65e299e866795d522c441942d2",
+      "small_sha256": "036394bd08f0776845a7d3f6cf2c9aacd901c161a0bb47067de16589459da84d",
       "large_dimensions": [
         464,
         464
@@ -1126,7 +1258,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "330e3f21168081b554b0809ec3ebb92b24e5bf65e299e866795d522c441942d2",
+      "small_source": "assets/sun_ore.png",
+      "small_source_sha256": "f0465410740c4c215c4a1d9bf4654b68d9aacc4ce37c8dada35085ed649f6f55"
     },
     {
       "id": "temple_brick",
@@ -1143,7 +1278,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "9fe90c9a3fef02bf3835fdc6de307a1ce93b2cf998702db66525b15406564bda",
-      "small_sha256": "24cc2ad01ec05da8702b6bae3e75fb04d93610a10af4738aeb5fd64f9aeb1103",
+      "small_sha256": "a8f80be4fdfddbb028efbb87daa8b4033e63a01c29c71fac945f9850d00d569e",
       "large_dimensions": [
         464,
         464
@@ -1151,7 +1286,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "24cc2ad01ec05da8702b6bae3e75fb04d93610a10af4738aeb5fd64f9aeb1103",
+      "small_source": "assets/temple_brick.png",
+      "small_source_sha256": "f80faa03b50fb0e613d18868a64e89011a1cba6ba59a24755d8ad05bc53db9b1"
     },
     {
       "id": "temple_stone",
@@ -1168,7 +1306,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "7f20533ae391c9dbe5be7de1ed02eee88c972736ab1ca1baefb93850c4117d98",
-      "small_sha256": "c8f1f800d81022de9ceb758c2d4a4c9444614d09bb8b05b50424d5a4debaea51",
+      "small_sha256": "02897f239921dbf4e0b9c8675e2c19b8a4d95a12dedd3dff3acd24ecdb598eae",
       "large_dimensions": [
         464,
         464
@@ -1176,7 +1314,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "c8f1f800d81022de9ceb758c2d4a4c9444614d09bb8b05b50424d5a4debaea51",
+      "small_source": "assets/temple_stone.png",
+      "small_source_sha256": "631e2a42e9aa6d1357253b93803576c242180d4fee0ae1b45ea9e8287099fdc0"
     },
     {
       "id": "tide_crystal",
@@ -1193,7 +1334,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "7ba29bb391e54b814140b49def101e74ca8fab674c2ebaab3b35d87f1e5b5ae5",
-      "small_sha256": "6e3744ca7a6e189bd3610ebfb7a4fdc78f22dbca89769634485e84cceccb6303",
+      "small_sha256": "5b56d441ce617599dc55d664dce0013f293d9ec54b3c52c6f94fd6647d6221b1",
       "large_dimensions": [
         464,
         464
@@ -1201,7 +1342,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "6e3744ca7a6e189bd3610ebfb7a4fdc78f22dbca89769634485e84cceccb6303",
+      "small_source": "assets/tide_crystal.png",
+      "small_source_sha256": "4949981bf4ba1797bcae0be6aaedc9c803cbc51768bc238c9a8a2d1fcc1de796"
     },
     {
       "id": "tnt",
@@ -1218,7 +1362,7 @@
       "preserved_top": true,
       "preserved_top_sha256": "c6c1cddc5bf38e769020e2a09c3ce4a7ddf9927cf9a21040c4f75d6749dd266b",
       "large_sha256": "6b9d2a9f8022ddf7655ef05a1f0b2656a8fc945382a491ffc435d97e6b66efba",
-      "small_sha256": "69524ca0250d3375d775f63cfd96eef6fc3c07c89e4aefde911889098dde4e9a",
+      "small_sha256": "213455472a69506aac6554f462e6cd910d69a506c7f9371e86ad069719c2dad6",
       "large_dimensions": [
         464,
         464
@@ -1226,7 +1370,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "69524ca0250d3375d775f63cfd96eef6fc3c07c89e4aefde911889098dde4e9a",
+      "small_source": "assets/tnt.png",
+      "small_source_sha256": "09c9ac67abd8e677a5fa9e2bf971e6c538b806dd369f127ac7d1d3596eac7773"
     },
     {
       "id": "void_crystal",
@@ -1243,7 +1390,7 @@
       "preserved_top": false,
       "preserved_top_sha256": null,
       "large_sha256": "cbfd6df0e2bf3e004411144c201e0f2d0bffb1cf358f7429a509fa45559c0d3b",
-      "small_sha256": "72e0075cf4aed39f5a8fc35cf4545bfa28d12ac9250041a72f5cb8ac00ce95e5",
+      "small_sha256": "b2c21519d61fa3165bac29262aa66809ddbc719ab84b46fa92626ec070b1aecf",
       "large_dimensions": [
         464,
         464
@@ -1251,7 +1398,10 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "72e0075cf4aed39f5a8fc35cf4545bfa28d12ac9250041a72f5cb8ac00ce95e5",
+      "small_source": "assets/void_crystal.png",
+      "small_source_sha256": "bd90f725c7e6ac480365135e264c399d89c5fab5d39aa3171816ee96f1660b16"
     },
     {
       "id": "warped_nylium",
@@ -1268,7 +1418,7 @@
       "preserved_top": true,
       "preserved_top_sha256": "ac64dd5ad0099511f884cb05ef2029f6ddf67e6a34474c3a7b3442f5017a71a5",
       "large_sha256": "670bd8782c1d5978b53f4a55df879640688a80269f3b9c2dbf55551423a11961",
-      "small_sha256": "247356fc6bfc80043d65ad897804c7e6a03fbfdf48a4d294f5341802422a0652",
+      "small_sha256": "fb627173bda30eb2eaea6512bcf00c572f48467b39b203ea69a89945914046b8",
       "large_dimensions": [
         464,
         464
@@ -1276,7 +1426,13 @@
       "small_dimensions": [
         232,
         232
-      ]
+      ],
+      "legacy_small_sha256_0_5_35": "247356fc6bfc80043d65ad897804c7e6a03fbfdf48a4d294f5341802422a0652",
+      "small_source": "assets/warped_nylium.png",
+      "small_source_sha256": "10aad3d4d3a59d02a935f9da2326f33cb58e6bad125ef1d537dc6802f73f2e47"
     }
-  ]
+  ],
+  "small_geometry": "Approved L: real six-face cube from the collection runtime renderer, orthographic camera, soft lamps, opaque texels and transparent target; mesh scale 1.12*1.22 for miniatures, 464 render to 232 Lanczos. Large fallback remains the original 0.5.35 raster.",
+  "small_source_policy": "Exact current gameplay terrain texture on all sides; preserved unique top unfolded from approved legacy glyph for grass, nyliums, TNT and portal eye. No new external art.",
+  "runtime_showcase": "Known resource details only, 1 live viewport 128..384px, 24 updates/s, no viewport on miniatures, release on exit; large PNG is fallback."
 }

@@ -117,12 +117,12 @@ func _main()->void:
                 if c.r>.66 and c.r>c.b+.34 and c.g>c.b+.22:gold_ink+=1
         check(green_ink>900 and gold_ink>100,"recognisable teal rune and gold inlay in real hero")
     check(ui.get_control("craft_title").text=="Эхо глубин","equipped title")
-    check(ui.get_control("craft_durability").text=="2980","equipped native durability")
+    check(ui.get_control("craft_durability").text=="Прочность","equipped durability label")
     check(ui.get_control("craft_rank_durability").text=="0/6","equipped rank")
     model._state.tools.legendary.durability_rank=6
     model._state.tools.legendary.efficiency_rank=6
     ui.refresh()
-    check(ui.get_control("craft_durability").text=="3158" and ui.get_control("craft_efficiency").text=="Экономия 15%","max stat labels retain exact approved values")
+    check(ui.get_control("craft_durability").text=="Прочность" and ui.get_control("craft_efficiency").text=="Эффективность" and ui.get_control("craft_mastery").text=="Мастерство","max stat names retain approved compact labels")
     check(ui.get_control("craft_rank_durability").text=="6/6" and ui.get_control("craft_rank_efficiency").text=="6/6","both rank displays at cap")
     ui._textures[ui.R20_SCENE]=null
     ui._build()

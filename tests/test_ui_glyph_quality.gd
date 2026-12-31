@@ -8,7 +8,15 @@ const GLYPHS:Dictionary={
     "settings_metal":["workshop_ui_glyphs/settings_metal.png","d8222249db1d71b34d1b2505692725df12c5ec09fc582f35a4d232262a932f2e"],
     "pause_metal":["workshop_ui_glyphs/pause_metal.png","272cca213128b768168613de13de075b8366c0d5b266cb637fa9241d6bf07d27"]
 }
-const DEFERRED:Array[String]=["header_back","inventory_prev","inventory_next","settings_metal"]
+const APPROVED:Dictionary={
+    "header_back":"a62190746c03cd0c992dbd02dd7dedbc1e3191a5f6d438130e8b303b8cdad3b4",
+    "inventory_next":"320755b61a30cf7a41faf9c4973d2498473f5e393cdc17b9721a251ce82d5687",
+    "inventory_prev":"27281c6057df49e50571b096452bd789046dd1dde1b61e544a639e772190b17b",
+    "settings_metal":"974e4f1fbffc927afa687827ea395eb2d45e2d950546d7da8f042f9c9ef2819c",
+    "settings_title":"974e4f1fbffc927afa687827ea395eb2d45e2d950546d7da8f042f9c9ef2819c",
+    "tool_next":"d3d7899fe1033b9a857ff3c50b38a373d5a585c59d9c50c219ccfe8432b25d6f",
+    "pause_metal":"f8ac018948c068a3a1d331ec44bf7eff9ea4a91c5af4b66af701c2c3a43b9847"
+}
 var fail:=0
 var count:=0
 func check(ok:bool,caption:String)->void:
@@ -21,6 +29,36 @@ func _image(path:String)->Image:
     var im:=tex.get_image()
     if im.is_compressed():im.decompress()
     return im
+func _approved_import(id:String,path:String,im:Image)->void:
+    check(FileAccess.get_sha256(path)==APPROVED[id],"User-approved runtime PNG byte identity: "+id)
+    var source:=Image.new()
+    var decoded:=source.load_png_from_buffer(FileAccess.get_file_as_bytes(path))==OK
+    check(decoded and source.get_size()==im.get_size(),"Runtime image has original source resolution: "+id)
+    if not decoded or source.get_size()!=im.get_size():return
+    source.convert(Image.FORMAT_RGBA8)
+    im.convert(Image.FORMAT_RGBA8)
+    var a:=source.get_data()
+    var b:=im.get_data()
+    var alpha_equal:=true
+    var opaque_equal:=true
+    for i in range(0,a.size(),4):
+        if a[i+3]!=b[i+3]:alpha_equal=false
+        if a[i+3]==255 and (a[i]!=b[i] or a[i+1]!=b[i+1] or a[i+2]!=b[i+2]):opaque_equal=false
+    # Import can fix RGB in transparent fringes but cannot modify coverage
+    # or fully opaque source colors.
+    check(alpha_equal,"Approved source alpha preserved: "+id)
+    check(opaque_equal,"Approved source opaque colors preserved: "+id)
+
+func _duplicate(id:String,path:String,approved_size:Vector2i)->void:
+    var im:=_image(path)
+    check(im!=null and im.get_size()==approved_size,"Consistent HD duplicate: "+id)
+    if im==null:return
+    _approved_import(id,path,im)
+    check(im.get_pixel(0,0).a<.01 and im.get_pixel(im.get_width()-1,0).a<.01,"Transparent duplicate corners: "+id)
+    if id=="settings_title":
+        check(im.get_pixel(im.get_width()/2,im.get_height()/2).a<.01,"Gear title hole transparent")
+        check(FileAccess.get_sha256(path)==APPROVED["settings_metal"],"Title and menu use identical approved gear design")
+
 func _shape(id:String)->void:
     var path:="res://assets/source/ui-quality-0533/"+id+".png"
     check(FileAccess.get_sha256(path)==GLYPHS[id][1],"Original approved glyph remains byte-exact: "+id)
@@ -28,26 +66,7 @@ func _shape(id:String)->void:
     var im:=_image("res://assets/"+GLYPHS[id][0])
     check(im!=null and not im.is_empty(),"Imported glyph exists: "+id)
     if im==null or im.is_empty():return
-    if id in DEFERRED:
-        # The proposed HD replacements were rejected. Keep exactly the
-        # user's original approved PNG and do not claim they are HD.
-        check(FileAccess.get_sha256("res://assets/"+GLYPHS[id][0])==GLYPHS[id][1],"Original runtime SD bytes retained: "+id)
-        check(im.get_size()==old.get_size(),"Deferred glyph keeps original native dimensions: "+id)
-        if im.get_size()!=old.get_size():return
-        old.convert(Image.FORMAT_RGBA8)
-        im.convert(Image.FORMAT_RGBA8)
-        var a:=old.get_data()
-        var b:=im.get_data()
-        var alpha_equal:=true
-        var opaque_equal:=true
-        for i in range(0,a.size(),4):
-            if a[i+3]!=b[i+3]:alpha_equal=false
-            if a[i+3]==255 and (a[i]!=b[i] or a[i+1]!=b[i+1] or a[i+2]!=b[i+2]):opaque_equal=false
-        # Import can fix RGB around translucent edges, but must preserve
-        # all alpha samples and fully opaque color samples of the source.
-        check(alpha_equal,"Deferred original alpha preserved: "+id)
-        check(opaque_equal,"Deferred original opaque pixels preserved: "+id)
-        return
+    _approved_import(id,"res://assets/"+GLYPHS[id][0],im)
     check(im.get_size()==old.get_size()*6,"True native 6x raster: "+id)
     if im.get_size()!=old.get_size()*6:return
     var both:=0
@@ -82,6 +101,8 @@ func _shape(id:String)->void:
         check(im.get_pixel(im.get_width()/2,im.get_height()/2).a<.01,"Transparent interior/gap: "+id)
 func _main()->void:
     for id:String in GLYPHS:_shape(id)
+    _duplicate("tool_next","res://assets/workshop_r20/glyphs/tool_next.png",Vector2i(126,198))
+    _duplicate("settings_title","res://assets/workshop_ui_glyphs/settings_title.png",Vector2i(150,150))
     var expected:Dictionary={"depth-icon":Vector2i(236,228),"record-icon":Vector2i(248,200)}
     for id:String in expected:
         var im:=_image("res://assets/depth_hud/"+id+".png")
@@ -95,7 +116,10 @@ func _main()->void:
     check(g.front.DEPTH_ICON.resource_path=="res://assets/depth_hud/depth-icon.png","HUD uses new depth icon")
     check(g.front.RECORD_ICON.resource_path=="res://assets/depth_hud/record-icon.png","HUD uses new record icon")
     check(g.front.RESULT_ARROW.resource_path=="res://assets/workshop_r20/glyphs/header_back.png","Common navigation retains source routing")
-    check(g.front.GEAR_ICON.resource_path=="res://assets/workshop_ui_glyphs/settings_metal.png" and g.front.PAUSE_ICON.resource_path=="res://assets/workshop_ui_glyphs/pause_metal.png","Original gear/pause routing")
+    check(g.front.GEAR_ICON.resource_path=="res://assets/workshop_ui_glyphs/settings_metal.png" and g.front.PAUSE_ICON.resource_path=="res://assets/workshop_ui_glyphs/pause_metal.png","Gear/pause routing unchanged")
+    var title:TextureRect=g.settings.get_control("title_gear")
+    check(title!=null and title.texture.resource_path=="res://assets/workshop_ui_glyphs/settings_title.png" and title.mouse_filter==Control.MOUSE_FILTER_IGNORE,"Settings title retains decorative routing")
+    if title!=null:check(title.size==Vector2(56,56),"Settings title retains original layout rectangle")
     g.sfx.stop_all()
     g.queue_free();await process_frame
     print("UI glyph quality: ",count-fail,"/",count)

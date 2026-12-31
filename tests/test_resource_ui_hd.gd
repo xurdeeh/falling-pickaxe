@@ -42,6 +42,8 @@ func go():
         if info.preserved_top:ck(digest("res://assets/workshop_r202_resources/"+info.id+".png")==info.preserved_top_sha256,info.id+" preserved unique top")
         ck(digest(ROOT+"large/"+info.id+".png")==info.large_sha256,info.id+" large exact bytes")
         ck(digest(ROOT+"small/"+info.id+".png")==info.small_sha256,info.id+" small exact bytes")
+        ck(info.small_source=="assets/"+info.id+".png" and digest("res://"+info.small_source)==info.small_source_sha256 and info.small_source_sha256==info.terrain_sha256,info.id+" baked from real terrain")
+        ck(info.legacy_small_sha256_0_5_35.length()==64 and info.small_sha256!=info.legacy_small_sha256_0_5_35,info.id+" historical mini fingerprint retained")
     ck(provenance.size()==51 and provenance.has("tnt") and ids.all(func(id):return provenance.has(id)),"all 51 definitions manifest")
     c._open(g)
     var unknown=DrawProbe.new();unknown.front=f

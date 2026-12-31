@@ -5,10 +5,10 @@
 <h1 align="center">Falling Pickaxe</h1>
 <p align="center"><b>Разбей породу. Пройди глубже. Создай следующую кирку.</b></p>
 <p align="center">
-  Android 7.0+ · Офлайн · Без рекламы · Версия 0.5.35
+  Android 7.0+ · Офлайн · Без рекламы · Версия 0.5.36
 </p>
 <p align="center">
-  <a href="https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.35/Falling-Pickaxe-0.5.35-release.apk"><b>Скачать APK</b></a>
+  <a href="https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.36/Falling-Pickaxe-0.5.36-release.apk"><b>Скачать APK</b></a>
   · <a href="https://github.com/xurdeeh/falling-pickaxe/releases/latest">Последний релиз</a>
 </p>
 
@@ -65,11 +65,11 @@ Falling Pickaxe — мобильная аркада о добыче ресурс
 | Архитектура | 64-битная ARM64 (arm64-v8a) или x86_64 |
 | Интернет | Не требуется для игры |
 
-1. [Скачайте APK](https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.35/Falling-Pickaxe-0.5.35-release.apk).
+1. [Скачайте APK](https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.36/Falling-Pickaxe-0.5.36-release.apk).
 2. Откройте скачанный файл на телефоне. Если Android запросит разрешение на установку приложений из этого источника, подтвердите его только для доверенного источника.
 3. Запустите Falling Pickaxe.
 
-32-битные устройства не поддерживаются. [Контрольная сумма SHA-256](https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.35/SHA256SUMS.txt) доступна рядом с APK.
+32-битные устройства не поддерживаются. [Контрольная сумма SHA-256](https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.36/SHA256SUMS.txt) доступна рядом с APK.
 
 ## Для разработчиков
 
@@ -86,7 +86,7 @@ Falling Pickaxe — мобильная аркада о добыче ресурс
 
 ```sh
 godot --headless --path . --import
-godot --headless --path . --export-release "Android" artifacts/Falling-Pickaxe-0.5.35.apk
+godot --headless --path . --export-release "Android" artifacts/Falling-Pickaxe-0.5.36.apk
 ```
 
 Android не установит APK поверх экземпляра приложения, подписанного другим ключом.
@@ -94,7 +94,7 @@ Android не установит APK поверх экземпляра прило
 В чистой копии сначала выполните импорт ресурсов. Для тестов используйте отдельный профиль или эмулятор, а не свои игровые сохранения.
 
 ```sh
-python tests/verify_stage5_art_hashes.py
+node tests/verify_release_assets.mjs
 godot --headless --path . --script res://tests/test_trial_notice.gd
 ```
 
