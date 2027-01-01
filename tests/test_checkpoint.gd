@@ -17,6 +17,11 @@ func start():
     root.add_child(g)
     await process_frame
     return g
+func combined_credit(p)->Dictionary:
+    var total:Dictionary=p.get_run_loot()
+    for extra in [p.get_run_ability_bonus(),p.get_run_warp_bonus()]:
+        for id in extra:total[id]=int(total.get(id,0))+int(extra[id])
+    return total
 func run():
     var a=Pref.new(path+".prefs")
     var b=Pref.new(path+".prefs")
@@ -32,6 +37,7 @@ func run():
     ck(FileAccess.file_exists(path+".checkpoint"),"periodic")
     g.mobile.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
     var loot=g.progression.get_run_loot()
+    var credit=combined_credit(g.progression)
     var trial_state=[g.trial_healthy,g.trial_burst]
     var hp=g._health_units()
     var pos=g.pick.position
@@ -49,13 +55,13 @@ func run():
     ck(g.manual_paused and g.mode==g.FALLING and g.progression.active(),"paused")
     ck(trial_state==[g.trial_healthy,g.trial_burst],"trial records resume")
     ck(g._health_units()==hp and g.pick.position.is_equal_approx(pos) and g.layout_seed==seed,"pose and health")
-    ck(g.progression.get_run_loot()==loot and g.journal.chunks==journal,"ledger")
+    ck(g.progression.get_run_loot()==loot and combined_credit(g.progression)==credit and g.journal.chunks==journal,"physical and supplemental ledgers")
     ck(g.resume_run(),"resume")
     for i in 120:await physics_frame
-    var total=g.progression.get_run_loot()
+    var total=combined_credit(g.progression)
     g._finish(false,"manual")
     ck(g.result_summary().get("saved",false),"finish")
-    for id in total:ck(g.progression.snapshot().resources[id]==prev.resources[id]+total[id],"credit "+id)
+    for id in prev.resources:ck(g.progression.snapshot().resources[id]==mini(g.progression.LIMIT,int(prev.resources[id])+int(total.get(id,0))),"credit "+id)
     g.free()
     var f=FileAccess.open(path+".checkpoint",FileAccess.WRITE)
     f.store_buffer(data)
@@ -108,7 +114,7 @@ func verify_endless():
     ck(g.resume_run(),"endless resume")
     for i in 220:await physics_frame
     var p=g.progression
-    var end_loot=p.get_run_loot()
+    var end_loot=combined_credit(p)
     # Simulate termination after the final receipt but before the profile rename.
     var receipt=p._make_settlement_receipt()
     receipt.pending=p._pending_values(p._state,g.active_world,g.active_tool,g.depth_m(),"manual",roundi(g.active_run_seconds*1000))
@@ -124,7 +130,7 @@ func verify_endless():
     g=await start()
     ck(g.mode==g.ENDED and g.result_summary().saved,"receipt wins over checkpoint")
     var settled=g.progression.snapshot()
-    for id in end_loot:ck(settled.resources[id]==old.resources[id]+end_loot[id],"final ledger "+id)
+    for id in old.resources:ck(settled.resources[id]==mini(p.LIMIT,int(old.resources[id])+int(end_loot.get(id,0))),"final ledger "+id)
     ck(settled.last_run_id==old.last_run_id+1,"one result")
     g.free()
     g=await start()

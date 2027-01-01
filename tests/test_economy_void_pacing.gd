@@ -5,9 +5,9 @@ const P:=preload("res://scripts/progression.gd")
 const D:=preload("res://scripts/progression_defs.gd")
 const Base:=preload("res://scripts/base_defs.gd")
 const OLD_CRAFT:={"end_stone":1550,"purpur":700,"void_crystal":340}
-const NEW_CRAFT:={"end_stone":700,"purpur":300,"void_crystal":160}
+const NEW_CRAFT:={"end_stone":705,"purpur":305,"void_crystal":150}
 const NEW_RANKS:={"durability":[{"end_stone":260,"end_stone_bricks":235},{"end_stone":305,"purpur_pillar":220},{"purpur":320,"purple_shulker":110},{"end_stone":400,"crying_obsidian":75},{"end_stone":440,"bedrock":70},{"end_stone":505,"end_portal_frame":95}],"efficiency":[{"end_stone":245,"chorus_plant":180},{"purpur":255,"chorus_flower":195},{"purpur":320,"magenta_glass":145},{"end_stone":335,"amethyst_ore":240},{"purpur":350,"void_crystal":175},{"end_stone":465,"void_crystal":215}]}
-const EXPECTED_TOTAL:={"end_stone":3655,"purpur":1545,"void_crystal":550,"end_stone_bricks":235,"purpur_pillar":220,"purple_shulker":110,"crying_obsidian":75,"bedrock":70,"end_portal_frame":95,"chorus_plant":180,"chorus_flower":195,"magenta_glass":145,"amethyst_ore":240}
+const EXPECTED_TOTAL:={"end_stone":3660,"purpur":1550,"void_crystal":540,"end_stone_bricks":235,"purpur_pillar":220,"purple_shulker":110,"crying_obsidian":75,"bedrock":70,"end_portal_frame":95,"chorus_plant":180,"chorus_flower":195,"magenta_glass":145,"amethyst_ore":240}
 var n:=0
 var bad:=0
 func check(ok:bool,label:String)->void:

@@ -98,14 +98,15 @@ func _run()->void:
         ck(book.badge_is_secret(["Эхо глубин","Создай",0,1,"echo_craft"]) and book.badge_is_secret(["Легендарный мастер","Прокачай",0,12,"echo_max"]),"before gates Echo achievements keep mystery")
     tap_key(book,"tab1")
     var badges:Array=book.achievements()
-    ck(badges.size()==45,"five appended achievements")
-    if badges.size()==45:
+    ck(badges.size()==60,"45 legacy plus 15 new achievements")
+    if badges.size()==60:
         for i in range(8):tap_key(book,"next")
         ck(book.badge_page==8,"ninth existing-style badge page")
         var seq:=["collector50","echo_craft","echo_max","endless280","restoration40"]
         for i in range(5):ck(badges[40+i][4]==seq[i],"appended exact id order")
-        tap_key(book,"next");ck(book.badge_page==0,"nine pages wrap")
-        tap_key(book,"prev");ck(book.badge_page==8,"previous final page")
+        for i in [9,10,11,0]:
+            tap_key(book,"next");ck(book.badge_page==i,"appended page and twelve-page wrap")
+        tap_key(book,"prev");ck(book.badge_page==11,"previous final page")
     tap_key(book,"tab2")
     ck(g.mobile.handle_back_request(false) and not book.opened and g.menu_open,"Android Back from Statistics preserves existing main route")
     tap_pos(g.front.menu_action_rect("collection",g.mobile.safe_area).get_center())

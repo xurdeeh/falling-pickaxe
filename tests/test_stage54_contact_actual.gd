@@ -8,13 +8,16 @@ func ck(ok:bool,label:String)->void:
 func _initialize()->void:run.call_deferred()
 func run()->void:
     var g=G.new();g.start_in_menu=false;g.progress_path="";g.feedback_path="";root.add_child(g);await process_frame
+    # Probe the exact dispatch role. v3 may encounter Growth/Rage, so raw
+    # play_count includes intentionally quiet or audible collateral hits.
+    var old:Node=g.sfx;g.remove_child(old);old.free();g.sfx=G.TracedSound.new();g.add_child(g.sfx);g._apply_feedback_preferences()
     g.demo_delay=-1;g.progression._state.seed_salt="sound-sync-2".sha256_text().substr(0,32);g.reset_run();g.drop()
     # Sample the same deterministic natural mine through depletion; early 32m
     # bands may contain no qualifying strong contact within the first 1000 ticks.
     for i in range(36000):
         if g.mode==g.ENDED:break
         await physics_frame
-    ck(g.expected.size()>0,"actual natural run contains meaningful real stone/hard cooldown entries")
+    ck(g.expected.size()>0,"actual natural run contains meaningful real material cooldown entries")
     var want:Array=[];var got:Array=[]
     for e in g.expected:want.append([e.tick,e.group])
     for e in g.actual:got.append([e.tick,e.group])
@@ -22,11 +25,15 @@ func run()->void:
     ck(g.violations.is_empty(),"cooldown cue cannot alter damage, particles, haptics, velocity, loot, RNG or primary audio")
     var primary_ok:=true
     for e in g.accepted:
-        # Only the actual terminal stroke also plays the established pick-snap.
-        var final_strike:bool=g.mode==g.ENDED and g.durability==0 and e[0]==g.mining_tick
-        if e[7]!=(2 if final_strike else 1):primary_ok=false
+        # Exactly one accepted direct dispatch on the actual physics tick,
+        # regardless of optional collateral or the separate terminal snap.
+        var direct:Array=e[11]
+        if direct.size()!=1 or not bool(direct[0][0]) or int(direct[0][1])!=0:primary_ok=false
     ck(g.mode==g.ENDED and g.durability==0 and g.sfx.requests.get("break",0)==1,"full natural fall ends with exactly one pick snap")
-    ck(primary_ok and g.sfx.rate_dropped==0 and g.sfx.max_active<=4,"all primary real strikes still dispatched (no suppression)")
+    ck(primary_ok and g.unexpected_rate_drops==0 and g.deliberate_secondary_drops==g.sfx.rate_dropped and g.sfx.max_active<=4,
+        "every accepted primary plays once on the same tick; only secondary material may be rate-suppressed")
+    print("Direct dispatch rows=",g.accepted.size()," intentional secondary suppressions=",g.deliberate_secondary_drops,
+        " primary/special suppressions=",g.unexpected_rate_drops)
     var doc:Dictionary={"seed":g.layout_seed,"expected":g.expected,"actual":g.actual,"frames":g.frames,"accepted":g.accepted,"violations":g.violations}
     if not preload("res://tests/artifact_writer.gd").write_json("res://artifacts/stage54-contact-actual.json",doc):ck(false,"write actual contact report")
     print("actual real contact trace ",g.expected.size()," expected, ",g.actual.size()," played; ",g.accepted.size()," originals")

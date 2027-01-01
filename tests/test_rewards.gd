@@ -11,6 +11,12 @@ func check(ok:bool,label:String)->void:
 
 func _initialize()->void:run.call_deferred()
 
+func legacy_earned(p:Dictionary)->int:
+    var count:=0
+    for b in Badges.list(p).slice(0,45):
+        if b[2]>=b[3]:count+=1
+    return count
+
 func run()->void:
     var path:="user://rewards-%d.json"%Time.get_ticks_usec()
     var p:=Progression.new(path)
@@ -26,12 +32,12 @@ func run()->void:
     for b in Badges.list(data):
         ids[b[4]]=true
         if b.size()>5:secrets+=1
-    check(ids.size()==45 and secrets==10 and Badges.earned(data)==0,"45 unique badges; original secret count retained")
+    check(ids.size()==60 and secrets==10 and Badges.earned(data)==0,"60 unique badges; original secret count retained")
     var token:int=p.begin_run().token
     for id in p.get_resource_defs():
         if id not in Progression.Defs.TEMPLE_IDS:p.record_block(id,token)
     check(p.finish_run(150,false,token,"natural",60,600,100),"run")
-    check(p.new_badges==Badges.earned(p.snapshot()),"summary count")
+    check(p.new_badges==legacy_earned(p.snapshot()),"old API has no fabricated advanced-event summary")
     for i in 9:
         token=p.begin_run().token
         check(p.finish_run(12,false,token),"finish")
@@ -68,11 +74,11 @@ func run()->void:
         t.mastery_rank=6
     var legacy_complete:=true
     for b in Badges.list(data).slice(0,40):legacy_complete=legacy_complete and b[2]>=b[3]
-    check(legacy_complete and Badges.earned(data)==42,"all original 40 goals still earned plus Echo craft/max")
+    check(legacy_complete and legacy_earned(data)==42,"all original 40 goals still earned plus Echo craft/max")
     for id:String in p.get_resource_defs():data.collection.seen[id]=true
     for id:String in data.base_levels:data.base_levels[id]=10
     data.best_depth.endless=280
-    check(Badges.earned(data)==45,"all 45 authored goals")
+    check(legacy_earned(data)==45,"all 45 legacy goals still earned")
 
     var game=load("res://game.tscn").instantiate()
     game.progress_path=path
@@ -83,7 +89,7 @@ func run()->void:
     var book=game.front.collection
     book.action(game,"main_collection")
     book.action(game,"tab1")
-    for i in 9:
+    for i in 12:
         check(book.badge_page==i,"navigation")
         book.action(game,"next")
     check(book.badge_page==0,"wrap")

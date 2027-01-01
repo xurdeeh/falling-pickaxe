@@ -86,12 +86,12 @@ func run()->void:
     check(not book._hits().has("claim_blast") and book.profile.resources.copper_ore==6,"double tap")
     check(C.completed_count(book.profile)==1,"claim does not change completed count")
     await capture("challenges-claimed")
-    for i in [1,2,3,0]:
+    for i in [1,2,3,4,5,6,7,8,9,0]:
         tap(Vector2(370,865))
         check(book.trial_page==i,"navigation")
         if i>0:await capture("challenges-page"+str(i+1))
     tap(Vector2(107,865))
-    check(book.trial_page==3,"previous")
+    check(book.trial_page==9,"previous")
     tap(Vector2(46,45))
     check(not book.opened,"close")
     g.queue_free()
@@ -112,6 +112,9 @@ func run()->void:
         check(not model.claim_challenge("depth"),"active")
         check(model.finish_run(250,false,token,"natural",150,500,4,5,250),"world "+world)
     for id in C.GOALS:
+        if String(id).begins_with("extra_"):
+            check(not model.claim_challenge(id),"no retroactive new award "+id)
+            continue
         if id in ["guardian","abyss"]:
             check(not model.claim_challenge(id),"no late award outside its world")
             continue

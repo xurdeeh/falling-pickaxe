@@ -79,6 +79,8 @@ var specials:Dictionary={}
 var variant_salt:int
 var version:=1
 var _energy_cache:Dictionary={} # Four pairs, bounded by the streaming window.
+var _solid_cache:Dictionary={}
+var _solid_group_cache:Dictionary={}
 
 static func attempt_seed(salt:String,attempt:int,world_id:String,nonce:int=0)->String:
     # Length-framed keys avoid delimiter collisions and do not consume the
@@ -396,7 +398,7 @@ func _legacy_chunk(index:int)->PackedInt32Array:
     return out
 # v2 preserves v1 seed identity, base RNG and material veins. An isolated
 # per-pair overlay RNG chooses only common hosts after the legacy layout exists.
-func energy_overlay(pair_index:int,known_index:int=-999,known_base:PackedInt32Array=PackedInt32Array())->Dictionary:
+func _legacy_energy_overlay(pair_index:int,known_index:int=-999,known_base:PackedInt32Array=PackedInt32Array())->Dictionary:
     if version<2 or pair_index<0:return {}
     if _energy_cache.has(pair_index):return _energy_cache[pair_index].duplicate()
     var group:int=pair_index/4
@@ -452,6 +454,224 @@ func energy_overlay(pair_index:int,known_index:int=-999,known_base:PackedInt32Ar
     _energy_cache[pair_index]=overlay
     return overlay.duplicate()
 
+# A deterministic energy bag contains one bonus of each kind per four
+# pairs. Prefer preserving every original rare/ordinary position; if the
+# portal's own pair has no naturally solid certified exit, exchange energy
+# kinds with the nearest qualifying pair in that SAME bag. The replacement
+# remains a common host of the original kind in the original host's chunk.
+# Rare material relocation is the last fallback, only at layout creation.
+func energy_overlay(pair_index:int,known_index:int=-999,known_base:PackedInt32Array=PackedInt32Array())->Dictionary:
+    var old:=_legacy_energy_overlay(pair_index,known_index,known_base)
+    if version<3 or pair_index<0:return old
+    var g:=_warp_group_plan(pair_index/4,known_index,known_base)
+    return g.get("overlays",{}).get(pair_index,old).duplicate()
+
+func _solid_warp_plan(pair_index:int)->Dictionary:
+    var g:=_warp_group_plan(pair_index/4)
+    return g.get("plans",{}).get(pair_index,{})
+
+func _natural_warp_site(pair_index:int,source:Vector2i,known_index:int=-999,known_base:PackedInt32Array=PackedInt32Array())->Dictionary:
+    var first_index:=pair_index*2
+    var top:=chunk_start(first_index)
+    var first:=known_base if known_index==first_index else _legacy_chunk(first_index)
+    var second:=known_base if known_index==first_index+1 else _legacy_chunk(first_index+1)
+    var cells:=first.duplicate();cells.append_array(second)
+    var old_slot:=(source.y-top)*COLS+source.x
+    var common:=replacement_materials()
+    var protected:Dictionary={}
+    for s in cells.size():
+        if cells[s] not in [TNT,ANVIL,WORKBENCH,RUNE]:continue
+        for dy in range(-1,2):
+            for dx in range(-1,2):
+                var x:=s%COLS+dx;var y:=s/COLS+dy
+                if x>=0 and x<COLS and y>=0 and y<32:protected[y*COLS+x]=true
+    var best:Dictionary={};var best_score:=INF
+    # Keep the original displaced energy tile inside its own chunk, and
+    # use only the four central columns (never push it to the outer walls).
+    for y:int in range(5 if pair_index==0 else 0,28):
+        if y/CHUNK_ROWS!=(source.y-top)/CHUNK_ROWS:continue
+        for x:int in range(2,6):
+            var slot:=y*COLS+x
+            if cells[slot] not in common or protected.has(slot):continue
+            for left:int in [x-1,x]:
+                var good:=true;var near_special:=false
+                for yy in range(y+2,y+5):
+                    for xx in range(left,left+2):
+                        var j:=yy*COLS+xx
+                        if cells[j] not in common:good=false
+                        if protected.has(j):near_special=true
+                if not good:continue
+                var same_host:=cells[slot]==cells[old_slot]
+                # Prefer exact unchanged common material too, then the
+                # normal depth band and distance to the prior energy source.
+                var score:float=Vector2i(x,y+top).distance_squared_to(source)
+                if not same_host:score+=100000.0
+                if near_special:score+=1000.0
+                if y<12 or y>=25:score+=500.0
+                if score>=best_score:continue
+                var edits:Dictionary={}
+                var cell:=Vector2i(x,y+top)
+                if not same_host:
+                    edits[cell]=cells[old_slot]
+                    edits[source]=cells[slot]
+                best={"portal":cell,"start":Vector2i(left,top+y+2),"edits":edits,"host":cells[old_slot],"relocated":0}
+                best_score=score
+    return best
+
+func _warp_group_plan(group_index:int,known_index:int=-999,known_base:PackedInt32Array=PackedInt32Array())->Dictionary:
+    if _solid_group_cache.has(group_index):return _solid_group_cache[group_index]
+    var sources:Dictionary={};var original_warp:=-1
+    var first_pair:=group_index*4
+    for pair:int in range(first_pair,first_pair+4):
+        var old:=_legacy_energy_overlay(pair,known_index,known_base)
+        for cell:Vector2i in old:
+            if old[cell]<53:continue
+            sources[pair]={"cell":cell,"kind":int(old[cell])}
+            if old[cell]==55:original_warp=pair
+    var result:Dictionary={"overlays":{},"plans":{},"fallback":false}
+    if original_warp>=0:
+        var nearby:Array=sources.keys()
+        nearby.sort_custom(func(a,b):
+            var da:=absi(int(a)-original_warp);var db:=absi(int(b)-original_warp)
+            return da<db if da!=db else int(a)<int(b))
+        var selected:=-1;var plan:Dictionary={}
+        for pair:int in nearby:
+            plan=_natural_warp_site(pair,sources[pair].cell,known_index,known_base)
+            if plan.is_empty():continue
+            selected=pair;break
+        if selected<0:
+            # No natural certified centre exit anywhere in the group:
+            # retain the pickup frequency. Minimize exact moved non-common
+            # coordinates across the existing group, then common edits and
+            # pair distance. All swaps stay within their source chunks.
+            var score:=INF
+            for pair:int in nearby:
+                var candidate:=_relocated_warp_plan(pair,{sources[pair].cell:55},known_index,known_base,true,true)
+                if candidate.is_empty():continue
+                var s:float=float(candidate.relocated)*100000.0+candidate.edits.size()*100.0+absi(pair-original_warp)
+                if s<score:
+                    score=s;selected=pair;plan=candidate
+            result.fallback=selected>=0
+        # A truly impossible group may omit the portal, never spawn a
+        # nonfunctional or pre-cut bonus. Tested groups retain all counts.
+        if selected>=0:
+            result.overlays[selected]={plan.portal:55}
+            result.plans[selected]=plan
+            if selected!=original_warp:result.overlays[original_warp]={sources[original_warp].cell:sources[selected].kind}
+        else:result.overlays[original_warp]={}
+    if _solid_group_cache.size()>=2:_solid_group_cache.erase(_solid_group_cache.keys()[0])
+    _solid_group_cache[group_index]=result
+    return result
+
+
+func _pair_family(k:int)->int:
+    if world!="endless":return 0
+    if k<16:return 0
+    if k in [16,17,18,19,20,21,22,26,27,28,29,30,31,32,33]:return 1
+    if k in [23,24,25,34,35,36,37,38,39,40,41,42]:return 2
+    return 3
+
+func _soft_lane_hard_count(cells:PackedInt32Array,row:int)->int:
+    var n:=0
+    for x in range(2,6):
+        var k:=cells[row*COLS+x]
+        if k>=0 and HP[k]>10:n+=1
+    return n
+
+func _relocated_warp_plan(pair_index:int,old:Dictionary={},known_index:int=-999,known_base:PackedInt32Array=PackedInt32Array(),strict_family:bool=true,wide_rows:bool=false)->Dictionary:
+    if _solid_cache.has(pair_index):return _solid_cache[pair_index]
+    if old.is_empty():old=_legacy_energy_overlay(pair_index,known_index,known_base)
+    var old_portal:=Vector2i(-1,-1)
+    for c:Vector2i in old:
+        if old[c]==55:old_portal=c
+    if old_portal.x<0:return {}
+    var first_index:=pair_index*2
+    var top:=chunk_start(first_index)
+    var first:=known_base if known_index==first_index else _legacy_chunk(first_index)
+    var second:=known_base if known_index==first_index+1 else _legacy_chunk(first_index+1)
+    var original:=first.duplicate();original.append_array(second)
+    var old_slot:=(old_portal.y-top)*COLS+old_portal.x
+    var common:=replacement_materials()
+    var protected:Dictionary={}
+    for z in original.size():
+        if original[z] not in [TNT,ANVIL,WORKBENCH,RUNE]:continue
+        for dy in range(-1,2):
+            for dx in range(-1,2):
+                var x:=z%COLS+dx;var y:=z/COLS+dy
+                if x>=0 and x<COLS and y>=0 and y<32:protected[y*COLS+x]=true
+    var choices:Array[Vector2i]=[]
+    for y:int in (range(5 if pair_index==0 else 0,28) if wide_rows else range(12,25)):
+        if y/CHUNK_ROWS != (old_portal.y-top)/CHUNK_ROWS:continue
+        for x in range(2,6):
+            var slot:=y*COLS+x
+            if original[slot] in common and not protected.has(slot):choices.append(Vector2i(x,y))
+    # Stable nearest-first ordering; only accept swaps preserving each
+    # chunk's material census, the central-lane hardness guarantee and special rings.
+    choices.sort_custom(func(a:Vector2i,b:Vector2i)->bool:
+        var da:float=a.distance_squared_to(old_portal-Vector2i(0,top))
+        var db:float=b.distance_squared_to(old_portal-Vector2i(0,top))
+        return da<db if da!=db else (a.y*COLS+a.x)<(b.y*COLS+b.x))
+    var best:Dictionary={};var best_score:=INF
+    for pos:Vector2i in choices:
+        var portal:=pos.y*COLS+pos.x
+        for left:int in [pos.x-1,pos.x]:
+            var zone:Dictionary={};var needed:Array[int]=[];var valid:=true
+            for y in range(pos.y+2,pos.y+5):
+                for x in range(left,left+2):
+                    var slot:=y*COLS+x
+                    zone[slot]=true
+                    if protected.has(slot):valid=false
+                    if original[slot] not in common:needed.append(slot)
+            if not valid:continue
+            var cost:float=needed.size()*100000.0+pos.distance_squared_to(old_portal-Vector2i(0,top))
+            if cost>=best_score:continue
+            var changed:=original.duplicate()
+            # Preserve the exact old replaced host material (and its chunk).
+            # Only ordinary/common material can change here.
+            if original[portal]!=original[old_slot]:
+                if strict_family and _pair_family(original[portal])!=_pair_family(original[old_slot]):continue
+                changed[portal]=original[old_slot];changed[old_slot]=original[portal]
+            var used:Dictionary={}
+            for slot:int in needed:
+                var row:=slot/COLS;var col:=slot%COLS
+                var central:=col>=2 and col<=5
+                var donor:=-1;var nearest:=9999
+                var start:=(row/CHUNK_ROWS)*CHUNK_CELLS
+                for j in range(start,start+CHUNK_CELLS):
+                    var jy:=j/COLS;var jx:=j%COLS
+                    if j==portal or zone.has(j) or protected.has(j) or used.has(j) or changed[j] not in common:continue
+                    if central!=(jx>=2 and jx<=5) or (strict_family and _pair_family(changed[j])!=_pair_family(changed[slot])):continue
+                    if central and jy!=row and HP[changed[slot]]>10 and _soft_lane_hard_count(changed,jy)>=2:continue
+                    var distance:=2*absi(jy-row)+absi(jx-col)
+                    if distance<nearest:nearest=distance;donor=j
+                if donor<0:valid=false;break
+                var k:=changed[slot];changed[slot]=changed[donor];changed[donor]=k;used[donor]=true
+            if not valid:continue
+            var edits:Dictionary={}
+            for slot in changed.size():
+                if changed[slot]!=original[slot]:
+                    edits[Vector2i(slot%COLS,top+slot/COLS)]=changed[slot]
+            best={"portal":pos+Vector2i(0,top),"start":Vector2i(left,top+pos.y+2),"edits":edits,"host":original[old_slot],"relocated":needed.size()}
+            best_score=cost
+            if cost==0.0:break
+        if best_score==0.0:break
+    if best.is_empty() and not wide_rows:
+        return _relocated_warp_plan(pair_index,old,known_index,known_base,strict_family,true)
+    if best.is_empty() and strict_family and world=="endless":
+        return _relocated_warp_plan(pair_index,old,known_index,known_base,false,true)
+    if _solid_cache.size()>=4:_solid_cache.erase(_solid_cache.keys()[0])
+    _solid_cache[pair_index]=best
+    return best
+
+func warp_landing_cells(c:Vector2i)->Array[Vector2i]:
+    var out:Array[Vector2i]=[]
+    var start:=warp_target(c)
+    if start.x<0:return out
+    for y in (3 if version>=3 else 2):
+        for x in 2:out.append(start+Vector2i(x,y))
+    return out
+
+
 func _legacy_pair_at(c:Vector2i,top:int,first:PackedInt32Array,second:PackedInt32Array)->int:
     if c.x<0 or c.x>=COLS or c.y<top or c.y>=top+32:return AIR
     var y:=c.y-top
@@ -467,6 +687,9 @@ func _safe_energy_host(c:Vector2i,top:int,first:PackedInt32Array,second:PackedIn
 
 func warp_target(c:Vector2i)->Vector2i:
     if c.y<SURFACE_ROW:return Vector2i(-1,-1)
+    if version>=3:
+        var plan:=_solid_warp_plan(chunk_index(c.y)/2)
+        return plan.start if plan.get("portal")==c else Vector2i(-1,-1)
     var overlay:=energy_overlay(chunk_index(c.y)/2)
     if overlay.get(c,-1)!=55:return Vector2i(-1,-1)
     var left:=COLS;var top:=c.y+10
@@ -477,8 +700,12 @@ func warp_target(c:Vector2i)->Vector2i:
 
 func chunk(index:int)->PackedInt32Array:
     var out:=_legacy_chunk(index)
-    if version==2 and index>=0:
+    if version>=2 and index>=0:
         var overlay:=energy_overlay(index/2,index,out)
+        if version>=3 and overlay.values().has(55):
+            var plan:=_solid_warp_plan(index/2)
+            for cell:Vector2i in plan.edits:
+                if chunk_index(cell.y)==index:out[cell_slot(cell)]=plan.edits[cell]
         for c:Vector2i in overlay:
             if chunk_index(c.y)==index:out[cell_slot(c)]=overlay[c]
     return out
@@ -494,7 +721,7 @@ func warp_reward_resource(c:Vector2i)->String:
         "void":return "end_stone"
         "temple":return "temple_stone"
         "endless":
-            var k:=_legacy_chunk(chunk_index(c.y))[cell_slot(c)]
+            var k:int=_solid_warp_plan(chunk_index(c.y)/2).host if version>=3 else _legacy_chunk(chunk_index(c.y))[cell_slot(c)]
             if k in [16,17,18]:return "fire_stone"
             if k in [23,24,34,35]:return "end_stone"
             if k in [45,46,48]:return "temple_stone"

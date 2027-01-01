@@ -55,7 +55,7 @@ func run()->void:
         check(g._apply_block_strike(growth,g._strike_power(false),5),"growth pickup")
         var state:Dictionary=g.bonus_toast.snapshot()
         check(state.title=="Рост" and state.detail=="Размер +20% · +1 цель · 5 сек" and g._energy_size==1.2,"actual growth accurately shown")
-        g.bonus_toast.set_context(Rect2(0,0,480,1040),Vector2(240,600),Rect2(),true)
+        g.bonus_toast.set_context(Rect2(0,0,480,1040),true)
         g.bonus_toast.advance(0.25)
         var remaining:float=g.bonus_toast.snapshot().remaining
         check(not g._apply_block_strike(growth,g._strike_power(false),5) and g.bonus_toast.snapshot().remaining==remaining,"duplicate destroyed cell does not restart toast")
@@ -85,17 +85,34 @@ func run()->void:
         var invalid:Vector2i=found[55][0]
         g._load_chunk(g.RunLayout.chunk_index(invalid.y))
         var initial_pos:Vector2=g.pick.position
-        check(g._apply_block_strike(invalid,g._strike_power(false),5),"invalid warp dissipates")
+        g.bonus_toast.clear()
+        check(not g._apply_block_strike(invalid,g._strike_power(false),5),"noncontact warp is not consumed")
         state=g.bonus_toast.snapshot()
-        check(state.title=="Разлом" and state.detail=="Не сработал" and g.pick.position==initial_pos,"fizzle reports and does not teleport")
+        check(float(state.remaining)==0.0 and g.tiles.has(invalid) and g.pick.position==initial_pos,"no misleading failure label or movement")
         var valid:Vector2i=found[55][1]
         g._load_chunk(g.RunLayout.chunk_index(valid.y))
         initial_pos=g.cell_to_local(valid)+Vector2.ONE*30.0
         g._commit_energy_pose(initial_pos,Vector2(0,120))
         check(g._apply_block_strike(valid,g._strike_power(false),5),"valid warp")
+        check(g.warp_vfx.active() and g.warp_vfx.has_pending_notice() and g.bonus_toast.snapshot().remaining==0.0,"warp notice waits for visual arrival")
+        # More actual generated pickups while the portal is presenting: these
+        # are the same authoritative strike/consume hooks, not manual toast calls.
+        check(found[56].size()>1 and found[54].size()>1,"two additional real buff fixtures")
+        if found[56].size()>1 and found[54].size()>1:
+            for kind in [56,54]:
+                var extra:Vector2i=found[kind][1]
+                g._load_chunk(g.RunLayout.chunk_index(extra.y))
+                check(g._apply_block_strike(extra,g._strike_power(false),5),"additional real pickup during warp "+str(kind))
+        g.warp_vfx.advance(.63)
         state=g.bonus_toast.snapshot()
         var vertical:float=(g.pick.position.y-initial_pos.y)/g.CELL
-        check(vertical>=2.0 and vertical<=4.0 and state.title=="Разлом" and state.detail=="Вперёд "+("%.1f"%vertical).replace(".",",")+" м · +"+str(g.EnergyBuffs.warp_reward(vertical))+" ресурсов","actual warp distance accurately shown")
+        check(vertical>=2.0 and vertical<=4.0 and state.title=="Разлом" and state.detail=="Вперёд "+("%.1f"%vertical).replace(".",",")+" м · +"+str(g._last_warp_award)+" ресурсов","actual warp distance accurately shown")
+        g.warp_vfx.advance(.91)
+        check(g.bonus_toast.snapshot().title=="Щит","first additional actual buff still shown after Warp")
+        g.warp_vfx.advance(.91)
+        check(g.bonus_toast.snapshot().title=="Ярость","second additional actual buff still shown after Warp")
+        g.warp_vfx.advance(.91)
+        check(not g.warp_vfx.has_pending_notice(),"real burst fully delivered")
 
     g.bonus_toast.clear()
     var tnt:=Vector2i(-1,-1)

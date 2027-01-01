@@ -5,7 +5,8 @@ const Badges:=preload("res://scripts/achievements.gd")
 const Challenges:=preload("res://scripts/challenges.gd")
 const Artifacts:=preload("res://scripts/artifacts.gd")
 const BaseDefs:=preload("res://scripts/base_defs.gd")
-const VERSION:=17
+const VERSION:=18
+const Advanced:=preload("res://scripts/advanced_goals.gd")
 const Ability=preload("res://scripts/tool_ability.gd")
 const UPGRADE_KINDS:=["durability","efficiency","mastery"]
 const Checkpoint=preload("res://scripts/run_checkpoint.gd")
@@ -16,7 +17,7 @@ const SAVE_OPEN_ERROR:="Не удалось открыть сохранение;
 const SAVE_RECOVERY_RESTART:="Сохранение ожидает восстановления. Перезапустите игру. Прогресс не изменён"
 const REVISION_MISSING:="-"
 const REVISION_UNCHECKED:="!"
-const MAX_RECEIPT_BYTES:=131072
+const MAX_RECEIPT_BYTES:=524288
 const ENDLESS_WORLD:="endless"
 const PRE_ENDLESS_WORLDS:=["ordinary","fire","void","temple"]
 var new_artifacts:Array[String]=[]
@@ -174,7 +175,7 @@ func _collection(resources:Dictionary,legacy_runs:int)->Dictionary:
     return {"seen":seen,"depth":0,"blocks":0,"tnt":0,"legacy_runs":legacy_runs,"challenges":Challenges.fresh(),"artifacts":{}}
 
 func _defaults()->Dictionary:
-    var data:Dictionary={"unread_achievements":{},"tool_records":_fresh_tool_records(),"base_levels":BaseDefs.fresh_levels(),"endless_last_attempt":0,"collection":_collection({},0),"version":VERSION,"resources":{},"tools":{},"selected_tool":"wood","selected_world":"ordinary","worlds":{},"best_depth":{},"world_completed":{},"completed_runs":{},"last_run_id":0,"seed_salt":_migration_salt,"attempt_serial":0,"recent_layouts":{}}
+    var data:Dictionary={"unread_achievements":{},"advanced_goals":Advanced.fresh_profile(),"tool_records":_fresh_tool_records(),"base_levels":BaseDefs.fresh_levels(),"endless_last_attempt":0,"collection":_collection({},0),"version":VERSION,"resources":{},"tools":{},"selected_tool":"wood","selected_world":"ordinary","worlds":{},"best_depth":{},"world_completed":{},"completed_runs":{},"last_run_id":0,"seed_salt":_migration_salt,"attempt_serial":0,"recent_layouts":{}}
     for id in Defs.NAMES:data.resources[id]=0
     for id in Defs.TOOLS:data.tools[id]={"owned":id=="wood","durability_rank":0,"efficiency_rank":0,"mastery_rank":0}
     data.mastery_legacy_owned=_empty_mastery_flags()
@@ -230,14 +231,15 @@ func record_ability_bonus(id:String,token:int)->bool:
     _ability_bonus_count+=1
     _bonus_candidate_id=""
     return true
+const WarpLanding:=preload("res://scripts/warp_landing.gd")
 func get_run_warp_bonus()->Dictionary:return _warp_totals(_warp_awards)
 func _reset_warp_bonus(awards:Dictionary={})->void:_warp_awards=awards.duplicate(true)
 func _warp_totals(awards:Dictionary)->Dictionary:
     var totals:Dictionary={}
     for entry in awards.values():
         var id:String=entry.resource
-        totals[id]=int(totals.get(id,0))+int(entry.amount)
-    return totals
+        if int(entry.amount)>0:totals[id]=int(totals.get(id,0))+int(entry.amount)
+    return _with_bonus(totals,_warp_landing_totals(awards))
 func _warp_key(cell:Vector2i)->String:return "%d:%d"%[cell.x,cell.y]
 func _warp_cell(key:Variant)->Vector2i:
     if not key is String or key.length()>20:return Vector2i(-1,-1)
@@ -259,7 +261,76 @@ func record_warp_bonus(cell:Vector2i,resource:String,amount:int,token:int,distan
     var units:=clampi(floori(distance*WARP_DISTANCE_SCALE),amount*250000,mini(4000000,(amount+1)*250000-1))
     _warp_awards[key]={"resource":resource,"amount":amount,"distance_units":units}
     return true
-func _canonical_warp_awards(raw:Variant,seed:Variant,before:Dictionary,run:Dictionary,pending:Dictionary,total:int)->Dictionary:
+func get_run_warp_landing()->Dictionary:return _warp_landing_totals(_warp_awards)
+func _warp_landing_totals(awards:Dictionary)->Dictionary:
+    var totals:Dictionary={}
+    for entry in awards.values():
+        for id in entry.get("landing",{}).values():totals[id]=int(totals.get(id,0))+1
+    return totals
+
+func record_warp_landing(cell:Vector2i,origin:Vector2,target:Vector2,angle:float,grown:bool,cleared:Array[Vector2i],token:int,row_offset:int=0)->bool:
+    if not active() or token!=active_token() or pending_save() or _run.get("layout_version",2) not in [2,3]:return false
+    var key:=_warp_key(cell)
+    if _warp_cell(key)!=cell or _warp_awards.has(key) or _warp_awards.size()>=MAX_WARP_AWARDS:return false
+    var version:int=_run.get("layout_version",2)
+    var terrain=Layout.new(String(_run.seed),String(_run.world),String(_run.tool),version)
+    var pos0:=WarpLanding.pack_position(origin,row_offset)
+    var pos1:=WarpLanding.pack_position(target,row_offset)
+    var units:=floori((float(target.y)-float(origin.y))*WARP_DISTANCE_SCALE/60.0)
+    var landing:Dictionary={}
+    for c in cleared:
+        var k:int=terrain.cell_at(c)
+        if not WarpLanding.MATERIALS.has(k):return false
+        landing[_warp_key(c)]=WarpLanding.MATERIALS[k]
+    var entry={"resource":terrain.warp_reward_resource(cell),"amount":WarpLanding.dividend(units,version==2),"distance_units":units,"origin":pos0,"exit":pos1,"angle":WarpLanding.pack_angle(angle),"grown":grown,"landing":landing}
+    var verified:=_canonical_landing_entry(cell,entry,terrain,version)
+    if verified.is_empty():return false
+    # The paired exit regions are disjoint by construction. Also reject a
+    # reused coordinate explicitly, even if a future layout becomes denser.
+    for previous in _warp_awards.values():
+        for k in verified.landing:
+            if previous.get("landing",{}).has(k):return false
+    _warp_awards[key]=verified
+    return true
+
+func _canonical_landing_entry(cell:Vector2i,entry:Variant,terrain,version:int)->Dictionary:
+    if not _keys(entry,["resource","amount","distance_units","origin","exit","angle","grown","landing"]):return {}
+    var start:Vector2i=terrain.warp_target(cell)
+    if start.x<0 or not entry.resource is String or entry.resource!=terrain.warp_reward_resource(cell) or not Defs.is_collectible(entry.resource):return {}
+    if not _int(entry.angle,-3141593,3141593) or typeof(entry.grown)!=TYPE_BOOL or not entry.landing is Dictionary:return {}
+    for p in [entry.origin,entry.exit]:
+        if not p is Array or p.size()!=2 or not _int(p[0],0,480000) or not _int(p[1],0,1000000000000):return {}
+    var contact:=WarpLanding.unpack_position(entry.origin,cell.y)
+    if not WarpLanding.origin_near_portal(contact,cell.x,bool(entry.grown)):return {}
+    var target:=WarpLanding.unpack_position(entry.exit,cell.y)
+    var local_start:=start-Vector2i(0,cell.y)
+    var packed_units:=roundi(float(int(entry.exit[1])-int(entry.origin[1]))*WARP_DISTANCE_SCALE/(60*WarpLanding.POSE_SCALE))
+    # v2 reuses the already-air square; rare side/back approaches cannot
+    # satisfy the old displacement simultaneously. Keep the actual distance.
+    var distance_min:=1 if version==2 else 2000000
+    var distance_max:=6000000 if version==2 else 4000000
+    if not _int(entry.distance_units,distance_min,distance_max):return {}
+    var units:=int(entry.distance_units)
+    if absi(packed_units-units)>18:return {}
+    if absi(int(entry.exit[0])-int(entry.origin[0]))>(150000 if version==2 else 120000):return {}
+    if not _int(entry.amount,0,16) or int(entry.amount)!=WarpLanding.dividend(units,version==2):return {}
+    if not WarpLanding.within_fit(target,local_start,2 if version==2 else 3):return {}
+    var landing:Dictionary={}
+    if version==2:
+        if not entry.landing.is_empty():return {}
+    else:
+        var footprint:=WarpLanding.footprint(target,WarpLanding.unpack_angle(int(entry.angle)),entry.grown,local_start,3)
+        if entry.landing.size()>footprint.size():return {}
+        for key in entry.landing:
+            var c:=_warp_cell(key)
+            if c-Vector2i(0,cell.y) not in footprint:return {}
+            var material:int=terrain.cell_at(c)
+            if material not in terrain.replacement_materials() or not entry.landing[key] is String or WarpLanding.MATERIALS.get(material,"")!=entry.landing[key] or not Defs.is_collectible(entry.landing[key]):return {}
+            landing[key]=entry.landing[key]
+    return {"resource":String(entry.resource),"amount":int(entry.amount),"distance_units":units,"origin":[int(entry.origin[0]),int(entry.origin[1])],"exit":[int(entry.exit[0]),int(entry.exit[1])],"angle":int(entry.angle),"grown":entry.grown,"landing":landing}
+
+
+func _canonical_warp_awards(raw:Variant,seed:Variant,before:Dictionary,run:Dictionary,pending:Dictionary,total:int,layout_version:int=2,allow_new:bool=false)->Dictionary:
     if not _hex(seed,64) or not raw is Dictionary or raw.is_empty() or raw.size()>MAX_WARP_AWARDS:return {}
     if raw.size()>int(pending.blocks)-total-int(pending.tnt):return {}
     # Reconstruct the nonce-selected attempt and bind the ledger to its
@@ -271,13 +342,24 @@ func _canonical_warp_awards(raw:Variant,seed:Variant,before:Dictionary,run:Dicti
     if not expected_seed:return {}
     var history:Array=before.recent_layouts[run.world]
     if history.is_empty() or Layout.new(seed,run.world).fingerprint()!=history.back():return {}
-    var terrain=Layout.new(seed,run.world,run.tool,2)
+    var terrain=Layout.new(seed,run.world,run.tool,layout_version)
     var canonical:Dictionary={}
+    var landing_used:Dictionary={}
     for key in raw:
         var cell:=_warp_cell(key)
         if cell.x<0:return {}
         var entry:Variant=raw[key]
-        if not _keys(entry,["resource","amount","distance_units"]):return {}
+        if entry is Dictionary and entry.has("landing"):
+            if not allow_new:return {}
+            var proof:=_canonical_landing_entry(cell,entry,terrain,layout_version)
+            if proof.is_empty():return {}
+            if int(pending.depth)<floori(float(proof.exit[1])/(60*WarpLanding.POSE_SCALE))-Layout.SURFACE_ROW:return {}
+            for landed in proof.landing:
+                if landing_used.has(landed):return {}
+                landing_used[landed]=true
+            canonical[key]=proof
+            continue
+        if layout_version!=2 or not _keys(entry,["resource","amount","distance_units"]):return {}
         if not entry.resource is String or not _int(entry.amount,8,16) or not _int(entry.distance_units,2000000,4000000):return {}
         var target:Vector2i=terrain.warp_target(cell)
         if target.x<0 or int(pending.depth)<target.y-Layout.SURFACE_ROW:return {}
@@ -399,10 +481,10 @@ func _earned_achievement_ids(profile:Dictionary)->Dictionary:
         if badge[2]>=badge[3]:earned[badge[4]]=true
     return earned
 
-func _add_unread_achievements(before:Dictionary,next:Dictionary)->void:
+func _add_unread_achievements(before:Dictionary,next:Dictionary,include_advanced:bool=true)->void:
     var previous:=_earned_achievement_ids(before)
     for id in _earned_achievement_ids(next):
-        if not previous.has(id):next.unread_achievements[id]=true
+        if not previous.has(id) and (include_advanced or not String(id).begins_with("adv_")):next.unread_achievements[id]=true
 
 func collection_notifications()->Dictionary:
     var achievements:Array[String]=[]
@@ -560,7 +642,8 @@ func _settlement_next(before:Dictionary,run:Dictionary,pending:Dictionary,tally:
     next.gate_depths[world]=maxi(int(next.gate_depths[world]),int(pending.gate_depth))
     next.world_completed=_derived_completion(next)
     next.worlds=_derived_worlds(next)
-    _add_unread_achievements(before,next)
+    if pending.has("advanced"):Advanced.apply(next,pending.advanced,run,int(pending.depth))
+    _add_unread_achievements(before,next,pending.has("advanced"))
     return {"state":next,"overflow":overflow}
 
 func _terminal_result(run:Dictionary,pending:Dictionary,tally:Dictionary,overflow:Dictionary,saved:bool,bonus:Dictionary={},warp:Dictionary={})->Dictionary:
@@ -584,6 +667,14 @@ func _terminal_result(run:Dictionary,pending:Dictionary,tally:Dictionary,overflo
                 var amount:=maxi(0,int(warp_totals[id])-int(overflow.get(id,0)))
                 if amount>0:credited_warp[id]=amount
         result.warp_bonus=credited_warp
+        var actual:=_warp_landing_totals(warp)
+        if not actual.is_empty():
+            var landed:Dictionary={}
+            if saved:
+                for id in actual:
+                    var count:=maxi(0,int(actual[id])-int(overflow.get(id,0)))
+                    if count>0:landed[id]=count
+            result.warp_landing=landed
     return result
 
 func _publish_settlement(run:Dictionary,pending:Dictionary,tally:Dictionary,overflow:Dictionary,before:Dictionary,bonus:Dictionary={},warp:Dictionary={})->void:
@@ -596,7 +687,7 @@ func _publish_settlement(run:Dictionary,pending:Dictionary,tally:Dictionary,over
         if b[2]>=b[3]:prior[b[4]]=true
     result_badges.clear()
     for b in Badges.list(_state):
-        if b[2]>=b[3] and not prior.has(b[4]):
+        if b[2]>=b[3] and not prior.has(b[4]) and (pending.has("advanced") or not String(b[4]).begins_with("adv_")):
             result_badges.append({"id":b[4],"title":b[0]})
     latest_loot=_with_bonus(_with_bonus(tally,bonus),_warp_totals(warp))
     latest_run=_terminal_result(run,pending,tally,overflow,true,bonus,warp)
@@ -760,19 +851,26 @@ func _make_settlement_receipt()->Dictionary:
         receipt.bonus=_ability_bonus.duplicate(true)
         receipt.seed=String(_run.seed)
         receipt.warp=_warp_awards.duplicate(true)
+        for entry in _warp_awards.values():
+            if entry.has("landing"):
+                receipt.version=4
+                receipt.layout_version=int(_run.get("layout_version",2))
+                break
     return receipt
 
 func _canonical_receipt(raw:Variant)->Dictionary:
-    if not raw is Dictionary or not _int(raw.get("version"),1,3):return {}
+    if not raw is Dictionary or not _int(raw.get("version"),1,4):return {}
     var fields_top:=["version","before","run","pending","tally"]
     if raw.version>=2:fields_top.append("bonus")
-    if raw.version==3:fields_top.append_array(["seed","warp"])
+    if raw.version>=3:fields_top.append_array(["seed","warp"])
+    if raw.version==4:fields_top.append("layout_version")
     if not _keys(raw,fields_top):return {}
     if not raw.before is Dictionary or not raw.before.has("version") or not _int(raw.before.version,3,VERSION):return {}
     var fields:=["depth","gate_depth","milestone","previous_best_depth","finish_reason","duration_ms"]
     if raw.before.version>=4:fields.append_array(["blocks","tnt"])
     if raw.before.version>=9:fields.append("artifacts")
     if raw.before.version>=16:fields.append_array(["burst","healthy"])
+    if raw.before.version>=18 and raw.pending is Dictionary and raw.pending.has("advanced"):fields.append("advanced")
     var before:Dictionary=_normalize(raw.before)
     if before.is_empty() or not _keys(raw.run,["id","attempt","world","tool"]) or not _keys(raw.pending,fields) or not raw.tally is Dictionary:return {}
     var run:Dictionary=raw.run.duplicate(true)
@@ -806,6 +904,14 @@ func _canonical_receipt(raw:Variant)->Dictionary:
         var previous:Dictionary=before.collection.artifacts.get(id,{})
         var added:int=expected.artifacts[id].attempts-previous.get("attempts",0)
         if a.world!=run.world or previous.get("depth",0)>0 or added<1 or added>tally.get(a.block,0):return {}
+    # Only ordinary journal -1 (tally) and physically erased specials are
+    # represented by pending.blocks. Warp -2 landing cells are awards, not
+    # physical mining or special pickup budget.
+    var special_rest:int=expected.blocks-total-expected.tnt
+    if fields.has("advanced"):
+        var advanced:=Advanced.canonical_run(pending.advanced,run,expected,tally,Ability.required_for(run.tool,int(before.tools[run.tool].mastery_rank)),special_rest)
+        if advanced.is_empty():return {}
+        expected.advanced=advanced
     var receipt:={"version":int(raw.version),"before":before,"run":run,"pending":expected,"tally":tally}
     if raw.version>=2:
         if raw.before.version<16 or not raw.bonus is Dictionary:return {}
@@ -819,18 +925,23 @@ func _canonical_receipt(raw:Variant)->Dictionary:
             bonus[id]=int(raw.bonus[id]);extra+=int(bonus[id])
             if extra>_ability_bonus_limit(total,Ability.required_for(run.tool,int(before.tools[run.tool].mastery_rank))):return {}
         receipt.bonus=bonus
-    if raw.version==3:
+    if raw.version>=3:
         if raw.before.version<17:return {}
-        var awards:=_canonical_warp_awards(raw.warp,raw.seed,before,run,expected,total)
+        if raw.version==4 and not _int(raw.layout_version,2,3):return {}
+        var ver:int=raw.get("layout_version",2)
+        var awards:=_canonical_warp_awards(raw.warp,raw.seed,before,run,expected,total,ver,raw.version==4)
         if awards.is_empty():return {}
+        if raw.version==4 and not awards.values().any(func(a):return a.has("landing")):return {}
         receipt.warp=awards
         receipt.seed=String(raw.seed)
+        if raw.version==4:receipt.layout_version=ver
+    if expected.has("advanced") and not Advanced.ledger_coherent(expected.advanced,expected,tally,receipt.get("bonus",{}),receipt.get("warp",{}),special_rest):return {}
     return receipt
 
 func _read_settlement(path:String,for_recovery:bool=false)->Dictionary:
     if not FileAccess.file_exists(path):return {}
     var f:=FileAccess.open(path,FileAccess.READ)
-    if f==null or f.get_length()>131072:return {}
+    if f==null or f.get_length()>MAX_RECEIPT_BYTES:return {}
     var j:=JSON.new()
     if j.parse(f.get_as_text())!=OK:return {}
     var receipt:=_canonical_receipt(j.data)
@@ -930,13 +1041,15 @@ func _recover_settlement(from_backup:bool)->void:
     _run=receipt.run.duplicate(true);_run.token=_token_seq
     _pending=receipt.pending.duplicate(true);_tally=receipt.tally.duplicate(true);_reset_ability_bonus(receipt.get("bonus",{}))
     _reset_warp_bonus(receipt.get("warp",{}))
-    if not _warp_awards.is_empty():_run.seed=receipt.seed
+    if not _warp_awards.is_empty():
+        _run.seed=receipt.seed
+        _run.layout_version=int(receipt.get("layout_version",2))
     _total=0
     for id in _tally:_total+=int(_tally[id])
     if finish_run(int(_pending.depth),false,_token_seq):_profile_notice="Результат забега восстановлен"
     else:_profile_notice=last_error
 
-func finish_run(depth:int,_floor_reached:bool,token:int,reason:String="natural",duration:float=0.0,blocks:int=-1,tnt:int=0,burst:int=0,healthy:int=0)->bool:
+func finish_run(depth:int,_floor_reached:bool,token:int,reason:String="natural",duration:float=0.0,blocks:int=-1,tnt:int=0,burst:int=0,healthy:int=0,advanced:Dictionary={})->bool:
     if not active() or token!=active_token():return false
     if not pending_save():
         if reason not in ["manual","natural"] or not is_finite(duration) or duration<0.0:return false
@@ -946,6 +1059,13 @@ func finish_run(depth:int,_floor_reached:bool,token:int,reason:String="natural",
         _pending.burst=clampi(burst,0,_tally.size() if _pending.tnt>0 else 0)
         _pending.healthy=clampi(healthy,0,_pending.depth)
         _pending.artifacts=_artifact_changes.duplicate(true)
+        if not advanced.is_empty():
+            var special_rest:int=_pending.blocks-_total-_pending.tnt
+            var checked:=Advanced.canonical_run(advanced,_run,_pending,_tally,Ability.required_for(_run.tool,int(_state.tools[_run.tool].mastery_rank)),special_rest)
+            if checked.is_empty() or not Advanced.ledger_coherent(checked,_pending,_tally,_ability_bonus,_warp_awards,special_rest):
+                _pending={}
+                return _fail("Не удалось проверить результат испытаний")
+            _pending.advanced=checked
     # Hold the profile lease through receipt, backup, primary and cleanup.
     # A failed lock/revision check leaves the original pending result frozen.
     if not _enter_write():return false
@@ -956,7 +1076,7 @@ func finish_run(depth:int,_floor_reached:bool,token:int,reason:String="natural",
 func _finish_locked()->bool:
     if not _verify_revision():return false
     var receipt:Dictionary=_make_settlement_receipt()
-    if (not _warp_awards.is_empty() and _canonical_receipt(receipt).is_empty()) or not _write_settlement(receipt):
+    if ((not _warp_awards.is_empty() or _pending.has("advanced")) and _canonical_receipt(receipt).is_empty()) or not _write_settlement(receipt):
         return false if profile_blocked() else _fail("Не удалось сохранить результат; повторите попытку")
     var settled:Dictionary=_settlement_next(_state,_run,_pending,_tally,_ability_bonus,_warp_awards)
     if _run.get("legacy_block_goals",false):
@@ -1090,9 +1210,11 @@ func _normalize(raw:Variant)->Dictionary:
     if source_version>=14:expected.append("tool_records")
     if source_version>=15:expected.append("unread_achievements")
     if source_version>=17:expected.append_array(["mastery_legacy_owned","mastery_legacy_maxed"])
+    if source_version>=18:expected.append("advanced_goals")
     if source_version in [5,6]:expected.append("cosmetics")
     if not _keys(raw,expected):return {}
     var data:Dictionary=raw.duplicate(true)
+    if source_version<18:data.advanced_goals=Advanced.fresh_profile()
     # Unreleased stage5 v1 contained exactly 26, then 41 resource keys.
     # Migrate that exact historical shape; never accept arbitrary missing keys.
     if legacy and (_keys(data.resources,Defs.LEGACY_RESOURCE_IDS) or _keys(data.resources,Defs.LEGACY41_RESOURCE_IDS)):
@@ -1166,6 +1288,9 @@ func _normalize(raw:Variant)->Dictionary:
             if not legacy and not data.world_completed[id] and data.best_depth[id]>MILESTONE_DEPTH:return {}
     if not _int(data.last_run_id,0,LIMIT) or int(data.last_run_id)!=count:return {}
     data.last_run_id=int(data.last_run_id)
+    var advanced_profile:=Advanced.canonical_profile(data.advanced_goals,data)
+    if advanced_profile.is_empty():return {}
+    data.advanced_goals=advanced_profile
     # Records cannot invent another tool or exceed any world record. A
     # positive record must come from at least one completed run and an
     # owned tool; zero is intentionally valid for unknown historical runs.
@@ -1284,6 +1409,7 @@ func _normalize(raw:Variant)->Dictionary:
         if r.runes>0 and not c.seen.has("rune"):return {}
         if r.crystals>0 and not c.seen.has("tide_crystal"):return {}
         for id in trials.claimed:
+            if source_version<18 and String(id).begins_with("extra_"):return {}
             if source_version<16 and id in ["guardian","abyss","sturdy"]:return {}
             if not Challenges.GOALS.has(id) or not is_same(trials.claimed[id],true):return {}
             if Challenges.progress(data,id)<Challenges.GOALS[id].goal:return {}
@@ -1298,6 +1424,7 @@ func _normalize(raw:Variant)->Dictionary:
         var earned:=_earned_achievement_ids(data)
         for id:Variant in data.unread_achievements:
             if typeof(id)!=TYPE_STRING or not earned.has(id) or not is_same(data.unread_achievements[id],true):return {}
+            if source_version<18 and String(id).begins_with("adv_"):return {}
     data.version=VERSION
     return data
 

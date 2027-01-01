@@ -12,13 +12,14 @@ func ck(ok:bool,label:String)->void:
 func legacy16(p)->Dictionary:
     var s:Dictionary=p._defaults()
     s.version=16
+    s.erase("advanced_goals")
     s.erase("mastery_legacy_owned")
     s.erase("mastery_legacy_maxed")
     for id in s.tools:s.tools[id].erase("mastery_rank")
     return s
 func _initialize()->void:
     var p=P.new("")
-    ck(P.VERSION==17,"versioned mastery persistence schema")
+    ck(P.VERSION==18,"versioned mastery persistence schema")
     ck(p.has_method("get_ability_charge_required"),"shared mastery threshold API")
     ck(p.get_tool_stats("wood").get("mastery_rank",-1)==0,"fresh mastery zero")
     ck(p.get_upgrade_cost("wood","mastery")==EXPECTED.wood[0],"approved first mastery price")

@@ -1,4 +1,5 @@
 extends RefCounted
+const Advanced=preload("res://scripts/advanced_goals.gd")
 # All conditions depend only on permanent, monotonic profile values.
 static func _has(seen:Dictionary,ids:Array)->int:
     var count:=0
@@ -83,7 +84,7 @@ static func list(p:Dictionary)->Array:
         ["Легендарный мастер","Прокачай «Эхо глубин» до конца",echo_ranks,18,"echo_max"],
         ["За пределами","Пройди 280 м в Бездонной шахте",d.endless,280,"endless280"],
         ["Возрождение шахты","Восстанови базу полностью",restored,40,"restoration40"]
-    ]
+    ]+Advanced.badge_rows(p)
 
 static func earned(p:Dictionary)->int:
     var count:=0

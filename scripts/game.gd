@@ -72,9 +72,15 @@ const EnergyBuffs:=preload("res://scripts/energy_buffs.gd")
 const BonusPickupToast:=preload("res://scripts/bonus_pickup_toast.gd")
 var bonus_toast
 var energy:=EnergyBuffs.new()
-var layout_version:=2
+const WarpLanding:=preload("res://scripts/warp_landing.gd")
+signal warp_landed(entry_absolute:Vector2,exit_absolute:Vector2,cleared:Array[Vector2i],reward_count:int)
+var _warp_cells:Array[Vector2i]=[]
+var layout_version:=3
 var _energy_size:=1.0
 var _energy_warped:=false
+# Runtime only: never serialize a transient post-Warp collision mode.
+var _warp_ray_frame:=-1
+var _warp_ray_resume_step:=false
 var _energy_warp_flash_left:=0
 var _energy_warp_failed_left:=0
 var _last_warp_award:=0
@@ -137,6 +143,8 @@ const PRESSURE_NOTICE_SECONDS:=2.0
 var _pressure_notice_band:=0
 var _pressure_notice_left:=0.0
 var tnt_count:=0
+const AdvancedGoals=preload("res://scripts/advanced_goals.gd")
+var goals=AdvancedGoals.new()
 var trial_burst:=0
 var trial_healthy:=0
 const Trials:=preload("res://scripts/challenges.gd")
@@ -215,6 +223,10 @@ var crack_art:Array[Texture2D]=[]
 var wear_remainder:=0
 var wear_percent_remainder:=0
 var mining_tick:=0
+# Persisted run-local clock: no launch impulse or free-air steering.
+var edge_lane:=-1
+var edge_lane_from:=0
+var edge_next_tick:=0
 var next_strike_tick:=0
 var last_hit_cell:=Vector2i(-1,-1)
 var last_hit_tick:=-1
@@ -350,7 +362,12 @@ func update_modal_back()->bool:
 func _create_progression()->RefCounted:
     return Progression.new(progress_path)
 
+var warp_vfx:Node2D
+func painted_camera_y()->float:
+    return visual_camera_y() + (warp_vfx.camera_offset() if is_instance_valid(warp_vfx) else 0.0)
+
 func _ready() -> void:
+    warp_vfx=preload("res://scripts/warp_vfx.gd").new();warp_vfx.game=self;add_child(warp_vfx);warp_landed.connect(warp_vfx.open_warp)
     var display_clock:=preload("res://scripts/display_frame_rate.gd").new()
     display_clock.name="DisplayFrameRate"
     add_child(display_clock)
@@ -570,12 +587,15 @@ func save_checkpoint()->void:
     if mode==FALLING and not progression._path.is_empty():
         if Progression.Checkpoint.save(self):_checkpoint_at=active_run_seconds
 
-func _build_ready_preview(recovered_seed:String="",recovered_layout_version:int=2)->void:
+func _build_ready_preview(recovered_seed:String="",recovered_layout_version:int=3)->void:
+    _restore_warp_shape_ccd()
     layout_version=recovered_layout_version
+    if is_instance_valid(warp_vfx):warp_vfx.cancel()
     if is_instance_valid(bonus_toast):bonus_toast.clear()
     energy.reset();_energy_size=1.0;_energy_warped=false
     _energy_shimmer_seconds=0.0
     _energy_warp_flash_left=0;_energy_warp_failed_left=0;_last_warp_award=0
+    _warp_cells.clear()
     _checkpoint_at=0.0
     restored_pause=false
     run_start_error=""
@@ -597,6 +617,7 @@ func _build_ready_preview(recovered_seed:String="",recovered_layout_version:int=
     original_durability_rank=int(stats.durability_rank);original_efficiency_rank=int(stats.efficiency_rank)
     effective_tool=active_tool
     _clear_trial_notices()
+    goals.reset()
     bench_count=0;anvil_count=0;tnt_count=0;trial_burst=0;trial_healthy=0;special_removed=0;void_overcharge=0
     terminal_effective.clear()
     _clear_buff_feedback()
@@ -624,6 +645,7 @@ func _build_ready_preview(recovered_seed:String="",recovered_layout_version:int=
     wear_remainder=0
     wear_percent_remainder=0
     mining_tick=0
+    edge_lane=-1;edge_lane_from=0;edge_next_tick=0
     next_strike_tick=0
     last_hit_cell=Vector2i(-1,-1)
     last_hit_tick=-1
@@ -679,8 +701,9 @@ func _process(dt:float)->void:
         pick_face.present_pose(pick.transform,row_offset,Engine.get_physics_frames(),Engine.get_physics_interpolation_fraction())
     else:pick_face.clear_pose()
     # 120 Hz maximum integrator step; render camera stays continuous at 30/60/144.
+    var before:=painted_camera_y()
+    warp_vfx.advance(dt/maxf(Engine.time_scale,.01))
     var remain:=minf(dt,0.1)
-    var before:=visual_camera_y()
     while remain>0.000001:
         var step:=minf(remain,1.0/120.0)
         remain-=step
@@ -705,8 +728,8 @@ func _process(dt:float)->void:
         var nv:=clampf(render_camera_v+render_camera_a*step,-1450.0,1450.0)
         render_camera_abs+=(render_camera_v+nv)*0.5*step
         render_camera_v=nv
-    camera.position.y=visual_camera_y();camera.force_update_scroll()
-    if floori(before/CELL)!=floori(visual_camera_y()/CELL):queue_redraw()
+    camera.position.y=painted_camera_y();camera.force_update_scroll()
+    if floori(before/CELL)!=floori(painted_camera_y()/CELL):queue_redraw()
     front.queue_redraw();back.queue_redraw()
 
 func absolute_camera_y()->float:return camera_y+row_offset*CELL
@@ -851,7 +874,7 @@ func _sync_window()->void:
     if abs_y-abs_cam < -240 or abs_y-abs_cam > 1280:
         abs_cam=maxf(0,abs_y-568)
         camera_y=abs_cam-row_offset*CELL
-        camera.position.y=visual_camera_y();camera.force_update_scroll()
+        camera.position.y=painted_camera_y();camera.force_update_scroll()
     var low:=maxi(-1,RunLayout.chunk_index(floori(minf(abs_y,abs_cam)/CELL))-STREAM_MARGIN)
     var high:=maxi(low,RunLayout.chunk_index(floori(maxf(abs_y,abs_cam+1040)/CELL))+STREAM_MARGIN)
     var keep:Dictionary={}
@@ -899,8 +922,9 @@ func _maybe_rebase()->bool:
     for chip in chips:chip.p-=offset
     tnt_vfx.rebase(offset)
     row_offset+=shift_rows
+    if is_instance_valid(warp_vfx):warp_vfx.sync_anchors()
     camera_y-=offset.y
-    camera.position.y=visual_camera_y();camera.force_update_scroll()
+    camera.position.y=painted_camera_y();camera.force_update_scroll()
     rebases+=1;queue_redraw()
     return true
 
@@ -1059,7 +1083,8 @@ func pause_run()->bool:
 func _enter_run_pause(with_feedback:bool=false)->bool:
     if mode!=FALLING or manual_paused:return false
     manual_paused=true
-    if is_instance_valid(bonus_toast):bonus_toast.set_context(Rect2(),Vector2.ZERO,Rect2(),false)
+    if _warp_ray_frame>=0:_warp_ray_resume_step=true
+    if is_instance_valid(bonus_toast):bonus_toast.set_context(Rect2(),false)
     mobile.gesture.invalidate_active()
     sfx.stop_all()
     feedback.set_manual_paused(true)
@@ -1332,6 +1357,7 @@ func drop() -> void:
         return
     run_start_error=""
     assert(run.seed==layout_seed)
+    progression._run.layout_version=layout_version
     # The READY preview is regenerated on workshop selection before drop.
     # Capture immutable run stats; no craft/selection changes mid-flight.
     _capture_base_run_levels()
@@ -1466,6 +1492,31 @@ func _advance_energy()->void:
     elif _energy_size>1.0:
         _sync_energy_size()
 
+# A shape-CCD sweep immediately following an instantaneous portal jump can
+# produce a pathological native separation displacement even with a certified
+# clear exit and normal velocity. Keep continuous ray CCD for this one real
+# solver step, then return to the normal shape CCD.
+# The certified destination and collision masks are untouched.
+func _begin_warp_ray_step()->void:
+    if _warp_ray_frame<0 and pick.continuous_cd!=RigidBody2D.CCD_MODE_CAST_SHAPE:return
+    pick.continuous_cd=RigidBody2D.CCD_MODE_CAST_RAY
+    _warp_ray_frame=Engine.get_physics_frames()
+    _warp_ray_resume_step=false
+
+func _restore_warp_shape_ccd()->void:
+    if _warp_ray_frame>=0 and is_instance_valid(pick):pick.continuous_cd=RigidBody2D.CCD_MODE_CAST_SHAPE
+    _warp_ray_frame=-1;_warp_ray_resume_step=false
+
+func _advance_warp_ray_step()->void:
+    if _warp_ray_frame<0 or mode!=FALLING or manual_paused or get_tree().paused:return
+    if _warp_ray_resume_step:
+        # A pause can happen before the first solver step. Rearm that one
+        # step on the first *active* physics tick instead of wall time.
+        _warp_ray_frame=Engine.get_physics_frames()
+        _warp_ray_resume_step=false
+    elif Engine.get_physics_frames()>_warp_ray_frame:
+        _restore_warp_shape_ccd()
+
 func _commit_energy_pose(target:Vector2,velocity:Vector2)->void:
     var spin:=pick.angular_velocity
     pick.position=target
@@ -1477,7 +1528,7 @@ func _commit_energy_pose(target:Vector2,velocity:Vector2)->void:
     pick.angular_velocity=spin
     pick.reset_physics_interpolation()
     pick_face.clear_pose()
-func _prepare_energy_warp(cell:Vector2i)->Vector2:
+func _prepare_legacy_warp(cell:Vector2i)->Vector2:
     var top_left:Vector2i=layout.warp_target(cell)
     if top_left.x<0:return Vector2.INF
     # The generated 2x2 shaft pocket is always clear in the base layout;
@@ -1506,10 +1557,99 @@ func _prepare_energy_warp(cell:Vector2i)->Vector2:
         if _energy_pose_clear(candidate,_energy_size):return candidate
     return Vector2.INF
 
+func _prepare_energy_warp(cell:Vector2i)->Vector2:
+    _warp_cells.clear()
+    if layout_version<3:
+        var old:=_prepare_legacy_warp(cell)
+        if old!=Vector2.INF:return old
+        # The old air pocket cannot be changed in a resumed .37 run.
+        # Its centre accommodates every fitted rotation (including Growth).
+        var legacy:Vector2i=layout.warp_target(cell)
+        if legacy.x<0:return Vector2.INF
+        var center:=cell_to_local(legacy)+Vector2.ONE*CELL
+        var delta:=center-pick.position
+        if absf(delta.x)<=150.0 and delta.y>0.0 and delta.y<=360.0 and _energy_pose_clear(center,_energy_size):return center
+        return Vector2.INF
+    var top_left:Vector2i=layout.warp_target(cell)
+    if top_left.x<0:return Vector2.INF
+    var reserve:Array[Vector2i]=layout.warp_landing_cells(cell)
+    for c in reserve:
+        _load_chunk(RunLayout.chunk_index(c.y))
+        if tiles.has(c) and not int(tiles[c]) in layout.replacement_materials():return Vector2.INF
+    var snapped:=WarpLanding.unpack_position(WarpLanding.pack_position(pick.position))
+    var local_start:=top_left-Vector2i(0,row_offset)
+    var start:=Vector2(local_start)*CELL
+    var fit:=WarpLanding.FIT
+    # Snap to integer 1/1000px, and retain a little exact-distance margin.
+    var lo:=Vector2(maxf(start.x+fit,snapped.x-2*CELL+.01),maxf(start.y+fit,snapped.y+2*CELL+.01))
+    var hi:=Vector2(minf(start.x+2*CELL-fit,snapped.x+2*CELL-.01),minf(start.y+3*CELL-fit,snapped.y+4*CELL-.01))
+    if lo.x>hi.x or lo.y>hi.y:return Vector2.INF # delayed, physically invalid contact: do not consume
+    var mid:=start+Vector2(CELL,1.5*CELL)
+    var grown:=_energy_size>1.
+    var rotation:=WarpLanding.unpack_angle(WarpLanding.pack_angle(pick.rotation))
+    var best:=Vector2.INF;var score:=INF
+    # The 2x3 fitted rectangle gives a continuous certified interval.
+    # Within it prefer the minimum number of actually occupied cells.
+    var nx:=maxi(1,ceili((hi.x-lo.x)/3.0))
+    var ny:=maxi(1,ceili((hi.y-lo.y)/3.0))
+    var candidates:Array[Vector2]=[mid.clamp(lo,hi)]
+    for ix in nx+1:
+        for iy in ny+1:candidates.append(Vector2(lerpf(lo.x,hi.x,float(ix)/nx),lerpf(lo.y,hi.y,float(iy)/ny)))
+    for candidate in candidates:
+        var q:=WarpLanding.unpack_position(WarpLanding.pack_position(candidate))
+        if not WarpLanding.within_fit(q,local_start,3):continue
+        var footprint:=WarpLanding.footprint(q,rotation,grown,local_start,3)
+        var used:Array[Vector2i]=[]
+        for c in footprint:
+            var absolute:=c+Vector2i(0,row_offset)
+            if tiles.has(absolute):used.append(absolute)
+        var s:=used.size()*100000.+q.distance_squared_to(mid)
+        if s<score and _warp_candidate_clear(q,used):
+            best=q;score=s;_warp_cells.assign(used)
+    return best
+
+func _warp_candidate_clear(at:Vector2,cleared:Array[Vector2i])->bool:
+    var excluded:Array[RID]=[pick.get_rid()]
+    for c in cleared:
+        var body:StaticBody2D=colliders.get(c)
+        if not is_instance_valid(body):return false
+        excluded.append(body.get_rid())
+    var space:=get_world_2d().direct_space_state
+    for child in pick.get_children():
+        if not child is CollisionShape2D:continue
+        var q:=PhysicsShapeQueryParameters2D.new()
+        q.shape=child.shape;q.collision_mask=1;q.exclude=excluded;q.margin=.01
+        q.transform=Transform2D(pick.rotation+child.rotation,at+child.position.rotated(pick.rotation))
+        if not space.intersect_shape(q,1).is_empty():return false
+    return true
+
+
+func _record_prepared_warp(cell:Vector2i,target:Vector2)->bool:
+    # Validate all destinations before erasing the source or any host cell.
+    if target==Vector2.INF:return false
+    var metres:=(float(target.y)-float(pick.position.y))/CELL
+    if layout_version==2 and (absf(target.x-pick.position.x)<=CELL and metres>=2.0 and metres<=4.0):
+        # Preserve .37's receipt bytes for legal historical warps.
+        return progression.record_warp_bonus(cell,layout.warp_reward_resource(cell),EnergyBuffs.warp_reward(metres),run_token,metres)
+    return progression.record_warp_landing(cell,pick.position,target,pick.rotation,_energy_size>1.,_warp_cells,run_token,row_offset)
+
+func _clear_warp_hosts()->void:
+    # The ledger is already validated against this exact physical plan.
+    # These are actual normal host blocks only; no direct hit/artifact/
+    # charge/Gold/trial count, and no skipped intermediate rows are touched.
+    for c in _warp_cells:
+        var tex:=terrain_texture(c)
+        journal.mark_warp_host(c)
+        tiles.erase(c);block_damage.erase(c);_remove_tile_body(c)
+        _spawn_chips(c,tex,3)
+
+
 func _try_energy_warp(cell:Vector2i,target:Vector2=Vector2.INF)->bool:
     if target==Vector2.INF:target=_prepare_energy_warp(cell)
     if target==Vector2.INF:return false
+    warp_vfx.remember_before_warp()
     var delta:=target-pick.position
+    _begin_warp_ray_step()
     _commit_energy_pose(target,Vector2(0,clampf(pick.linear_velocity.y,90,450)))
     pending.clear();contact_entry_motion.clear()
     contact_previous_velocity=pick.linear_velocity
@@ -1517,7 +1657,7 @@ func _try_energy_warp(cell:Vector2i,target:Vector2=Vector2.INF)->bool:
     deepest_y=maxf(deepest_y,absolute_pick_y())
     camera_y+=delta.y;render_camera_abs+=delta.y
     render_camera_v=0.0;render_camera_a=0.0
-    camera.position.y=visual_camera_y();camera.force_update_scroll()
+    camera.position.y=painted_camera_y();camera.force_update_scroll()
     _energy_warped=true;_energy_warp_flash_left=18
     _sync_window()
     queue_redraw()
@@ -1530,16 +1670,23 @@ func _activate_buff(kind:int,cell:Vector2i=ToolAbility.NO_CELL,warp_target:Vecto
             if warp_target==Vector2.INF:
                 _energy_warp_failed_left=48
                 return false
-            var before:=absolute_pick_y()
+            var entry_position:=Vector2(pick.position.x,absolute_pick_y())
+            var proof:Dictionary=progression._warp_awards.get(progression._warp_key(cell),{})
+            if proof.is_empty():return false
+            _clear_warp_hosts()
             if not _try_energy_warp(cell,warp_target):return false
-            var metres:=(absolute_pick_y()-before)/CELL
-            var amount:=EnergyBuffs.warp_reward(metres)
-            var resource_id:String=layout.warp_reward_resource(cell)
-            if amount>0 and not resource_id.is_empty() and progression.record_warp_bonus(cell,resource_id,amount,run_token,metres):
-                _last_warp_award=amount
+            _last_warp_award=int(proof.amount)+_warp_cells.size()
+            # The typed source was counted by the accepted primary erasure.
+            # Only the already recorded real reward and completed physical move
+            # prove a successful Warp goal; hosts never enter normal tally.
+            goals.warp_success()
+            warp_landed.emit(entry_position,Vector2(pick.position.x,absolute_pick_y()),_warp_cells.duplicate(),_last_warp_award)
+            _warp_cells.clear()
             return true
         energy.collect(kind)
-        if kind==EnergyBuffs.GROWTH:_sync_energy_size()
+        if kind==EnergyBuffs.GROWTH:goals.energy_begin(0);_sync_energy_size()
+        elif kind==EnergyBuffs.RAGE:goals.energy_begin(1)
+        elif kind==EnergyBuffs.SHIELD:goals.energy_begin(2)
         return true
     var benefited:=false
     var show_feedback:bool=mode==FALLING and progression.active() and run_token==progression.active_token() and not manual_paused and not get_tree().paused
@@ -1651,6 +1798,9 @@ func _announce_charge()->void:
     ability_ready_at=active_run_seconds
     mine_audio.play_event("charged")
 
+func _goal_energy_mask()->int:
+    return int(energy.growth_ticks>0 and _energy_size>1.0) | (int(energy.rage_hits>0)<<1) | (int(energy.shield_hits>0)<<2)
+
 func activate_ability()->bool:
     if not ability.ready() or not _ability_context():return false
     var target:=ToolAbility.NO_CELL
@@ -1659,6 +1809,9 @@ func activate_ability()->bool:
         if target==ToolAbility.NO_CELL:return false
     elif not _ability_condition():return false
     if not ability.begin(target):return false
+    goals.ability_begin(target)
+    var old_health:=_health_units()
+    var goal_mask:=_goal_energy_mask()
     _announced_charge=false
     ability_ready_at=-1.0
     var before_hp:=durability
@@ -1673,6 +1826,8 @@ func activate_ability()->bool:
                 if _weak_ability_cell(c) and _ability_damage(c,block_hp_remaining(c)):
                     left-=1
                     if left==0:break
+    if ability.tool=="wood":goals.wood_repair(old_health,_health_units(),max_durability*BlockDurability.WEAR_SCALE,depth_m(),goal_mask)
+    elif ability.tool=="fire":goals.fire(destroyed_count-before_blocks,goal_mask)
     ability_message=ToolAbility.INFO[ability.tool][2]
     if ability.tool=="wood":ability_message="+%d прочности"%(durability-before_hp)
     if ability.tool=="fire":ability_message="Разрушено блоков: %d"%(destroyed_count-before_blocks)
@@ -1729,14 +1884,16 @@ func _step_ability()->void:
     if echo:
         # Original cell may have broken/moved out of the window. Never recreate
         # it. Neighbours are resolved independently against the live journal.
-        _ability_damage(cell,maxi(1,p/2))
-        _ability_wave(cell,4)
+        var primary:=_ability_damage(cell,maxi(1,p/2))
+        var neighbors:=_ability_wave(cell,4)
+        goals.echo(primary,neighbors.size(),_goal_energy_mask())
 
-func _on_primary_collected(id:String)->void:
+func _on_primary_collected(id:String,goal_mask:int=-1)->void:
     if ability.phase==ToolAbility.ARMED and ability.tool=="gold":
         var credited:bool=progression.record_ability_bonus(id,run_token)
         ability.use_hit()
         if credited:
+            goals.gold(id,_goal_energy_mask() if goal_mask<0 else goal_mask)
             ability_message="Бонус за забег +%d"%progression.run_bonus_count()
             front.show_ability_use("gold",false)
     else:ability.earn_block()
@@ -1756,6 +1913,9 @@ func _show_pickup_toast(kind:int,before:Dictionary,benefited:bool)->void:
     if not is_instance_valid(bonus_toast) or mode!=FALLING:return
     var title:=""
     var detail:=""
+    var warp_metres:=0.0
+    var warp_reward:=0
+    var repair_gain:=0
     match kind:
         EnergyBuffs.GROWTH:
             title="Рост"
@@ -1770,22 +1930,30 @@ func _show_pickup_toast(kind:int,before:Dictionary,benefited:bool)->void:
             title="Разлом"
             if benefited:
                 var metres:=(absolute_pick_y()-float(before.y))/CELL
+                warp_metres=metres;warp_reward=_last_warp_award
                 detail="Вперёд "+("%.1f"%metres).replace(".",",")+" м"
                 if _last_warp_award>0:detail+=" · +"+str(_last_warp_award)+" ресурсов"
             else:detail="Не сработал"
         ANVIL:
             title="Наковальня"
             detail=_pickup_health_text(int(before.health))
+            var old_display:int=(int(before.health)+BlockDurability.WEAR_SCALE-1)/BlockDurability.WEAR_SCALE
+            repair_gain=maxi(0,durability-old_display)
         WORKBENCH:
             title="Верстак"
             if effective_tool!=String(before.tool):
                 detail=String(progression.get_tool_defs()[effective_tool].name)+" · на забег"
             elif void_overcharge>int(before.overcharge):detail="Сила +1 · на забег"
             else:detail="Сила уже максимальная"
-    if not title.is_empty():bonus_toast.show_pickup(art[kind],title,detail)
+    if not title.is_empty():
+        if warp_vfx.blocks_immediate_notice():
+            warp_vfx.defer_notice(art[kind],title,detail,kind,warp_metres,warp_reward,repair_gain)
+        else:
+            bonus_toast.show_pickup(art[kind],title,detail)
 
-func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,allow_chain:bool=true,strength:int=-1) -> int:
+func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,allow_chain:bool=true,strength:int=-1,goal_mask:int=-1) -> int:
     if not tiles.has(cell):return 0
+    if goal_mask<0:goal_mask=_goal_energy_mask()
     var kind:int=tiles[cell]
     var warp_target:=Vector2.INF
     var pickup_before:Dictionary={}
@@ -1796,14 +1964,15 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
         if (kind==ANVIL and anvil_count>=3) or (kind==WORKBENCH and bench_count>=3):return 0
         if kind==EnergyBuffs.WARP:
             warp_target=_prepare_energy_warp(cell)
-            # A failed landing dissipates on direct contact without movement,
-            # loot or success feedback. It must not be an impassable wall.
-        pickup_before={"health":_health_units(),"tool":effective_tool,"overcharge":void_overcharge,"y":absolute_pick_y()}
+            if warp_target==Vector2.INF or not _record_prepared_warp(cell,warp_target):return 0
+        pickup_before={"health":_health_units(),"capacity":max_durability*BlockDurability.WEAR_SCALE,"depth":depth_m(),"tool":effective_tool,"overcharge":void_overcharge,"y":absolute_pick_y()}
     var initial := destroyed_count
     var primary: int = tiles[cell]
     var exploded:=false
     var buff_applied:=false
     var burst_types:={}
+    var blast_ores:={}
+    var rune_neighbors:=0
     var removed_faces:Array[Dictionary]=[]
     # A tiny bounded radius per arcade TNT block; visited cells are erased once.
     var stack: Array[Vector2i] = [cell]
@@ -1826,11 +1995,23 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
         if is_run_buff(k) or k==TNT:
             special_removed+=1
             if k==TNT:tnt_count+=1
-            elif p==cell:buff_applied=_activate_buff(k,p,warp_target)
+            elif p==cell:
+                match k:
+                    ANVIL:goals.pickup("anvil")
+                    WORKBENCH:goals.pickup("bench")
+                    EnergyBuffs.GROWTH:goals.pickup("growth")
+                    EnergyBuffs.RAGE:goals.pickup("rage")
+                    EnergyBuffs.SHIELD:goals.pickup("shield")
+                    EnergyBuffs.WARP:goals.pickup("warp")
+                buff_applied=_activate_buff(k,p,warp_target)
         else:
             if exploded:burst_types[k]=true
             var credited:bool=progression.record_block(TERRAIN_ART[k],run_token,p.y-RunLayout.SURFACE_ROW)
-            if direct and p==cell and credited:_on_primary_collected(TERRAIN_ART[k])
+            if credited:
+                goals.credit_resource(TERRAIN_ART[k],p,direct and p==cell,depth_m(),goal_mask)
+                if exploded and TERRAIN_ART[k] in AdvancedGoals.ORES:blast_ores[k]=true
+                if primary==RunLayout.RUNE and direct and allow_chain and k!=RunLayout.RUNE and abs(p.x-cell.x)+abs(p.y-cell.y)==1:rune_neighbors+=1
+            if direct and p==cell and credited:_on_primary_collected(TERRAIN_ART[k],goal_mask)
         _advance_legacy_rng_for_cell(k)
         scores += REWARD[k]
         if allow_chain and k==RunLayout.RUNE and p==cell:
@@ -1845,8 +2026,14 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
                 for ox in range(-1,2):
                     if (ox!=0 or oy!=0):
                         stack.append(p+Vector2i(ox,oy))
-    if exploded:trial_burst=maxi(trial_burst,burst_types.size())
-    if not pickup_before.is_empty():_show_pickup_toast(primary,pickup_before,buff_applied)
+    if exploded:
+        trial_burst=maxi(trial_burst,burst_types.size())
+        goals.tnt(blast_ores.size())
+    if active_world=="temple" and rune_neighbors>0:goals.rune(rune_neighbors)
+    if not pickup_before.is_empty():
+        if buff_applied and primary==ANVIL:goals.anvil(int(pickup_before.health),_health_units(),int(pickup_before.capacity),int(pickup_before.depth))
+        elif buff_applied and primary==WORKBENCH:goals.bench()
+        _show_pickup_toast(primary,pickup_before,buff_applied)
     # A compact burst reuses the actual textures of erased cells. The TNT
     # budget is shared across the whole cluster, not multiplied by neighbours.
     var pieces:=fx_rng.randi_range(8,12) if exploded else fx_rng.randi_range(4,6)
@@ -1857,7 +2044,7 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
     # several neighbouring cells. No sound for a previously erased cell.
     if exploded:sfx.request_break("tnt")
     elif buff_applied and not EnergyBuffs.is_energy(primary):sfx.request_buff("anvil" if primary==ANVIL else "workbench",strength)
-    else:sfx.request_break(_impact_kind(primary),14 if is_run_buff(primary) else strength)
+    else:sfx.request_break(_impact_kind(primary),14 if is_run_buff(primary) else strength,direct or activate_buff)
     # The same uniquely erased cluster emits only one candidate pulse.
     # FeedbackDirector merges all clusters in this actual physics step.
     feedback.queue_game("tnt" if exploded else ("hard" if _impact_kind(primary)=="hard" else "soft"))
@@ -1995,6 +2182,7 @@ func _apply_block_strike(cell:Vector2i,power:int,budget:float,strength:int=-1)->
     var before_hp:=block_hp_remaining(cell)
     var ability_power:=ability.strike_power(power,full) if armed else power
     var cracked:=ordinary and block_damage.damaged.has(cell)
+    var goal_mask:=_goal_energy_mask()
     var actual:=energy.strike_power(power,ability_power,qualifies)
     var spill:=EnergyBuffs.rage_spill(ability_power,actual,before_hp,full,cracked) if qualifies and energy.rage_hits>0 else 0
     var growth_candidates:Array[Vector2i]=[]
@@ -2004,6 +2192,27 @@ func _apply_block_strike(cell:Vector2i,power:int,budget:float,strength:int=-1)->
     var wear_hit:=int(result.wear)>0
     var shielded:=energy.shield_hits>0 and wear_hit
     if last_hit_cell==cell and last_hit_tick==mining_tick:last_hit_power=actual
+    # Attribute a positive primary contribution only when it changes the
+    # actual accepted outcome with EVERY other effect retained. Max-stacked
+    # Rage can mask a manual boost, and the chip/remaining-HP cap can mask
+    # either one. Never count nominal strength or a consumed slot alone.
+    var actual_damage:=before_hp-int(result.remaining)
+    var without_ability_power:=energy.strike_power(power,power,qualifies)
+    var without_ability_damage:=AdvancedGoals.damage_at(without_ability_power,full,before_hp)
+    var without_rage_damage:=AdvancedGoals.damage_at(ability_power,full,before_hp)
+    var ability_effect:=actual_damage>without_ability_damage
+    var rage_effect:bool=qualifies and actual_damage>without_rage_damage
+    if rage_effect:goals.rage()
+    if shielded and run_resistance<100.0:goals.shield()
+    if armed:
+        match ability.tool:
+            "stone":
+                if ability_effect:goals.stone(cracked,goal_mask)
+            "diamond":
+                if full>=12 and ability_effect:goals.diamond(cell,goal_mask)
+            "iron":
+                if not shielded and wear_hit and run_resistance<100.0:goals.iron(goal_mask)
+            "netherite":goals.nether(cell,ability_effect,goal_mask)
     var accumulated:int=wear_remainder
     if not shielded:accumulated+=_net_wear(int(result.wear),armed and ability.tool=="iron")
     energy.consume_hit(qualifies,wear_hit)
@@ -2013,17 +2222,19 @@ func _apply_block_strike(cell:Vector2i,power:int,budget:float,strength:int=-1)->
     if broken:
         # Even if this last strike exhausts the tool, credit the actual
         # destroyed cell/old TNT cluster once before terminal save.
-        break_cluster(cell,false,ordinary,true,strength)
+        break_cluster(cell,false,ordinary,true,strength,goal_mask)
     else:
         journal.save_damage(cell,block_damage.damaged[cell])
         _spawn_chips(cell,terrain_texture(cell),1)
         var group:=_impact_kind(material)
-        sfx.request_hit(group,strength)
+        sfx.request_hit(group,strength,true)
         feedback.queue_game("hard" if group=="hard" else "soft")
         queue_redraw()
     var used:Array[Vector2i]=[]
     if armed:
-        if ability.tool=="copper":used=_ability_wave(cell,2)
+        if ability.tool=="copper":
+            used=_ability_wave(cell,2)
+            goals.copper(used.size(),goal_mask)
         if not (shielded and ability.tool=="iron"):ability.accept_damage(BLOCK_HP[material],cell,actual)
     if durability<=0:
         _finish(false)
@@ -2033,14 +2244,17 @@ func _apply_block_strike(cell:Vector2i,power:int,budget:float,strength:int=-1)->
     for target:Vector2i in growth_candidates:
         if target not in used and _ability_damage(target,power):
             used.append(target)
+            goals.growth(target)
             break
     if spill>0:
         var target:=_rage_transfer_target(cell,used)
-        if target!=ToolAbility.NO_CELL:_ability_damage(target,spill)
+        if target!=ToolAbility.NO_CELL and _ability_damage(target,spill) and not rage_effect:goals.rage()
     return broken
 
 func _resolve_contacts() -> void:
     if mode!=FALLING:return
+    var lane_now:=clampi(floori(pick.position.x/CELL),-1,COLS)
+    if lane_now!=edge_lane:edge_lane_from=mining_tick;edge_lane=lane_now
     mining_tick+=1
     # Each entered contact came from the actual body signal in the last
     # physics step. Long contact is also eligible; no ghost contact timer.
@@ -2111,6 +2325,47 @@ func _resolve_contacts() -> void:
             recoil_spin=rebound_contact.spin
     pick.linear_velocity=Vector2(clampf(recoil_velocity.x*carry+recoil_x,-193.0,193.0),minf(recoil_velocity.y,-40.0 if n<4 else -137.0))
     pick.angular_velocity=clampf(recoil_spin*0.53+side*2.7+rng.randf_range(-1,1),-8.5,8.5)
+    _edge_ricochet(c,material,rebound_contact)
+
+# Stronger style-9 edge ricochet: only after a live, accepted primary break.
+# A stalled lane can redirect into a genuinely open neighbouring entrance.
+# Ordinary rebound and all mining/ability/loot transactions are unchanged.
+func _edge_ricochet(cell:Vector2i,material:int,contact:Dictionary)->bool:
+    if mode!=FALLING or _energy_warped or material==TNT or is_run_buff(material) or tiles.has(cell):return false
+    if contact.is_empty() or contact.get("cell")!=cell or contact.get("tick")!=mining_tick or contact.get("contact")!=contact_count:return false
+    if contact.normal.y>=-.70 or mining_tick-edge_lane_from<(174 if active_tool=="wood" else 115) or mining_tick<edge_next_tick:return false
+    var preferred:=signi(roundi(pick.linear_velocity.x))
+    if preferred==0:preferred=1 if contact.arm.x<0 else -1
+    var best_dir:=0;var best_score:=-INF;var best_sink:=0;var open_neighbour:=false;var best_width:=0
+    for sd:int in [preferred,-preferred]:
+        var adjacent:=cell+Vector2i(sd,0)
+        if adjacent.x<0 or adjacent.x>=COLS or tiles.has(adjacent+Vector2i.UP):continue
+        var width:=1
+        var far:=cell+Vector2i(sd*2,0)
+        if far.x>=0 and far.x<COLS and not tiles.has(far+Vector2i.UP):width=2
+        var sink:=0
+        while sink<3 and not tiles.has(adjacent+Vector2i(0,sink)):sink+=1
+        var landing:=adjacent+Vector2i(0,sink)
+        var was_cracked:=block_damage.damaged.has(landing)
+        var strength_here:=0.0 if not tiles.has(landing) else float(block_hp_remaining(landing))
+        var score:float=3.0*float(sink)+9.0*float(was_cracked)+4.0*float(width)+float(sd==preferred)*1.5-clampf(strength_here*.12,0,2)
+        if score>best_score:best_score=score;best_dir=sd;best_sink=sink;open_neighbour=was_cracked;best_width=width
+    var near_crack:=false
+    for delta:Vector2i in [Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+        var other:=cell+delta
+        if block_damage.damaged.has(other) and block_hp_remaining(other)<=run_power and other.x!=cell.x+best_dir:near_crack=true
+    if best_dir==0 or (near_crack and not open_neighbour):return false
+    var previous_x:=pick.linear_velocity.x
+    var magnitude:=clampf(165.0+absf(previous_x)*.28+20.0*best_width,185.0,230.0)
+    var to_x:=previous_x*.12+best_dir*magnitude
+    var lift:=clampf(228.0+absf(contact.arm.x)*.50-18.0*best_sink,171.0,244.0)
+    if active_tool=="wood":
+        var proposed:=Vector2(to_x,-lift).limit_length(218.0 if best_width==2 else 185.0)
+        to_x=proposed.x;lift=-proposed.y
+    pick.linear_velocity=Vector2(clampf(to_x,-235.0,235.0),minf(pick.linear_velocity.y,-lift))
+    edge_next_tick=mining_tick+(225 if active_tool=="wood" else 188)
+    edge_lane_from=mining_tick
+    return true
 
 func _cue_cooldown_contact(entered:Array,motion:Dictionary)->void:
     # Approved E: one quiet short stone chip for a meaningful NEW physical
@@ -2136,11 +2391,10 @@ func _cue_cooldown_contact(entered:Array,motion:Dictionary)->void:
         if incoming<80.0 or dv<50.0:continue
         if incoming>best_in or (incoming==best_in and (dv>best_dv or (dv==best_dv and (c.y<chosen.y or (c.y==chosen.y and c.x<chosen.x))))):
             chosen=c;best_in=incoming;best_dv=dv;group=_impact_kind(int(tiles[c]))
-    # Select strongest meaningful contact first even if it is ore/soft --
-    # E omits those sounds, rather than substituting a weaker stone touch.
-    # Keep the same conservative cadence as the user-approved E preview.
-    if not group.is_empty():last_contact_candidate_tick=mining_tick
-    if group in ["stone","hard"]:sfx.request_contact(group,remaining)
+    # Strongest newly entered surface gets at most one quiet material tap.
+    # Resting contact, sliding and secondary block damage make no such cue.
+    if not group.is_empty() and sfx.request_contact(group,remaining):
+        last_contact_candidate_tick=mining_tick
 
 # Stable total ordering of actual matching contact candidates. Compare the
 # impact first, then the physical lever, then geometry. No engine contact
@@ -2245,6 +2499,8 @@ func _finish(_floor_reached:bool=false,reason:String="natural") -> void:
         feedback.queue_game("snap")
     ended_at_floor=false
     mode = ENDED
+    _restore_warp_shape_ccd()
+    if is_instance_valid(warp_vfx):warp_vfx.cancel()
     if is_instance_valid(bonus_toast):bonus_toast.clear()
     ability.reset(active_tool,ability.mastery_rank)
     energy.reset();_sync_energy_size();_energy_warped=false;_energy_warp_flash_left=0;_energy_warp_failed_left=0;_last_warp_award=0
@@ -2267,7 +2523,7 @@ func _finish(_floor_reached:bool=false,reason:String="natural") -> void:
     if effective_tool!=active_tool or max_durability!=original_max_hp or run_resistance!=original_resistance or run_power!=original_power:
         _change_effective_tool(active_tool,original_max_hp,original_resistance,original_power)
     void_overcharge=0
-    progression.finish_run(depth,false,run_token,reason,active_run_seconds,destroyed_count,tnt_count,trial_burst,trial_healthy)
+    progression.finish_run(depth,false,run_token,reason,active_run_seconds,destroyed_count,tnt_count,trial_burst,trial_healthy,goals.snapshot())
 
 func _update_fx(dt: float) -> void:
     _advance_buff_feedback(dt)
@@ -2284,6 +2540,7 @@ func _update_fx(dt: float) -> void:
 func _physics_process(dt: float) -> void:
     if not is_instance_valid(pick):
         return
+    _advance_warp_ray_step()
     # Audio leases and tactile budgets are measured in foreground wall time.
     # Capture the multiplier now: a terminal hit can restore the clock below.
     var real_dt:=dt/maxf(1.0,Engine.time_scale)
@@ -2316,7 +2573,7 @@ func _physics_process(dt: float) -> void:
         var target:=maxf(0,absolute_pick_y()-568)-row_offset*CELL
         var old:=camera_y
         camera_y=lerpf(camera_y,target,1.0-exp(-8.0*dt))
-        camera.position.y=visual_camera_y();camera.force_update_scroll()
+        camera.position.y=painted_camera_y();camera.force_update_scroll()
         if floori(old/CELL)!=floori(camera_y/CELL):queue_redraw()
         _maybe_rebase()
         if mode==FALLING and not progression._path.is_empty() and active_run_seconds-_checkpoint_at>=30.0:
@@ -2344,8 +2601,8 @@ func scaled_terrain_region(region:Rect2, texture_size:Vector2)->Rect2:
 func _draw() -> void:
     if variants.size()!=TERRAIN_ART.size():
         return
-    var low:=maxi(0,floori((visual_camera_y()+row_offset*CELL)/CELL)-2)
-    var high:=maxi(low,ceili((visual_camera_y()+row_offset*CELL+1040)/CELL)+3)
+    var low:=maxi(0,floori((painted_camera_y()+row_offset*CELL)/CELL)-2)
+    var high:=maxi(low,ceili((painted_camera_y()+row_offset*CELL+1040)/CELL)+3)
     # Match the approved preview: textured 4px exposed edge strips. Use the
     # variant's actual texture; background and hidden sides are never painted.
     const DEPTH := 4

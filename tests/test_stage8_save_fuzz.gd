@@ -75,6 +75,7 @@ func walk(p,seed:Dictionary,path:Array,is_receipt:bool,tag:String)->void:
 func profile_version(p,version:int)->Dictionary:
     var d:Dictionary=p.snapshot()
     d.version=version
+    if version<18:d.erase("advanced_goals")
     if version<17:F.strip_mastery(d)
     if version<16:d.collection.challenges.erase("records")
     if version<15:d.erase("unread_achievements")
@@ -133,7 +134,7 @@ func on_disk(p)->void:
         match variant:
             "unknown_world":invalid.run.world="fire"
             "bad_tally":invalid.tally.tnt=1
-            "future_before":invalid.before.version=18
+            "future_before":invalid.before.version=19
             "foreign_seed":invalid.before.seed_salt="a".repeat(32)
             "bad_depth":invalid.pending.previous_best_depth=10
             "invalid_pending":invalid.pending=null
@@ -144,11 +145,11 @@ func on_disk(p)->void:
         ck(model.snapshot()==expected and FileAccess.get_file_as_string(path+".settlement")==bytes,"malformed receipt no credit/delete "+variant)
 func main()->void:
     var p=P.new("")
-    if not ck(p.VERSION==17,"target strict current save schema"):quit(1);return
+    if not ck(p.VERSION==18,"target strict current save schema"):quit(1);return
     for ver in range(1,18):
         var raw:=profile_version(p,ver)
         var canon:Dictionary=p._normalize(raw)
-        if not ck(not canon.is_empty() and canon.version==17,"valid exact prior profile shape "+str(ver)):continue
+        if not ck(not canon.is_empty() and canon.version==18,"valid exact prior profile shape "+str(ver)):continue
         var start:=mutations;var old_bad:=bad
         walk(p,raw,[],false,"v"+str(ver))
         report["v"+str(ver)]={"mutations":mutations-start,"bad":bad-old_bad}

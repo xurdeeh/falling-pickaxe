@@ -211,7 +211,7 @@ static func endless_source(texture_size:Vector2,camera_y:float)->Rect2:
 
 func _layer(index:int,opacity:float)->void:
     if opacity<=0:return
-    var camera:float=game.visual_camera_y()+game.row_offset*game.CELL
+    var camera:float=game.painted_camera_y()+game.row_offset*game.CELL
     if world=="endless":
         draw_texture_rect_region(game.bg_tex,Rect2(0,0,480,1040),endless_source(game.bg_tex.get_size(),camera))
         return

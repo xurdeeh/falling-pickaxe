@@ -93,7 +93,7 @@ func _run()->void:
     ck(not cut.finish_run(20,false,run.token) and not cut.base_exchange("stone","dark_stone",10) and cut.snapshot()==reserved,"pending receipt fences trade")
     var recovered=P.new(path);var saved:=recovered.snapshot()
     ck(not recovered.profile_blocked() and saved.tool_records[run.tool]==20 and saved.resources.stone==reserved.resources.stone+1,"P3 record/loot recovery unaffected by exchange")
-    var future:=saved.duplicate(true);future.version=18;put(path,future)
+    var future:=saved.duplicate(true);future.version=19;put(path,future)
     var blocked=P.new(path)
     ck(blocked.profile_blocked() and not blocked.base_exchange("stone","dark_stone",10),"future profile blocks mutations")
     print("Progressive exchange ",checks-bad,"/",checks)

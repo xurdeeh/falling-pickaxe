@@ -22,7 +22,7 @@ func _run()->void:
     var state:Dictionary=p.snapshot();state.seed_salt="00112233445566778899aabbccddeeff"
     ck(p._commit(state),"isolated reservation fixture")
     var g=await start(file)
-    ck(g.get("layout_version")==2,"fresh game opts into current layout")
+    ck(g.get("layout_version")==3,"fresh game opts into current layout")
     if bad:await stop(g);quit(1);return
     g.drop()
     var consumed:={}
@@ -44,9 +44,9 @@ func _run()->void:
     var before:=FileAccess.get_file_as_bytes(file)
     g.save_checkpoint()
     var blob:Dictionary=P.Checkpoint.read(P.new(file))
-    ck(blob.get("energy")==effects and blob.get("version")==6,"v6 snapshot exact")
+    ck(blob.get("energy")==effects and blob.get("version")==7,"v7 snapshot exact")
     await stop(g);g=await start(file)
-    ck(g.manual_paused and g.layout_version==2,"cold resume to paused current layout")
+    ck(g.manual_paused and g.layout_version==3,"cold resume to paused current layout")
     ck((g._energy_size>1.0)==was_grown,"applied collider and artwork keep their frozen size")
     ck(g.energy.snapshot()==effects and g.journal.chunks==journal,"cold resume preserves all counters and removed cells")
     ck(g.pick.position.is_equal_approx(pose) and g._health_units()==health,"no move, wear or free repair")
@@ -74,10 +74,10 @@ func _run()->void:
     ck(g.mode==g.READY and g.energy.snapshot()==EMPTY,"new game has no leaked buffs or old journal")
     await stop(g)
     # An authentic v4 field set and the reserved v1 seed must stay v4 through
-    # a second cold boot even when the new game default is generation 2.
+    # a second cold boot even when the new game default is generation 3.
     file+="-legacy";g=await start(file);g.drop();g.save_checkpoint()
     var raw=JSON.parse_string(FileAccess.get_file_as_string(file+".checkpoint").substr(65))
-    raw.version=4;raw.erase("energy");raw.erase("grown")
+    raw.version=4;raw.erase("energy");raw.erase("grown");raw.erase("layout_version")
     var data:=JSON.stringify(raw,"",true,true)
     await stop(g)
     var f=FileAccess.open(file+".checkpoint",FileAccess.WRITE)

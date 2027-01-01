@@ -13,13 +13,13 @@ const LEGACY_TOOL_IDS: Array[String]=["wood","stone","copper","iron","gold","dia
 const TOOLS:Dictionary={
     "wood":{"name":"Деревянная","hp":400,"resistance":0,"power":2,"recipe":{},"requires":"","world":"ordinary","texture":"res://assets/tools/pickaxe_wood.png"},
     "stone":{"name":"Каменная","hp":500,"resistance":1,"power":2,"recipe":{"stone":70,"gravel":8},"requires":"wood","world":"ordinary","texture":"res://assets/tools/pickaxe_stone.png"},
-    "copper":{"name":"Медная","hp":625,"resistance":2,"power":3,"recipe":{"stone":150,"copper_ore":110},"requires":"stone","world":"ordinary","texture":"res://assets/tools/pickaxe_copper.png"},
-    "iron":{"name":"Железная","hp":781,"resistance":3,"power":3,"recipe":{"stone":270,"iron_ore":145,"coal_ore":70},"requires":"copper","world":"ordinary","texture":"res://assets/tools/pickaxe_iron.png"},
-    "gold":{"name":"Золотая","hp":977,"resistance":4,"power":3,"recipe":{"stone":255,"gold_ore":180,"red_ore":110},"requires":"iron","world":"ordinary","texture":"res://assets/tools/pickaxe_gold.png"},
-    "diamond":{"name":"Алмазная","hp":1221,"resistance":5,"power":4,"recipe":{"dark_stone":400,"diamond_ore":130,"emerald_ore":50},"requires":"gold","world":"ordinary","texture":"res://assets/tools/pickaxe_diamond.png"},
+    "copper":{"name":"Медная","hp":625,"resistance":2,"power":3,"recipe":{"stone":170,"copper_ore":90},"requires":"stone","world":"ordinary","texture":"res://assets/tools/pickaxe_copper.png"},
+    "iron":{"name":"Железная","hp":781,"resistance":3,"power":3,"recipe":{"stone":230,"iron_ore":145,"coal_ore":110},"requires":"copper","world":"ordinary","texture":"res://assets/tools/pickaxe_iron.png"},
+    "gold":{"name":"Золотая","hp":977,"resistance":4,"power":3,"recipe":{"stone":280,"gold_ore":180,"red_ore":85},"requires":"iron","world":"ordinary","texture":"res://assets/tools/pickaxe_gold.png"},
+    "diamond":{"name":"Алмазная","hp":1221,"resistance":5,"power":4,"recipe":{"dark_stone":170,"diamond_ore":330,"emerald_ore":80},"requires":"gold","world":"ordinary","texture":"res://assets/tools/pickaxe_diamond.png"},
     "netherite":{"name":"Незеритовая","hp":1526,"resistance":6,"power":4,"recipe":{"fire_stone":335,"fire_ore":40,"quartz_ore":135},"requires":"diamond","world":"fire","texture":"res://assets/tools/pickaxe_netherite.png"},
     "fire":{"name":"Огненно-обсидиановая","hp":1907,"resistance":7,"power":5,"recipe":{"fire_stone":475,"obsidian":170,"fire_ore":145},"requires":"netherite","world":"fire","texture":"res://assets/tools/pickaxe_fire_obsidian.png"},
-    "void":{"name":"Пустотная","hp":2384,"resistance":8,"power":5,"recipe":{"end_stone":700,"purpur":300,"void_crystal":160},"requires":"fire","world":"void","texture":"res://assets/tools/pickaxe_void.png"},
+    "void":{"name":"Пустотная","hp":2384,"resistance":8,"power":5,"recipe":{"end_stone":705,"purpur":305,"void_crystal":150},"requires":"fire","world":"void","texture":"res://assets/tools/pickaxe_void.png"},
     "legendary":{"name":"Эхо глубин","hp":2980,"resistance":9,"power":5,"recipe":{"diamond_ore":24,"fire_ore":16,"void_crystal":20,"rune":24},"requires":"void","world":"temple","texture":"res://assets/tools/pickaxe_legendary.png"}
 }
 const WORLDS:Dictionary={
@@ -45,7 +45,7 @@ const UPGRADES:Dictionary={
     "legendary":{"durability":[{"temple_stone":120,"moss_stone":50},{"temple_brick":140,"abyss_stone":90},{"temple_stone":180,"gilded_brick":50},{"temple_brick":190,"moss_stone":85},{"temple_stone":250,"abyss_stone":145},{"temple_brick":265,"rune":24}],"efficiency":[{"moss_stone":80,"sun_ore":45},{"abyss_stone":115,"tide_crystal":27},{"gilded_brick":50,"sun_ore":60},{"abyss_stone":130,"tide_crystal":45},{"moss_stone":110,"sun_ore":90},{"gilded_brick":70,"tide_crystal":55}]}
 }
 # Ability mastery is deliberately a separate price table: the established 120
-# durability/efficiency rows and nine crafts keep their exact costs.
+# durability/efficiency rows retain their established prices; craft costs above are independent.
 const MASTERY_UPGRADES:Dictionary={
     "wood":[{"stone":23,"dark_stone":10},{"coal_ore":23,"iron_ore":10},{"dark_stone":24,"copper_ore":13},{"dirt":16,"dark_stone":27},{"dirt":26,"coal_ore":21},{"coal_ore":9,"stone":39}],
     "stone":[{"dark_stone":45,"gravel":10},{"stone":35,"copper_ore":25},{"red_ore":26,"stone":39},{"dark_stone":34,"red_ore":22},{"stone":40,"dark_stone":35},{"coal_ore":41,"stone":48}],

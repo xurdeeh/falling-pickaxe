@@ -55,7 +55,7 @@ func _run()->void:
         g._finish(false,"manual");ck(g.result_summary().get("saved",false),"old run settles under candidate")
         g.free();paused=false;await process_frame
         g=await start(file)
-        ck(g.mode==g.READY and g.layout_version==2,"following run opts into energy layout")
+        ck(g.mode==g.READY and g.layout_version==3,"following run opts into energy layout")
         g.free()
     print("Physical handoff ",args[0]," ",count-bad,"/",count)
     quit(1 if bad else 0)

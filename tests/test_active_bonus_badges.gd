@@ -40,7 +40,7 @@ func run()->void:
     check(absent.rect.has_area() and absent.rect.end.y==1006.0 and absent.rect.get_center().x==240.0,"absent ability anchors to bottom safe margin")
     var blocker:=Rect2(130,865,220,70)
     var moved:Dictionary=kit.layout(safe,3,ability,ability,[blocker])
-    check(moved.rect.has_area() and moved.rect.end.y<=blocker.position.y-4.0 and not moved.rect.intersects(blocker),"avoid HP/tool or real other HUD by lifting only as needed")
+    check(moved.rect.has_area() and moved.rect.end.y<=blocker.position.y-4.0 and not moved.rect.intersects(blocker),"fixed HUD reservation can lift the row; never reserve moving actors")
     var narrow:=Rect2(20,50,300,730)
     var narrow_hit:=Rect2(40,690,260,70)
     var tight:Dictionary=kit.layout(narrow,4,narrow_hit,narrow_hit)
@@ -59,23 +59,21 @@ func run()->void:
     g.mobile.focus_lost=false;g.mobile.app_paused=false;g.mobile.resume_required=false
     g.drop()
     g.set_physics_process(false);g.set_process(false);g.pick.freeze=true
-    var hp:=Rect2(150,460,180,32)
-    var top:=Rect2(19,20,440,124)
-    var pos:=Vector2(240,520)
     g.energy.collect(53);g._energy_size=1.2;g.energy.collect(54);g.energy.collect(56)
-    var snap:Dictionary=g.front.active_bonus_badges_snapshot(safe,hp,top,pos)
+    var snap:Dictionary=g.front.active_bonus_badges_snapshot(safe)
     check(snap.rect.has_area() and snap.items==kit.items(300,1.2,6,6,0) and snap.labels==["5 с","6 уд.","6 уд."],"production frontend uses approved items")
     check(not snap.rect.intersects(g.front.ability_rect(safe)),"production row avoids actual expanded ability hit box")
     g.manual_paused=true
-    check(not g.front.active_bonus_badges_snapshot(safe,hp,top,pos).rect.has_area(),"production badge row hidden while paused")
+    check(not g.front.active_bonus_badges_snapshot(safe).rect.has_area(),"production badge row hidden while paused")
     g.manual_paused=false;g.mobile.app_paused=true
-    check(not g.front.active_bonus_badges_snapshot(safe,hp,top,pos).rect.has_area(),"production row hidden in background")
+    check(not g.front.active_bonus_badges_snapshot(safe).rect.has_area(),"production row hidden in background")
     g.mobile.app_paused=false
     g.mode=g.ENDED
-    check(not g.front.active_bonus_badges_snapshot(safe,hp,top,pos).rect.has_area(),"production row hidden on run end")
+    check(not g.front.active_bonus_badges_snapshot(safe).rect.has_area(),"production row hidden on run end")
     g.sfx.stop_all();g.feedback.set_active(false)
     g.queue_free();g=null
     for i in 8:await process_frame
     kit=null
+    OS.delay_msec(350);await process_frame # Let the native audio thread release stopped voices.
     print("ACTIVE BONUS BADGES ",checks-bad,"/",checks)
     quit(1 if bad else 0)

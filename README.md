@@ -5,10 +5,10 @@
 <h1 align="center">Falling Pickaxe</h1>
 <p align="center"><b>Разбей породу. Пройди глубже. Создай следующую кирку.</b></p>
 <p align="center">
-  Android 7.0+ · Офлайн · Без рекламы · Версия 0.5.37
+  Android 7.0+ · Офлайн · Без рекламы · Версия 0.5.38
 </p>
 <p align="center">
-  <a href="https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.37/Falling-Pickaxe-0.5.37-release.apk"><b>Скачать APK</b></a>
+  <a href="https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.38/Falling-Pickaxe-0.5.38-release.apk"><b>Скачать APK</b></a>
   · <a href="https://github.com/xurdeeh/falling-pickaxe/releases/latest">Последний релиз</a>
 </p>
 
@@ -53,7 +53,7 @@ Falling Pickaxe — мобильная аркада о добыче ресурс
 - **50 добываемых материалов**, используемых в крафте, улучшениях и восстановлении базы.
 - **Бонусы в шахте:** TNT разрушает соседние блоки, наковальня восстанавливает прочность, верстак временно усиливает кирку. Четыре мерцающих блока дают Рост, Ярость, Разлом или Щит.
 - **Шахтёрская база:** восстановите кузницу, склад, подъёмник и ремонтную станцию. У каждого здания 10 рангов с постепенным визуальным развитием и бонусами.
-- **Коллекция:** артефакты, 45 достижений, 12 испытаний с наградами и личные рекорды.
+- **Коллекция:** артефакты, 60 достижений, 30 испытаний с наградами и личные рекорды.
 - **Звук:** отдельные музыкальные темы и атмосфера всех миров, звуки активации способностей и игровых наград, раздельная регулировка музыки, атмосферы и эффектов.
 - **Комфортная игра:** локальные сохранения, продолжение прерванного забега, настройка звука и вибрации, автоматическая частота кадров в зависимости от экрана и возможностей устройства.
 
@@ -65,11 +65,11 @@ Falling Pickaxe — мобильная аркада о добыче ресурс
 | Архитектура | 64-битная ARM64 (arm64-v8a) или x86_64 |
 | Интернет | Не требуется для игры |
 
-1. [Скачайте APK](https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.37/Falling-Pickaxe-0.5.37-release.apk).
+1. [Скачайте APK](https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.38/Falling-Pickaxe-0.5.38-release.apk).
 2. Откройте скачанный файл на телефоне. Если Android запросит разрешение на установку приложений из этого источника, подтвердите его только для доверенного источника.
 3. Запустите Falling Pickaxe.
 
-32-битные устройства не поддерживаются. [Контрольная сумма SHA-256](https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.37/SHA256SUMS.txt) доступна рядом с APK.
+32-битные устройства не поддерживаются. [Контрольная сумма SHA-256](https://github.com/xurdeeh/falling-pickaxe/releases/download/v0.5.38/SHA256SUMS.txt) доступна рядом с APK.
 
 ## Для разработчиков
 
@@ -86,7 +86,7 @@ Falling Pickaxe — мобильная аркада о добыче ресурс
 
 ```sh
 godot --headless --path . --import
-godot --headless --path . --export-release "Android" artifacts/Falling-Pickaxe-0.5.37.apk
+godot --headless --path . --export-release "Android" artifacts/Falling-Pickaxe-0.5.38.apk
 ```
 
 Android не установит APK поверх экземпляра приложения, подписанного другим ключом.

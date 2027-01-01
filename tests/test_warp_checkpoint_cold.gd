@@ -20,7 +20,8 @@ func _run()->void:
     var p=P.new(file)
     var state:Dictionary=p.snapshot();state.seed_salt="00112233445566778899aabbccddeeff"
     ck(p._commit(state),"isolated seed fixture")
-    var g=await start(file);g.drop()
+    var g=await start(file);g._build_ready_preview("",2);g.drop()
+    var fallback:=OS.get_cmdline_user_args().has("fallback")
     var portal:=Vector2i(-1,-1)
     var portals:Array[Vector2i]=[]
     for pair in 100:
@@ -31,9 +32,12 @@ func _run()->void:
     for c in portals:
         g._load_chunk(g.RunLayout.chunk_index(c.y))
         var center:Vector2=g.cell_to_local(c)+Vector2.ONE*30.0
+        if fallback:
+            var left:Vector2i=g.layout.warp_target(c)
+            center.x+=-60.0 if left.x==c.x else 60.0
         g._commit_energy_pose(center,Vector2(0,120))
         var legal:Vector2=g._prepare_energy_warp(c)
-        if legal==Vector2.INF:continue
+        if legal==Vector2.INF or (fallback and absf(legal.x-center.x)<=60.0):continue
         portal=c;break
     ck(portal.x>=0,"actual safe warp found")
     if bad:await stop(g);quit(1);return
@@ -52,7 +56,7 @@ func _run()->void:
     ck(g.progression._artifact_changes.is_empty(),"reward creates no artifact discovery")
     g.save_checkpoint()
     var data:Dictionary=P.Checkpoint.read(P.new(file))
-    ck(data.get("version")==6 and data.get("receipt",{}).get("version")==3,"physical warp creates new checkpoint/receipt")
+    ck(data.get("version")== (7 if fallback else 6) and data.get("receipt",{}).get("version")== (4 if fallback else 3),"physical warp creates compatible checkpoint/receipt")
     # Invalid runtime evidence must not overwrite the last good sidecar.
     var original_sidecar:=FileAccess.get_sha256(file+".checkpoint")
     var key:String=g.progression._warp_key(portal)

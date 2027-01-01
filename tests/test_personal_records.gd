@@ -31,9 +31,9 @@ func old13(v:Dictionary)->Dictionary:
 func _run()->void:
     var p=P.new("")
     var d:=p.snapshot()
-    ck(P.VERSION==17 and d.get("tool_records",{})==zero(),"fresh exact 10-tool record schema v17")
+    ck(P.VERSION==18 and d.get("tool_records",{})==zero(),"fresh exact 10-tool record schema v17")
     var badges:Array=B.list(d)
-    ck(badges.size()==45,"five new derived achievements")
+    ck(badges.size()==60,"all 45 legacy and 15 advanced achievements")
     if bad:
         print("Personal records RED ",checks-bad,"/",checks)
         quit(1);return

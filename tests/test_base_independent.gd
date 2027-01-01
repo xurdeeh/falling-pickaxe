@@ -33,7 +33,7 @@ func receipt()->void:
     var old_receipt:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(OLD_RECEIPT))
     ck(raw.version==12 and not raw.has("base_levels") and raw==old_receipt.before and old_receipt.run.world=="endless","source receipt identity and prior schema")
     var p=P.new(path);var now:Dictionary=p.snapshot()
-    ck(not p.profile_blocked() and not p.pending_save() and p.base_unlocked() and p.base_levels()==ZERO and now.version==17,"v12 recovery unlocks base with exactly zero levels")
+    ck(not p.profile_blocked() and not p.pending_save() and p.base_unlocked() and p.base_levels()==ZERO and now.version==18,"v12 recovery unlocks base with exactly zero levels")
     ck(now.best_depth.endless==106 and now.completed_runs.endless==1 and now.last_run_id==int(raw.last_run_id)+1 and now.attempt_serial==int(raw.attempt_serial) and now.endless_last_attempt==int(raw.endless_last_attempt),"historical record settles in exact same run")
     for mat in raw.resources:
         ck(now.resources[mat]==int(raw.resources[mat])+int(old_receipt.tally.get(mat,0)),"exact recovered bank "+mat)
@@ -78,6 +78,9 @@ func economy()->void:
             ck(p.base_upgrade(id),"interleaved paid purchase "+id+str(rank))
             for mat in recipes[id][rank-1]:before.resources[mat]-=recipes[id][rank-1][mat]
             before.base_levels[id]=rank
+            # The fourth module reaching 5/10 earns the approved new badge.
+            # Continue comparing the entire profile; no other delta is allowed.
+            if id=="forge" and rank==5:before.unread_achievements.adv_roof=true
             if id=="forge" and rank==10:before.unread_achievements.restoration40=true
             ck(p.snapshot()==before,"only single level and exact debit "+id+str(rank))
     ck(p.base_levels()==MAX and p.snapshot().resources.values().all(func(q):return q==0),"no bank duplication; all exact materials exhausted")
@@ -171,7 +174,7 @@ func runtime()->void:
         g._finish(false,"manual");g.open_main_menu()
     g.sfx.stop_all();g.feedback.set_active(false);g.queue_free();await process_frame;OS.delay_msec(100);await process_frame
 func main()->void:
-    if P.VERSION!=17:
+    if P.VERSION!=18:
         ck(false,"new schema is absent");quit(1);return
     receipt();economy();await runtime()
     print("Independent base checks ",checks-failures,"/",checks)

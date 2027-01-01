@@ -114,7 +114,7 @@ func without_receipt(path:String)->void:
 func oversized(path:String,where:String)->void:
     var p=Model.new("")
     var ordinary:Dictionary=p.snapshot()
-    var future:Dictionary=ordinary.duplicate(true);future.version=18;future.extra="x".repeat(70000)
+    var future:Dictionary=ordinary.duplicate(true);future.version=19;future.extra="x".repeat(70000)
     var fbytes:=JSON.stringify(future).to_utf8_buffer()
     put_json(path,ordinary);put_json(path+".bak",ordinary)
     var loaded=Model.new(path)
@@ -172,7 +172,7 @@ func committed_older_fallback(path:String)->void:
 func future_during_run(path:String)->void:
     var p=Model.new(path);var r:Dictionary=p.begin_run()
     check(not r.is_empty() and p.record_block("coal_ore",r.token),path+" real active reserved run")
-    var newer:Dictionary=p.snapshot();newer.version=18
+    var newer:Dictionary=p.snapshot();newer.version=19
     var blob:=JSON.stringify(newer).to_utf8_buffer();put(path,blob)
     check(not p.finish_run(20,false,r.token,"manual",2.5) and p.profile_blocked() and bytes(path)==blob and not FileAccess.file_exists(path+".settlement"),path+" do not create an old journal alongside a newer restored profile")
     check(p.last_error==p.get_profile_notice(),path+" keep precise blocked-file message")
@@ -193,7 +193,7 @@ func capped_recovery(path:String)->void:
 func future_receipt_protected(path:String)->void:
     var f:Dictionary=cut_fixture(path,"after_backup")
     if f.is_empty():return
-    var huge:Dictionary=f.reserved.duplicate(true);huge.version=18;huge.extension="p".repeat(90000)
+    var huge:Dictionary=f.reserved.duplicate(true);huge.version=19;huge.extension="p".repeat(90000)
     var serialized:=JSON.stringify(huge).to_utf8_buffer();put(path,serialized)
     var previous:=bytes(path+".bak")
     var blocked=Model.new(path)

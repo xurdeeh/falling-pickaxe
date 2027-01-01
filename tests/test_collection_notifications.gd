@@ -28,7 +28,7 @@ func earn(p,depth:int)->bool:
     return not r.is_empty() and p.record_block("stone",r.token) and p.finish_run(depth,false,r.token)
 func _run()->void:
     var fresh=P.new("")
-    ck(P.VERSION==17,"strict new schema")
+    ck(P.VERSION==18,"strict new schema")
     ck(fresh.has_method("collection_notifications") and fresh.has_method("mark_achievements_seen"),"public notification read/mark APIs")
     if bad:
         print("Collection notifications RED ",checks-bad,"/",checks);quit(1);return
@@ -67,7 +67,7 @@ func _run()->void:
     var legacy_path:="user://notify-v14-%d.json"%Time.get_ticks_usec()
     var legacy:=old14(a.snapshot());put(legacy_path,legacy)
     var legacy_bytes:=FileAccess.get_file_as_bytes(legacy_path)
-    var migrated=P.new(legacy_path);var expected:=legacy.duplicate(true);expected.version=17;F.expect_migrated_mastery(expected);expected.collection.challenges.records=a.snapshot().collection.challenges.records.duplicate();expected.collection.challenges.records.legacy_blocks=expected.collection.challenges.blocks;expected.unread_achievements={}
+    var migrated=P.new(legacy_path);var expected:=legacy.duplicate(true);expected.version=18;F.expect_migrated_mastery(expected);expected.collection.challenges.records=a.snapshot().collection.challenges.records.duplicate();expected.collection.challenges.records.legacy_blocks=expected.collection.challenges.blocks;expected.unread_achievements={}
     ck(migrated.snapshot()==expected and notes(migrated).achievements.is_empty() and FileAccess.get_file_as_bytes(legacy_path)==legacy_bytes,"v14 migration preserves bank/ranks/records/raw bytes, no retroactive marks")
     for invalid in [null,true,[],{"fake":true},{"collector50":true},{"start":false},{"start":1}]:
         var malformed:=expected.duplicate(true);malformed.unread_achievements=invalid

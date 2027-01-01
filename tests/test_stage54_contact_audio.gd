@@ -10,8 +10,8 @@ func run()->void:
     ck(s.has_method("request_contact"),"approved E has distinct optional contact playback API")
     if not s.has_method("request_contact"):
         s.queue_free();await process_frame;print("E contact audio: %d/%d"%[passed,checks]);quit(1);return
-    ck(s.streams.size()==47 and s.contact_streams.size()==2 and s.voices.size()==4,"47 material/buff streams, 2 optional contacts and same 4 reused voices")
-    for key in ["stone","hard"]:
+    ck(s.streams.size()==47 and s.contact_streams.size()==6 and s.voices.size()==4,"47 material/buff streams, 6 optional contacts and same 4 reused voices")
+    for key in ["stone","hard","ore","dirt","gravel","amethyst"]:
         var voice_stream:AudioStream=s.contact_streams[key]
         ck(is_equal_approx(voice_stream.get_length(),1676.0/44100.0),"actual E source duration near 38ms "+key)
         var raw:PackedByteArray=FileAccess.get_file_as_bytes("res://assets/contact_sfx/%s.wav"%key)
@@ -20,7 +20,7 @@ func run()->void:
     ck(s.request_hit("hard"),"real primary audio")
     s.advance(.05);ck(not s.request_contact("hard",3),"too close to existing primary")
     s.advance(.033333);ck(not s.request_contact("hard",2),"too close to next mining pulse")
-    for group in ["dirt","gravel","ore","amethyst","tnt","break","bad"]:
+    for group in ["tnt","break","bad"]:
         ck(not s.request_contact(group,3),"E material excludes "+group)
     var count:int=s.play_count;var req:Dictionary=s.requests.duplicate(true);var clock:float=s.last_impact;var kind:String=s.last_kind;var phase:String=s.last_phase;var last_slot:int=s.last_slot
     ck(s.request_contact("hard",3) and s.contact_play_count==1 and s.active_voices()<=4,"optional real short clip plays once")

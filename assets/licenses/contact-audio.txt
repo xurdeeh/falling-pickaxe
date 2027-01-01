@@ -19,3 +19,12 @@ Result licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)
 Changes: cropped first 38 ms, causal bandpass 180–2100 Hz, quiet level calibration, short attack and raised-cosine end fade. Original author and prior mix attribution preserved above.
 Credit registry: https://github.com/VoxeLibre/VoxeLibre/blob/master/mods/CORE/mcl_sounds/README.txt
 Exact provenance and reproduction: assets/source/contact-sfx/manifest.json and reproduce.py. No music, no new recordings or proprietary content.
+
+Additional short rebound taps: assets/contact_sfx/{dirt,gravel,ore,amethyst}.wav
+Derived from this game's corresponding assets/sfx/<material>_hit_1.wav. Exact
+source work, original links and notices for each are in Material-audio.txt.
+Dirt: Mito551, CC BY-SA 3.0; this dirt derivative uses the same license.
+Gravel: lolamadeus, CC0 1.0. Ore: Benboncan, CC BY 3.0. Amethyst: dheming,
+CC BY 3.0. Existing attributions and applicable licenses are retained.
+Changes: 38 ms excerpt from onset, 3.2 kHz low pass, attack and tail fades,
+peak capped at -17.5 dBFS. Reproduce with reproduce-materials.cjs.

@@ -10,6 +10,7 @@ const CONTACT_GAP := 8.0/60.0
 const CONTACT_START_GAP := 0.066
 const CONTACT_MIN_REMAINING := 3
 const CONTACT_GAIN_DB := -11.0
+const CONTACT_GROUPS := ["stone","hard","dirt","gravel","ore","amethyst"]
 const GROUPS := ["stone","dirt","gravel","ore","amethyst","hard","tnt"]
 var streams:Dictionary={}
 # Optional contact cues are a separate stream map and never occupy the
@@ -28,6 +29,7 @@ var last_impact:=-1000.0
 var last_tnt:=-1000.0
 var last_kind:=""
 var last_phase:=""
+var last_material_primary:=false
 var last_slot:=-1
 var hit_cursor:Dictionary={}
 var break_cursor:Dictionary={}
@@ -52,7 +54,7 @@ func _ready()->void:
             var stream:=load(path) as AudioStream
             if stream!=null and stream.get_length()>0:
                 streams[key]=stream
-    for group in ["stone","hard"]:
+    for group in CONTACT_GROUPS:
         var clip:=load("res://assets/contact_sfx/%s.wav"%group) as AudioStream
         if clip!=null and clip.get_length()>0:contact_streams[group]=clip
     for i in MAX_VOICES:
@@ -90,6 +92,7 @@ func stop_all()->void:
     last_slot=-1
     last_kind=""
     last_phase=""
+    last_material_primary=false
 
 func set_enabled(value:bool)->void:
     enabled=value
@@ -117,7 +120,7 @@ func request(kind:String)->bool:
 # wear. -1 retains the old nominal sound for direct callers / collateral.
 # Independent per-material/phase cycles never consume simulation RNG. Every
 # available variant is used once per cycle; failed requests do not advance it.
-func _request_material(group:String,phase:String,rank:int,strength:int)->bool:
+func _request_material(group:String,phase:String,rank:int,strength:int,physical:bool=false)->bool:
     var first:=group+("_hit_1" if phase=="hit" else "_break")
     if not streams.has(first):return false
     var keys:Array[String]=[first]
@@ -132,18 +135,18 @@ func _request_material(group:String,phase:String,rank:int,strength:int)->bool:
     if keys.size()>=3 and (cursor/keys.size())%2==1:
         if index==0:index=1
         elif index==1:index=0
-    var played:=_dispatch(group,phase,keys[index],rank,strength)
+    var played:=_dispatch(group,phase,keys[index],rank,strength,physical)
     if played:cursors[group]=(cursor+1)%(keys.size()*2)
     return played
 
-func request_hit(group:String,strength:int=-1)->bool:
+func request_hit(group:String,strength:int=-1,physical:bool=false)->bool:
     if group not in GROUPS or group=="tnt":return false
-    return _request_material(group,"hit",0,strength)
+    return _request_material(group,"hit",0,strength,physical)
 
-func request_break(group:String,strength:int=-1)->bool:
+func request_break(group:String,strength:int=-1,physical:bool=false)->bool:
     if group not in GROUPS:return false
     if group=="tnt":return _dispatch(group,"break","tnt_break",2)
-    return _request_material(group,"break",1,strength)
+    return _request_material(group,"break",1,strength,physical)
 
 func request_buff(kind:String,strength:int=-1)->bool:
     if kind not in ["anvil","workbench"]:return false
@@ -154,10 +157,10 @@ func request_buff(kind:String,strength:int=-1)->bool:
     return _dispatch(kind,"buff",key,1)
 
 func can_request_contact(remaining_ticks:int)->bool:
-    return enabled and not get_tree().paused and remaining_ticks>=CONTACT_MIN_REMAINING and last_impact>=0 and clock-last_impact>=CONTACT_START_GAP and clock-last_contact+0.000001>=CONTACT_GAP
+    return enabled and not get_tree().paused and remaining_ticks>=CONTACT_MIN_REMAINING and last_impact>=0 and clock-last_impact>=CONTACT_START_GAP/maxf(1.0,Engine.time_scale) and clock-last_contact+0.000001>=CONTACT_GAP
 
 func request_contact(group:String,remaining_ticks:int)->bool:
-    if group not in ["stone","hard"] or not can_request_contact(remaining_ticks):return false
+    if group not in CONTACT_GROUPS or not can_request_contact(remaining_ticks):return false
     var snd:AudioStream=contact_streams.get(group)
     if snd==null:return false
     # Optional E never preempts genuine audio or changes its throttle. Four
@@ -172,7 +175,7 @@ func request_contact(group:String,remaining_ticks:int)->bool:
         return true
     return false
 
-func _dispatch(group:String,phase:String,key:String,rank:int,strength:int=-1)->bool:
+func _dispatch(group:String,phase:String,key:String,rank:int,strength:int=-1,physical:bool=false)->bool:
     if not enabled or get_tree().paused:return false
     var material:=phase!="special"
     var event_name:=group+"_"+phase if material else group
@@ -183,8 +186,12 @@ func _dispatch(group:String,phase:String,key:String,rank:int,strength:int=-1)->b
     var gap:=FAST_HIT_GAP if Engine.time_scale>1.5 else HIT_GAP
     # If a genuinely nonfatal hit is immediately followed by the same
     # material's fatal break, choose the break, not two stacked effects.
-    var supersede:=phase=="break" and last_kind==group and last_phase=="hit" and clock-last_impact<gap
-    if (ordinary and clock-last_impact<gap and not supersede) or (explosion and clock-last_tnt<TNT_GAP):
+    var supersede:=(physical or not last_material_primary) and phase=="break" and last_kind==group and last_phase=="hit" and clock-last_impact<gap
+    # Mining already validates and debounces direct damage. A recent ability or
+    # collateral break is not a reason to drop that real impact. Conversely,
+    # secondary audio must not replace the onset of a direct hit.
+    var throttled:=ordinary and clock-last_impact<gap and not supersede
+    if (throttled and (not physical or (last_material_primary and is_equal_approx(clock,last_impact)))) or (explosion and clock-last_tnt<TNT_GAP):
         rate_dropped+=1
         return false
     var snd:AudioStream=streams.get(key)
@@ -215,6 +222,7 @@ func _dispatch(group:String,phase:String,key:String,rank:int,strength:int=-1)->b
     if material:
         last_impact=clock
         last_kind=group
+        last_material_primary=physical
         last_phase=phase
         last_slot=slot
     if explosion:last_tnt=clock

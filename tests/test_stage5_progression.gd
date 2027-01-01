@@ -23,7 +23,7 @@ func run()->void:
     if script==null:quit(1);return
     var p=script.new("")
     var initial:Dictionary=p.snapshot()
-    check(initial.version==17 and initial.selected_tool=="wood" and initial.selected_world=="ordinary", "fresh versioned profile")
+    check(initial.version==18 and initial.selected_tool=="wood" and initial.selected_world=="ordinary", "fresh versioned profile")
     check(initial.tools.size()==10 and initial.tools.wood.owned and initial.worlds=={"ordinary":true,"fire":false,"void":false,"temple":false,"endless":false},"wood and ordinary only")
     check(initial.resources.size()==51 and initial.resources.values().all(func(n):return n==0),"all typed resource counts initially zero")
     check(p.get_tool_stats("wood").hp==400 and p.get_tool_stats("gold").hp==977 and p.get_tool_stats("gold").resistance==4,"baseline and gold stats")
@@ -96,7 +96,7 @@ func run()->void:
     var cap_path="user://cap.json";save_fixture(cap_path,cap_state)
     var cap=script.new(cap_path);cap.begin_run();cap.record_block("stone",cap.active_token())
     check(cap.finish_run(1,false,cap.active_token()) and cap.snapshot().resources.stone==1000000000 and not cap.active(),"resource cap saturates without terminal deadlock")
-    var future:Dictionary=initial.duplicate(true);future.version=18
+    var future:Dictionary=initial.duplicate(true);future.version=19
     var future_path="user://future-backup.json";save_fixture(future_path+".bak",future)
     var no_overwrite=script.new(future_path)
     check(no_overwrite.profile_blocked() and no_overwrite.begin_run().is_empty() and not no_overwrite.can_equip("wood"),"future schema backup fails closed")

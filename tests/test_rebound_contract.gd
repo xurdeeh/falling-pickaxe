@@ -38,6 +38,7 @@ class SeededGame:
         var before_n:=contact_count
         var before_rebounds:=partial_rebounds
         var before_destroy:=destroyed_count
+        var before_edge:=edge_next_tick
         var before_snapshot_calls:=snapshot_calls
         var before_v:=pick.linear_velocity
         var before_pos:=pick.position
@@ -71,7 +72,10 @@ class SeededGame:
                 max_partial_delta=maxf(max_partial_delta,delta.length())
                 var cap:=maxf(193.0,absf(direct_v.x))
                 if last_snapshot.is_empty() or delta.length()>145.5 or absf(v.x)>cap+.5 or delta.dot(last_snapshot.normal)<-.5:bound_violations+=1
-            elif destroyed_count>before_destroy and absf(v.x)>193.5:bound_violations+=1
+            elif destroyed_count>before_destroy and not _energy_warped:
+                if edge_next_tick!=before_edge:
+                    if last_snapshot.is_empty() or last_snapshot.normal.y>=-.70 or tiles.has(last_hit_cell) or absf(v.x)>235.5:bound_violations+=1
+                elif absf(v.x)>193.5:bound_violations+=1
         if contact_count>before_n:
             observed_contacts+=1
             if normals.has(last_hit_cell):

@@ -47,7 +47,7 @@ func legacy_v2(p,advanced:bool)->Dictionary:
 func run()->void:
     var p=P.new("")
     var d:Dictionary=p.snapshot()
-    ck(d.version==17,"fresh v17")
+    ck(d.version==18,"fresh v17")
     ck(d.has("grandfathered") and d.has("gate_depths"),"explicit migration/gate records")
     fund(p)
     var initial:Dictionary=p.snapshot()
@@ -108,7 +108,7 @@ func run()->void:
     expected.recent_layouts.endless=[]
     for id in P.Defs.TEMPLE_IDS:expected.resources[id]=0
     var migrated:Dictionary=p._normalize(old)
-    ck(not migrated.is_empty() and migrated.version==17,"v2 grandfather migration accepted")
+    ck(not migrated.is_empty() and migrated.version==18,"v2 grandfather migration accepted")
     if not migrated.is_empty() and migrated.has("grandfathered"):
         ck(migrated.tools.wood.durability_rank==2 and migrated.tools.wood.efficiency_rank==4,"rank migration doubles")
         ck(migrated.tools.diamond.durability_rank==4 and migrated.tools.diamond.efficiency_rank==2,"advanced old rank migration doubles")
@@ -135,24 +135,24 @@ func run()->void:
     var v1:Dictionary=old.duplicate(true);v1.version=1
     for key in ["seed_salt","attempt_serial","recent_layouts"]:v1.erase(key)
     var v1_new:Dictionary=p._normalize(v1)
-    ck(not v1_new.is_empty() and v1_new.version==17 and v1_new.tools.void.owned and v1_new.attempt_serial==4,"legacy v1 migration with old shape and retained access")
+    ck(not v1_new.is_empty() and v1_new.version==18 and v1_new.tools.void.owned and v1_new.attempt_serial==4,"legacy v1 migration with old shape and retained access")
     # Exercise actual on-disk read/migration/atomic replacement. No player
     # profile is used: a unique fixture inside the test user's user://.
     var path:="user://54b-migration-%d.json"%Time.get_ticks_usec()
     ck(write_profile(path,old),"legacy fixture write")
     var loaded=P.new(path)
-    ck(not loaded.profile_blocked() and loaded.snapshot().version==17 and loaded.snapshot().selected_tool=="void","v2 on-disk load accepted and exposes migrated v17")
+    ck(not loaded.profile_blocked() and loaded.snapshot().version==18 and loaded.snapshot().selected_tool=="void","v2 on-disk load accepted and exposes migrated v17")
     ck(loaded.equip("diamond"),"migrated profile first regular transaction atomically saves")
     var persisted:Dictionary=loaded.snapshot()
-    ck(loaded._read_raw(path).version==17 and loaded._read_raw(path+".bak").version==17,"primary and historical backup canonical v17")
+    ck(loaded._read_raw(path).version==18 and loaded._read_raw(path+".bak").version==18,"primary and historical backup canonical v17")
     ck(P.new(path).snapshot()==persisted,"post-migration primary reload byte-equivalent model")
     ck(P.new(path+".bak").snapshot().selected_tool=="void","pre-transaction backup retains prior permanent tool")
-    var future:Dictionary=persisted.duplicate(true);future.version=18
+    var future:Dictionary=persisted.duplicate(true);future.version=19
     var future_path:=path+".future"
     ck(write_profile(future_path,persisted) and write_profile(future_path+".bak",future),"future backup fixture")
     var blocked=P.new(future_path)
     ck(blocked.profile_blocked() and not blocked.equip("wood") and blocked.begin_run().is_empty(),"future-version backup no-overwrite guard remains")
-    ck(blocked._read_raw(future_path+".bak").version==18,"unsupported file preserved")
+    ck(blocked._read_raw(future_path+".bak").version==19,"unsupported file preserved")
     var forged:Dictionary=persisted.duplicate(true)
     forged.gate_depths.ordinary=int(forged.best_depth.ordinary)+1
     ck(p._normalize(forged).is_empty(),"qualifying depth may not exceed real best depth")

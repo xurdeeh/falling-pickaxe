@@ -228,7 +228,7 @@ func wide_ledger_and_migration()->void:
     var g=await add_scene(path,"user://migrated-feedback.json");var f=g.front
     if not await api_or_red(g):await clean(g);return
     check(expected.version==3,"source fixture v3")
-    expected.version=17
+    expected.version=18
     expected.unread_achievements={}
     expected.endless_last_attempt=0
     expected.base_levels={"forge":0,"storage":0,"lift":0,"repair":0}
@@ -249,7 +249,7 @@ func wide_ledger_and_migration()->void:
     expected.collection={"artifacts":{},"challenges":{"blocks":0,"tnt":0,"gold_ore":0,"diamond_ore":0,"claimed":{},"records":{"burst":0,"variety":0,"runes":0,"crystals":0,"legacy_blocks":0,"healthy":0}},"depth":0,"blocks":0,"tnt":0,"legacy_runs":expected.last_run_id,"seen":{}}
     for id in expected.resources:
         if id!="tnt" and expected.resources[id]>0:expected.collection.seen[id]=true
-    check(expected.version==17 and expected.last_run_id>0 and expected.worlds.void and expected.selected_tool=="fire" and g.progression.snapshot()==expected and FileAccess.get_file_as_bytes(path)==bytes and g.progression.get_profile_notice().is_empty(),"launch loads prior actual v3 save byte-preservingly, retains owned tools/worlds/ranks/history/resources, no recovery")
+    check(expected.version==18 and expected.last_run_id>0 and expected.worlds.void and expected.selected_tool=="fire" and g.progression.snapshot()==expected and FileAccess.get_file_as_bytes(path)==bytes and g.progression.get_profile_notice().is_empty(),"launch loads prior actual v3 save byte-preservingly, retains owned tools/worlds/ranks/history/resources, no recovery")
     check(g.menu_open and not g.progression.active(),"existing players also open main menu without run reservation")
     await tap_rect(f.menu_action_rect("play",safe));check(g.mode==g.READY and not g.tutorial_visible and not g.progression.active(),"existing 0.5.13 players never see first-run tutorial")
     await tap(Vector2(240,480))

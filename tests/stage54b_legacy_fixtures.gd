@@ -29,6 +29,7 @@ static func stats_caption(p,id:String)->String:
 # Expected additive fields for a previously valid v3-v16 profile, useful
 # when testing exact migration without normalizing the expected result.
 static func expect_migrated_mastery(d:Dictionary)->void:
+    d.advanced_goals=preload("res://scripts/advanced_goals.gd").fresh_profile()
     d.mastery_legacy_owned={}
     d.mastery_legacy_maxed={}
     for id in d.tools:
@@ -38,6 +39,13 @@ static func expect_migrated_mastery(d:Dictionary)->void:
         t.mastery_rank=0
 
 static func strip_mastery(d:Dictionary)->void:
+    d.erase("advanced_goals")
+    # These stable IDs could not exist in any genuine pre-v18 profile.
+    for id in d.get("unread_achievements",{}).keys():
+        if String(id).begins_with("adv_"):d.unread_achievements.erase(id)
+    var claimed:Dictionary=d.get("collection",{}).get("challenges",{}).get("claimed",{})
+    for id in claimed.keys():
+        if String(id).begins_with("extra_"):claimed.erase(id)
     d.erase("mastery_legacy_owned")
     d.erase("mastery_legacy_maxed")
     for id in d.tools:d.tools[id].erase("mastery_rank")

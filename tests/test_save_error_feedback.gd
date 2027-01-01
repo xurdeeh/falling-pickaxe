@@ -132,7 +132,7 @@ func _main()->void:
     held=g.progression.get_run_loot();reserved=g.progression.snapshot()
     var f:=FileAccess.open(path,FileAccess.WRITE)
     assert(f!=null)
-    var future:=reserved.duplicate(true);future.version=18
+    var future:=reserved.duplicate(true);future.version=19
     f.store_string(JSON.stringify(future));f.close()
     var bytes:=FileAccess.get_file_as_bytes(path)
     ck(g.pause_run() and g.request_end_run() and g.confirm_end_run(),"terminal attempt while future version exists")

@@ -8,7 +8,7 @@ func value(cell:Vector2i)->int:
     var index:int=Layout.chunk_index(cell.y)
     if not chunks.has(index):return 0
     return chunks[index][Layout.cell_slot(cell)]
-func destroyed(cell:Vector2i)->bool:return value(cell)==-1
+func destroyed(cell:Vector2i)->bool:return value(cell) in [-1,-2]
 func _set_entry(cell:Vector2i,entry:int)->void:
     var index:int=Layout.chunk_index(cell.y)
     if not chunks.has(index):
@@ -18,6 +18,7 @@ func _set_entry(cell:Vector2i,entry:int)->void:
     cells[Layout.cell_slot(cell)]=entry
     chunks[index]=cells
 func mark_destroyed(cell:Vector2i)->void:_set_entry(cell,-1)
+func mark_warp_host(cell:Vector2i)->void:_set_entry(cell,-2)
 func save_damage(cell:Vector2i,state:Dictionary)->void:
     if destroyed(cell):return
     var hp:int=int(state.hp);var budget:float=float(state.budget);var paid:int=int(state.paid)

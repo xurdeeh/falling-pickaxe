@@ -9,7 +9,6 @@ const SIZE:=Vector2(300,70)
 const DURATION:=2.0
 const FADE_IN:=0.12
 const FADE_OUT:=0.28
-const TOOL_RADIUS:=64.0 # Includes rotated 69 px tool, 1.2 scale and glow.
 const GAP:=6.0
 var _panel_style:StyleBoxTexture
 var _thumbnail:Texture2D
@@ -19,8 +18,6 @@ var _remaining:=0.0
 var _context_active:=false
 var _rect:=Rect2()
 var _safe:=Rect2()
-var _pick_pos:=Vector2.INF
-var _hp_rect:=Rect2()
 var _reserved:Array=[]
 var _accent:=CREAM
 
@@ -35,10 +32,9 @@ func _ready()->void:
     set_process_unhandled_key_input(false)
     _refresh()
 
-# Always choose the closest free slot to the approved 41% center anchor,
-# retaining the horizontal center. Respect cutout/safe area, live HP row,
-# largest painted tool and explicit HUD blockers. If no slot fits, hide.
-static func placement(safe:Rect2,pick_pos:Vector2,hp_rect:Rect2,reserved:Array=[])->Rect2:
+# An announcement is screen UI, not a world-space label. Keep the approved
+# 41% anchor fixed; only permanent HUD geometry or safe-area changes may move it.
+static func placement(safe:Rect2,reserved:Array=[])->Rect2:
     if not safe.has_area() or safe.size.y<300.0:return Rect2()
     var fit:=minf(1.0,(safe.size.x-16.0)/SIZE.x)
     if fit<0.7:return Rect2()
@@ -49,13 +45,6 @@ static func placement(safe:Rect2,pick_pos:Vector2,hp_rect:Rect2,reserved:Array=[
     var ideal:=clampf(safe.position.y+safe.size.y*.41-size.y*.5,top,bottom)
     var x:=safe.get_center().x-size.x*.5
     var blocks:Array[Rect2]=[]
-    if hp_rect.has_area():
-        # Energy badges may live immediately to either side of the HP ink.
-        # Reserve that complete row, avoiding a coincident transient badge.
-        blocks.append(Rect2(Vector2(safe.position.x,hp_rect.position.y-GAP),Vector2(safe.size.x,hp_rect.size.y+2.0*GAP)))
-    if pick_pos.is_finite():
-        var extent:=Vector2.ONE*TOOL_RADIUS
-        blocks.append(Rect2(pick_pos-extent,extent*2.0).grow(GAP))
     for value in reserved:
         if value is Rect2 and value.has_area():blocks.append(value.grow(GAP))
     var candidates:Array[float]=[ideal,top,bottom]
@@ -89,16 +78,16 @@ func show_pickup(texture:Texture2D,title:String,detail:String)->void:
     queue_redraw()
     _refresh()
 
-func set_context(safe:Rect2,pick_pos:Vector2,hp_rect:Rect2,active:bool,reserved:Array=[])->void:
+func set_context(safe:Rect2,active:bool,reserved:Array=[])->void:
+    var relayout:=active and (not _context_active or safe!=_safe or reserved!=_reserved)
     _context_active=active
-    if active:
-        _safe=safe;_pick_pos=pick_pos;_hp_rect=hp_rect;_reserved=reserved
-        # Core gameplay has no new placement work when no toast is active.
+    if relayout:
+        _safe=safe;_reserved=reserved
         if _remaining>0:_update_rect()
     _refresh()
 
 func _update_rect()->void:
-    var next:=placement(_safe,_pick_pos,_hp_rect,_reserved)
+    var next:=placement(_safe,_reserved)
     if next!=_rect:
         _rect=next
         queue_redraw()
@@ -129,6 +118,9 @@ func _refresh()->void:
     var alpha:=_opacity()
     if not is_equal_approx(self_modulate.a,alpha):
         self_modulate=Color(1,1,1,alpha)
+
+func occupied_rect()->Rect2:
+    return _rect if visible and _remaining>0 else Rect2()
 
 # Narrow read-only diagnostic contract for native UI regression tests.
 func snapshot()->Dictionary:

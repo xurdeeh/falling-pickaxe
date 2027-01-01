@@ -21,7 +21,7 @@ func path(tag:String)->String:return "user://mastery-independent-%s-%d.json"%[ta
 func put(file:String,data:Dictionary)->void:
     var f=FileAccess.open(file,FileAccess.WRITE);f.store_string(JSON.stringify(data,"",true,true));f.close()
 func old_shape(raw:Dictionary)->Dictionary:
-    var d:=raw.duplicate(true);d.version=16;d.erase("mastery_legacy_owned");d.erase("mastery_legacy_maxed")
+    var d:=raw.duplicate(true);d.version=16;d.erase("advanced_goals");d.erase("mastery_legacy_owned");d.erase("mastery_legacy_maxed")
     for id in d.tools:d.tools[id].erase("mastery_rank")
     return d
 func old_owned()->Dictionary:
@@ -53,7 +53,7 @@ func migrate_and_purchase()->void:
     var file:=path("legacy-buy");var raw:=old_owned();put(file,raw)
     var bytes:=FileAccess.get_file_as_bytes(file)
     var p=Cut.new(file);var d:Dictionary=p.snapshot()
-    ck(P.VERSION==17 and d.version==17 and not p.profile_blocked(),"v16 strictly migrates to v17")
+    ck(P.VERSION==18 and d.version==18 and not p.profile_blocked(),"v16 strictly migrates to v17")
     ck(FileAccess.get_file_as_bytes(file)==bytes,"load alone does not rewrite user profile")
     ck(d.resources==raw.resources and d.selected_tool==raw.selected_tool and d.unread_achievements==raw.unread_achievements,"legacy bank, selection and unread awards preserved")
     for id in TOOLS:
@@ -155,12 +155,12 @@ func checkpoint_cases()->void:
     g.save_checkpoint();ck(FileAccess.file_exists(file+".checkpoint"),"rank6 checkpoint saved")
     if not FileAccess.file_exists(file+".checkpoint"):g.free();await process_frame;return
     var blob:=checkpoint_data(file);var snapshot:Dictionary=g.ability.snapshot()
-    ck(blob.version==6 and not P.Checkpoint.read(P.new(file)).is_empty(),"current rank6 checkpoint version6 valid")
+    ck(blob.version==7 and not P.Checkpoint.read(P.new(file)).is_empty(),"current rank6 checkpoint version7 valid")
     g.free();await process_frame
     for change in ["schema","charge","spent","extra"]:
         var bad:=blob.duplicate(true)
         match change:
-            "schema":bad.version=3;bad.erase("energy");bad.erase("grown")
+            "schema":bad.version=3;bad.erase("energy");bad.erase("grown");bad.erase("layout_version")
             "charge":bad.ability.charge=38
             "spent":bad.ability.spent=1
             "extra":bad.ability.mastery_rank=6
@@ -176,7 +176,7 @@ func checkpoint_cases()->void:
     ck(FileAccess.file_exists(file+".checkpoint"),"generate exact current rank0 source for v16/v3 fixture")
     if not FileAccess.file_exists(file+".checkpoint"):g.free();await process_frame;return
     blob=checkpoint_data(file);snapshot=g.ability.snapshot();g.free();await process_frame
-    blob.version=3;blob.erase("energy");blob.erase("grown");blob.receipt.before=old_shape(blob.receipt.before)
+    blob.version=3;blob.erase("energy");blob.erase("grown");blob.erase("layout_version");blob.receipt.before=old_shape(blob.receipt.before);blob.receipt.pending.erase("advanced")
     for suffix in ["",".bak"]:
         if FileAccess.file_exists(file+suffix):put(file+suffix,old_shape(JSON.parse_string(FileAccess.get_file_as_string(file+suffix))))
     put_checkpoint(file,blob);g=await game(file)

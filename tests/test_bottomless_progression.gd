@@ -66,12 +66,12 @@ func run()->void:
         old.record_block("stone",rr.token)
         old.interrupt=true
         ck(not old.finish_run(27,false,rr.token,"manual",2.5),"old genuine cut")
-    ck(p.VERSION==17 and p.has_method("can_enter_endless"),"v17 retains separate endgame API")
+    ck(p.VERSION==18 and p.has_method("can_enter_endless"),"v17 retains separate endgame API")
     if not p.has_method("can_enter_endless"):
         print("Bottomless progression RED ",checks-failures,"/",checks)
         quit(1);return
     var fresh:Dictionary=p.snapshot()
-    ck(fresh.version==17 and not p.can_enter_endless() and not p.select_world(MODE),"fresh mode locked")
+    ck(fresh.version==18 and not p.can_enter_endless() and not p.select_world(MODE),"fresh mode locked")
     ck(p.preview_run(MODE).is_empty() and p.begin_run(MODE).is_empty() and p.snapshot()==fresh,"locked preview/begin do not consume attempt")
     ck(p.preview_run("unknown").is_empty() and p.begin_run("fire").is_empty() and p.snapshot()==fresh,"bad override rejected")
     p._state=ready(p)
@@ -184,7 +184,7 @@ func verify_legacy(fresh:Dictionary)->void:
         if version<3:old.erase("grandfathered");old.erase("gate_depths")
         if version<2:old.erase("attempt_serial");old.erase("seed_salt");old.erase("recent_layouts")
         var canonical:Dictionary=p._normalize(old)
-        ck(not canonical.is_empty() and canonical.version==17 and canonical.base_levels=={"forge":0,"storage":0,"lift":0,"repair":0} and not canonical.worlds.endless and canonical.best_depth.endless==0 and canonical.endless_last_attempt==0 and canonical.recent_layouts.endless.is_empty(),"exact pre-stage-5 shape v"+str(version))
+        ck(not canonical.is_empty() and canonical.version==18 and canonical.base_levels=={"forge":0,"storage":0,"lift":0,"repair":0} and not canonical.worlds.endless and canonical.best_depth.endless==0 and canonical.endless_last_attempt==0 and canonical.recent_layouts.endless.is_empty(),"exact pre-stage-5 shape v"+str(version))
         old.endless_last_attempt=0
         ck(p._normalize(old).is_empty(),"reject new fields stamped v"+str(version))
     # Shipped, independently obtained historical saves with actual earnings.

@@ -81,7 +81,7 @@ func verify_receipt()->void:
     check(r.before.version==10 and r.tally=={"stone":1.0,"coal_ore":1.0},"old real receipt version and ledger")
     var candidate:=P.new(path)
     var s:=candidate.snapshot()
-    check(not candidate.profile_blocked() and not candidate.pending_save() and s.version==17 and s.resources.stone==1 and s.resources.coal_ore==1 and s.last_run_id==1 and s.completed_runs.ordinary==1 and s.best_depth.ordinary==25,"migrated old receipt settles")
+    check(not candidate.profile_blocked() and not candidate.pending_save() and s.version==18 and s.resources.stone==1 and s.resources.coal_ore==1 and s.last_run_id==1 and s.completed_runs.ordinary==1 and s.best_depth.ordinary==25,"migrated old receipt settles")
     check(not FileAccess.file_exists(path+".settlement") and P.new(path).snapshot()==s,"old receipt retired, same reopen")
     var f=FileAccess.open(path+".settlement",FileAccess.WRITE)
     f.store_buffer(bytes);f.close()
@@ -90,7 +90,7 @@ func run()->void:
     if P.VERSION==10:
         make_baseline_receipt()
     var fresh=P.new("")
-    check(P.VERSION==17 and fresh.snapshot().tools.size()==10 and fresh.snapshot().tools.has("legendary"),"version 17 tenth tool")
+    check(P.VERSION==18 and fresh.snapshot().tools.size()==10 and fresh.snapshot().tools.has("legendary"),"version 17 tenth tool")
     check(D.TOOLS.has("legendary"),"legendary definition")
     if not D.TOOLS.has("legendary"):
         print("Legendary progression RED ",checks-failures,"/",checks)
@@ -120,7 +120,7 @@ func run()->void:
     check(p._normalize(malformed).is_empty(),"reject injected new mark in prior profile")
     malformed=ready.duplicate(true);malformed.grandfathered.tools.legendary=true
     check(p._normalize(malformed).is_empty(),"reject legendary legacy mark")
-    malformed=ready.duplicate(true);malformed.version=18
+    malformed=ready.duplicate(true);malformed.version=19
     check(p._normalize(malformed).is_empty(),"reject future")
     for kind in ["durability","efficiency","mastery"]:
         p._state=ready.duplicate(true);p._state.tools.void[kind+"_rank"]=5

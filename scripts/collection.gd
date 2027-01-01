@@ -38,13 +38,29 @@ const ICON_IDS:=[
     "collector","all","bedrock","palette",
     "crystals","lights","tears","souls",
     "plant","portal","triple","fireworks",
-    "collector50","echo_craft","echo_max","endless280","restoration40"
+    "collector50","echo_craft","echo_max","endless280","restoration40",
+    "adv_old_friends","adv_geologist","adv_balanced","adv_master_school","adv_crack","adv_iron","adv_nether","adv_pull","adv_tactics","adv_energies","adv_combo","adv_field","adv_roof","adv_clean","adv_same_tool"
 ]
 # New badge identities are unique for progression/results; reuse only their
 # approved existing atlas art, not the original achievement identities.
 const BADGE_ICON_ALIASES:Dictionary={
     "collector50":"collector","echo_craft":"arsenal","echo_max":"all",
-    "endless280":"deep","restoration40":"workshop"
+    "endless280":"deep","restoration40":"workshop",
+    "adv_old_friends":"route",
+    "adv_geologist":"expert",
+    "adv_balanced":"upgrade",
+    "adv_master_school":"master",
+    "adv_crack":"stone",
+    "adv_iron":"master",
+    "adv_nether":"boom",
+    "adv_pull":"rare",
+    "adv_tactics":"arsenal",
+    "adv_energies":"crystals",
+    "adv_combo":"triple",
+    "adv_field":"collector",
+    "adv_roof":"workshop",
+    "adv_clean":"conquer",
+    "adv_same_tool":"arsenal"
 }
 const PICK_RECORD_ICONS:Dictionary={
     "wood":preload("res://assets/workshop_tool_glyphs/wood.png"),
@@ -440,9 +456,12 @@ func _badges(f,unread:Array=[])->void:
         var reserved:=clampf(f.HEALTH_FONT.get_string_size(progress,HORIZONTAL_ALIGNMENT_LEFT,-1,19).x+10,52,117)
         var width:=323.0-reserved
         var lines:=_lines(f.HEALTH_FONT,"Открой в игре" if secret else b[1],width)
-        var top:=y-27 if lines.size()>1 else y-18
+        if not secret and b[4]=="adv_same_tool":
+            lines=["Одна кирка: по 80 м и 50","прямых блоков в Верхнем,","Огненном мире и Пустоте"]
+        var tall:=lines.size()>2
+        var top:=y-38 if tall else (y-27 if lines.size()>1 else y-18)
         _caption(f,"Секретное" if secret else b[0],124,top,width,26,GOLD if not secret else f.CREAM)
-        for j in lines.size():_caption(f,lines[j],124,top+34+27*j,width,22,Color("#fff3df"))
+        for j in lines.size():_caption(f,lines[j],124,top+30+19*j if tall else top+34+27*j,width,18 if tall else 22,Color("#fff3df"))
         if done:
             f.draw_polyline(PackedVector2Array([Vector2(408,y),Vector2(418,y+10),Vector2(440,y-13)]),GREEN,7,true)
             if not secret and String(b[4]) in unread:
@@ -521,7 +540,7 @@ func _challenges(f,hits:Dictionary)->void:
         if id==focus_trial:f.draw_rect(Rect2(19,y+5,442,201),GOLD,false,3)
         _icon(f,a.icon,Vector2(74,y+58),80 if a.icon=="tnt" else 87)
         var records:Dictionary=profile.collection.challenges.records
-        var lines:Array=[a.task]
+        var lines:Array=a.get("lines",[a.task])
         if id=="guardian":
             lines=["Руны в Храме: %d/%d"%[records.runes,Challenges.RUNES],"Кристаллы прилива: %d/%d"%[records.crystals,Challenges.CRYSTALS]]
         elif id=="sturdy":lines=["Достигни %d м"%a.goal,"с прочностью от 25%"]
@@ -529,9 +548,9 @@ func _challenges(f,hits:Dictionary)->void:
         elif id=="master":lines=["Собери %d видов ресурсов"%a.goal,"по %d ед. каждого"%Challenges.BATCH]
         if Challenges.OLD_GOALS.has(id) and records.legacy_blocks>=Challenges.OLD_GOALS[id]:
             lines=["Зачтено до обновления"]
-        _caption(f,a.title,131,y+27 if lines.size()>1 else y+39,305,28,GOLD)
+        _caption(f,a.title,131,y+23 if lines.size()==3 else (y+27 if lines.size()>1 else y+39),305,25 if lines.size()==3 else 28,GOLD)
         for j in lines.size():
-            _caption(f,lines[j],131,y+58+j*25 if lines.size()>1 else y+76,305,21 if lines.size()>1 else 23,f.CREAM)
+            _caption(f,lines[j],131,y+48+j*19 if lines.size()==3 else (y+58+j*25 if lines.size()>1 else y+76),305,18 if lines.size()==3 else (21 if lines.size()>1 else 23),f.CREAM)
         f.metal_progress(Rect2(39,y+106,226 if best==a.goal else 287,29),float(best)/a.goal)
         if best<a.goal:_text(f,"%d/%d"%[best,a.goal],387,y+120,23,110,f.CREAM)
         _caption(f,"Награда",40,y+167,110,21,DIM)

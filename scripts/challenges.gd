@@ -14,7 +14,25 @@ const GOALS:={
     "master":{"title":"Коллекционер","task":"По 15 ед. 8 видов ресурсов","icon":"collector","stat":"variety","goal":8,"reward":"amethyst_ore","amount":16},
     "guardian":{"title":"Хранитель храма","task":"В Храме: 10 рун и 20 кристаллов прилива","icon":"portal","stat":"pair","goal":30,"reward":"sun_ore","amount":18},
     "abyss":{"title":"Покоритель бездны","task":"256 м в Бездонной шахте","icon":"endless280","stat":"endless","goal":256,"reward":"temple_brick","amount":80},
-    "sturdy":{"title":"Несокрушимый","task":"250 м с запасом прочности ≥ 25%","icon":"master","stat":"healthy","goal":250,"reward":"obsidian","amount":40}
+    "sturdy":{"title":"Несокрушимый","task":"250 м с запасом прочности ≥ 25%","icon":"master","stat":"healthy","goal":250,"reward":"obsidian","amount":40},
+    "extra_tri":{"title":"Три жилы","lines":["Верхний мир: дерево/камень, ≥60 м","6 угля, 6 железа, 6 меди","В каждом из 2 забегов"],"task":"Верхний мир: дерево/камень, ≥60 м · 6 угля, 6 железа, 6 меди · В каждом из 2 забегов","icon":"miner","stat":"advanced","goal":2,"reward":"stone","amount":22},
+    "extra_wood":{"title":"Второе дыхание","lines":["Ремонт деревянной при HP <50%","Затем ещё 10 м","В каждом из 3 забегов"],"task":"Ремонт деревянной при HP <50% · Затем ещё 10 м · В каждом из 3 забегов","icon":"start","stat":"advanced","goal":3,"reward":"dark_stone","amount":16},
+    "extra_tnt":{"title":"Вскрытая жила","lines":["2 вида руды за один взрыв TNT","В каждом из 3 забегов"],"task":"2 вида руды за один взрыв TNT · В каждом из 3 забегов","icon":"blast","stat":"advanced","goal":3,"reward":"gravel","amount":15},
+    "extra_bench":{"title":"Пробная смена","lines":["После верстака: 12 прямых блоков","и глубина 60 м","В каждом из 2 забегов"],"task":"После верстака: 12 прямых блоков · и глубина 60 м · В каждом из 2 забегов","icon":"smith","stat":"advanced","goal":2,"reward":"gravel","amount":20},
+    "extra_anvil":{"title":"Снова в путь","lines":["Наковальня при HP ≤40%: +10%","Затем ещё 20 м","В каждом из 2 забегов"],"task":"Наковальня при HP ≤40%: +10% · Затем ещё 20 м · В каждом из 2 забегов","icon":"master","stat":"advanced","goal":2,"reward":"stone","amount":22},
+    "extra_copper":{"title":"Медная волна","lines":["Волной повредить 2 соседей","за одно применение","В каждом из 3 забегов"],"task":"Волной повредить 2 соседей · за одно применение · В каждом из 3 забегов","icon":"boom","stat":"advanced","goal":3,"reward":"dark_stone","amount":25},
+    "extra_growth":{"title":"Широкий замах","lines":["Ростом повредить 2 разных","соседних блока за один эффект","В каждом из 2 забегов"],"task":"Ростом повредить 2 разных · соседних блока за один эффект · В каждом из 2 забегов","icon":"haul","stat":"advanced","goal":2,"reward":"stone","amount":30},
+    "extra_rage":{"title":"На пределе удара","lines":["Ярость: 2 усиленных удара","с реальной прибавкой урона","В каждом из 2 забегов"],"task":"Ярость: 2 усиленных удара · с реальной прибавкой урона · В каждом из 2 забегов","icon":"deep","stat":"advanced","goal":2,"reward":"dark_stone","amount":32},
+    "extra_shield":{"title":"Ни царапины","lines":["Щит: все 6 ударов без износа","от одного заряда","В каждом из 3 забегов"],"task":"Щит: все 6 ударов без износа · от одного заряда · В каждом из 3 забегов","icon":"master","stat":"advanced","goal":3,"reward":"stone","amount":30},
+    "extra_gold":{"title":"Жила на заказ","lines":["Двойная добыча: 6 копий","не менее 3 видов за способность","В каждом из 3 забегов"],"task":"Двойная добыча: 6 копий · не менее 3 видов за способность · В каждом из 3 забегов","icon":"prospector","stat":"advanced","goal":3,"reward":"dark_stone","amount":36},
+    "extra_diamond":{"title":"Двойной пробой","lines":["Пробоем усилить удар по 2","крепким блокам; спуск 100 м","В каждом из 2 забегов"],"task":"Пробоем усилить удар по 2 · крепким блокам; спуск 100 м · В каждом из 2 забегов","icon":"diamond","stat":"advanced","goal":2,"reward":"stone","amount":40},
+    "extra_warp":{"title":"По ту сторону","lines":["После Разлома: 8 прямых блоков","до следующего переноса","В каждом из 2 забегов"],"task":"После Разлома: 8 прямых блоков · до следующего переноса · В каждом из 2 забегов","icon":"portal","stat":"advanced","goal":2,"reward":"dark_stone","amount":35},
+    "extra_fire_loot":{"title":"Вулканолог","lines":["Огненный мир: 150 м","12 магмы, 15 базальта, 20 породы","В каждом из 2 забегов"],"task":"Огненный мир: 150 м · 12 магмы, 15 базальта, 20 породы · В каждом из 2 забегов","icon":"fire","stat":"advanced","goal":2,"reward":"fire_stone","amount":55},
+    "extra_fire_ability":{"title":"На вспышке","lines":["Вспышка ломает 2 блока за раз","В каждом из 2 забегов"],"task":"Вспышка ломает 2 блока за раз · В каждом из 2 забегов","icon":"lava","stat":"advanced","goal":2,"reward":"basalt","amount":50},
+    "extra_void_loot":{"title":"Цвет Пустоты","lines":["Пустота: 160 м","12 пурпура, 20 камня, 10 кристаллов","В каждом из 2 забегов"],"task":"Пустота: 160 м · 12 пурпура, 20 камня, 10 кристаллов · В каждом из 2 забегов","icon":"void","stat":"advanced","goal":2,"reward":"end_stone","amount":55},
+    "extra_rune":{"title":"Рунный отклик","lines":["Храм: руна ломает 2 соседей","Глубина не менее 100 м","В каждом из 3 забегов"],"task":"Храм: руна ломает 2 соседей · Глубина не менее 100 м · В каждом из 3 забегов","icon":"crystals","stat":"advanced","goal":3,"reward":"temple_stone","amount":60},
+    "extra_endless":{"title":"Смешанный пласт","lines":["Бездонная шахта: 220 м","По 10 блоков из 4 миров","В каждом из 2 забегов"],"task":"Бездонная шахта: 220 м · По 10 блоков из 4 миров · В каждом из 2 забегов","icon":"endless280","stat":"advanced","goal":2,"reward":"temple_brick","amount":65},
+    "extra_echo":{"title":"Отголосок","lines":["Эхо повреждает 2 разных","соседних блока за волну","В каждом из 3 забегов"],"task":"Эхо повреждает 2 разных · соседних блока за волну · В каждом из 3 забегов","icon":"boom","stat":"advanced","goal":3,"reward":"temple_stone","amount":65}
 }
 
 const BATCH:=15
@@ -50,6 +68,7 @@ static func record(c:Dictionary,pending:Dictionary,tally:Dictionary,world:String
 
 static func progress(profile:Dictionary,id:String)->int:
     var stat:String=GOALS[id].stat
+    if stat=="advanced":return int(profile.get("advanced_goals",{}).get("counts",{}).get(id,0))
     if stat=="depth":return profile.best_depth.values().max()
     var r:Dictionary=profile.collection.challenges.records
     if OLD_GOALS.has(id) and r.legacy_blocks>=OLD_GOALS[id]:return GOALS[id].goal

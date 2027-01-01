@@ -33,7 +33,7 @@ func run()->void:
         ck(false,"v13 base API absent in 0.5.19")
         print("Base RED ",checks-failures,"/",checks)
         quit(1);return
-    ck(p.VERSION==17 and p.base_levels()==ZERO and not p.base_unlocked(),"fresh v17 locked")
+    ck(p.VERSION==18 and p.base_levels()==ZERO and not p.base_unlocked(),"fresh v17 locked")
     var z:Dictionary=p.snapshot()
     ck(not p.base_can_upgrade("forge") and not p.base_upgrade("forge") and p.base_exchange_rate()==0 and p.base_exchange_options().is_empty(),"locked mutation and exchange")
     ck(not p.base_exchange("stone","dark_stone",1) and p.snapshot()==z,"locked bank immutable")
@@ -68,6 +68,7 @@ func run()->void:
                 phases[0 if rank<=3 else (1 if rank<=6 else 2)]+=int(cost[k])
                 before.resources[k]-=cost[k]
             before.base_levels[id]=rank
+            if id=="repair" and rank==5:before.unread_achievements.adv_roof=true
             if id=="repair" and rank==10:before.unread_achievements.restoration40=true
             ck(p.snapshot()==before,"exact atomic debit & one rank "+id+str(rank))
             if id=="storage":
@@ -133,7 +134,7 @@ func verify_transactions(v:Dictionary)->void:
     ck(not p.base_upgrade("forge") and not p.base_exchange("stone","dark_stone",1),"pending result blocks base")
     var profile:Variant=P.new(path)
     ck(not profile.profile_blocked() and profile.snapshot().base_levels==reserved.base_levels and profile.snapshot().resources.stone==reserved.resources.stone+1 and not FileAccess.file_exists(path+".settlement"),"receipt restores exact rank + one loot")
-    var future:Dictionary=profile.snapshot();future.version=18
+    var future:Dictionary=profile.snapshot();future.version=19
     put(path,future)
     var blocked:Variant=P.new(path)
     ck(blocked.profile_blocked() and not blocked.base_upgrade("lift") and not blocked.base_exchange("stone","dark_stone",1),"future profile immutable")
@@ -159,7 +160,7 @@ func verify_v12_receipt(v:Dictionary)->void:
         var broken:=FileAccess.open(path,FileAccess.WRITE);broken.store_string("{");broken.close()
         var saved:Variant=P.new(path)
         var s:Dictionary=saved.snapshot()
-        ck(not saved.profile_blocked() and s.version==17 and s.base_levels==ZERO and s.resources.stone==before.resources.stone+1 and s.last_run_id==before.last_run_id+1,"v12 to v17 exact "+world+" pre-reservation fallback")
+        ck(not saved.profile_blocked() and s.version==18 and s.base_levels==ZERO and s.resources.stone==before.resources.stone+1 and s.last_run_id==before.last_run_id+1,"v12 to v17 exact "+world+" pre-reservation fallback")
         ck(s.completed_runs[world]==before.completed_runs[world]+1 and saved.result_summary().world==world and not FileAccess.file_exists(path+".settlement"),"historical receipt settled to intended "+world)
         put(path+".settlement",rec)
         ck(P.new(path).snapshot()==s and not FileAccess.file_exists(path+".settlement"),"old committed receipt not duplicated")

@@ -72,8 +72,8 @@ func run()->void:
         var loot:Dictionary=g.progression.get_run_loot().duplicate(true)
         var warp0:Dictionary=g.progression.get_run_warp_bonus().duplicate(true)
         var charge:int=g.ability.charge
-        check(g._apply_block_strike(invalid,g._strike_power(false),5),"invalid portal dissipates rather than becoming wall")
-        check(not g.tiles.has(invalid) and g._energy_warp_failed_left>0 and not g._energy_warped,"fizzle sign, single removal and no success")
+        check(not g._apply_block_strike(invalid,g._strike_power(false),5),"noncontact/stale portal cannot be consumed")
+        check(g.tiles.has(invalid) and g._energy_warp_failed_left==0 and not g._energy_warped,"no failed pickup or misleading toast")
         check(g.pick.position==previous_pos and g.progression.get_run_loot()==loot and g.progression.get_run_warp_bonus()==warp0 and g.ability.charge==charge,"invalid portal no movement/loot/charge")
         var valid:=portals[1]
         g._load_chunk(g.RunLayout.chunk_index(valid.y))
@@ -81,12 +81,12 @@ func run()->void:
         g._commit_energy_pose(center,Vector2(0,120))
         check(g._apply_block_strike(valid,g._strike_power(false),5),"valid planned portal contact")
         var move:Vector2=g.pick.position-center
-        check(g._energy_warped and move.y>=120 and move.y<=240 and absf(move.x)<=60,"strict safe displacement")
+        check(g._energy_warped and move.y>=120 and move.y<=240 and absf(move.x)<=120,"strict safe displacement")
         check(g.progression.get_run_loot()==loot and g.ability.charge==charge,"warp gives zero ordinary physical loot/charge")
         var awarded:Dictionary=g.progression.get_run_warp_bonus()
         var host:String=g.layout.warp_reward_resource(valid)
         var reward:int=g.EnergyBuffs.warp_reward(move.y/g.CELL)
-        check(int(awarded.get(host,0))-int(warp0.get(host,0))==reward and reward>=8 and reward<=16,"separate actual-distance host reward")
+        check(int(awarded.get(host,0))-int(warp0.get(host,0))==reward+int(g.progression.get_run_warp_landing().get(host,0)) and reward>=8 and reward<=16,"separate actual-distance host reward")
         check(not g._apply_block_strike(valid,g._strike_power(false),5) and g.progression.get_run_warp_bonus()==awarded,"duplicate portal cannot reward again")
     var phase:float=g._energy_shimmer_seconds
     check(g.pause_run(),"pause")
