@@ -138,5 +138,5 @@ func _main()->void:
         for rect in [f.loot_page_button(-1,safe),f.loot_page_button(1,safe),f.result_action_rect("retry",safe)]:
             var px:Vector2=rect.size*Vector2(root.size)/f.get_viewport_rect().size
             check(px.x>=47.99 and px.y>=47.99 and safe.encloses(rect),"320dp inset actual safe results control")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.35","new patch version")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.37","new patch version")
     print("R054 results: %d/%d"%[total-failed,total]);game.sfx.stop_all();game.feedback.set_active(false);game.queue_free();await process_frame;OS.delay_msec(100);await process_frame;quit(1 if failed>0 else 0)

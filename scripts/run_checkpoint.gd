@@ -2,7 +2,10 @@ extends RefCounted
 # Optional sidecar. A terminal receipt always wins. The bank is never loaded
 # from this file. Only a matching durable reservation can reopen its pause.
 const MAX_BYTES:=524288
-const VERSION:=4
+const LEGACY_VERSION:=4
+const OLD_ENERGY_VERSION:=5
+const VERSION:=6
+const EnergyBuffs=preload("res://scripts/energy_buffs.gd")
 const ToolAbility=preload("res://scripts/tool_ability.gd")
 const Layout=preload("res://scripts/run_layout.gd")
 
@@ -30,7 +33,20 @@ static func save(g)->bool:
     var threshold:int=ToolAbility.required_for(g.active_tool,rank)
     var ability:Dictionary=ToolAbility.canonical_snapshot(g.ability.snapshot(),g.active_tool,rank)
     if g.ability.required()!=threshold or g.active_tool!=receipt.run.tool or ability.is_empty() or not _ability_coherent(ability,receipt,p._total,pose,counters,threshold):return false
-    var data:=JSON.stringify({"version":VERSION,"receipt":receipt,"seed":g.layout_seed,"pose":pose,"counts":counters,"cells":changes,"rng":str(g.rng.state),"ability":ability},"",true,true)
+    # A resumed pre-energy mine keeps its exact format and terrain until settlement.
+    var e:Dictionary=EnergyBuffs.canonical_snapshot(g.energy.snapshot())
+    if e.is_empty() or g.layout_version not in [1,2]:return false
+    var payload:={"version":LEGACY_VERSION,"receipt":receipt,"seed":g.layout_seed,"pose":pose,"counts":counters,"cells":changes,"rng":str(g.rng.state),"ability":ability}
+    if g.layout_version==2:
+        payload.version=VERSION
+        if receipt.version==3:
+            if receipt.seed!=g.layout_seed or p._canonical_receipt(receipt).is_empty():return false
+            if not _warp_coherent(p,receipt.warp,g.layout,g.journal.chunks,pose,counters):return false
+        payload.energy=e
+        payload.grown=g._energy_size>1.0
+        if payload.grown and e.growth_ticks==0:return false
+    elif e!=EnergyBuffs.new().snapshot() or receipt.version==3:return false
+    var data:=JSON.stringify(payload,"",true,true)
     if data.to_utf8_buffer().size()+65>MAX_BYTES or not p._enter_write():return false
     var ok:=_store(p,data)
     p._leave_write()
@@ -66,9 +82,11 @@ static func read(p)->Dictionary:
     if not d is Dictionary or not p._int(d.get("version"),1,VERSION) or not d.get("seed") is String or not d.get("rng") is String or not d.rng.is_valid_int():return {}
     var fields:=["version","receipt","seed","pose","counts","cells","rng"]
     if d.version>=2:fields.append("ability")
+    if d.version>=OLD_ENERGY_VERSION:fields.append_array(["energy","grown"])
     if not p._keys(d,fields):return {}
     var r:Dictionary=p._canonical_receipt(d.get("receipt"))
     if r.is_empty() or r.before!=p._state or r.pending.finish_reason!="manual":return {}
+    if r.version==3 and (d.version!=VERSION or d.seed!=r.seed):return {}
     var history:Array=p._state.recent_layouts[r.run.world]
     if history.is_empty() or d.seed.length()!=64 or Layout.new(d.seed,r.run.world).fingerprint()!=history.back():return {}
     if not d.get("pose") is Array or d.pose.size()!=9 or not d.get("counts") is Array or d.counts.size()!=8 or not d.get("cells") is Array:return {}
@@ -96,6 +114,23 @@ static func read(p)->Dictionary:
     for value in r.tally.values():credit+=int(value)
     if removed!=r.pending.blocks or credit+int(c[5])!=removed:return {}
     if int(c[5])<int(r.pending.tnt) or int(c[3])+int(c[4])>int(c[5])-int(r.pending.tnt):return {}
+    # The durable seed fingerprint is always the base layout; the sidecar schema
+    # decides which overlay to rebuild. Old v1-v4 files have no energy payload.
+    d.layout_version=2 if d.version>=OLD_ENERGY_VERSION else 1
+    if d.layout_version==2:
+        var e:Dictionary=EnergyBuffs.canonical_snapshot(d.energy)
+        if e.is_empty() or typeof(d.grown)!=TYPE_BOOL or (d.grown and e.growth_ticks==0):return {}
+        # v5 predates the increased cap; never let a historical save invent the extra hits.
+        if d.version==OLD_ENERGY_VERSION and (e.rage_hits>4 or e.shield_hits>3):return {}
+        var terrain=Layout.new(d.seed,r.run.world,r.run.tool,2)
+        var consumed:int=int(c[5])-int(r.pending.tnt)-int(c[3])-int(c[4])
+        if not _energy_coherent(e,terrain,chunks,consumed):return {}
+        if not _warp_coherent(p,r.get("warp",{}),terrain,chunks,d.pose,c):return {}
+        if r.version==3 and int(r.pending.depth)!=maxi(0,floori((float(d.pose[6])-300.0)/60.0)):return {}
+        d.energy=e
+    else:
+        d.energy=EnergyBuffs.new().snapshot()
+        d.grown=false
     var rank:int=r.before.tools[r.run.tool].mastery_rank
     var threshold:int=ToolAbility.required_for(r.run.tool,rank)
     if d.version<4 and rank!=0:return {}
@@ -117,6 +152,43 @@ static func read(p)->Dictionary:
     d.chunks=chunks
     d.receipt=r
     return d
+
+# Only a directly struck energy tile can be removed. Validate claimed effects
+# against their physical, per-kind origin in the real deterministic layout.
+# Portal air cannot be damaged or looted; none of these cells carry resources.
+static func _energy_coherent(e:Dictionary,terrain,chunks:Dictionary,expected:int)->bool:
+    if expected<0:return false
+    var pairs:={}
+    for index:int in chunks:
+        if index>=0:pairs[index>>1]=true
+    var types:={}
+    var found:=0
+    for pair:int in pairs:
+        var overlay:Dictionary=terrain.energy_overlay(pair)
+        for cell:Vector2i in overlay:
+            var chunk_index:int=Layout.chunk_index(cell.y)
+            if not chunks.has(chunk_index):continue
+            var entry:int=chunks[chunk_index][Layout.cell_slot(cell)]
+            if entry==0:continue
+            var kind:int=overlay[cell]
+            if entry!=-1 or not EnergyBuffs.is_energy(kind):return false
+            types[kind]=true;found+=1
+            if found>expected:return false
+    return found==expected and (e.growth_ticks==0 or types.has(EnergyBuffs.GROWTH)) and (e.rage_hits==0 or types.has(EnergyBuffs.RAGE)) and (e.shield_hits==0 or types.has(EnergyBuffs.SHIELD))
+
+# A warp reward must refer to a genuinely consumed portal in the journal,
+# in a mine reached by the pick. Raw receipt depth alone is insufficient.
+static func _warp_coherent(p,awards:Dictionary,terrain,chunks:Dictionary,pose:Array,_counts:Array)->bool:
+    for key in awards:
+        var cell:Vector2i=p._warp_cell(key)
+        var index:=Layout.chunk_index(cell.y)
+        if not chunks.has(index) or chunks[index][Layout.cell_slot(cell)]!=-1:return false
+        var target:Vector2i=terrain.warp_target(cell)
+        if target.x<0:return false
+        # The deepest absolute position is monotonic. A later rebound is
+        # legal, but a portal that has never been reached cannot grant loot.
+        if float(pose[6])/60.0+0.001<float(target.y)+0.5:return false
+    return true
 
 # Cross-check the primitive ability state against the remaining physical
 # ledger, reserved tool and actual position. A distant timed target cannot
@@ -145,16 +217,18 @@ static func restore(g,d:Dictionary)->void:
     p._run=r.run.duplicate(true)
     p._run.token=p._token_seq
     p._run.seed=d.seed
+    p._run.layout_version=int(d.layout_version)
     p._run.mastery_rank=int(r.before.tools[r.run.tool].mastery_rank)
     p._run.ability_required=ToolAbility.required_for(r.run.tool,p._run.mastery_rank)
     p._tally=r.tally
     p._artifact_changes=r.pending.artifacts
     p._reset_ability_bonus(r.get("bonus",{}))
+    p._reset_warp_bonus(r.get("warp",{}))
     p._total=0
     for amount in r.tally.values():p._total+=amount
     g._run_world_override="endless" if r.run.world=="endless" else ""
     g.menu_open=false
-    g._build_ready_preview(d.seed)
+    g._build_ready_preview(d.seed,int(d.layout_version))
     g.run_token=p.active_token()
     g.run_best_m=int(r.pending.previous_best_depth)
     g.active_run_seconds=r.pending.duration_ms/1000.0
@@ -186,6 +260,10 @@ static func restore(g,d:Dictionary)->void:
     g.trial_healthy=r.pending.healthy
     g._start_trial_notices(p.snapshot())
     g.ability.restore(d.ability,r.run.tool,p._run.mastery_rank)
+    g.energy.restore(d.energy)
+    # An active timer may be waiting for enough physical clearance. Only
+    # restore a collider that was already enlarged; retry otherwise next tick.
+    if d.grown:g._sync_energy_size()
     g.rng.state=int(d.rng)
     g._pressure_notice_band=g._endless_pressure_band()
     g.speed_limit=2 if p._state.tools.diamond.owned else (1 if p._state.tools.iron.owned else 0)

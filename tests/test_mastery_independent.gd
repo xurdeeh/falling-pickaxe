@@ -155,12 +155,12 @@ func checkpoint_cases()->void:
     g.save_checkpoint();ck(FileAccess.file_exists(file+".checkpoint"),"rank6 checkpoint saved")
     if not FileAccess.file_exists(file+".checkpoint"):g.free();await process_frame;return
     var blob:=checkpoint_data(file);var snapshot:Dictionary=g.ability.snapshot()
-    ck(blob.version==4 and not P.Checkpoint.read(P.new(file)).is_empty(),"current rank6 checkpoint version4 valid")
+    ck(blob.version==6 and not P.Checkpoint.read(P.new(file)).is_empty(),"current rank6 checkpoint version6 valid")
     g.free();await process_frame
     for change in ["schema","charge","spent","extra"]:
         var bad:=blob.duplicate(true)
         match change:
-            "schema":bad.version=3
+            "schema":bad.version=3;bad.erase("energy");bad.erase("grown")
             "charge":bad.ability.charge=38
             "spent":bad.ability.spent=1
             "extra":bad.ability.mastery_rank=6
@@ -176,7 +176,7 @@ func checkpoint_cases()->void:
     ck(FileAccess.file_exists(file+".checkpoint"),"generate exact current rank0 source for v16/v3 fixture")
     if not FileAccess.file_exists(file+".checkpoint"):g.free();await process_frame;return
     blob=checkpoint_data(file);snapshot=g.ability.snapshot();g.free();await process_frame
-    blob.version=3;blob.receipt.before=old_shape(blob.receipt.before)
+    blob.version=3;blob.erase("energy");blob.erase("grown");blob.receipt.before=old_shape(blob.receipt.before)
     for suffix in ["",".bak"]:
         if FileAccess.file_exists(file+suffix):put(file+suffix,old_shape(JSON.parse_string(FileAccess.get_file_as_string(file+suffix))))
     put_checkpoint(file,blob);g=await game(file)

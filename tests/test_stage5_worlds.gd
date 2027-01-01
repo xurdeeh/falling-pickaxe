@@ -12,7 +12,7 @@ func run()->void:
     scena.progress_path=""
 
     root.add_child(scena);await physics_frame
-    check(scena.TERRAIN_ART.size()==53 and scena.TERRAIN_ART.slice(45)==["temple_stone","temple_brick","sun_ore","moss_stone","tide_crystal","abyss_stone","rune","gilded_brick"] and scena.HARDNESS.size()==53 and scena.REWARD.size()==53 and scena.VARIANT_COUNTS.size()==53,"45 stable material definitions followed by eight Temple rows in all tables")
+    check(scena.TERRAIN_ART.size()==57 and scena.TERRAIN_ART.slice(45,53)==["temple_stone","temple_brick","sun_ore","moss_stone","tide_crystal","abyss_stone","rune","gilded_brick"] and scena.HARDNESS.size()==57 and scena.REWARD.size()==57 and scena.VARIANT_COUNTS.size()==57,"45 stable material definitions followed by eight Temple rows in all tables")
     check(scena.active_world=="ordinary" and scena.section==0 and scena.max_durability==400,"initial approved world/tool")
     scena.progression._state.seed_salt="53b01a5edb625f4931c348e0cf09d341"
     scena.reset_run();await physics_frame
@@ -32,7 +32,7 @@ func run()->void:
         var mats:Array=[16,17,18,19,20,21,22,26,27,28,29,30,31,32,33] if world=="fire" else [23,24,25,scena.OBSIDIAN,34,35,36,37,38,39,40,1,21,41,42]
         check(mats.all(func(m):return presence.has(m)),"all new world strata represented "+world)
     check(scena._impact_kind(16)=="stone" and scena._impact_kind(17)=="hard" and scena._impact_kind(18)=="hard" and scena._impact_kind(19)=="dirt" and scena._impact_kind(20)=="ore" and scena._impact_kind(21)=="ore" and scena._impact_kind(22)=="ore" and scena._impact_kind(23)=="hard" and scena._impact_kind(24)=="hard" and scena._impact_kind(25)=="ore","new material families reuse approved sounds")
-    if scena.TERRAIN_ART.size()==53:
+    if scena.TERRAIN_ART.size()==57:
         var kinds:Array=["stone","hard","hard","dirt","dirt","dirt","ore","stone","hard","hard","dirt","dirt","hard","amethyst","stone","hard","hard"]
         for k in kinds.size():check(scena._impact_kind(26+k)==kinds[k],"new late-world material sound "+str(26+k))
     for world in ["ordinary","fire","void"]:

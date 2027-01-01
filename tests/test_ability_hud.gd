@@ -44,6 +44,11 @@ func _run()->void:
         check(texture!=null and texture==f.ability_icon(id) and not seen.has(texture),"distinct cached icon: "+id)
         seen[texture]=true
         if id=="wood":check(texture==preload("res://assets/heart.png"),"approved existing heart asset")
+    g.ability.reset("iron")
+    g.ability.hits=12
+    var iron_detail:String=g.ability_detail()
+    check(iron_detail.contains("30%") and iron_detail.ends_with("12"),"Iron guarded wear label formats both literal percent and remaining hits")
+    g.ability.reset("wood")
     var normal:Rect2=Layout.LOGICAL
     check(f.ability_visual_rect(normal)==Rect2(125,942,230,64),"approved exact centered wood button")
     var compact:Dictionary=Layout.presentation(Rect2(0,0,640,1136),Rect2(0,32,640,1048),3.0,false)

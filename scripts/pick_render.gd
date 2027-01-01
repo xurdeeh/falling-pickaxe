@@ -3,6 +3,10 @@ var texture: Texture2D
 # Bounds are fixed by the exact approved 128x128 PNG (validated by tests).
 const SOURCE := Rect2(10,10,108,108)
 const SPAN := 69.0
+var energy_scale:=1.0
+func set_energy_scale(value:float)->void:
+    energy_scale=value
+    queue_redraw()
 # One transient silhouette layer; no shader, texture readback/upload or
 # collider changes. In steady gameplay the original draw stays identical.
 var buff_glow:=0.0
@@ -61,7 +65,7 @@ func source_rect() -> Rect2:
 
 func visible_rect() -> Rect2:
     var source:=source_rect()
-    var s:=source.size*(SPAN/maxf(source.size.x,source.size.y))
+    var s:=source.size*(SPAN*energy_scale/maxf(source.size.x,source.size.y))
     return Rect2(-s*0.5,s)
 
 func _draw() -> void:

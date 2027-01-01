@@ -77,6 +77,8 @@ var surface:PackedInt32Array:
     get:return surface_heights.duplicate()
 var specials:Dictionary={}
 var variant_salt:int
+var version:=1
+var _energy_cache:Dictionary={} # Four pairs, bounded by the streaming window.
 
 static func attempt_seed(salt:String,attempt:int,world_id:String,nonce:int=0)->String:
     # Length-framed keys avoid delimiter collisions and do not consume the
@@ -96,7 +98,8 @@ func buff_plan(tool_id:String)->Array:
         bands[5]=LATE_BUFF_BANDS[tool_id][1]
     return bands
 
-func _init(seed:String,world_id:String,tool_id:String="")->void:
+func _init(seed:String,world_id:String,tool_id:String="",generation_version:int=1)->void:
+    version=generation_version
     seed_hex=seed
     world=world_id
     var g:=_rng("surface",0)
@@ -380,7 +383,7 @@ func _base_chunk(index:int,tnt_cell:Vector2i)->PackedInt32Array:
     assert(bag.remaining.count(0)==bag.remaining.size(),"quota discrepancy")
     return out
 
-func chunk(index:int)->PackedInt32Array:
+func _legacy_chunk(index:int)->PackedInt32Array:
     var tnt_cell:=_tnt_cell(index)
     var out:=_base_chunk(index,tnt_cell)
     if index<0:return out
@@ -391,6 +394,113 @@ func chunk(index:int)->PackedInt32Array:
         if chunk_index(c.y)==index:out[cell_slot(c)]=int(specials[c])
     if tnt_cell.x>=0:out[cell_slot(tnt_cell)]=TNT
     return out
+# v2 preserves v1 seed identity, base RNG and material veins. An isolated
+# per-pair overlay RNG chooses only common hosts after the legacy layout exists.
+func energy_overlay(pair_index:int,known_index:int=-999,known_base:PackedInt32Array=PackedInt32Array())->Dictionary:
+    if version<2 or pair_index<0:return {}
+    if _energy_cache.has(pair_index):return _energy_cache[pair_index].duplicate()
+    var group:int=pair_index/4
+    var g:=_rng("energy-bag",group)
+    var bag:Array[int]=[53,54,55,56]
+    for i in range(3,0,-1):
+        var j:=g.randi_range(0,i)
+        var swap:=bag[i];bag[i]=bag[j];bag[j]=swap
+    var kind:int=bag[posmod(pair_index,4)]
+    var first_index:int=pair_index*2
+    var top:=chunk_start(first_index)
+    var first:=known_base if known_index==first_index else _legacy_chunk(first_index)
+    var second:=known_base if known_index==first_index+1 else _legacy_chunk(first_index+1)
+    var common:=replacement_materials()
+    var choices:Array[Vector2i]=[]
+    var near_choices:Array[Vector2i]=[]
+    var pockets:Dictionary={}
+    for y in range(top+12,top+25):
+        for x in range(2,6):
+            var c:=Vector2i(x,y)
+            if not _safe_energy_host(c,top,first,second,common):continue
+            if kind==55:
+                var available:Array[Vector2i]=[]
+                for dy in [2,3]:
+                    for left in [x-1,x]:
+                        var point:=Vector2i(left,y+dy)
+                        var safe:=true
+                        for dy2 in 2:
+                            for dx2 in 2:
+                                if not _safe_energy_host(point+Vector2i(dx2,dy2),top,first,second,common):safe=false
+                        if safe:available.append(point)
+                if available.is_empty():continue
+                var near:Array[Vector2i]=[]
+                for point:Vector2i in available:
+                    if point.y==y+2:near.append(point)
+                if not near.is_empty():
+                    near_choices.append(c)
+                    pockets[c]=near
+                else:pockets[c]=available
+            choices.append(c)
+    var overlay:Dictionary={}
+    if kind==55 and not near_choices.is_empty():choices=near_choices
+    if not choices.is_empty():
+        var choose:=_rng("energy-position",pair_index)
+        var selected:Vector2i=choices[choose.randi_range(0,choices.size()-1)]
+        overlay[selected]=kind
+        if kind==55:
+            var points:Array=pockets[selected]
+            var point:Vector2i=points[choose.randi_range(0,points.size()-1)]
+            for y in 2:
+                for x in 2:overlay[point+Vector2i(x,y)]=AIR
+    if _energy_cache.size()>=4:_energy_cache.erase(_energy_cache.keys()[0])
+    _energy_cache[pair_index]=overlay
+    return overlay.duplicate()
+
+func _legacy_pair_at(c:Vector2i,top:int,first:PackedInt32Array,second:PackedInt32Array)->int:
+    if c.x<0 or c.x>=COLS or c.y<top or c.y>=top+32:return AIR
+    var y:=c.y-top
+    return first[y*COLS+c.x] if y<16 else second[(y-16)*COLS+c.x]
+
+func _safe_energy_host(c:Vector2i,top:int,first:PackedInt32Array,second:PackedInt32Array,common:Array[int])->bool:
+    if not _legacy_pair_at(c,top,first,second) in common:return false
+    for oy in range(-1,2):
+        for ox in range(-1,2):
+            var k:=_legacy_pair_at(c+Vector2i(ox,oy),top,first,second)
+            if k in [TNT,ANVIL,WORKBENCH,RUNE]:return false
+    return true
+
+func warp_target(c:Vector2i)->Vector2i:
+    if c.y<SURFACE_ROW:return Vector2i(-1,-1)
+    var overlay:=energy_overlay(chunk_index(c.y)/2)
+    if overlay.get(c,-1)!=55:return Vector2i(-1,-1)
+    var left:=COLS;var top:=c.y+10
+    for cell:Vector2i in overlay:
+        if overlay[cell]==AIR:
+            left=mini(left,cell.x);top=mini(top,cell.y)
+    return Vector2i(left,top) if left<COLS else Vector2i(-1,-1)
+
+func chunk(index:int)->PackedInt32Array:
+    var out:=_legacy_chunk(index)
+    if version==2 and index>=0:
+        var overlay:=energy_overlay(index/2,index,out)
+        for c:Vector2i in overlay:
+            if chunk_index(c.y)==index:out[cell_slot(c)]=overlay[c]
+    return out
+
+# The portal's reward is a distinct, ordinary host resource, never the
+# skipped terrain. In the mixed endless mine derive the host family from
+# the exact legacy material beneath the seeded portal.
+func warp_reward_resource(c:Vector2i)->String:
+    if c.x<0 or c.x>=COLS or c.y<SURFACE_ROW or energy_overlay(chunk_index(c.y)/2).get(c,AIR)!=55:return ""
+    match world:
+        "ordinary":return "stone"
+        "fire":return "fire_stone"
+        "void":return "end_stone"
+        "temple":return "temple_stone"
+        "endless":
+            var k:=_legacy_chunk(chunk_index(c.y))[cell_slot(c)]
+            if k in [16,17,18]:return "fire_stone"
+            if k in [23,24,34,35]:return "end_stone"
+            if k in [45,46,48]:return "temple_stone"
+            return "stone"
+    return ""
+
 func cell_at(cell:Vector2i)->int:
     if cell.x<0 or cell.x>=COLS or cell.y<chunk_start(-1):return AIR
     return chunk(chunk_index(cell.y))[cell_slot(cell)]
@@ -398,6 +508,7 @@ func fingerprint()->String:
     var h:=HashingContext.new()
     h.start(HashingContext.HASH_SHA256)
     h.update(surface_heights.to_byte_array())
-    h.update(chunk(0).to_byte_array())
-    h.update(chunk(1).to_byte_array())
+    # The durable attempt identity remains the original base map digest.
+    h.update(_legacy_chunk(0).to_byte_array())
+    h.update(_legacy_chunk(1).to_byte_array())
     return h.finish().hex_encode()

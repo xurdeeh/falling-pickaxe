@@ -62,6 +62,11 @@ const GOLD_BONUS_HITS:=6
 var _ability_bonus:Dictionary={}
 var _ability_bonus_count:=0
 var _bonus_candidate_id:=""
+# Warp inventory rewards are separate from physical loot and gold ability.
+# Each absolute portal coordinate owns a single evidence ticket.
+const MAX_WARP_AWARDS:=1024
+const WARP_DISTANCE_SCALE:=1000000
+var _warp_awards:Dictionary={}
 var _pending:Dictionary={}
 var _total:int=0
 var _token_seq:int=0
@@ -225,6 +230,61 @@ func record_ability_bonus(id:String,token:int)->bool:
     _ability_bonus_count+=1
     _bonus_candidate_id=""
     return true
+func get_run_warp_bonus()->Dictionary:return _warp_totals(_warp_awards)
+func _reset_warp_bonus(awards:Dictionary={})->void:_warp_awards=awards.duplicate(true)
+func _warp_totals(awards:Dictionary)->Dictionary:
+    var totals:Dictionary={}
+    for entry in awards.values():
+        var id:String=entry.resource
+        totals[id]=int(totals.get(id,0))+int(entry.amount)
+    return totals
+func _warp_key(cell:Vector2i)->String:return "%d:%d"%[cell.x,cell.y]
+func _warp_cell(key:Variant)->Vector2i:
+    if not key is String or key.length()>20:return Vector2i(-1,-1)
+    var pieces:PackedStringArray=key.split(":",false,2)
+    if pieces.size()!=2 or not pieces[0].is_valid_int() or not pieces[1].is_valid_int():return Vector2i(-1,-1)
+    var x:=pieces[0].to_int();var y:=pieces[1].to_int()
+    if x<0 or x>=Layout.COLS or y<Layout.SURFACE_ROW or y>Layout.chunk_start(1000001):return Vector2i(-1,-1)
+    var cell:=Vector2i(x,y)
+    return cell if _warp_key(cell)==key else Vector2i(-1,-1)
+func record_warp_bonus(cell:Vector2i,resource:String,amount:int,token:int,distance:float)->bool:
+    if not active() or token!=active_token() or pending_save() or _run.get("layout_version",2)!=2:return false
+    if not is_finite(distance) or distance<2.0 or distance>4.0 or amount!=clampi(floori(4.0*distance),8,16):return false
+    var key:=_warp_key(cell)
+    if _warp_cell(key)!=cell or _warp_awards.has(key) or _warp_awards.size()>=MAX_WARP_AWARDS:return false
+    var terrain=Layout.new(String(_run.seed),String(_run.world),String(_run.tool),2)
+    if terrain.warp_target(cell).x<0 or resource!=terrain.warp_reward_resource(cell) or not Defs.is_collectible(resource):return false
+    # Integer micrometres are stable through the exact JSON write/verify loop.
+    # Preserve the exact quarter-metre bucket even on a floating boundary.
+    var units:=clampi(floori(distance*WARP_DISTANCE_SCALE),amount*250000,mini(4000000,(amount+1)*250000-1))
+    _warp_awards[key]={"resource":resource,"amount":amount,"distance_units":units}
+    return true
+func _canonical_warp_awards(raw:Variant,seed:Variant,before:Dictionary,run:Dictionary,pending:Dictionary,total:int)->Dictionary:
+    if not _hex(seed,64) or not raw is Dictionary or raw.is_empty() or raw.size()>MAX_WARP_AWARDS:return {}
+    if raw.size()>int(pending.blocks)-total-int(pending.tnt):return {}
+    # Reconstruct the nonce-selected attempt and bind the ledger to its
+    # durable, base-map fingerprint; never let a receipt invent another mine.
+    var expected_seed:=false
+    for nonce in range(RECENT_LIMIT+1):
+        if Layout.attempt_seed(before.seed_salt,run.attempt,run.world,nonce)==seed:
+            expected_seed=true;break
+    if not expected_seed:return {}
+    var history:Array=before.recent_layouts[run.world]
+    if history.is_empty() or Layout.new(seed,run.world).fingerprint()!=history.back():return {}
+    var terrain=Layout.new(seed,run.world,run.tool,2)
+    var canonical:Dictionary={}
+    for key in raw:
+        var cell:=_warp_cell(key)
+        if cell.x<0:return {}
+        var entry:Variant=raw[key]
+        if not _keys(entry,["resource","amount","distance_units"]):return {}
+        if not entry.resource is String or not _int(entry.amount,8,16) or not _int(entry.distance_units,2000000,4000000):return {}
+        var target:Vector2i=terrain.warp_target(cell)
+        if target.x<0 or int(pending.depth)<target.y-Layout.SURFACE_ROW:return {}
+        if entry.resource!=terrain.warp_reward_resource(cell) or not Defs.is_collectible(entry.resource):return {}
+        if int(entry.amount)!=int(entry.distance_units)/250000:return {}
+        canonical[key]={"resource":String(entry.resource),"amount":int(entry.amount),"distance_units":int(entry.distance_units)}
+    return canonical
 func _with_bonus(tally:Dictionary,bonus:Dictionary)->Dictionary:
     var merged:=tally.duplicate(true)
     for id in bonus:merged[id]=int(merged.get(id,0))+int(bonus[id])
@@ -451,7 +511,7 @@ func begin_run(world_override:String="")->Dictionary:
     result_badges.clear()
     new_artifacts.clear()
     _artifact_changes={}
-    _reset_ability_bonus();_tally={};_pending={};_total=0;last_error=""
+    _reset_ability_bonus();_reset_warp_bonus();_tally={};_pending={};_total=0;last_error=""
     return _run.duplicate(true)
 func record_block(id:String,token:int,depth:int=-1)->bool:
     if not active() or token!=active_token() or pending_save() or not Defs.is_collectible(id) or _total>=MAX_RUN_BLOCKS:return false
@@ -461,7 +521,7 @@ func record_block(id:String,token:int,depth:int=-1)->bool:
 func abort_run()->bool:
     if pending_save():return false
     _artifact_changes={}
-    _reset_ability_bonus();_run={};_tally={};_total=0
+    _reset_ability_bonus();_reset_warp_bonus();_run={};_tally={};_total=0
     return true
 # Stage 5.5 terminal metadata is not a new progression-schema field. The
 # v3 earned values are still settled with exactly the original rules.
@@ -470,7 +530,7 @@ func _pending_values(before:Dictionary,world:String,tool:String,depth:int,reason
     var qualifies:bool=GATE_TOOLS.get(world,"")==tool
     return {"depth":safe_depth,"gate_depth":safe_depth if qualifies else 0,"milestone":qualifies and safe_depth>=gate_threshold(world),"previous_best_depth":int(before.best_depth[world]),"finish_reason":reason,"duration_ms":clampi(duration_ms,0,LIMIT)}
 
-func _settlement_next(before:Dictionary,run:Dictionary,pending:Dictionary,tally:Dictionary,bonus:Dictionary={})->Dictionary:
+func _settlement_next(before:Dictionary,run:Dictionary,pending:Dictionary,tally:Dictionary,bonus:Dictionary={},warp:Dictionary={})->Dictionary:
     var next:Dictionary=before.duplicate(true)
     var world:String=run.world
     var overflow:Dictionary={}
@@ -481,8 +541,9 @@ func _settlement_next(before:Dictionary,run:Dictionary,pending:Dictionary,tally:
         next.collection.seen[id]=true
     # Bonus copies go only to inventory after ordinary credits. Physical
     # counters, discoveries, artifacts and trial inputs keep their old ledger.
-    for id in bonus:
-        var amount:int=int(next.resources[id])+int(bonus[id])
+    var extras:=_with_bonus(bonus,_warp_totals(warp))
+    for id in extras:
+        var amount:int=int(next.resources[id])+int(extras[id])
         if amount>LIMIT:overflow[id]=int(overflow.get(id,0))+amount-LIMIT
         next.resources[id]=mini(LIMIT,amount)
     for stat in ["depth","blocks","tnt"]:
@@ -502,22 +563,30 @@ func _settlement_next(before:Dictionary,run:Dictionary,pending:Dictionary,tally:
     _add_unread_achievements(before,next)
     return {"state":next,"overflow":overflow}
 
-func _terminal_result(run:Dictionary,pending:Dictionary,tally:Dictionary,overflow:Dictionary,saved:bool,bonus:Dictionary={})->Dictionary:
+func _terminal_result(run:Dictionary,pending:Dictionary,tally:Dictionary,overflow:Dictionary,saved:bool,bonus:Dictionary={},warp:Dictionary={})->Dictionary:
+    var warp_totals:=_warp_totals(warp)
     var earned:Dictionary={}
     if saved:
-        earned=_with_bonus(tally,bonus)
+        earned=_with_bonus(_with_bonus(tally,bonus),warp_totals)
         for id in overflow:earned[id]=maxi(0,int(earned[id])-int(overflow[id]))
     var result:={"id":int(run.id),"world":String(run.world),"tool":String(run.tool),"depth":int(pending.depth),"floor":false,"milestone":bool(pending.milestone),"overflow":overflow.duplicate(true),"previous_best_depth":int(pending.previous_best_depth),"new_record":int(pending.depth)>int(pending.previous_best_depth),"finish_reason":String(pending.finish_reason),"duration":int(pending.duration_ms)/1000.0,"earned":earned,"saved":saved}
     if not bonus.is_empty():
         var credited:Dictionary={}
         if saved:
             for id in bonus:
-                var amount:=maxi(0,int(bonus[id])-int(overflow.get(id,0)))
+                var amount:=maxi(0,int(bonus[id])-maxi(0,int(overflow.get(id,0))-int(warp_totals.get(id,0))))
                 if amount>0:credited[id]=amount
         result.ability_bonus=credited
+    if not warp_totals.is_empty():
+        var credited_warp:Dictionary={}
+        if saved:
+            for id in warp_totals:
+                var amount:=maxi(0,int(warp_totals[id])-int(overflow.get(id,0)))
+                if amount>0:credited_warp[id]=amount
+        result.warp_bonus=credited_warp
     return result
 
-func _publish_settlement(run:Dictionary,pending:Dictionary,tally:Dictionary,overflow:Dictionary,before:Dictionary,bonus:Dictionary={})->void:
+func _publish_settlement(run:Dictionary,pending:Dictionary,tally:Dictionary,overflow:Dictionary,before:Dictionary,bonus:Dictionary={},warp:Dictionary={})->void:
     _result_guidance={}
     new_artifacts.clear()
     for id in pending.artifacts:
@@ -529,12 +598,12 @@ func _publish_settlement(run:Dictionary,pending:Dictionary,tally:Dictionary,over
     for b in Badges.list(_state):
         if b[2]>=b[3] and not prior.has(b[4]):
             result_badges.append({"id":b[4],"title":b[0]})
-    latest_loot=_with_bonus(tally,bonus)
-    latest_run=_terminal_result(run,pending,tally,overflow,true,bonus)
+    latest_loot=_with_bonus(_with_bonus(tally,bonus),_warp_totals(warp))
+    latest_run=_terminal_result(run,pending,tally,overflow,true,bonus,warp)
 
 func result_summary()->Dictionary:
     var result:Dictionary={}
-    if pending_save() and active():result=_terminal_result(_run,_pending,_tally,{},false,_ability_bonus)
+    if pending_save() and active():result=_terminal_result(_run,_pending,_tally,{},false,_ability_bonus,_warp_awards)
     else:result=latest_run.duplicate(true)
     if not result.is_empty():result.next_goal=next_goal()
     return result
@@ -686,12 +755,18 @@ func _make_settlement_receipt()->Dictionary:
     if not _ability_bonus.is_empty():
         receipt.version=2
         receipt.bonus=_ability_bonus.duplicate(true)
+    if not _warp_awards.is_empty():
+        receipt.version=3
+        receipt.bonus=_ability_bonus.duplicate(true)
+        receipt.seed=String(_run.seed)
+        receipt.warp=_warp_awards.duplicate(true)
     return receipt
 
 func _canonical_receipt(raw:Variant)->Dictionary:
-    if not raw is Dictionary or not _int(raw.get("version"),1,2):return {}
+    if not raw is Dictionary or not _int(raw.get("version"),1,3):return {}
     var fields_top:=["version","before","run","pending","tally"]
-    if raw.version==2:fields_top.append("bonus")
+    if raw.version>=2:fields_top.append("bonus")
+    if raw.version==3:fields_top.append_array(["seed","warp"])
     if not _keys(raw,fields_top):return {}
     if not raw.before is Dictionary or not raw.before.has("version") or not _int(raw.before.version,3,VERSION):return {}
     var fields:=["depth","gate_depth","milestone","previous_best_depth","finish_reason","duration_ms"]
@@ -732,8 +807,11 @@ func _canonical_receipt(raw:Variant)->Dictionary:
         var added:int=expected.artifacts[id].attempts-previous.get("attempts",0)
         if a.world!=run.world or previous.get("depth",0)>0 or added<1 or added>tally.get(a.block,0):return {}
     var receipt:={"version":int(raw.version),"before":before,"run":run,"pending":expected,"tally":tally}
-    if raw.version==2:
-        if raw.before.version<16 or run.tool!="gold" or not raw.bonus is Dictionary or raw.bonus.is_empty():return {}
+    if raw.version>=2:
+        if raw.before.version<16 or not raw.bonus is Dictionary:return {}
+        if raw.bonus.is_empty():
+            if raw.version==2:return {}
+        elif run.tool!="gold":return {}
         var bonus:Dictionary={}
         var extra:=0
         for id in raw.bonus:
@@ -741,6 +819,12 @@ func _canonical_receipt(raw:Variant)->Dictionary:
             bonus[id]=int(raw.bonus[id]);extra+=int(bonus[id])
             if extra>_ability_bonus_limit(total,Ability.required_for(run.tool,int(before.tools[run.tool].mastery_rank))):return {}
         receipt.bonus=bonus
+    if raw.version==3:
+        if raw.before.version<17:return {}
+        var awards:=_canonical_warp_awards(raw.warp,raw.seed,before,run,expected,total)
+        if awards.is_empty():return {}
+        receipt.warp=awards
+        receipt.seed=String(raw.seed)
     return receipt
 
 func _read_settlement(path:String,for_recovery:bool=false)->Dictionary:
@@ -801,7 +885,7 @@ func _recover_settlement(from_backup:bool)->void:
     var receipt:=_read_settlement(path,true)
     if receipt.is_empty() or receipt.before.seed_salt!=_state.seed_salt:
         _settlement_conflict=true;_profile_notice="Не удалось проверить сохранённый результат забега";last_error=_profile_notice;return
-    var settled:Dictionary=_settlement_next(receipt.before,receipt.run,receipt.pending,receipt.tally,receipt.get("bonus",{}))
+    var settled:Dictionary=_settlement_next(receipt.before,receipt.run,receipt.pending,receipt.tally,receipt.get("bonus",{}),receipt.get("warp",{}))
     # The receipt may survive a successful main-file atomic rename. Never
     # credit an already committed id again, even if later UI purchases occur.
     if int(_state.last_run_id)>=int(receipt.run.id):
@@ -825,7 +909,7 @@ func _recover_settlement(from_backup:bool)->void:
             # Never retroactively mark them or rewrite the actual profile.
             settled.state.unread_achievements=receipt.before.unread_achievements.duplicate(true)
             exact=_state==settled.state
-        if exact:_publish_settlement(receipt.run,receipt.pending,receipt.tally,settled.overflow,receipt.before,receipt.get("bonus",{}))
+        if exact:_publish_settlement(receipt.run,receipt.pending,receipt.tally,settled.overflow,receipt.before,receipt.get("bonus",{}),receipt.get("warp",{}))
         # No pending credit. A fallback can still predate a later unfinished
         # attempt, so retain backup salt rotation in this branch too.
         if from_backup:_state.seed_salt=_migration_salt
@@ -845,6 +929,8 @@ func _recover_settlement(from_backup:bool)->void:
     _token_seq+=1
     _run=receipt.run.duplicate(true);_run.token=_token_seq
     _pending=receipt.pending.duplicate(true);_tally=receipt.tally.duplicate(true);_reset_ability_bonus(receipt.get("bonus",{}))
+    _reset_warp_bonus(receipt.get("warp",{}))
+    if not _warp_awards.is_empty():_run.seed=receipt.seed
     _total=0
     for id in _tally:_total+=int(_tally[id])
     if finish_run(int(_pending.depth),false,_token_seq):_profile_notice="Результат забега восстановлен"
@@ -870,18 +956,18 @@ func finish_run(depth:int,_floor_reached:bool,token:int,reason:String="natural",
 func _finish_locked()->bool:
     if not _verify_revision():return false
     var receipt:Dictionary=_make_settlement_receipt()
-    if not _write_settlement(receipt):
+    if (not _warp_awards.is_empty() and _canonical_receipt(receipt).is_empty()) or not _write_settlement(receipt):
         return false if profile_blocked() else _fail("Не удалось сохранить результат; повторите попытку")
-    var settled:Dictionary=_settlement_next(_state,_run,_pending,_tally,_ability_bonus)
+    var settled:Dictionary=_settlement_next(_state,_run,_pending,_tally,_ability_bonus,_warp_awards)
     if _run.get("legacy_block_goals",false):
         # Match migrating the already-paid old primary, including prior claims.
         var old_trials:Dictionary=settled.state.collection.challenges
         old_trials.records=Challenges.extra()
         old_trials.records.legacy_blocks=old_trials.blocks
     if not _commit(settled.state):return false
-    _publish_settlement(_run,_pending,_tally,settled.overflow,receipt.before,_ability_bonus)
+    _publish_settlement(_run,_pending,_tally,settled.overflow,receipt.before,_ability_bonus,_warp_awards)
     if not settled.overflow.is_empty():last_error="Достигнут предел ресурсов; лишние единицы не добавлены"
-    _reset_ability_bonus();_run={};_pending={};_tally={};_total=0
+    _reset_ability_bonus();_reset_warp_bonus();_run={};_pending={};_tally={};_total=0
     _clear_settlement_file()
     return true
 

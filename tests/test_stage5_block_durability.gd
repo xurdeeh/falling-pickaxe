@@ -14,7 +14,7 @@ func run()->void:
     await physics_frame
     check(g.has_method("block_hp_remaining") and g.has_method("block_crack_stage") and g.has_method("_apply_block_strike"),"approved incremental mining API")
     if bad==0:
-        check(g.BLOCK_HP.slice(0,43)==EXPECTED_HP and g.BLOCK_HP.slice(43,45)==[1,1] and g.BLOCK_HP.slice(45)==[9,10,12,6,15,12,8,11] and g.BLOCK_HP.size()==g.TERRAIN_ART.size(),"43 original HP entries, two original HP1 specials and eight approved Temple entries")
+        check(g.BLOCK_HP.slice(0,43)==EXPECTED_HP and g.BLOCK_HP.slice(43,45)==[1,1] and g.BLOCK_HP.slice(45,53)==[9,10,12,6,15,12,8,11] and g.BLOCK_HP.size()==g.TERRAIN_ART.size(),"43 original HP entries, two original HP1 specials and eight approved Temple entries")
         var cell:=find_cell(g,g.GOLD)
         check(g.tiles[cell]==g.GOLD and g.block_hp_remaining(cell)==9 and g.block_crack_stage(cell)==-1,"gold intact initially")
         g.drop()

@@ -53,21 +53,34 @@ const NEXT_TIER := {"wood":"stone","stone":"copper","copper":"iron","iron":"gold
 const ANVIL_RECTS := [Rect2(1,0,126,47),Rect2(36,47,56,36),Rect2(24,83,80,9),Rect2(13,92,102,36)]
 # Added durability cost per impact and points on break are separate. A brittle
 # lapis vein is valuable; a hard barren obsidian vein only wears the tool.
-const HARDNESS := [2,3,3,2,1,1,2,4,3,2,4,5,3,0,1,8,3,5,6,2,4,2,8,5,6,9,3,5,6,2,3,3,2,3,5,6,1,2,8,1,3,10,7,0,0,6,7,8,4,10,8,6,8]
-const REWARD := [0,0,10,5,0,0,2,5,4,9,14,20,11,0,0,0,0,0,0,0,8,6,18,0,0,25,0,0,0,0,0,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,14,0,25,0,20,8]
+const HARDNESS := [2,3,3,2,1,1,2,4,3,2,4,5,3,0,1,8,3,5,6,2,4,2,8,5,6,9,3,5,6,2,3,3,2,3,5,6,1,2,8,1,3,10,7,0,0,6,7,8,4,10,8,6,8,0,0,0,0]
+const REWARD := [0,0,10,5,0,0,2,5,4,9,14,20,11,0,0,0,0,0,0,0,8,6,18,0,0,25,0,0,0,0,0,0,4,0,0,0,0,0,0,2,0,0,0,0,0,0,0,14,0,25,0,20,8,0,0,0,0]
 const CELL := 60
 const COLS := 8
 const MAX_CHIPS := 88
 const SEED := 46217
-const TERRAIN_ART := ["stone","dark_stone","gold_ore","red_ore","dirt","tnt","coal_ore","iron_ore","copper_ore","lapis_ore","emerald_ore","diamond_ore","amethyst_ore","grass","gravel","obsidian","fire_stone","basalt","blackstone","soul_sand","quartz_ore","glowstone","fire_ore","end_stone","purpur","void_crystal","magma","nether_bricks","red_nether_bricks","soul_soil","crimson_nylium","warped_nylium","shroomlight","bone_block","end_stone_bricks","purpur_pillar","chorus_plant","chorus_flower","crying_obsidian","magenta_glass","purple_shulker","bedrock","end_portal_frame","anvil","workbench","temple_stone","temple_brick","sun_ore","moss_stone","tide_crystal","abyss_stone","rune","gilded_brick"]
+const TERRAIN_ART := ["stone","dark_stone","gold_ore","red_ore","dirt","tnt","coal_ore","iron_ore","copper_ore","lapis_ore","emerald_ore","diamond_ore","amethyst_ore","grass","gravel","obsidian","fire_stone","basalt","blackstone","soul_sand","quartz_ore","glowstone","fire_ore","end_stone","purpur","void_crystal","magma","nether_bricks","red_nether_bricks","soul_soil","crimson_nylium","warped_nylium","shroomlight","bone_block","end_stone_bricks","purpur_pillar","chorus_plant","chorus_flower","crying_obsidian","magenta_glass","purple_shulker","bedrock","end_portal_frame","anvil","workbench","temple_stone","temple_brick","sun_ore","moss_stone","tide_crystal","abyss_stone","rune","gilded_brick","buff_size","buff_damage","buff_teleport","buff_shield"]
 const START := Vector2(240,80)
-const VARIANT_COUNTS := [6,5,4,1,3,1,2,1,1,1,1,2,1,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+const VARIANT_COUNTS := [6,5,4,1,3,1,2,1,1,1,1,2,1,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
 const DECORATIONS := [
     {"x":1,"y":1,"name":"grass_tuft","width":55,"height":42,"crop":Rect2(2,26,60,38)},
     {"x":2,"y":2,"name":"grass_tuft_1","width":49,"height":39,"crop":Rect2(2,14,60,50)},
     {"x":7,"y":5,"name":"flower_tuft","width":57,"height":42,"crop":Rect2(2,29,60,35)}
 ]
 const ToolAbility:=preload("res://scripts/tool_ability.gd")
+const EnergyBuffs:=preload("res://scripts/energy_buffs.gd")
+const BonusPickupToast:=preload("res://scripts/bonus_pickup_toast.gd")
+var bonus_toast
+var energy:=EnergyBuffs.new()
+var layout_version:=2
+var _energy_size:=1.0
+var _energy_warped:=false
+var _energy_warp_flash_left:=0
+var _energy_warp_failed_left:=0
+var _last_warp_award:=0
+const ENERGY_COLORS:=[Color("#b2ea66"),Color("#ffe09a"),Color("#b5aaff"),Color("#97d9ff")]
+var _energy_shimmer:=ShaderMaterial.new()
+var _energy_shimmer_seconds:=0.0
 var ability:=ToolAbility.new()
 var mine_audio:=preload("res://scripts/mine_audio.gd").new()
 var ability_ready_at:=-1.0
@@ -347,6 +360,7 @@ func _ready() -> void:
     menu_open=start_in_menu and recovered_result.is_empty()
     if DisplayServer.get_name()!="headless" and OS.get_name() in ["Windows","Linux","macOS"]:DisplayServer.window_set_title("Falling Pickaxe")
     texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+    _energy_shimmer.shader=preload("res://scripts/energy_shimmer.gdshader")
     for i in TERRAIN_ART.size():
         var label: String = TERRAIN_ART[i]
         var faces: Array[Texture2D] = []
@@ -383,6 +397,12 @@ func _ready() -> void:
     front = FrontRenderer.new()
     front.game = self
     foreground.add_child(front)
+    var toast_layer:=CanvasLayer.new()
+    toast_layer.layer=6
+    add_child(toast_layer)
+    bonus_toast=BonusPickupToast.new()
+    bonus_toast.name="BonusPickupToast"
+    toast_layer.add_child(bonus_toast)
     sfx=SoundDirector.new()
     sfx.name="SoundDirector"
     add_child(sfx)
@@ -550,7 +570,12 @@ func save_checkpoint()->void:
     if mode==FALLING and not progression._path.is_empty():
         if Progression.Checkpoint.save(self):_checkpoint_at=active_run_seconds
 
-func _build_ready_preview(recovered_seed:String="")->void:
+func _build_ready_preview(recovered_seed:String="",recovered_layout_version:int=2)->void:
+    layout_version=recovered_layout_version
+    if is_instance_valid(bonus_toast):bonus_toast.clear()
+    energy.reset();_energy_size=1.0;_energy_warped=false
+    _energy_shimmer_seconds=0.0
+    _energy_warp_flash_left=0;_energy_warp_failed_left=0;_last_warp_award=0
     _checkpoint_at=0.0
     restored_pause=false
     run_start_error=""
@@ -626,7 +651,7 @@ func _build_ready_preview(recovered_seed:String="")->void:
     # A blocked profile can still draw a harmless preview, never drop.
     layout_seed=String(preview.get("seed","preview-%s"%active_world))
     if not recovered_seed.is_empty():layout_seed=recovered_seed
-    layout=RunLayout.new(layout_seed,active_world,active_tool)
+    layout=RunLayout.new(layout_seed,active_world,active_tool,layout_version)
     for sign_x in [-1,1]:
         var boundary:=WorldBoundaryShape2D.new()
         boundary.normal=Vector2(sign_x,0)
@@ -786,6 +811,14 @@ func _load_chunk(index:int)->void:
         tiles[c]=k
         var body:=_make_tile_body(c,k)
         body.set_meta(&"cell",c);colliders[c]=body
+        if EnergyBuffs.is_energy(k):
+            var shimmer:=Sprite2D.new()
+            shimmer.texture=terrain_texture(c)
+            shimmer.scale=Vector2.ONE*CELL/float(shimmer.texture.get_width())
+            shimmer.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+            shimmer.material=_energy_shimmer
+            shimmer.self_modulate=ENERGY_COLORS[k-EnergyBuffs.GROWTH]
+            body.add_child(shimmer)
         var saved:Dictionary=journal.damage(c)
         if not saved.is_empty():block_damage.damaged[c]=saved
     loaded_chunks[index]=true
@@ -1026,6 +1059,7 @@ func pause_run()->bool:
 func _enter_run_pause(with_feedback:bool=false)->bool:
     if mode!=FALLING or manual_paused:return false
     manual_paused=true
+    if is_instance_valid(bonus_toast):bonus_toast.set_context(Rect2(),Vector2.ZERO,Rect2(),false)
     mobile.gesture.invalidate_active()
     sfx.stop_all()
     feedback.set_manual_paused(true)
@@ -1334,7 +1368,7 @@ func _on_contact(other: Node) -> void:
         pending.append(c)
         contact_entry_motion[c]=[contact_previous_velocity,pick.linear_velocity,sfx.contact_epoch]
 
-func is_run_buff(k:int)->bool:return k==ANVIL or k==WORKBENCH
+func is_run_buff(k:int)->bool:return k==ANVIL or k==WORKBENCH or EnergyBuffs.is_energy(k)
 
 func _health_units()->int:return maxi(0,durability*BlockDurability.WEAR_SCALE-wear_remainder)
 func _set_health_units(units:int)->void:
@@ -1371,7 +1405,142 @@ func _advance_buff_feedback(dt:float)->void:
     _bench_feedback_left=maxf(0.0,_bench_feedback_left-elapsed)
     if is_instance_valid(pick_face):pick_face.set_buff_glow(bench_feedback_strength())
 
-func _activate_buff(kind:int)->bool:
+# The body itself always has unit scale. Resize only its fitted capsule
+# primitives and the painted source rectangle; interpolated transforms remain
+# correct and there is no hidden square hitbox.
+func _energy_pose_clear(at:Vector2,scale_factor:float)->bool:
+    if not is_instance_valid(pick):return false
+    var ratio:=scale_factor/_energy_size
+    var space:=get_world_2d().direct_space_state
+    for child in pick.get_children():
+        if not child is CollisionShape2D:continue
+        var capsule:=child.shape as CapsuleShape2D
+        if capsule==null:return false
+        var probe:=CapsuleShape2D.new()
+        probe.height=capsule.height*ratio
+        probe.radius=capsule.radius*ratio
+        var q:=PhysicsShapeQueryParameters2D.new()
+        q.shape=probe
+        q.collision_mask=1
+        q.exclude=[pick.get_rid()]
+        q.margin=0.01
+        q.transform=Transform2D(pick.rotation+child.rotation,at+(child.position*ratio).rotated(pick.rotation))
+        if not space.intersect_shape(q,1).is_empty():return false
+    return true
+
+func _sync_energy_size()->bool:
+    if not is_instance_valid(pick) or not is_instance_valid(pick_face):return false
+    var desired:float=EnergyBuffs.SCALE if energy.growth_ticks>0 else 1.0
+    if is_equal_approx(desired,_energy_size):return true
+    if desired>_energy_size and mode==FALLING:
+        # Never enlarge a capsule through solid geometry: try a very small
+        # local clearance correction and otherwise retry next physics tick.
+        var found:=false
+        for offset:Vector2 in [Vector2.ZERO,Vector2(0,-6),Vector2(-6,0),Vector2(6,0),Vector2(0,6),Vector2(0,-12),Vector2(-12,0),Vector2(12,0),Vector2(-12,-12),Vector2(12,-12),Vector2(0,12)]:
+            if _energy_pose_clear(pick.position+offset,desired):
+                if offset!=Vector2.ZERO:
+                    _commit_energy_pose(pick.position+offset,pick.linear_velocity)
+                    pending.clear();contact_entry_motion.clear()
+                    next_strike_tick=maxi(next_strike_tick,mining_tick+2)
+                found=true
+                break
+        if not found:return false
+    var ratio:=desired/_energy_size
+    for child in pick.get_children():
+        if not child is CollisionShape2D:continue
+        var capsule:=child.shape as CapsuleShape2D
+        capsule.radius*=ratio
+        capsule.height*=ratio
+        child.position*=ratio
+    _energy_size=desired
+    pick_face.set_energy_scale(desired)
+    return true
+
+func _advance_energy()->void:
+    if mode!=FALLING or manual_paused or get_tree().paused:return
+    _energy_warp_flash_left=maxi(0,_energy_warp_flash_left-1)
+    _energy_warp_failed_left=maxi(0,_energy_warp_failed_left-1)
+    if energy.growth_ticks>0:
+        energy.step()
+        _sync_energy_size()
+    elif _energy_size>1.0:
+        _sync_energy_size()
+
+func _commit_energy_pose(target:Vector2,velocity:Vector2)->void:
+    var spin:=pick.angular_velocity
+    pick.position=target
+    pick.force_update_transform()
+    PhysicsServer2D.body_set_state(pick.get_rid(),PhysicsServer2D.BODY_STATE_TRANSFORM,pick.global_transform)
+    PhysicsServer2D.body_set_state(pick.get_rid(),PhysicsServer2D.BODY_STATE_LINEAR_VELOCITY,velocity)
+    PhysicsServer2D.body_set_state(pick.get_rid(),PhysicsServer2D.BODY_STATE_ANGULAR_VELOCITY,spin)
+    pick.linear_velocity=velocity
+    pick.angular_velocity=spin
+    pick.reset_physics_interpolation()
+    pick_face.clear_pose()
+func _prepare_energy_warp(cell:Vector2i)->Vector2:
+    var top_left:Vector2i=layout.warp_target(cell)
+    if top_left.x<0:return Vector2.INF
+    # The generated 2x2 shaft pocket is always clear in the base layout;
+    # enforce bounds and actual body shape again, after streaming.
+    for y in 2:
+        for x in 2:
+            var c:=top_left+Vector2i(x,y)
+            _load_chunk(RunLayout.chunk_index(c.y))
+            if tiles.has(c):return Vector2.INF
+    var center:=cell_to_local(top_left)+Vector2.ONE*CELL
+    # Intersect the actual admissible landing interval with the pocket's
+    # middle region. Most contacts pass the centre test immediately. For
+    # side approaches, sample only the remaining legal portion.
+    var lo:=Vector2(maxf(center.x-CELL*0.5,pick.position.x-CELL),maxf(center.y-CELL*0.5,pick.position.y+2*CELL))
+    var hi:=Vector2(minf(center.x+CELL*0.5,pick.position.x+CELL),minf(center.y+CELL*0.5,pick.position.y+4*CELL))
+    if lo.x>hi.x or lo.y>hi.y:return Vector2.INF
+    var best:=center.clamp(lo,hi)
+    if _energy_pose_clear(best,_energy_size):return best
+    var candidates:Array[Vector2]=[]
+    var nx:=maxi(1,ceili((hi.x-lo.x)/5.0))
+    var ny:=maxi(1,ceili((hi.y-lo.y)/5.0))
+    for ix in nx+1:
+        for iy in ny+1:candidates.append(Vector2(lerpf(lo.x,hi.x,float(ix)/nx),lerpf(lo.y,hi.y,float(iy)/ny)))
+    candidates.sort_custom(func(a:Vector2,b:Vector2)->bool:return a.distance_squared_to(center)<b.distance_squared_to(center))
+    for candidate:Vector2 in candidates:
+        if _energy_pose_clear(candidate,_energy_size):return candidate
+    return Vector2.INF
+
+func _try_energy_warp(cell:Vector2i,target:Vector2=Vector2.INF)->bool:
+    if target==Vector2.INF:target=_prepare_energy_warp(cell)
+    if target==Vector2.INF:return false
+    var delta:=target-pick.position
+    _commit_energy_pose(target,Vector2(0,clampf(pick.linear_velocity.y,90,450)))
+    pending.clear();contact_entry_motion.clear()
+    contact_previous_velocity=pick.linear_velocity
+    previous_speed=pick.linear_velocity.length()
+    deepest_y=maxf(deepest_y,absolute_pick_y())
+    camera_y+=delta.y;render_camera_abs+=delta.y
+    render_camera_v=0.0;render_camera_a=0.0
+    camera.position.y=visual_camera_y();camera.force_update_scroll()
+    _energy_warped=true;_energy_warp_flash_left=18
+    _sync_window()
+    queue_redraw()
+    return true
+
+func _activate_buff(kind:int,cell:Vector2i=ToolAbility.NO_CELL,warp_target:Vector2=Vector2.INF)->bool:
+    if EnergyBuffs.is_energy(kind):
+        if kind==EnergyBuffs.WARP:
+            _last_warp_award=0
+            if warp_target==Vector2.INF:
+                _energy_warp_failed_left=48
+                return false
+            var before:=absolute_pick_y()
+            if not _try_energy_warp(cell,warp_target):return false
+            var metres:=(absolute_pick_y()-before)/CELL
+            var amount:=EnergyBuffs.warp_reward(metres)
+            var resource_id:String=layout.warp_reward_resource(cell)
+            if amount>0 and not resource_id.is_empty() and progression.record_warp_bonus(cell,resource_id,amount,run_token,metres):
+                _last_warp_award=amount
+            return true
+        energy.collect(kind)
+        if kind==EnergyBuffs.GROWTH:_sync_energy_size()
+        return true
     var benefited:=false
     var show_feedback:bool=mode==FALLING and progression.active() and run_token==progression.active_token() and not manual_paused and not get_tree().paused
     if kind==ANVIL and anvil_count<3:
@@ -1468,7 +1637,7 @@ func ability_status()->Dictionary:
         "active":ability.active(),"usable":ready and _ability_context() and _ability_condition()}
 
 func ability_detail()->String:
-    if ability.tool=="iron":return "Износ −30% · %d"%ability.hits
+    if ability.tool=="iron":return "Износ −30%% · %d"%ability.hits
     if ability.tool=="gold":return "Осталось: %d/6"%ability.hits
     if ability.tool=="diamond":return "Усилений: %d"%ability.hits
     if ability.tool=="netherite":return "Сила +2 · %d"%ability.hits
@@ -1526,11 +1695,15 @@ func _ability_damage(cell:Vector2i,amount:int)->bool:
         queue_redraw()
     return true
 
-func _ability_wave(cell:Vector2i,limit:int)->void:
+func _ability_wave(cell:Vector2i,limit:int)->Array[Vector2i]:
+    var hit:Array[Vector2i]=[]
     for off:Vector2i in ABILITY_OFFSETS:
-        if _ability_damage(cell+off,2):
+        var target:=cell+off
+        if _ability_damage(target,2):
+            hit.append(target)
             limit-=1
             if limit==0:break
+    return hit
 
 func _step_ability()->void:
     if ability.phase!=ToolAbility.TIMED or not _ability_context():return
@@ -1568,13 +1741,64 @@ func _on_primary_collected(id:String)->void:
             front.show_ability_use("gold",false)
     else:ability.earn_block()
 
+# All values come from the already committed strike transaction, never from
+# the nominal bonus recipe. Restore calls _activate_buff directly and does not
+# enter this path; neither TNT chains nor duplicate contacts can announce.
+func _pickup_health_text(before:int)->String:
+    if _health_units()<=before:return "Прочность уже полная"
+    # Both the HUD and this announcement use the same display ceiling. Keep
+    # every fractional wear/repair unit authoritative in the actual ledger.
+    var old_display:int=(before+BlockDurability.WEAR_SCALE-1)/BlockDurability.WEAR_SCALE
+    var visible_gain:=maxi(0,durability-old_display)
+    return "+%d прочности"%visible_gain if visible_gain>0 else "Прочность восстановлена"
+
+func _show_pickup_toast(kind:int,before:Dictionary,benefited:bool)->void:
+    if not is_instance_valid(bonus_toast) or mode!=FALLING:return
+    var title:=""
+    var detail:=""
+    match kind:
+        EnergyBuffs.GROWTH:
+            title="Рост"
+            detail="Размер +20% · +1 цель · 5 сек" if _energy_size>1.0 else "Ожидает свободного места"
+        EnergyBuffs.RAGE:
+            title="Ярость"
+            detail="Урон +3 · 6 ударов"
+        EnergyBuffs.SHIELD:
+            title="Щит"
+            detail="6 ударов без износа"
+        EnergyBuffs.WARP:
+            title="Разлом"
+            if benefited:
+                var metres:=(absolute_pick_y()-float(before.y))/CELL
+                detail="Вперёд "+("%.1f"%metres).replace(".",",")+" м"
+                if _last_warp_award>0:detail+=" · +"+str(_last_warp_award)+" ресурсов"
+            else:detail="Не сработал"
+        ANVIL:
+            title="Наковальня"
+            detail=_pickup_health_text(int(before.health))
+        WORKBENCH:
+            title="Верстак"
+            if effective_tool!=String(before.tool):
+                detail=String(progression.get_tool_defs()[effective_tool].name)+" · на забег"
+            elif void_overcharge>int(before.overcharge):detail="Сила +1 · на забег"
+            else:detail="Сила уже максимальная"
+    if not title.is_empty():bonus_toast.show_pickup(art[kind],title,detail)
+
 func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,allow_chain:bool=true,strength:int=-1) -> int:
     if not tiles.has(cell):return 0
     var kind:int=tiles[cell]
+    var warp_target:=Vector2.INF
+    var pickup_before:Dictionary={}
     if is_run_buff(kind):
+        if EnergyBuffs.is_energy(kind) and not direct:return 0
         if not activate_buff or mode!=FALLING or manual_paused or get_tree().paused or not progression.active() or progression.pending_save() or run_token!=progression.active_token():return 0
         if is_instance_valid(mobile) and (mobile.inactive() or mobile.resume_required):return 0
         if (kind==ANVIL and anvil_count>=3) or (kind==WORKBENCH and bench_count>=3):return 0
+        if kind==EnergyBuffs.WARP:
+            warp_target=_prepare_energy_warp(cell)
+            # A failed landing dissipates on direct contact without movement,
+            # loot or success feedback. It must not be an impassable wall.
+        pickup_before={"health":_health_units(),"tool":effective_tool,"overcharge":void_overcharge,"y":absolute_pick_y()}
     var initial := destroyed_count
     var primary: int = tiles[cell]
     var exploded:=false
@@ -1602,7 +1826,7 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
         if is_run_buff(k) or k==TNT:
             special_removed+=1
             if k==TNT:tnt_count+=1
-            elif p==cell:buff_applied=_activate_buff(k)
+            elif p==cell:buff_applied=_activate_buff(k,p,warp_target)
         else:
             if exploded:burst_types[k]=true
             var credited:bool=progression.record_block(TERRAIN_ART[k],run_token,p.y-RunLayout.SURFACE_ROW)
@@ -1622,6 +1846,7 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
                     if (ox!=0 or oy!=0):
                         stack.append(p+Vector2i(ox,oy))
     if exploded:trial_burst=maxi(trial_burst,burst_types.size())
+    if not pickup_before.is_empty():_show_pickup_toast(primary,pickup_before,buff_applied)
     # A compact burst reuses the actual textures of erased cells. The TNT
     # budget is shared across the whole cluster, not multiplied by neighbours.
     var pieces:=fx_rng.randi_range(8,12) if exploded else fx_rng.randi_range(4,6)
@@ -1631,7 +1856,7 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
     # One sound for this uniquely erased cluster, even if TNT destroys
     # several neighbouring cells. No sound for a previously erased cell.
     if exploded:sfx.request_break("tnt")
-    elif buff_applied:sfx.request_buff("anvil" if primary==ANVIL else "workbench",strength)
+    elif buff_applied and not EnergyBuffs.is_energy(primary):sfx.request_buff("anvil" if primary==ANVIL else "workbench",strength)
     else:sfx.request_break(_impact_kind(primary),14 if is_run_buff(primary) else strength)
     # The same uniquely erased cluster emits only one candidate pulse.
     # FeedbackDirector merges all clusters in this actual physics step.
@@ -1640,7 +1865,7 @@ func break_cluster(cell: Vector2i,activate_buff:bool=false,direct:bool=false,all
     return destroyed_count-initial
 
 func _impact_kind(k:int)->String:
-    if k==RunLayout.RUNE or k==49:return "amethyst"
+    if k==RunLayout.RUNE or k==49 or EnergyBuffs.is_energy(k):return "amethyst"
     if k==TNT:return "tnt"
     if k==ANVIL:return "hard"
     if k==WORKBENCH:return "stone"
@@ -1723,20 +1948,65 @@ func _net_wear(raw:int,guarded:bool=false)->int:
     wear_percent_remainder=scaled%100
     return floori(float(scaled)/100.0)
 
+# Snapshot both genuinely touching shapes from the same authoritative
+# contact list. Pending-only contacts never create a free second strike.
+func _growth_contact_candidates(primary:Vector2i)->Array[Vector2i]:
+    var live:Dictionary={}
+    for body in pick.get_colliding_bodies():
+        if not is_instance_valid(body) or not body.has_meta(&"cell"):continue
+        var c:Vector2i=body.get_meta(&"cell")
+        if colliders.get(c)==body and _ability_ordinary(c):live[c]=true
+    var candidates:Array[Vector2i]=[]
+    if not live.has(primary):return candidates
+    live.erase(primary)
+    for c:Vector2i in live:candidates.append(c)
+    candidates.sort_custom(func(a:Vector2i,b:Vector2i)->bool:
+        if a.y!=b.y:return a.y>b.y
+        var da:=absf((a.x+0.5)*CELL-pick.position.x)
+        var db:=absf((b.x+0.5)*CELL-pick.position.x)
+        if not is_equal_approx(da,db):return da<db
+        return a.x<b.x)
+    return candidates
+
+# Only one real neighbouring ordinary host receives the unused fixed +3.
+# Cracked targets first, then lowest remaining HP, stable down/left/right.
+func _rage_transfer_target(primary:Vector2i,excluded:Array[Vector2i])->Vector2i:
+    var best:=ToolAbility.NO_CELL
+    var best_score:=1000
+    var common:Array[int]=layout.replacement_materials()
+    for off:Vector2i in [Vector2i.DOWN,Vector2i.LEFT,Vector2i.RIGHT]:
+        var c:=primary+off
+        if c in excluded or not _ability_ordinary(c) or int(tiles[c]) not in common:continue
+        var score:=block_hp_remaining(c)+(0 if block_damage.damaged.has(c) else 100)
+        if score<best_score:best_score=score;best=c
+    return best
+
 func _apply_block_strike(cell:Vector2i,power:int,budget:float,strength:int=-1)->bool:
     if mode!=FALLING or manual_paused or get_tree().paused or not progression.active() or progression.pending_save() or not tiles.has(cell) or run_token!=progression.active_token():return false
     if is_instance_valid(mobile) and (mobile.inactive() or mobile.resume_required):return false
     if power not in [_strike_power(false),_strike_power(true)] or not BlockDurability.valid_budget(budget):return false
     var material:int=tiles[cell]
     # Bonus blocks are instantaneous interactions, never charge old wear.
-    if is_run_buff(material):return break_cluster(cell,true,false,true,strength)>0
+    if is_run_buff(material):return break_cluster(cell,true,EnergyBuffs.is_energy(material),true,strength)>0
     var ordinary:bool=material!=TNT and Progression.Defs.is_collectible(TERRAIN_ART[material])
+    var qualifies:=ordinary and material!=RunLayout.RUNE
     var armed:=ordinary and ability.phase==ToolAbility.ARMED
-    var actual:=ability.strike_power(power,BLOCK_HP[material]) if armed else power
+    var full:int=BLOCK_HP[material]
+    var before_hp:=block_hp_remaining(cell)
+    var ability_power:=ability.strike_power(power,full) if armed else power
+    var cracked:=ordinary and block_damage.damaged.has(cell)
+    var actual:=energy.strike_power(power,ability_power,qualifies)
+    var spill:=EnergyBuffs.rage_spill(ability_power,actual,before_hp,full,cracked) if qualifies and energy.rage_hits>0 else 0
+    var growth_candidates:Array[Vector2i]=[]
+    if qualifies and _energy_size>1.0:growth_candidates=_growth_contact_candidates(cell)
     var result:Dictionary=block_damage.strike(cell,material,actual,budget)
     if result.is_empty():return false
+    var wear_hit:=int(result.wear)>0
+    var shielded:=energy.shield_hits>0 and wear_hit
     if last_hit_cell==cell and last_hit_tick==mining_tick:last_hit_power=actual
-    var accumulated:int=wear_remainder+_net_wear(int(result.wear),armed and ability.tool=="iron")
+    var accumulated:int=wear_remainder
+    if not shielded:accumulated+=_net_wear(int(result.wear),armed and ability.tool=="iron")
+    energy.consume_hit(qualifies,wear_hit)
     durability=maxi(0,durability-floori(float(accumulated)/BlockDurability.WEAR_SCALE))
     wear_remainder=accumulated%BlockDurability.WEAR_SCALE if durability>0 else 0
     var broken:bool=result.broken
@@ -1751,10 +2021,22 @@ func _apply_block_strike(cell:Vector2i,power:int,budget:float,strength:int=-1)->
         sfx.request_hit(group,strength)
         feedback.queue_game("hard" if group=="hard" else "soft")
         queue_redraw()
+    var used:Array[Vector2i]=[]
     if armed:
-        if ability.tool=="copper":_ability_wave(cell,2)
-        ability.accept_damage(BLOCK_HP[material],cell,actual)
-    if durability<=0:_finish(false)
+        if ability.tool=="copper":used=_ability_wave(cell,2)
+        if not (shielded and ability.tool=="iron"):ability.accept_damage(BLOCK_HP[material],cell,actual)
+    if durability<=0:
+        _finish(false)
+        return broken
+    # Neither secondary strike re-enters direct mining, grants primary
+    # charge/gold, spends durability, or activates a chained special.
+    for target:Vector2i in growth_candidates:
+        if target not in used and _ability_damage(target,power):
+            used.append(target)
+            break
+    if spill>0:
+        var target:=_rage_transfer_target(cell,used)
+        if target!=ToolAbility.NO_CELL:_ability_damage(target,spill)
     return broken
 
 func _resolve_contacts() -> void:
@@ -1799,8 +2081,9 @@ func _resolve_contacts() -> void:
     var old_destroyed:=destroyed_count
     var before_cell_hp:=block_hp_remaining(c)
     var rebound_contact:=_live_rebound_contact(c)
+    _energy_warped=false
     var broke:=_apply_block_strike(c,power,budget,impact)
-    if mode!=FALLING:return
+    if mode!=FALLING or _energy_warped:return
     if not broke:
         # A rejected transaction must not rebound a previously cracked cell.
         if block_damage.damaged.has(c) and block_hp_remaining(c)<before_cell_hp:_partial_rebound(c,rebound_contact)
@@ -1962,7 +2245,9 @@ func _finish(_floor_reached:bool=false,reason:String="natural") -> void:
         feedback.queue_game("snap")
     ended_at_floor=false
     mode = ENDED
+    if is_instance_valid(bonus_toast):bonus_toast.clear()
     ability.reset(active_tool,ability.mastery_rank)
+    energy.reset();_sync_energy_size();_energy_warped=false;_energy_warp_flash_left=0;_energy_warp_failed_left=0;_last_warp_award=0
     _clear_buff_feedback()
     _clear_pressure_notice()
     _clear_trial_notices()
@@ -2002,6 +2287,9 @@ func _physics_process(dt: float) -> void:
     # Audio leases and tactile budgets are measured in foreground wall time.
     # Capture the multiplier now: a terminal hit can restore the clock below.
     var real_dt:=dt/maxf(1.0,Engine.time_scale)
+    if not menu_open and not manual_paused and not get_tree().paused and mode!=ENDED:
+        _energy_shimmer_seconds=fmod(_energy_shimmer_seconds+real_dt,1.8)
+        _energy_shimmer.set_shader_parameter("phase_seconds",_energy_shimmer_seconds)
     contact_previous_velocity=pick.linear_velocity
     if mode==READY and demo_delay >= 0:
         demo_delay -= dt
@@ -2009,10 +2297,12 @@ func _physics_process(dt: float) -> void:
             drop()
     if mode==FALLING:
         active_run_seconds+=dt/RUN_SPEEDS[speed_index]
+        if is_instance_valid(bonus_toast) and not manual_paused and not get_tree().paused:bonus_toast.advance(real_dt)
         deepest_y=maxf(deepest_y,absolute_pick_y())
         if 4*_health_units()>=max_durability*BlockDurability.WEAR_SCALE:
             trial_healthy=maxi(trial_healthy,depth_m())
         _sync_window()
+        _advance_energy()
         if ability.phase==ToolAbility.TIMED:_step_ability()
         _resolve_contacts()
         previous_speed=pick.linear_velocity.length()

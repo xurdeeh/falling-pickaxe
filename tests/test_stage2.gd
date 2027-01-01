@@ -24,7 +24,7 @@ func run() -> void:
         return
     check(scene.mode == scene.READY and scene.pick.freeze and scene.durability == 400, "fresh run waits for tap")
     check(scene.pick is RigidBody2D and scene.pick.get_child_count() >= 3, "compound physical pickaxe")
-    check(scene.TERRAIN_ART.size() == 53 and scene.TERRAIN_ART.slice(43,45)==["anvil","workbench"] and scene.TERRAIN_ART.slice(45)==["temple_stone","temple_brick","sun_ore","moss_stone","tide_crystal","abyss_stone","rune","gilded_brick"] and scene.TERRAIN_ART.slice(0,16)==["stone","dark_stone","gold_ore","red_ore","dirt","tnt","coal_ore","iron_ore","copper_ore","lapis_ore","emerald_ore","diamond_ore","amethyst_ore","grass","gravel","obsidian"], "16 original material IDs and legacy buff indices unchanged; exactly eight Temple IDs appended")
+    check(scene.TERRAIN_ART.size() == 57 and scene.TERRAIN_ART.slice(43,45)==["anvil","workbench"] and scene.TERRAIN_ART.slice(45,53)==["temple_stone","temple_brick","sun_ore","moss_stone","tide_crystal","abyss_stone","rune","gilded_brick"] and scene.TERRAIN_ART.slice(0,16)==["stone","dark_stone","gold_ore","red_ore","dirt","tnt","coal_ore","iron_ore","copper_ore","lapis_ore","emerald_ore","diamond_ore","amethyst_ore","grass","gravel","obsidian"], "16 original material IDs and legacy buff indices unchanged; exactly eight Temple IDs appended")
     var present := {}
     var near_spawn := {}
     for c: Vector2i in scene.tiles:
@@ -36,7 +36,7 @@ func run() -> void:
     var complete := true
     for tex: Texture2D in scene.art:
         complete = complete and tex != null and tex.get_size() == Vector2(128,128)
-    check(complete and scene.art.size()==53, "53 actual mine textures loaded")
+    check(complete and scene.art.size()==57, "57 actual mine textures loaded")
     var expected_assets: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tests/approved_natural_assets.json"))
     var hd:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://tests/approved_hd_056_assets.json")).files
     var exact_assets := true
@@ -79,10 +79,10 @@ func run() -> void:
     if scene.has_method("active_decorations"):
         for d in scene.active_decorations():
             check(scene.tiles[Vector2i(d.x,d.y)]==scene.GRASS, "decoration supported by live grass")
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.35", "version 0.5.35")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.37", "version 0.5.37")
     var cfg := ConfigFile.new()
-    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==43 and cfg.get_value("preset.0.options","version/name")=="0.5.35","Android upgrade version code 43")
-    check(cfg.get_value("preset.0","export_path")=="artifacts/Falling-Pickaxe-0.5.35-debug.apk","Android export goes to the current release artifact path")
+    check(cfg.load("res://export_presets.cfg")==OK and cfg.get_value("preset.0.options","version/code")==45 and cfg.get_value("preset.0.options","version/name")=="0.5.37","Android upgrade version code 45")
+    check(cfg.get_value("preset.0","export_path")=="artifacts/Falling-Pickaxe-0.5.37-debug.apk","Android export goes to the current release artifact path")
     check(scene.progression.get_tool_defs().diamond.texture=="res://assets/tools/pickaxe_diamond.png" and FileAccess.file_exists("res://assets/licenses/REFI-pickaxe.txt") and FileAccess.file_exists("res://assets/licenses/REFI-pickaxe-tiers.txt"), "selected licensed sprite and distribution notice")
     var first_grid: int = scene.tiles.hash()
     var first_seed:String=scene.layout_seed

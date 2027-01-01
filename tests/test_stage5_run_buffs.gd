@@ -23,8 +23,8 @@ func run()->void:
     check(g.break_cluster(tnt_cell)==0,"removed TNT cannot repeat")
     g._finish(false)
     check(p.snapshot().resources.tnt==37 and not p.latest_loot.has("tnt"),"legacy TNT count retained exactly after finish")
-    check(g.TERRAIN_ART.size()==53,"stable appended terrain definitions including temple")
-    if g.TERRAIN_ART.size()==53:
+    check(g.TERRAIN_ART.size()==57,"stable appended terrain definitions including temple")
+    if g.TERRAIN_ART.size()==57:
         check(g.TERRAIN_ART[43]=="anvil" and g.TERRAIN_ART[44]=="workbench" and g.BLOCK_HP[43]==1 and g.BLOCK_HP[44]==1,"two HP1 special IDs")
         g.reset_run();g.drop();var original=p.snapshot();var token:int=g.run_token
         for c:Vector2i in g.layout.specials:g._load_chunk(g.RunLayout.chunk_index(c.y))
@@ -50,7 +50,7 @@ func run()->void:
             check(g._apply_block_strike(anvils[2],g._strike_power(false),5) and g.durability==g.max_durability and g.wear_remainder==0,"repair capped, no fractional carry beyond full")
             g._finish(false);check(g.effective_tool=="wood" and g.void_overcharge==0 and p.snapshot().selected_tool=="wood" and p.latest_run.tool=="wood","terminal temporary tier cleared, original earned run")
             g.reset_run();check(g.max_durability==400 and g.effective_tool=="wood" and g.bench_count==0 and g.anvil_count==0 and g.special_removed==0,"reset clears buffs")
-    if g.TERRAIN_ART.size()==53:
+    if g.TERRAIN_ART.size()==57:
         for kind in [g.ANVIL,g.WORKBENCH]:
             var tex:Texture2D=g.art[kind];var path:String="res://assets/"+g.TERRAIN_ART[kind]+".png"
             var raw:=Image.new();raw.load_png_from_buffer(FileAccess.get_file_as_bytes(path));raw.convert(Image.FORMAT_RGBA8)

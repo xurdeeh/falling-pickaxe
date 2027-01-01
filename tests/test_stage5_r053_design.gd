@@ -52,7 +52,7 @@ func _main()->void:
             var px:Vector2=r.size*Vector2(root.size)/game.settings.get_viewport_rect().size
             check(px.x>=47.99 and px.y>=47.99 and game.mobile.safe_area.encloses(r),"320dp actual safe modal target "+key)
         game.close_settings()
-    check(ProjectSettings.get_setting("application/config/version")=="0.5.35","release version 0.5.35")
+    check(ProjectSettings.get_setting("application/config/version")=="0.5.37","release version 0.5.37")
     print("R053 approved designs %d/%d"%[total-failed,total])
     game.sfx.stop_all();game.feedback.set_active(false)
     game.queue_free();await process_frame;OS.delay_msec(100);await process_frame

@@ -14,6 +14,7 @@ const HEALTH_FONT := preload("res://assets/DejaVuSans-Bold.ttf")
 const INK := Color("#17242b")
 const Layout := preload("res://scripts/mobile_layout.gd")
 const AbilityGlyphs:=preload("res://scripts/ability_glyphs.gd")
+const BonusBadges:=preload("res://scripts/active_bonus_badges.gd")
 const ABILITY_HEART:=preload("res://assets/heart.png")
 const ABILITY_READY_SKIN:=preload("res://assets/workshop_r20/skins/create.png")
 const ABILITY_WAIT:={"wood":"Прочность полная","void":"Нет редкой руды","fire":"Нет слабых блоков"}
@@ -321,13 +322,13 @@ func pressure_notice_rect(safe:Rect2,card:Rect2,controls:Rect2,hp_ink:Rect2,pick
     if rect.end.y>safe.position.y+safe.size.y*.36 or not safe.encloses(rect):return Rect2()
     return rect
 
-func _draw_pressure_notice(safe:Rect2,card:Rect2,controls:Rect2,hp_ink:Rect2,pick_pos:Vector2)->void:
-    if not game.has_method("pressure_notice_percent"):return
+func _draw_pressure_notice(safe:Rect2,card:Rect2,controls:Rect2,hp_ink:Rect2,pick_pos:Vector2)->Rect2:
+    if not game.has_method("pressure_notice_percent"):return Rect2()
     var amount:int=game.pressure_notice_percent()
-    if amount==0:return
+    if amount==0:return Rect2()
     var opacity:float=game.pressure_notice_alpha()
     var rect:=pressure_notice_rect(safe,card,controls,hp_ink,pick_pos,amount,game.pressure_notice_scale())
-    if not rect.has_area() or opacity<=0.0:return
+    if not rect.has_area() or opacity<=0.0:return Rect2()
     var idx:=amount/6
     var total_width:=_pressure_label_width+_pressure_amount_widths[idx]
     var scale:=rect.size.x/(total_width+20.0)
@@ -343,6 +344,7 @@ func _draw_pressure_notice(safe:Rect2,card:Rect2,controls:Rect2,hp_ink:Rect2,pic
     draw_string_outline(HEALTH_FONT,amount_at,PRESSURE_AMOUNTS[idx],HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_AMOUNT_FS,8,ink)
     draw_string(HEALTH_FONT,amount_at,PRESSURE_AMOUNTS[idx],HORIZONTAL_ALIGNMENT_LEFT,-1,PRESSURE_AMOUNT_FS,Color(PRESSURE_CORAL,opacity))
     draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+    return rect
 
 func trial_notice_rect(safe:Rect2,card:Rect2,controls:Rect2,hp:Rect2,pos:Vector2)->Rect2:
     var top:=maxf(card.end.y,controls.end.y)+10.0
@@ -356,12 +358,12 @@ func trial_notice_rect(safe:Rect2,card:Rect2,controls:Rect2,hp:Rect2,pos:Vector2
     if not safe.encloses(r) or width<220:return Rect2()
     return r
 
-func _draw_trial_notice(safe:Rect2,card:Rect2,controls:Rect2,hp:Rect2,pos:Vector2)->void:
-    if not game.has_method("trial_notice"):return
+func _draw_trial_notice(safe:Rect2,card:Rect2,controls:Rect2,hp:Rect2,pos:Vector2)->Rect2:
+    if not game.has_method("trial_notice"):return Rect2()
     var id:String=game.trial_notice()
-    if id.is_empty():return
+    if id.is_empty():return Rect2()
     var r:=trial_notice_rect(safe,card,controls,hp,pos)
-    if not r.has_area():return
+    if not r.has_area():return Rect2()
     var goal:Dictionary=collection.Challenges.GOALS[id]
     _paint_skin(_result_panel_style,r)
     collection._icon(self,goal.icon,r.position+Vector2(42,40),54)
@@ -369,8 +371,62 @@ func _draw_trial_notice(safe:Rect2,card:Rect2,controls:Rect2,hp:Rect2,pos:Vector
     var width:=r.size.x-92
     _result_text("Испытание выполнено!",center-Vector2(0,13),20,width,DEPTH_GOLD)
     _result_text("%s · %d/%d"%[goal.title,goal.goal,goal.goal],center+Vector2(0,13),19,width)
+    return r
+
+# Active counters use chosen C: a fixed lower-center row above the ability,
+# not the tool/HP anchor. It is rendered only for live, unpaused effects.
+func active_bonus_badges_snapshot(safe:Rect2,hp:Rect2,top:Rect2,pos:Vector2,reserved:Array=[])->Dictionary:
+    var out:=BonusBadges.empty()
+    out["items"]=[]
+    out["labels"]=[]
+    if not _ability_visible():return out
+    var e=game.energy
+    var items:=BonusBadges.items(e.growth_ticks,game._energy_size,e.rage_hits,e.shield_hits,game._energy_warp_failed_left)
+    if items.is_empty():return out
+    var visual:=ability_visual_rect(safe)
+    var hit:=ability_rect(safe)
+    var ability_state:Dictionary=game.ability_status()
+    if not visual.has_area() or not hit.has_area() or int(ability_state.get("required",0))<=0:
+        visual=Rect2();hit=Rect2()
+    var blocks:Array[Rect2]=[hp,top,Rect2(pos-Vector2(64,64),Vector2(128,128))]
+    for value in reserved:
+        if value is Rect2 and value.has_area():blocks.append(value)
+    out=BonusBadges.layout(safe,items.size(),visual,hit,blocks)
+    var labels:Array[String]=[]
+    for item:Vector2i in items:labels.append(BonusBadges.label(item))
+    out["items"]=items
+    out["labels"]=labels
+    return out
+
+func _draw_energy_badges(safe:Rect2,hp:Rect2,top:Rect2,pos:Vector2,reserved:Array=[])->Rect2:
+    var layout:=active_bonus_badges_snapshot(safe,hp,top,pos,reserved)
+    var place:Rect2=layout.rect
+    if not place.has_area():return Rect2()
+    var fit:float=layout.scale
+    var items:Array=layout.items
+    var captions:Array=layout.labels
+    for i in items.size():
+        var r:Rect2=layout.cards[i]
+        if is_equal_approx(fit,1.0):
+            _paint_skin(_gear_style,r)
+        else:
+            draw_set_transform_matrix(menu_transform*Transform2D(0,Vector2.ONE*fit*.5,0,r.position))
+            draw_style_box(_gear_style,Rect2(Vector2.ZERO,BonusBadges.CARD*2.0))
+            draw_set_transform_matrix(menu_transform)
+        var item:Vector2i=items[i]
+        draw_texture_rect(game.art[item.x],Rect2(r.position+Vector2(7,6)*fit,Vector2(26,26)*fit),false,Color(1,1,1,.55) if item.y<0 else Color.WHITE)
+        var label:String=captions[i]
+        var box_w:=44.0*fit
+        var wanted:=maxi(1,floori(17.0*fit))
+        var width_ink:=HEALTH_FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,wanted).x
+        var fs:=maxi(1,floori(wanted*minf(1.0,box_w/maxf(1.0,width_ink))))
+        var baseline:=r.get_center().y+(HEALTH_FONT.get_ascent(fs)-HEALTH_FONT.get_descent(fs))*.5
+        draw_string(HEALTH_FONT,Vector2(r.position.x+35.0*fit,baseline),label,HORIZONTAL_ALIGNMENT_CENTER,box_w,fs,CREAM)
+    return place
 
 func _draw() -> void:
+    if is_instance_valid(game.bonus_toast) and (game.mode!=game.FALLING or game.manual_paused or game.menu_open or base_view.opened or collection.opened):
+        game.bonus_toast.set_context(Rect2(),Vector2.ZERO,Rect2(),false)
     if base_view.opened:
         texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
         base_view.draw(self,_safe())
@@ -408,6 +464,11 @@ func _draw() -> void:
         if not Rect2(-8,-8,496,1056).has_point(p):continue
         draw_texture_rect_region(f.tex,Rect2(p.round(),Vector2(s,s)),game.scaled_terrain_region(f.src,f.tex.get_size()),Color(1,1,1,clampf(f.t/0.11,0,1)))
     var pos:=presented_pick_screen_position()
+    if game.mode==game.FALLING and game._energy_warp_flash_left>0:
+        var fade:float=float(game._energy_warp_flash_left)/18.0
+        for k in 3:
+            var d:=Vector2(float(k-1)*15.0,-32.0-10.0*(1.0-fade))
+            draw_line(pos+d,pos+d+Vector2(0,-6),Color(0.73,0.64,1.0,fade*0.75),3.0)
     var health := str(game.durability)+"/"+str(game.max_durability)
     var hs:=_fitting_size(HEALTH_FONT,health,26,maxf(1,safe.size.x-135))
     var w:=HEALTH_FONT.get_string_size(health,HORIZONTAL_ALIGNMENT_LEFT,-1,hs).x
@@ -419,10 +480,17 @@ func _draw() -> void:
         if game.speed_limit>0:controls=controls.merge(speed_visual_rect(safe))
         if ink.intersects(hud.card.grow(6)) or ink.intersects(controls):
             start.y=maxf(hud.card.end.y,controls.end.y)+36+start.y-ink.position.y
-        _draw_ability_cue(safe,pos,_health_ink_bounds(start,w,hs),hud.card.merge(controls))
+        var hp_ink:=_health_ink_bounds(start,w,hs)
+        var blockers:Array[Rect2]=_draw_ability_cue(safe,pos,hp_ink,hud.card.merge(controls))
         _draw_depth(hud)
-        _draw_pressure_notice(safe,hud.card,controls,_health_ink_bounds(start,w,hs),pos)
-        _draw_trial_notice(safe,hud.card,controls,_health_ink_bounds(start,w,hs),pos)
+        blockers.append(_draw_pressure_notice(safe,hud.card,controls,hp_ink,pos))
+        blockers.append(_draw_trial_notice(safe,hud.card,controls,hp_ink,pos))
+        if game.record_crossed_at>=0 and game.active_run_seconds-game.record_crossed_at<1.65:
+            blockers.append(Rect2(hud.card.position.x,hud.card.end.y,hud.card.size.x,30.0))
+        blockers.append(_draw_energy_badges(safe,hp_ink,hud.card.merge(controls),pos,blockers))
+        if is_instance_valid(game.bonus_toast):
+            blockers.append_array([hud.card,controls,ability_visual_rect(safe)])
+            game.bonus_toast.set_context(safe,pos,hp_ink,not game.manual_paused and not get_tree().paused,blockers)
     var heal:float=game.anvil_feedback_strength() if game.has_method("anvil_feedback_strength") else 0.0
     if heal>0:
         var glow:=_health_ink_bounds(start,w,hs).grow(2).intersection(safe)
@@ -697,36 +765,41 @@ func show_ability_use(tool:String,particles:bool=true)->void:
     _ability_fx_at=game.active_run_seconds
     queue_redraw()
 
-func _draw_ability_cue(safe:Rect2,pos:Vector2,hp:Rect2,top:Rect2)->void:
-    if not _ability_visible():return
+func _draw_ability_cue(safe:Rect2,pos:Vector2,hp:Rect2,top:Rect2)->Array[Rect2]:
+    var rects:Array[Rect2]=[]
+    if not _ability_visible():return rects
     var ready_age:float=game.active_run_seconds-game.ability_ready_at
     if game.ability_ready_at>=0 and ready_age<1.6 and game.ability.ready():
         var tag:=Rect2(clampf(pos.x-84,safe.position.x+4,safe.end.x-172),hp.position.y-43,168,36)
         if tag.position.y>top.end.y and safe.encloses(tag):
             _paint_skin(_gear_style,tag)
             _result_text("Заряд готов!",tag.get_center(),18,148,DEPTH_GOLD)
-    if _ability_fx_token!=game.run_token or _ability_fx_at<0.0:return
+            rects.append(tag)
+    if _ability_fx_token!=game.run_token or _ability_fx_at<0.0:return rects
     var age:float=game.active_run_seconds-_ability_fx_at
-    if age<0.0 or age>=1.55:return
+    if age<0.0 or age>=1.55:return rects
     var strip:=ability_visual_rect(safe)
     var tag:=Rect2(strip.get_center().x-137,strip.position.y-48,274,42)
     if _ability_fx_tool!="legendary" and safe.encloses(tag) and not hp.intersects(tag) and not tag.intersects(Rect2(pos-Vector2(52,52),Vector2(104,104))):
         _paint_skin(_gear_style,tag)
         _result_text(game.ability_message,tag.get_center(),18,250,DEPTH_GOLD)
-    if age>=.46 or not _ability_particles:return
+        rects.append(tag)
+    if age>=.46 or not _ability_particles:return rects
     var fade:float=1.0-smoothstep(.22,.46,age)
     var progress:=age/.46
     var dir:=1 if pos.x<safe.get_center().x else -1
     var center:=pos+Vector2(dir*(66.0+9.0*progress),12.0-8.0*progress)
     var bounds:=Rect2(center-Vector2(20,20),Vector2(40,40))
-    if not safe.encloses(bounds) or bounds.intersects(hp) or bounds.intersects(top) or bounds.intersects(ability_visual_rect(safe)):return
+    if not safe.encloses(bounds) or bounds.intersects(hp) or bounds.intersects(top) or bounds.intersects(ability_visual_rect(safe)):return rects
     var tint:Color=AbilityGlyphs.GLOW.get(_ability_fx_tool,CREAM)
     var sprite:=ability_icon(_ability_fx_tool)
-    if not sprite:return
+    if not sprite:return rects
     draw_texture_rect(sprite,Rect2((center-Vector2(10,10)).round(),Vector2(20,20)),false,Color(1,1,1,.93*fade))
     for direction:Vector2 in ABILITY_SPARKS:
         var p:=(center+direction*(12.0+6.0*progress)).round()
         draw_rect(Rect2(p,Vector2(2,2)),Color(tint,fade*.9))
+    rects.append(bounds)
+    return rects
 
 func _speed_entry(safe:Rect2)->void:
     var rect:=speed_visual_rect(safe)

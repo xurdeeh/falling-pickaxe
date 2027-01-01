@@ -1,7 +1,7 @@
 extends RefCounted
 # Per-run damage, deliberately not included in the persistent profile.
 # The first accepted strike fixes each block's old wear/resistance budget.
-const HP: Array[int]=[6,8,9,7,4,1,6,10,8,8,11,12,6,4,4,16,5,8,9,4,7,5,14,9,8,13,6,9,9,4,5,5,4,7,10,9,3,4,17,3,6,20,18,1,1,9,10,12,6,15,12,8,11]
+const HP: Array[int]=[6,8,9,7,4,1,6,10,8,8,11,12,6,4,4,16,5,8,9,4,7,5,14,9,8,13,6,9,9,4,5,5,4,7,10,9,3,4,17,3,6,20,18,1,1,9,10,12,6,15,12,8,11,1,1,1,1]
 const WEAR_SCALE:=1000
 var damaged:Dictionary={}
 
